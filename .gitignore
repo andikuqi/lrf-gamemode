@@ -1,0 +1,23 @@
+*.amx
+*.sublime*
+gamemodes/rus.txt
+pawno/settings.ini
+pawno/settings.ini
+pawno/settings.ini
+*.dll
+*.xml
+*.dat
+*.exe
+pawno/settings.ini
+*.ini
+pawno/include/audio.inc
+pawno/include/fader.inc
+pawno/pawn.cfg
+gamemodes/CHANGEME/minigames/rus.txt
+pawno/include/ProxyDetector.inc
+pawno/settings.ini
+*.ini
+.vscode/tasks.json
+.vscode/launch.json
+gamemodes/CHANGEME_1 (2).pwn
+filterscripts/rus.txt

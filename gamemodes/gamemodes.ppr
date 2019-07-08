@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<Project>
+  <FileList>
+    <DiskObject>\events\</DiskObject>
+    <DiskObject>\events\Carchase\</DiskObject>
+    <DiskObject>\events\Carchase\main.pwn</DiskObject>
+    <DiskObject>\mod_anticheat.pwn</DiskObject>
+    <DiskObject>\Untitled.pwn</DiskObject>
+    <DiskObject>\CHANGEME.pwn</DiskObject>
+    <DiskObject>\CHANGEME\</DiskObject>
+    <DiskObject>\CHANGEME\challenges\</DiskObject>
+    <DiskObject>\CHANGEME\challenges\challenge_core.pwn</DiskObject>
+    <DiskObject>\CHANGEME\challenges\nrgstunts.pwn</DiskObject>
+    <DiskObject>\CHANGEME\freeroam\</DiskObject>
+    <DiskObject>\CHANGEME\freeroam\cowracing.pwn</DiskObject>
+    <DiskObject>\CHANGEME\minigames\</DiskObject>
+    <DiskObject>\CHANGEME\minigames\cbug.pwn</DiskObject>
+    <DiskObject>\CHANGEME\player\</DiskObject>
+    <DiskObject>\CHANGEME\player\moderator.pwn</DiskObject>
+    <DiskObject>\CHANGEME\player\player_core.pwn</DiskObject>
+    <DiskObject>\CHANGEME\server\</DiskObject>
+    <DiskObject>\CHANGEME\server\antiAdvertise.pwn</DiskObject>
+    <DiskObject>\CHANGEME\server\anti-advert-new.pwn</DiskObject>
+    <DiskObject>\CHANGEME\server\AntiAim.pwn</DiskObject>
+    <DiskObject>\CHANGEME\server\events.pwn</DiskObject>
+    <DiskObject>\CHANGEME\server\playercountry.pwn</DiskObject>
+    <DiskObject>\CHANGEME\server\server_colors.pwn</DiskObject>
+    <DiskObject>\CHANGEME\server\server_config.pwn</DiskObject>
+    <DiskObject>\CHANGEME\server\server_defines.pwn</DiskObject>
+    <DiskObject>\CHANGEME\server\server_vars.pwn</DiskObject>
+    <DiskObject>\CHANGEME_config.pwn</DiskObject>
+    <DiskObject>\CHANGEME_Derby.pwn</DiskObject>
+    <DiskObject>\CHANGEME_fallout.pwn</DiskObject>
+    <DiskObject>\CHANGEME_fireworks.pwn</DiskObject>
+    <DiskObject>\CHANGEME_Group.pwn</DiskObject>
+    <DiskObject>\CHANGEME_houses.pwn</DiskObject>
+    <DiskObject>\CHANGEME_LMS.pwn</DiskObject>
+    <DiskObject>\CHANGEME_snow.pwn</DiskObject>
+    <DiskObject>\CHANGEME_Spectate.pwn</DiskObject>
+    <DiskObject>\CHANGEME_textdraws.pwn</DiskObject>
+  </FileList>
+  <Settings>
+    <Setting name="name">CHANGEME</Setting>
+    <Setting name="unique_id">0c026682-caa7-496f-8a57-252f34dcc23a</Setting>
+    <Setting name="copyright_start">2017</Setting>
+    <Setting name="copyright_end">2017</Setting>
+    <Setting name="license" />
+  </Settings>
+</Project>
