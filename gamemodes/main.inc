@@ -6,36 +6,36 @@
 
 
 //=== Other Includes ===
-#include "xsf\server\AntiDialogSpoof.pwn"
+#include "base\server\AntiDialogSpoof.pwn"
 
-#include "xsf_houses.pwn" 	 // House System
-//#include "xsf_fireworks.pwn" // Fireworks (Bugged)
-#include "xsf_textdraws.pwn" // Textdraws
-#include "xsf_fallout.pwn" 	// Fallout
-#include "xsf_Derby.pwn" 	// Derby
-#include "xsf_LMS.pwn" 		// LMS
-#include "xsf_Group.pwn" 	// Group System
-#include "xsf_snow.pwn" 	// xsf Snow FS
+#include "base_houses.pwn" 	 // House System
+//#include "base_fireworks.pwn" // Fireworks (Bugged)
+#include "base_textdraws.pwn" // Textdraws
+#include "base_fallout.pwn" 	// Fallout
+#include "base_Derby.pwn" 	// Derby
+#include "base_LMS.pwn" 		// LMS
+#include "base_Group.pwn" 	// Group System
+#include "base_snow.pwn" 	// base Snow FS
 #include "mod_anticheat.pwn" 	//
-#include "xsf_HG.pwn"
+#include "base_HG.pwn"
 
 //DeathMatch arenas
 #include "modules/deagledm"
 #include "modules/sawndm"
-#include "xsf\minigames\cbug.pwn"
+#include "base\minigames\cbug.pwn"
 
 //anticheat
-#include "xsf\server\antiAdvertise.pwn"
-#include "xsf\server\AntiAim.pwn"
+#include "base\server\antiAdvertise.pwn"
+#include "base\server\AntiAim.pwn"
 
 // Duels
-#include "xsf\minigames\duels.pwn"
+#include "base\minigames\duels.pwn"
 
 //player country information
-#include "xsf\server\playercountry.pwn"
+#include "base\server\playercountry.pwn"
 
-// xsfserver.com/map/
-#include "xsf_LiveMap.pwn"
+// baseserver.com/map/
+#include "base_LiveMap.pwn"
 
-// xsf Anti cheat
-#include "xsf_AC.pwn"
+// base Anti cheat
+#include "base_AC.pwn"

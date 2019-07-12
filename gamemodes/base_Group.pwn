@@ -1,4 +1,4 @@
-// CHANGEME Group System
+// Server Group System
 
 SendGroupMessage(playerid, message[])
 {
@@ -39,7 +39,7 @@ CMD:groupcmds(playerid)
 	strcat(gStr, ""YELLOW_E"/gtag\t\t"RED_E"» "WHITE_E"Change your group tag.\n");
 	strcat(gStr, ""YELLOW_E"/grankname\t\t"RED_E"» "WHITE_E"Change your name of the Group Ranks\n");
 	strcat(gStr, ""YELLOW_E"/gdeltag\t\t"RED_E"» "WHITE_E"Removes your current group tag\n");
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "WHITE_E"Group Commands", gStr, "OK", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"Server: "WHITE_E"Group Commands", gStr, "OK", "");
 	return true;
 }
 
@@ -52,7 +52,7 @@ CMD:groupcreate(playerid)
 	new gStr[650];
 	strcat(gStr, ""WHITE_E"Enter your desired group name below.\nOnce you create the group you can access all Group Commands (/gcmds).\n\n"RED_E"Please note:\n"dot"You must have at least 24 hours of online time to create a group.");
 	strcat(gStr, "\n"dot"The cost to create a group is "GREEN_E"$"WHITE_E"5,000,000\n"dot"Your gang name cannot contain any invalid characters including space.\n\nEnter group name:");
-	ShowPlayerDialog(playerid, GROUP_DIALOG, DIALOG_STYLE_INPUT, ""ORANGE_E"CHANGEME: "WHITE_E"Create Group", gStr, "Enter", "Exit");
+	ShowPlayerDialog(playerid, GROUP_DIALOG, DIALOG_STYLE_INPUT, ""ORANGE_E"Server: "WHITE_E"Create Group", gStr, "Enter", "Exit");
 	return true;
 }
 CMD:gmembers(playerid, params[])
@@ -394,7 +394,7 @@ CMD:groupcolor(playerid, params[])
 		return 1;
 		/*SendClientMessage(playerid, COLOR_YELLOW, ""RED_E"Server: "YELLOW_E"You can also set your own player color using RGB values. /color <0-255> <0-255> <0-255>");
 		SendClientMessage(playerid, COLOR_YELLOW, ""RED_E"Server: "YELLOW_E"Use /cc to change your vehicle color.");
-		ShowPlayerDialog(playerid, 6, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "LB_E"Colors", ""RED_E"Red\n"BLUE_E"Blue\n"WHITE_E"White\n{FFFF82}Ivory\n"PINK_E"Pink\n"YELLOW_E"Yellow\n"GREEN_E"Green\n"LB_E"Lightblue\n"GREY_E"Grey\n"ORANGE_E"Orange\n{800080}Purple\n"LG_E"Light Green\n{B0C4DE}Steelblue", "Select", "Exit");
+		ShowPlayerDialog(playerid, 6, DIALOG_STYLE_LIST, ""ORANGE_E"Server: "LB_E"Colors", ""RED_E"Red\n"BLUE_E"Blue\n"WHITE_E"White\n{FFFF82}Ivory\n"PINK_E"Pink\n"YELLOW_E"Yellow\n"GREEN_E"Green\n"LB_E"Lightblue\n"GREY_E"Grey\n"ORANGE_E"Orange\n{800080}Purple\n"LG_E"Light Green\n{B0C4DE}Steelblue", "Select", "Exit");
 		*/
 	}
 	else
@@ -577,7 +577,7 @@ CMD:groupleave(playerid,params[])
 			count++;
 		}
 	}
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"You have left your group '%s'.", pGroupName[playerid]);
+	format(str, sizeof(str), ""Server" "GREY_E"You have left your group '%s'.", pGroupName[playerid]);
 	SendClientMessage(playerid, COLOR_WHITE, str);
 	format(str, sizeof(str), "4Server:3 %s(%i) has left his group.", pName[playerid], playerid);
 	IRC_GroupSay(ircGroup, IRC_CHANNEL, str);
@@ -586,7 +586,7 @@ CMD:groupleave(playerid,params[])
 		// Disband Group
 		format(query, sizeof(query), "DELETE FROM groups WHERE gID=%d", pGroupID[playerid]);
 		MySQL_updateQuery(query);
-		format(str, sizeof(str), ""CHANGEME" "GREY_E"Group '%s' has been disbanded as you are the only player left.", pGroupName[playerid]);
+		format(str, sizeof(str), ""Server" "GREY_E"Group '%s' has been disbanded as you are the only player left.", pGroupName[playerid]);
 		SendClientMessage(playerid, COLOR_WHITE, str);
 	}
 	
@@ -778,7 +778,7 @@ CMD:groupdelete(playerid, params[])
 			pGTag[playerid][0] = EOS;
 			SpawnPos[playerid][SpawnSavedPos] = false;
 			pSpawnPlace[playerid] = -1;
-			SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"You have successfully disbanded your group and removed all the members!");
+			SendClientMessage(playerid, COLOR_GREY, ""Server" "GREY_E"You have successfully disbanded your group and removed all the members!");
 		}
 		else
 		{
@@ -925,7 +925,7 @@ CMD:gcolor(playerid, params[])
 {
 	if(pGroupID[playerid] == -1) return Error(playerid, "You are not in a group!");
 	if(pGroupRank[playerid] < 5) return Error(playerid, "You must be the atleast co-leader of the group to use this command!");
-	if(isnull(params)) return ShowPlayerDialog(playerid, 118, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "LB_E"Colors", ""RED_E"Red\n"BLUE_E"Blue\n"WHITE_E"White\n"PINK_E"Pink\n"GREY_E"Grey\n"ORANGE_E"Orange", "Select", "Exit");
+	if(isnull(params)) return ShowPlayerDialog(playerid, 118, DIALOG_STYLE_LIST, ""ORANGE_E"Server: "LB_E"Colors", ""RED_E"Red\n"BLUE_E"Blue\n"WHITE_E"White\n"PINK_E"Pink\n"GREY_E"Grey\n"ORANGE_E"Orange", "Select", "Exit");
 	if(strval(params) > 6) return Usage(playerid, "/gcolor (Hex-Color: 6 char max.)");
 	if(!IsValidColor(params)) return Error(playerid, "Invalid Hex-Color.");
 	format(GroupColor[pGroupID[playerid]], 14, params);

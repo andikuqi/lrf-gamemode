@@ -1,7 +1,7 @@
 //==============================================================================
-//                         CHANGEME Houses
+//                         Server Houses
 //==============================================================================
-#define INFORMATION_HEADER "{DB881A}CHANGEME: {15D4ED}Houses"
+#define INFORMATION_HEADER "{DB881A}Server: {15D4ED}Houses"
 #define LABELTEXT1 ""LB_E"House Name: {F6F6F6}%s\n"LB_E"House Owner: {F6F6F6}No Owner\n"LB_E"House Value: {F6F6F6}$%s\n"LB_E"For Sale: {F6F6F6}Yes\n"LB_E"House ID: "ORANGE_E"%d"
 #define LABELTEXT2 ""LB_E"House Name: {F6F6F6}%s\n"LB_E"House Owner: {F6F6F6}%s\n"LB_E"House Value: {F6F6F6}$%s\n"LB_E"House Privacy: "GREEN_E"%s\n"LB_E"House ID: "ORANGE_E"%d"
 #define LABELTEXT3 ""LB_E"House Name: {F6F6F6}%s\n"LB_E"House Owner: {F6F6F6}%s\n"LB_E"House Value: {F6F6F6}$%s\n"LB_E"House Privacy: "GREEN_E"%s\n"LB_E"House ID: "ORANGE_E"%d\n"GREY_E"[House For Sale: "GREEN_E"$%s"GREY_E"]"

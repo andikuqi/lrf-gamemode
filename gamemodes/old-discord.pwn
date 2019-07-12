@@ -320,7 +320,7 @@ DCCMD:getid(DCC_Channel:channel, DCC_User:user, const message[])
 DCCMD:info(DCC_Channel:channel, DCC_User:user, const message[])
 {
 	//DCC_SendChannelMessage(channel, "**[Server Information]**");
-	//DCC_SendChannelMessage(channel, "**[IP Address]** samp.CHANGEMEserver.com");
+	//DCC_SendChannelMessage(channel, "**[IP Address]** samp.Serverserver.com");
 	format(str, sizeof(str), "**[Players]** %d/%d", Iter_Count(Player), GetMaxPlayers());
 	//DCC_SendChannelMessage(channel, str);
 
@@ -342,7 +342,7 @@ DCCMD:rcon(DCC_Channel:channel, DCC_User:user, const message[])
 	format(str, sizeof(str), "4Server:3 %s(IRC) sent RCON CMD: %s", name, message);
 	IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
 
-	format(str, sizeof(str), ""CHANGEME" %s(IRC) sent RCON CMD: %s", name, message);
+	format(str, sizeof(str), ""Server" %s(IRC) sent RCON CMD: %s", name, message);
 	SendClientMessageToAll(COLOR_GREY, str);
 		
 	format(str, sizeof(str), "**[Rcon]** %s(Discord) used: %s", name, message);
@@ -433,7 +433,7 @@ DCCMD:asay(DCC_Channel:channel, DCC_User:user, const message[])
 	format(str, sizeof(str), ""RED_E"* "YELLOW_E"Administrator %s on Discord: "WHITEP_E"%s", name, message);
 	SendClientMessageToAll(COLOR_RED, str);
 
-	format(str, sizeof(str), "**[Chat]** CHANGEME Discord Admin (%s): %s", name, message);
+	format(str, sizeof(str), "**[Chat]** Server Discord Admin (%s): %s", name, message);
 	//DCC_SendChannelMessage(Channel_Echo, str);
 
 	return true;
@@ -498,7 +498,7 @@ DCCMD:ban(DCC_Channel:channel, DCC_User:user, const message[])
 	SendClientMessage(otherid, COLOR_GREY2, str);
 	format(str, sizeof(str), "The time is %02d/%02d/%d %02d:%02d", day, month, year, hour, minute);
 	SendClientMessage(otherid, COLOR_GREY2, str);
-	format(str, sizeof(str), "Go to CHANGEMEserver.com/forums to appeal your ban. Include a screenshot of your ban.");
+	format(str, sizeof(str), "Go to Serverserver.com/forums to appeal your ban. Include a screenshot of your ban.");
 	SendClientMessage(otherid, COLOR_GREY2, str);
 	SetPlayerPosition(otherid, 405.1100,2474.0784,35.7369,360.0000);
 	SetPVarInt(otherid, "pRemoved", 1);
@@ -569,7 +569,7 @@ DCCMD:tempban(DCC_Channel:channel, DCC_User:user, const message[])
 	SendClientMessage(otherid, COLOR_GREY2, str);
 	format(str, sizeof(str), "The time is %02d/%02d/%d %02d:%02d", day, month, year, hour, minute);
 	SendClientMessage(otherid, COLOR_GREY2, str);
-	format(str, sizeof(str), "Go to CHANGEMEserver.com/forums to appeal your ban. Include a screenshot of your ban.");
+	format(str, sizeof(str), "Go to Serverserver.com/forums to appeal your ban. Include a screenshot of your ban.");
 	SendClientMessage(otherid, COLOR_GREY2, str);
 	if(datez != 0)
 	{
@@ -629,7 +629,7 @@ function OnDiscordBanData(DCC_User:user, NameToBan[], banReason[], banTime)
 
 		format(str, sizeof(str), "**[Admin]** %s(Discord) has banned %s from the server.", admin, NameToBan);
 		IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
-		format(str, sizeof(str), ""CHANGEME" "RED_E"%s(Discord) has banned %s from the server.", admin, NameToBan);
+		format(str, sizeof(str), ""Server" "RED_E"%s(Discord) has banned %s from the server.", admin, NameToBan);
 		SendClientMessageToAll(COLOR_GREY, str);
 	}
 	return true;
@@ -686,7 +686,7 @@ DCCMD:warn(DCC_Channel:channel, DCC_User:user, const message[])
 		//DCC_SendChannelMessage(Channel_Helper, str);
 
 		SetPlayerPosition(otherid, 405.1100,2474.0784,35.7369,360.0000);
-		format(str, sizeof(str), ""RED_E""CHANGEME" "GREY_E"%s(%i) has been kicked for excessive warnings.", pName[otherid], otherid);
+		format(str, sizeof(str), ""RED_E""Server" "GREY_E"%s(%i) has been kicked for excessive warnings.", pName[otherid], otherid);
 		SendClientMessageToAll(COLOR_WHITE, str);
 		KickEx(otherid);
 		return true;
@@ -776,7 +776,7 @@ DCCMD:banip(DCC_Channel:channel, DCC_User:user, const params[])
 	DCC_GetUserName(user, giveplayer, sizeof(giveplayer));
 	format(str, sizeof(str), "**[Error]** %s has IP banned address %s.", giveplayer, params);
 	//DCC_SendChannelMessage(Channel_Staff, str);
-	format(str, sizeof(str), ""CHANGEME" "GREY2_E"%s(Discord) IP banned address %s.", giveplayer, params);
+	format(str, sizeof(str), ""Server" "GREY2_E"%s(Discord) IP banned address %s.", giveplayer, params);
 	SendClientMessageToAll(COLOR_GREY2, str);
 	format(str, sizeof(str), "banip %s", params);
 	SendRconCommand(str);
@@ -832,7 +832,7 @@ function OnDiscordUnbanData(admin[], BannedName[])
 		format(str, sizeof(str), "**[Admin]** %s(Discord) has unbanned %s from the server.", admin, BannedName);
 		//DCC_SendChannelMessage(Channel_Staff, str);
 
-		format(str, sizeof(str), ""CHANGEME" "GREY2_E"%s(Discord) has unbanned %s from the server.", admin, BannedName);
+		format(str, sizeof(str), ""Server" "GREY2_E"%s(Discord) has unbanned %s from the server.", admin, BannedName);
 		SendClientMessageToAll(COLOR_GREY, str);
 	}
 	return true;
@@ -910,7 +910,7 @@ DCCMD:unmute(DCC_Channel:channel, DCC_User:user, const params[])
 	format(str, sizeof(str), "**[Helper]** %s(Discord) has unmuted %s(%i).", giveplayer, pName[otherid], otherid);
 	//DCC_SendChannelMessage(channel, str);
 
-	format(str, sizeof(str), ""CHANGEME" %s(Discord) has unmuted %s(%i).", giveplayer, pName[otherid], otherid);
+	format(str, sizeof(str), ""Server" %s(Discord) has unmuted %s(%i).", giveplayer, pName[otherid], otherid);
 	SendClientMessageToAll(COLOR_GREY, str);
 	pMute[otherid] = 0;
 
@@ -1248,7 +1248,7 @@ DCCMD:gmx(DCC_Channel:channel, DCC_User:user, const params[])
 	//DCC_SendChannelMessage(Channel_Helper, str);
 	//DCC_SendChannelMessage(Channel_VIP, str);
 
-	format(str, sizeof(str), ""CHANGEME" "GREY2_E"Server restarting in 10 seconds, /savestats to save your data!");
+	format(str, sizeof(str), ""Server" "GREY2_E"Server restarting in 10 seconds, /savestats to save your data!");
 	SendClientMessageToAll(COLOR_RED, str);
 	return true;
 }
@@ -1305,7 +1305,7 @@ DCCMD:caps(DCC_Channel:channel, DCC_User:user, const params[])
 	{
 		//Disable Caps
 		SetPVarInt(otherid, "Caps", 1);
-		format(str, sizeof(str), ""CHANGEME" "RED_E"Administrator %s(Discord) has disabled your caps in chat.", giveplayer);
+		format(str, sizeof(str), ""Server" "RED_E"Administrator %s(Discord) has disabled your caps in chat.", giveplayer);
 		SendClientMessage(otherid, COLOR_GREY, str);
 		format(str, sizeof(str), "* "GREY2_E"Administrator %s(Discord) has disabled %s(%i) caps in chat.", giveplayer, pName[otherid], otherid);
 		SendClientMessageToAll(COLOR_RED, str);
@@ -1317,7 +1317,7 @@ DCCMD:caps(DCC_Channel:channel, DCC_User:user, const params[])
 	{
 		//Enable Caps
 		DeletePVar(otherid, "Caps");
-		format(str, sizeof(str), ""CHANGEME" "GREY2_E"Administrator %s(Discord) has enabled your caps in chat. Do not constantly use it.", giveplayer);
+		format(str, sizeof(str), ""Server" "GREY2_E"Administrator %s(Discord) has enabled your caps in chat. Do not constantly use it.", giveplayer);
 		SendClientMessage(otherid, COLOR_GREY, str);
 		format(str, sizeof(str), "**[Admin]** %s(%i) has enabled %s(%i) caps in chat.", giveplayer, pName[otherid], otherid);
 		//DCC_SendChannelMessage(Channel_Staff, str);
@@ -1806,7 +1806,7 @@ public ChangePlayerName_Discord(otherplayer, ircAdmin[], nname[])
 		GetPlayerName(otherplayer, oldname, sizeof(oldname));
 		format(query, sizeof(query), "UPDATE players SET name='%s' WHERE reg_id=%d", nname, pRegID[otherplayer]);
 		MySQL_updateQuery(query);
-		format(str, sizeof(str), ""CHANGEME" "LB2_E"%s(Discord) has changed your name to '%s'", ircAdmin, nname);
+		format(str, sizeof(str), ""Server" "LB2_E"%s(Discord) has changed your name to '%s'", ircAdmin, nname);
 		SendClientMessage(otherplayer, COLOR_LB, str);
 		Info(otherplayer, "Make sure you log in with this new name on every connect!");
 		format(str, sizeof(str), "**[Admin]** %s(Discord) has changed %s's name to '%s'", ircAdmin, oldname, nname);

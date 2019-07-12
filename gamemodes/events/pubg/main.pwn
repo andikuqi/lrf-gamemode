@@ -757,13 +757,13 @@ CMD:pubg(playerid)
 	}
 	GodModeLabel(playerid, false);
 	canUseKey[playerid] = false;
-	TextDrawHideForPlayer(playerid, CHANGEME_TD[0]);
-	TextDrawHideForPlayer(playerid, CHANGEME_TD[1]);
-	TextDrawHideForPlayer(playerid, CHANGEME_TD[2]);
-	TextDrawHideForPlayer(playerid, CHANGEME_TD[3]);
-	TextDrawHideForPlayer(playerid, CHANGEME_TD[4]);
-	TextDrawHideForPlayer(playerid, CHANGEME_TD[5]);
-	TextDrawHideForPlayer(playerid, CHANGEME_TD[6]);
+	TextDrawHideForPlayer(playerid, Server_TD[0]);
+	TextDrawHideForPlayer(playerid, Server_TD[1]);
+	TextDrawHideForPlayer(playerid, Server_TD[2]);
+	TextDrawHideForPlayer(playerid, Server_TD[3]);
+	TextDrawHideForPlayer(playerid, Server_TD[4]);
+	TextDrawHideForPlayer(playerid, Server_TD[5]);
+	TextDrawHideForPlayer(playerid, Server_TD[6]);
     return 1;
 }
 CMD:pchat(playerid, params[])
@@ -863,7 +863,7 @@ CMD:pubghelp(playerid, params[])
 	strcat(string, "{FFFFFF}- 7.62mm Ammo   - Used for all Assault Rifles\n");
 	strcat(string, "{FFFFFF}- .300 Magnum   - Used for Sniper rifle and Country rifle\n\n");
 	strcat(string, ""grey1"- You can always use /pubgplayers to check PUBG players..\n");*/
-	ShowPlayerDialog(playerid, NO_DIALOG , DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "WHITE_E"PUBG Help", string, "Okay", "");
+	ShowPlayerDialog(playerid, NO_DIALOG , DIALOG_STYLE_MSGBOX, ""ORANGE_E"Server: "WHITE_E"PUBG Help", string, "Okay", "");
     return 1;
 }
 
@@ -893,7 +893,7 @@ CMD:giveitem(playerid, params[])
 	{
 		AddItem(id, item, amount);
 	}
-	format(String, sizeof(String), ""RED_E"[CHANGEME] "YELLOW_E" You've given item id (%d) to %s(%d), Quantity(%d)", item, GetName(id), amount);
+	format(String, sizeof(String), ""RED_E"[Server] "YELLOW_E" You've given item id (%d) to %s(%d), Quantity(%d)", item, GetName(id), amount);
 	SendClientMessage(playerid, -1, String);
 	return true;
 }
@@ -1180,23 +1180,23 @@ KickFromPUBG(playerid)
 	{
  		AttachPlayerToys(playerid);
 	}
-	TextDrawShowForPlayer(playerid, CHANGEME_TD[0]);
-	TextDrawShowForPlayer(playerid, CHANGEME_TD[1]);
-	TextDrawShowForPlayer(playerid, CHANGEME_TD[2]);
-	TextDrawShowForPlayer(playerid, CHANGEME_TD[3]);
-	TextDrawShowForPlayer(playerid, CHANGEME_TD[4]);
-	TextDrawShowForPlayer(playerid, CHANGEME_TD[5]);
-	TextDrawShowForPlayer(playerid, CHANGEME_TD[6]);
+	TextDrawShowForPlayer(playerid, Server_TD[0]);
+	TextDrawShowForPlayer(playerid, Server_TD[1]);
+	TextDrawShowForPlayer(playerid, Server_TD[2]);
+	TextDrawShowForPlayer(playerid, Server_TD[3]);
+	TextDrawShowForPlayer(playerid, Server_TD[4]);
+	TextDrawShowForPlayer(playerid, Server_TD[5]);
+	TextDrawShowForPlayer(playerid, Server_TD[6]);
 }
 LeavePUBG(playerid)
 {
-	TextDrawShowForPlayer(playerid, CHANGEME_TD[0]);
-	TextDrawShowForPlayer(playerid, CHANGEME_TD[1]);
-	TextDrawShowForPlayer(playerid, CHANGEME_TD[2]);
-	TextDrawShowForPlayer(playerid, CHANGEME_TD[3]);
-	TextDrawShowForPlayer(playerid, CHANGEME_TD[4]);
-	TextDrawShowForPlayer(playerid, CHANGEME_TD[5]);
-	TextDrawShowForPlayer(playerid, CHANGEME_TD[6]);
+	TextDrawShowForPlayer(playerid, Server_TD[0]);
+	TextDrawShowForPlayer(playerid, Server_TD[1]);
+	TextDrawShowForPlayer(playerid, Server_TD[2]);
+	TextDrawShowForPlayer(playerid, Server_TD[3]);
+	TextDrawShowForPlayer(playerid, Server_TD[4]);
+	TextDrawShowForPlayer(playerid, Server_TD[5]);
+	TextDrawShowForPlayer(playerid, Server_TD[6]);
     GodModeLabel(playerid, true);
 	canUseKey[playerid] = true;
 	SetPlayerColor(playerid,GetPVarInt(playerid, "oldColor"));
@@ -1204,7 +1204,7 @@ LeavePUBG(playerid)
 	{
 		SetPlayerMarkerForPlayer(ii,playerid,GetPVarInt(playerid, "oldColor"));
 	}
-	//SendClientMessage(playerid,-1,""RED_E"[CHANGEME] "YELLOW_E"You")
+	//SendClientMessage(playerid,-1,""RED_E"[Server] "YELLOW_E"You")
 	InDM[playerid] = 0;
 	SetPlayerPosOnSpawn(playerid);
  	new winner = -1;
@@ -1580,13 +1580,13 @@ public HIDEDIEDTDs(playerid)
 	{
 		PlayerTextDrawHide(playerid,PUBG_DIED[playerid][i]);
 	}
-	TextDrawShowForPlayer(playerid, CHANGEME_TD[0]);
-	TextDrawShowForPlayer(playerid, CHANGEME_TD[1]);
-	TextDrawShowForPlayer(playerid, CHANGEME_TD[2]);
-	TextDrawShowForPlayer(playerid, CHANGEME_TD[3]);
-	TextDrawShowForPlayer(playerid, CHANGEME_TD[4]);
-	TextDrawShowForPlayer(playerid, CHANGEME_TD[5]);
-	TextDrawShowForPlayer(playerid, CHANGEME_TD[6]);
+	TextDrawShowForPlayer(playerid, Server_TD[0]);
+	TextDrawShowForPlayer(playerid, Server_TD[1]);
+	TextDrawShowForPlayer(playerid, Server_TD[2]);
+	TextDrawShowForPlayer(playerid, Server_TD[3]);
+	TextDrawShowForPlayer(playerid, Server_TD[4]);
+	TextDrawShowForPlayer(playerid, Server_TD[5]);
+	TextDrawShowForPlayer(playerid, Server_TD[6]);
 }
 ShowStartTD()
 {
@@ -1776,8 +1776,8 @@ public PUBG_OnDialogResponse(playerid, dialogid, response, listitem, inputtext[]
         if(response)
         {
         	new bool:sucess = false;
-        	if(!ItensWorld[i][world_active]) return SendClientMessage(playerid,-1,"{FF0000}[CHANGEME]{FFFFFF} There was a problem taking that item,");
-	        if(!IsPlayerInRangeOfPoint(playerid, 5.0 , ItensWorld[i][world_position][0], ItensWorld[i][world_position][1], ItensWorld[i][world_position][2])) return SendClientMessage(playerid,-1,"{FF0000}[CHANGEME]{FFFFFF} There was a problem taking that item,");
+        	if(!ItensWorld[i][world_active]) return SendClientMessage(playerid,-1,"{FF0000}[Server]{FFFFFF} There was a problem taking that item,");
+	        if(!IsPlayerInRangeOfPoint(playerid, 5.0 , ItensWorld[i][world_position][0], ItensWorld[i][world_position][1], ItensWorld[i][world_position][2])) return SendClientMessage(playerid,-1,"{FF0000}[Server]{FFFFFF} There was a problem taking that item,");
 			if(!IsInventoryFull(playerid))
    			{
       			AddItem(playerid, ItensWorld[i][world_itemid], ItensWorld[i][world_amount], ItensWorld[i][world_armourstatus]);
@@ -1810,7 +1810,7 @@ public PUBG_OnDialogResponse(playerid, dialogid, response, listitem, inputtext[]
         	new bool:sucess = false;
         	new i = PackageToTake[playerid][listitem];
 			new b = TakenCarePackage[playerid];
-  			if(PackageSlots[b][i] == 0) return SendClientMessage(playerid,-1,"{FF0000}[CHANGEME]{FFFFFF} There was a problem taking that item,");
+  			if(PackageSlots[b][i] == 0) return SendClientMessage(playerid,-1,"{FF0000}[Server]{FFFFFF} There was a problem taking that item,");
 			if(!IsInventoryFull(playerid))
    			{
    			    if(PackageSlots[b][i] == 4)
@@ -2436,20 +2436,20 @@ stock UseItem(playerid, slot, item)
 	{
 	    if(item == 18) // Medic Kit
 	    {
-	        if(health >= 100.0) return SendClientMessage(playerid,-1,"{FF0000}[CHANGEME] Your health is already full");
+	        if(health >= 100.0) return SendClientMessage(playerid,-1,"{FF0000}[Server] Your health is already full");
 	        SetPlayerHealth(playerid, 100.0);
 	        RemoveItemFromInventory(playerid, slot, 1);
 	    }
 	    if(item == 28) // Medical Sachette
 	    {
-	        if(health >= 100.0) return SendClientMessage(playerid,-1,"{FF0000}[CHANGEME] Your health is already full");
+	        if(health >= 100.0) return SendClientMessage(playerid,-1,"{FF0000}[Server] Your health is already full");
 	        SetPlayerHealth(playerid,health+40.0);
 	        if(health > 100) SetPlayerHealth(playerid,100.0);
 	        RemoveItemFromInventory(playerid, slot, 1);
 	    }
 	    if(item == 29) // Bandage
 	    {
-	        if(health >= 100.0) return SendClientMessage(playerid,-1,"{FF0000}[CHANGEME] Your health is already full");
+	        if(health >= 100.0) return SendClientMessage(playerid,-1,"{FF0000}[Server] Your health is already full");
 	        SetPlayerHealth(playerid,health+10.0);
 	        if(health > 100) SetPlayerHealth(playerid,100.0);
 	        RemoveItemFromInventory(playerid, slot, 1);
@@ -3118,7 +3118,7 @@ public PUBG_OnPlayerDeath(playerid,killerid,reason)
 			default: Reward = 0;
 		}
 	 	Reward += (eInfo[playerid][pKills]*3000);
-		format(string,sizeof(string),""RED_E"[CHANGEME] "YELLOW_E"You have received $%s , %d score and %d cookie(s)" , ToCurrency(Reward) , score , score);
+		format(string,sizeof(string),""RED_E"[Server] "YELLOW_E"You have received $%s , %d score and %d cookie(s)" , ToCurrency(Reward) , score , score);
 		SendClientMessage(playerid,-1,string);
 		GivePlayerCash(playerid, Reward);
 		GivePlayerScore(playerid, score);

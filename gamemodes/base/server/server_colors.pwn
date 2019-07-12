@@ -68,7 +68,7 @@
 #define Usage(%1,%2) SendClientMessage(%1, COLOR_WHITEP, ""RED_E"» "ORANGE_E"USAGE: "WHITEP_E""%2)
 #define PreloadAnimLib(%1,%2) ApplyAnimation(%1,%2,"NULL",0.0,0,0,0,0,0)
 #define function%0(%1) forward %0(%1); public %0(%1)
-#define CHANGEME "{FF0000}CHANGEME {7A7A7A}»{DBED15}"
+#define Server "{FF0000}Server {7A7A7A}»{DBED15}"
 #define RACE "{DBED15}[{DB881A}RACE{DBED15}]{FFE4C4}"
 #define PARKOUR "{FFB6C1}[{56A4E4}PARKOUR{FFB6C1}]{D2D2AB}"
 #define EVENT "{DBED15}[{7A7A7A}EVENT{DBED15}]{FFFFFF}"

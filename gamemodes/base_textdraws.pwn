@@ -1,4 +1,4 @@
-// CHANGEME Textdraw Script
+// Server Textdraw Script
 
 //[Textdraws]
 new Text:helpTD,
@@ -47,7 +47,7 @@ new Text:helpTD,
 	PlayerText:HealthTD[MAX_PLAYERS],
 	PlayerText:Armour[MAX_PLAYERS];
 
-	new Text:CHANGEME_TD[7];
+	new Text:Server_TD[7];
 
 
 new Text:DerbyTD1,
@@ -246,84 +246,84 @@ Create_TextDraws()
 	TextDrawSetProportional(Task_TD, 1);
 	TextDrawSetShadow(Task_TD, 0);
 
-	CHANGEME_TD[0] = TextDrawCreate(540.666625, 2.503666, "X");
-	TextDrawLetterSize(CHANGEME_TD[0], 0.426666, 1.794962);
-	TextDrawAlignment(CHANGEME_TD[0], 1);
-	TextDrawColor(CHANGEME_TD[0], -2147483393);
-	TextDrawSetShadow(CHANGEME_TD[0], 0);
-	TextDrawSetOutline(CHANGEME_TD[0], 1);
-	TextDrawBackgroundColor(CHANGEME_TD[0], 255);
-	TextDrawFont(CHANGEME_TD[0], 1);
-	TextDrawSetProportional(CHANGEME_TD[0], 1);
-	TextDrawSetShadow(CHANGEME_TD[0], 0);
+	Server_TD[0] = TextDrawCreate(540.666625, 2.503666, "X");
+	TextDrawLetterSize(Server_TD[0], 0.426666, 1.794962);
+	TextDrawAlignment(Server_TD[0], 1);
+	TextDrawColor(Server_TD[0], -2147483393);
+	TextDrawSetShadow(Server_TD[0], 0);
+	TextDrawSetOutline(Server_TD[0], 1);
+	TextDrawBackgroundColor(Server_TD[0], 255);
+	TextDrawFont(Server_TD[0], 1);
+	TextDrawSetProportional(Server_TD[0], 1);
+	TextDrawSetShadow(Server_TD[0], 0);
 
-	CHANGEME_TD[1] = TextDrawCreate(546.333435, 7.481453, "S");
-	TextDrawLetterSize(CHANGEME_TD[1], 0.480666, 2.657776);
-	TextDrawAlignment(CHANGEME_TD[1], 1);
-	TextDrawColor(CHANGEME_TD[1], -65281);
-	TextDrawSetShadow(CHANGEME_TD[1], 0);
-	TextDrawSetOutline(CHANGEME_TD[1], 1);
-	TextDrawBackgroundColor(CHANGEME_TD[1], 255);
-	TextDrawFont(CHANGEME_TD[1], 2);
-	TextDrawSetProportional(CHANGEME_TD[1], 1);
-	TextDrawSetShadow(CHANGEME_TD[1], 0);
+	Server_TD[1] = TextDrawCreate(546.333435, 7.481453, "S");
+	TextDrawLetterSize(Server_TD[1], 0.480666, 2.657776);
+	TextDrawAlignment(Server_TD[1], 1);
+	TextDrawColor(Server_TD[1], -65281);
+	TextDrawSetShadow(Server_TD[1], 0);
+	TextDrawSetOutline(Server_TD[1], 1);
+	TextDrawBackgroundColor(Server_TD[1], 255);
+	TextDrawFont(Server_TD[1], 2);
+	TextDrawSetProportional(Server_TD[1], 1);
+	TextDrawSetShadow(Server_TD[1], 0);
 
-	CHANGEME_TD[2] = TextDrawCreate(550.333374, 3.333283, "treme");
-	TextDrawLetterSize(CHANGEME_TD[2], 0.214333, 1.060740);
-	TextDrawAlignment(CHANGEME_TD[2], 1);
-	TextDrawColor(CHANGEME_TD[2], -1);
-	TextDrawSetShadow(CHANGEME_TD[2], 0);
-	TextDrawSetOutline(CHANGEME_TD[2], 1);
-	TextDrawBackgroundColor(CHANGEME_TD[2], 255);
-	TextDrawFont(CHANGEME_TD[2], 2);
-	TextDrawSetProportional(CHANGEME_TD[2], 1);
-	TextDrawSetShadow(CHANGEME_TD[2], 0);
+	Server_TD[2] = TextDrawCreate(550.333374, 3.333283, "treme");
+	TextDrawLetterSize(Server_TD[2], 0.214333, 1.060740);
+	TextDrawAlignment(Server_TD[2], 1);
+	TextDrawColor(Server_TD[2], -1);
+	TextDrawSetShadow(Server_TD[2], 0);
+	TextDrawSetOutline(Server_TD[2], 1);
+	TextDrawBackgroundColor(Server_TD[2], 255);
+	TextDrawFont(Server_TD[2], 2);
+	TextDrawSetProportional(Server_TD[2], 1);
+	TextDrawSetShadow(Server_TD[2], 0);
 
-	CHANGEME_TD[3] = TextDrawCreate(554.666625, 17.022228, "F");
-	TextDrawLetterSize(CHANGEME_TD[3], 0.480666, 2.657776);
-	TextDrawAlignment(CHANGEME_TD[3], 1);
-	TextDrawColor(CHANGEME_TD[3], -5963521);
-	TextDrawSetShadow(CHANGEME_TD[3], 0);
-	TextDrawSetOutline(CHANGEME_TD[3], 1);
-	TextDrawBackgroundColor(CHANGEME_TD[3], 255);
-	TextDrawFont(CHANGEME_TD[3], 2);
-	TextDrawSetProportional(CHANGEME_TD[3], 1);
-	TextDrawSetShadow(CHANGEME_TD[3], 0);
+	Server_TD[3] = TextDrawCreate(554.666625, 17.022228, "F");
+	TextDrawLetterSize(Server_TD[3], 0.480666, 2.657776);
+	TextDrawAlignment(Server_TD[3], 1);
+	TextDrawColor(Server_TD[3], -5963521);
+	TextDrawSetShadow(Server_TD[3], 0);
+	TextDrawSetOutline(Server_TD[3], 1);
+	TextDrawBackgroundColor(Server_TD[3], 255);
+	TextDrawFont(Server_TD[3], 2);
+	TextDrawSetProportional(Server_TD[3], 1);
+	TextDrawSetShadow(Server_TD[3], 0);
 
-	CHANGEME_TD[4] = TextDrawCreate(559.333435, 12.874034, "TUNT");
-	TextDrawLetterSize(CHANGEME_TD[4], 0.214333, 1.060740);
-	TextDrawAlignment(CHANGEME_TD[4], 1);
-	TextDrawColor(CHANGEME_TD[4], -1);
-	TextDrawSetShadow(CHANGEME_TD[4], 0);
-	TextDrawSetOutline(CHANGEME_TD[4], 1);
-	TextDrawBackgroundColor(CHANGEME_TD[4], 255);
-	TextDrawFont(CHANGEME_TD[4], 2);
-	TextDrawSetProportional(CHANGEME_TD[4], 1);
-	TextDrawSetShadow(CHANGEME_TD[4], 0);
+	Server_TD[4] = TextDrawCreate(559.333435, 12.874034, "TUNT");
+	TextDrawLetterSize(Server_TD[4], 0.214333, 1.060740);
+	TextDrawAlignment(Server_TD[4], 1);
+	TextDrawColor(Server_TD[4], -1);
+	TextDrawSetShadow(Server_TD[4], 0);
+	TextDrawSetOutline(Server_TD[4], 1);
+	TextDrawBackgroundColor(Server_TD[4], 255);
+	TextDrawFont(Server_TD[4], 2);
+	TextDrawSetProportional(Server_TD[4], 1);
+	TextDrawSetShadow(Server_TD[4], 0);
 
-	CHANGEME_TD[5] = TextDrawCreate(564.000000, 25.733329, "reeroam");
-	TextDrawLetterSize(CHANGEME_TD[5], 0.214333, 1.060740);
-	TextDrawAlignment(CHANGEME_TD[5], 1);
-	TextDrawColor(CHANGEME_TD[5], -1);
-	TextDrawSetShadow(CHANGEME_TD[5], 0);
-	TextDrawSetOutline(CHANGEME_TD[5], 1);
-	TextDrawBackgroundColor(CHANGEME_TD[5], 255);
-	TextDrawFont(CHANGEME_TD[5], 2);
-	TextDrawSetProportional(CHANGEME_TD[5], 1);
-	TextDrawSetShadow(CHANGEME_TD[5], 0);
+	Server_TD[5] = TextDrawCreate(564.000000, 25.733329, "reeroam");
+	TextDrawLetterSize(Server_TD[5], 0.214333, 1.060740);
+	TextDrawAlignment(Server_TD[5], 1);
+	TextDrawColor(Server_TD[5], -1);
+	TextDrawSetShadow(Server_TD[5], 0);
+	TextDrawSetOutline(Server_TD[5], 1);
+	TextDrawBackgroundColor(Server_TD[5], 255);
+	TextDrawFont(Server_TD[5], 2);
+	TextDrawSetProportional(Server_TD[5], 1);
+	TextDrawSetShadow(Server_TD[5], 0);
 
-	CHANGEME_TD[6] = TextDrawCreate(573.333496, -8.074089, "");
-	TextDrawLetterSize(CHANGEME_TD[6], 0.000000, 0.000000);
-	TextDrawTextSize(CHANGEME_TD[6], 51.000000, 62.000000);
-	TextDrawAlignment(CHANGEME_TD[6], 1);
-	TextDrawColor(CHANGEME_TD[6], -1);
-	TextDrawBackgroundColor(CHANGEME_TD[6], 0x00000000);
-	TextDrawFont(CHANGEME_TD[6], 5);
-	TextDrawSetProportional(CHANGEME_TD[6], 0);
-	TextDrawSetShadow(CHANGEME_TD[6], 0);
-	TextDrawSetPreviewModel(CHANGEME_TD[6], 16442);
-	TextDrawSetPreviewRot(CHANGEME_TD[6], 0.000000, 0.000000, 50.000000, 1.000000);
-	TextDrawSetPreviewVehCol(CHANGEME_TD[6], 1, 1);
+	Server_TD[6] = TextDrawCreate(573.333496, -8.074089, "");
+	TextDrawLetterSize(Server_TD[6], 0.000000, 0.000000);
+	TextDrawTextSize(Server_TD[6], 51.000000, 62.000000);
+	TextDrawAlignment(Server_TD[6], 1);
+	TextDrawColor(Server_TD[6], -1);
+	TextDrawBackgroundColor(Server_TD[6], 0x00000000);
+	TextDrawFont(Server_TD[6], 5);
+	TextDrawSetProportional(Server_TD[6], 0);
+	TextDrawSetShadow(Server_TD[6], 0);
+	TextDrawSetPreviewModel(Server_TD[6], 16442);
+	TextDrawSetPreviewRot(Server_TD[6], 0.000000, 0.000000, 50.000000, 1.000000);
+	TextDrawSetPreviewVehCol(Server_TD[6], 1, 1);
 
 	helpTD = TextDrawCreate(6.666, 264.817, "~g~~h~~h~/help~n~~b~~h~~h~/cmds~n~~r~~h~~h~/teles");
 	TextDrawLetterSize(helpTD, 0.392, 2.018);
@@ -572,7 +572,7 @@ Create_TextDraws()
 	TextDrawFont(wTD6, 2);
 	TextDrawSetProportional(wTD6, 1);
 
-	wTD7 = TextDrawCreate(51.555606, 345.457641, "~b~~h~~h~~h~www.CHANGEMEserver.com");
+	wTD7 = TextDrawCreate(51.555606, 345.457641, "~b~~h~~h~~h~www.Serverserver.com");
 	TextDrawLetterSize(wTD7, 0.484666, 1.948444);
 	TextDrawAlignment(wTD7, 1);
 	TextDrawColor(wTD7, -1);
@@ -810,7 +810,7 @@ Create_TextDraws()
 	TextDrawSetPreviewModel(ConnectTD[1], 18749);
 	TextDrawSetPreviewRot(ConnectTD[1], 0.000000, 0.000000, 180.000000, 0.800000);
 
-	ConnectTD[3] = TextDrawCreate(228.444183, 169.248886, "~w~CHANGEME ~r~~h~~h~~h~:: ~w~xTreme Stunt Freeroam");
+	ConnectTD[3] = TextDrawCreate(228.444183, 169.248886, "~w~Server ~r~~h~~h~~h~:: ~w~xTreme Stunt Freeroam");
 	TextDrawLetterSize(ConnectTD[3], 0.386888, 1.545244);
 	TextDrawAlignment(ConnectTD[3], 1);
 	TextDrawColor(ConnectTD[3], -1);
@@ -961,7 +961,7 @@ Create_TextDraws()
 	TextDrawFont(cnrTD, 3);
 	TextDrawSetProportional(cnrTD, 1);
 
-	cnrTD2 = TextDrawCreate(7.111104, 406.186584, "CHANGEME");
+	cnrTD2 = TextDrawCreate(7.111104, 406.186584, "Server");
 	TextDrawLetterSize(cnrTD2, 0.436222, 1.734400);
 	TextDrawAlignment(cnrTD2, 1);
 	TextDrawColor(cnrTD2, -2147483393);
@@ -1046,7 +1046,7 @@ Create_TextDraws()
 	TextDrawSetShadow(AchTD[5], 0);
 	
 	// KillCam
-	killCamTD = TextDrawCreate(276.444244, 38.328853, "~r~CHANGEME");
+	killCamTD = TextDrawCreate(276.444244, 38.328853, "~r~Server");
 	TextDrawLetterSize(killCamTD, 0.636222, 2.486042);
 	TextDrawAlignment(killCamTD, 1);
 	TextDrawColor(killCamTD, -1);
@@ -1074,13 +1074,13 @@ Destroy_TextDraws()
 		PlayerTextDrawDestroy(ii, InfoTD[ii]);
 		PlayerTextDrawDestroy(ii, vTD[ii]);
 	}
-	TextDrawDestroy(CHANGEME_TD[0]);
-	TextDrawDestroy(CHANGEME_TD[1]);
-	TextDrawDestroy(CHANGEME_TD[2]);
-	TextDrawDestroy(CHANGEME_TD[3]);
-	TextDrawDestroy(CHANGEME_TD[4]);
-	TextDrawDestroy(CHANGEME_TD[5]);
-	TextDrawDestroy(CHANGEME_TD[6]);
+	TextDrawDestroy(Server_TD[0]);
+	TextDrawDestroy(Server_TD[1]);
+	TextDrawDestroy(Server_TD[2]);
+	TextDrawDestroy(Server_TD[3]);
+	TextDrawDestroy(Server_TD[4]);
+	TextDrawDestroy(Server_TD[5]);
+	TextDrawDestroy(Server_TD[6]);
 	TextDrawDestroy(wTD);
 	TextDrawDestroy(wTD1);
 	TextDrawDestroy(wTD2);
@@ -1144,13 +1144,13 @@ stock HidePlayerTextDraws_OPDC(playerid)
 	PlayerTextDrawDestroy(playerid, vTD[playerid]);
 	TextDrawHideForPlayer(playerid, godTD);
 	TextDrawHideForPlayer(playerid, TeleTD);
-	TextDrawHideForPlayer(playerid, CHANGEME_TD[0]);
-	TextDrawHideForPlayer(playerid, CHANGEME_TD[1]);
-	TextDrawHideForPlayer(playerid, CHANGEME_TD[2]);
-	TextDrawHideForPlayer(playerid, CHANGEME_TD[3]);
-	TextDrawHideForPlayer(playerid, CHANGEME_TD[4]);
-	TextDrawHideForPlayer(playerid, CHANGEME_TD[5]);
-	TextDrawHideForPlayer(playerid, CHANGEME_TD[6]);
+	TextDrawHideForPlayer(playerid, Server_TD[0]);
+	TextDrawHideForPlayer(playerid, Server_TD[1]);
+	TextDrawHideForPlayer(playerid, Server_TD[2]);
+	TextDrawHideForPlayer(playerid, Server_TD[3]);
+	TextDrawHideForPlayer(playerid, Server_TD[4]);
+	TextDrawHideForPlayer(playerid, Server_TD[5]);
+	TextDrawHideForPlayer(playerid, Server_TD[6]);
 
 
 	TextDrawHideForPlayer(playerid, wTD);

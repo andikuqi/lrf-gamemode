@@ -1,4 +1,4 @@
-// CHANGEME Derby Script
+// Server Derby Script
 
 
 // Derby Defines

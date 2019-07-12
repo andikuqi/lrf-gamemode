@@ -1,16 +1,31 @@
 /*
-* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
-*																																						*
-*													    		xTreme Freeroam Gamemode (2012 -> 2019)													*
-*														This is the official gamemode of xSF (www.xsfserver.com)										*
-*												Released under the MIT license. Do not use "xSF" as name, please use 									*
-*														a different name. That is the only requirement to use it. ~denNorske							*
-*																																						*
-* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
 
 
+
+								xSF gamemode 2012 - 2019 - Build 60 (Released: April 2019)
+								- Released under the MIT license: https://git.ducky.rocks/denNorske/xsf-official-gamemode
+								- www.xsfserver.com
+
+
+
+
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+Instructions on how to run this gamemode
+
+1: Go to /gamemodes/base/server/server_config. 
+2: add your public IP to BIND_IP
+3: update the mysql settings
+4: change the server.cfg if necesary.
+5: Compile the script with -d3 (mainly for crashdetect to work)
+5: profit!
 */
+
+
 //=== Includes ===
+
+#pragma dynamic 70000
 
 #include <a_samp.inc>
 #undef MAX_PLAYERS
@@ -35,23 +50,23 @@
 #include <sscanf2>
 #include <pawnscraper>
 
-#include "xsf/server/anti-advert-new.pwn"
-#include "xsf/server/server_config.pwn"
-#include "xsf/server/server_defines.pwn"
-#include "xsf/server/server_colors.pwn"
+#include "base/server/anti-advert-new.pwn"
+#include "base/server/server_config.pwn" //mysql and IRC setup. You need to change the contents here.
+#include "base/server/server_defines.pwn"
+#include "base/server/server_colors.pwn"
 
-#include "xsf_config.pwn" 	// Config
-
+#define SERVER_NAME "no name set" //Please change this value. For example: "MassivE StuntinG"
+#define SERVER_INITIALS "nns" //the letters for the server. For example "MESG"
 //=== HostName ===
 #if TEST_SERVER == 0
-	#define HOSTNAME_1  "CHANGEME"
-	#define HOSTNAME_2  "CHANGEME" 
+	#define HOSTNAME_1  ":: "SERVER_NAME" »  (0.3.7) ::"
+	#define HOSTNAME_2  ":: "SERVER_NAME"" // Rather stay with one gamemode name since the second is messy and shows useless info.
 	#define BUILD      	"60"
 
 
 #else
-	#define HOSTNAME_1  ":: Test Server ::"
-	#define HOSTNAME_2  ":: ::"
+	#define HOSTNAME_1  "[DEV] :: "SERVER_NAME" » Test Server ::"
+	#define HOSTNAME_2  "[DEV] :: "SERVER_NAME" » Stunt/DM/Race/Derby/Minigames ::"
 	#define BUILD      	"60"
 #endif
 
@@ -127,9 +142,9 @@ HOOKED_ShowPlayerDialog(playerid, dialogid, style, caption[], info[], button1[],
 
 #define ShowPlayerDialog HOOKED_ShowPlayerDialog
 
-#include "xsf/server/server_vars.pwn"
+#include "base/server/server_vars.pwn"
 
-#include "xsf/server/materialsystem.pwn"
+#include "base/server/materialsystem.pwn"
 #define Load3DLabels() mysql_function_query(g_SQL_handle, "SELECT * FROM `labels`", true, "On3DLabelsLoad", "")
 
 // Menu
@@ -173,7 +188,7 @@ SSCANF:player_name(string[])
 		if (strfind(name, string, true) != -1)
 		{
 			if (foundplayer != INVALID_PLAYER_ID)
-                return INVALID_PLAYER_ID; 
+                return INVALID_PLAYER_ID; // Multiple matches
             else
             	foundplayer = playerid;
         }
@@ -216,7 +231,60 @@ new HG_CurrentSpectator[MAX_PLAYERS];
 #define WEAPON_TYPE_SPRAY (5)
 #define WEAPON_TYPE_SPECIAL (6)
 
+/*enum E_DEFAULTWEP_INFO {
+	wepType,
+	Float:wepDamage
+};
 
+new g_sDefaultWeaponInfo[MAX_WEAPONS][E_DEFAULTWEP_INFO] = {
+	{WEAPON_TYPE_MELEE,   5.0 }, // fists (0)
+	{WEAPON_TYPE_MELEE,   5.0 }, // WEAPON_BRASSKNUCKLE (1)
+	{WEAPON_TYPE_MELEE,   5.0 }, // WEAPON_GOLFCLUB (2)
+	{WEAPON_TYPE_MELEE,   5.0 }, // WEAPON_NITESTICK (3)
+	{WEAPON_TYPE_MELEE,   5.0 }, // WEAPON_KNIFE (4)
+	{WEAPON_TYPE_MELEE,   5.0 }, // WEAPON_BAT (5)
+	{WEAPON_TYPE_MELEE,   5.0 }, // WEAPON_SHOVEL (6)
+	{WEAPON_TYPE_MELEE,   5.0 }, // WEAPON_POOLSTICK (7)
+	{WEAPON_TYPE_MELEE,   5.0 }, // WEAPON_KATANA (8)
+	{WEAPON_TYPE_MELEE,   5.0 }, // WEAPON_CHAINSAW (9)
+	{WEAPON_TYPE_MELEE,   5.0 }, // WEAPON_DILDO (10)
+	{WEAPON_TYPE_MELEE,   5.0 }, // WEAPON_DILDO2 (11)
+	{WEAPON_TYPE_MELEE,   5.0 }, // WEAPON_VIBRATOR (12)
+	{WEAPON_TYPE_MELEE,   5.0 }, // WEAPON_VIBRATOR2 (13)
+	{WEAPON_TYPE_MELEE,   5.0 }, // WEAPON_FLOWER (14)
+	{WEAPON_TYPE_MELEE,   5.0 }, // WEAPON_CANE (15)
+	{WEAPON_TYPE_THROW,   5.0 }, // WEAPON_GRENADE (16)
+	{WEAPON_TYPE_THROW,   5.0 }, // WEAPON_TEARGAS (17)
+	{WEAPON_TYPE_THROW,   5.0 }, // WEAPON_MOLTOV (18)
+	{WEAPON_TYPE_NONE,    0.0 }, // nothing (19)
+	{WEAPON_TYPE_NONE,    0.0 }, // nothing (20)
+	{WEAPON_TYPE_NONE,    0.0 },  // nothing (21)
+	{WEAPON_TYPE_SHOOT,   8.25 }, // WEAPON_COLT45 (22)
+	{WEAPON_TYPE_SHOOT,   13.2 }, // WEAPON_SILENCED (23)
+	{WEAPON_TYPE_SHOOT,   46.2 }, // WEAPON_DEAGLE (24)
+	{WEAPON_TYPE_SHOOT,   6.0 }, // WEAPON_SHOTGUN (25)
+	{WEAPON_TYPE_SHOOT,   15.0 }, // WEAPON_SAWEDOFF (26)
+	{WEAPON_TYPE_SHOOT,   4.2 }, // WEAPON_SHOTGSPA (27)
+	{WEAPON_TYPE_SHOOT,   6.6 },   // WEAPON_UZI (28)
+	{WEAPON_TYPE_SHOOT,   8.25 }, // WEAPON_MP5 (29)
+	{WEAPON_TYPE_SHOOT,   9.9 },  // WEAPON_AK47 (30)
+	{WEAPON_TYPE_SHOOT,   9.9 },  // WEAPON_M4 (31)
+	{WEAPON_TYPE_SHOOT,   6.6 },  // WEAPON_TEC9 (32)
+	{WEAPON_TYPE_SHOOT,   24.8 }, // WEAPON_RIFLE (33)
+	{WEAPON_TYPE_SHOOT,   41.3 }, // WEAPON_SNIPER (34)
+	{WEAPON_TYPE_ROCKET,  5.0}, // WEAPON_ROCKETLAUNCHER (35)
+	{WEAPON_TYPE_ROCKET,  5.0}, // WEAPON_HEATSEEKER (36)
+	{WEAPON_TYPE_SPRAY,   5.0}, // WEAPON_FLAMETHROWER (37)
+	{WEAPON_TYPE_SHOOT,   46.2}, // WEAPON_MINIGUN (38)
+	{WEAPON_TYPE_SPECIAL, 5.0}, // WEAPON_SATCHEL (39)
+	{WEAPON_TYPE_SPECIAL, 5.0}, // WEAPON_BOMB (40)
+	{WEAPON_TYPE_SPRAY,   5.0}, // WEAPON_SPRAYCAN (41)
+	{WEAPON_TYPE_SPRAY,   5.0}, // WEAPON_FIREEXTINGUISHER (42)
+	{WEAPON_TYPE_SPECIAL, 0.0 }, // WEAPON_CAMERA (43)
+	{WEAPON_TYPE_SPECIAL, 0.0 }, // WEAPON_NIGHTVISION (44)
+	{WEAPON_TYPE_SPECIAL, 0.0 }, // WEAPON_INFRARED (45)
+	{WEAPON_TYPE_SPECIAL, 0.0 } // WEAPON_PARACHUTE (46)
+};*/
 
 GivePlayerCash(playerid, cashgiven)
 {
@@ -281,7 +349,7 @@ public GiveRefund(playerid,score,money,bank,kills,deaths,reactions,maths,winderb
 	pFallouts[playerid] = winfallout;
 	pDuelsWon[playerid] = duelwins;
 	pTotalHours[playerid] = time;
-    SendClientMessage(playerid,-1, ""RED_E":: "WHITEP_E"CHANGEME "RED_E":: "LB2_E"You've been succesfully refunded!");
+    SendClientMessage(playerid,-1, ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"You've been succesfully refunded!");
 }
 
 ResetPlayerCash(playerid)
@@ -296,7 +364,7 @@ GivePlayerScore(playerid, score)
 	pScore[playerid] += score;
 	if(pLogged[playerid])
 	{
-	    new str_query[100]; 
+	    new str_query[100]; // We don't need a 4080 query size, now do we?
 		format(str_query, sizeof(str_query), "UPDATE players SET score = %d WHERE reg_id = %d", pScore[playerid], score);
 		MySQL_updateQuery(str_query);
 	}
@@ -516,6 +584,117 @@ new PaySprayGate[MAX_PLAYERS][10]; //gates for CNR to block the pay and spray en
 =--=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=*/
 main(){}
 
+/* TimestampToDate */
+/*
+#define SPLITTER .
+
+new MonthTimes[12][4] =
+{
+	{ 31, 31, 2678400, 2678400 },
+	{ 28, 29, 2419200, 2505600 },
+	{ 31, 31, 2678400, 2678400 },
+	{ 30, 30, 2592000, 2592000 },
+	{ 31, 31, 2678400, 2678400 },
+	{ 30, 30, 2592000, 2592000 },
+	{ 31, 31, 2678400, 2678400 },
+	{ 31, 31, 2678400, 2678400 },
+	{ 30, 30, 2592000, 2592000 },
+	{ 31, 31, 2678400, 2678400 },
+	{ 30, 30, 2592000, 2592000 },
+	{ 31, 31, 2678400, 2678400 }
+};
+
+stock IsLeapYear(year)
+{
+	if(year % 4 == 0) return 1;
+	else return 0;
+}
+
+stock TimestampToDate(Timestamp, &year, &month, &day, &hour, &minute, &second, HourGMT, MinuteGMT = 0)
+{
+	new tmp = 2;
+	year = 1970;
+	month = 1;
+	Timestamp -= 172800; // Delete two days from the current timestamp. This is necessary, because the timestamp retrieved using gettime() includes two too many days.
+	for(;;)
+	{
+		if(Timestamp >= 31536000)
+		{
+			year ++;
+			Timestamp -= 31536000;
+			tmp ++;
+			if(tmp == 4)
+			{
+				if(Timestamp >= 31622400)
+				{
+					tmp = 0;
+					year ++;
+					Timestamp -= 31622400;
+				}
+				else break;
+			}
+		}
+		else break;
+	}
+	for(new i = 0; i < 12; i ++)
+	{
+		if(Timestamp >= MonthTimes[i][2 + IsLeapYear(year)])
+		{
+			month ++;
+			Timestamp -= MonthTimes[i][2 + IsLeapYear(year)];
+		}
+		else break;
+	}
+	day = 1 + (Timestamp / 86400);
+	Timestamp %= 86400;
+	hour = HourGMT + (Timestamp / 3600);
+	Timestamp %= 3600;
+	minute = MinuteGMT + (Timestamp / 60);
+	second = (Timestamp % 60);
+	if(minute > 59)
+	{
+		minute = 0;
+		hour ++;
+	}
+	if(hour > 23)
+	{
+		hour -= 24;
+		day ++;
+	}
+	if(day > MonthTimes[month][IsLeapYear(year)])
+	{
+		day = 1;
+		month ++;
+	}
+	if(month > 12)
+	{
+		month = 1;
+		year ++;
+	}
+	return 1;
+}
+
+stock DateToTimestamp(str[11])
+{
+	new date[3]; // date[0] = day		date[1] = month			date[2] = year
+	if(!sscanf(str,"p<"#SPLITTER">ddd",date[0],date[1],date[2]))
+	{
+		new total = 0, tmp = 0;
+		total += date[0] * 86400;
+		if(date[1] == 2 && date[0] < 29) tmp = ((date[2] - 1968) / 4 - 2);
+		else tmp = ((date[2] - 1968) / 4 - 1);
+		total += tmp * 31622400;
+		total += (date[2] - 1970 - tmp) * 31536000;
+		for(new i = 1; i < date[1]; i ++) total += MonthTimes[i][0 + IsLeapYear(date[2])] * 86400;
+		return total;
+	}
+	else return -1;
+}
+*/
+/* END OF DateToTimestamp - credits to Jochemd */
+
+
+
 
 public OnPlayerText(playerid, text[])
 {
@@ -572,7 +751,7 @@ public OnPlayerText(playerid, text[])
 		{
 			format(str, sizeof(str), ""YELLOW_E"- AS - "RED_E"%s(%i) has been kicked for excessive spam.", pName[playerid], playerid);
 			SendClientMessageToAll(COLOR_RED, str);
-			SendClientMessage(playerid, COLOR_RED, ""CHANGEME" "RED_E"You have been kicked for excessive spamming!");
+			SendClientMessage(playerid, COLOR_RED, ""SERVER_INITIALS" "RED_E"You have been kicked for excessive spamming!");
 			format(str, sizeof(str), "4Anti-Spam:3 %s(%i) has been kicked for excessive spam.", pName[playerid], playerid);
 			IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
 			format(str, sizeof(str), "**[Anti-Spam] %s(%i)** has been kicked for excessive spam.", pName[playerid], playerid);
@@ -654,12 +833,12 @@ public OnPlayerText(playerid, text[])
 		{
 			case -1:
 			{
-				SendClientMessage(playerid, COLOR_YELLOW, ""CHANGEME" The last person that pm'ed you isn't online anymore!");
+				SendClientMessage(playerid, COLOR_YELLOW, ""SERVER_INITIALS" The last person that pm'ed you isn't online anymore!");
 				return false;
 			}
 			case -2:
 			{
-				SendClientMessage(playerid, COLOR_YELLOW, ""CHANGEME" '@' is the prefix for chatting with the last person that PM'ed you, no one has PM'ed you.");
+				SendClientMessage(playerid, COLOR_YELLOW, ""SERVER_INITIALS" '@' is the prefix for chatting with the last person that PM'ed you, no one has PM'ed you.");
 				return false;
 			}
 			default:
@@ -943,11 +1122,17 @@ public OnPlayerText(playerid, text[])
 #include "events/pubg/main.pwn"
 
 #include <attachment-fix>
-new CHANGEMEi_Bitches[4], CHANGEMEi_DJ[3], CHANGEMEi_Dancing[7], CHANGEMEi_Siting[6], CHANGEMEi_CP[5];
+new mfi_Bitches[4], mfi_DJ[3], mfi_Dancing[7], mfi_Siting[6], mfi_CP[5];
 
 public OnGameModeInit()
 {
-	
+	/*vip_role = DCC_FindRoleById("302170156300369920");
+	helper_role = DCC_FindRoleById("302185367656988673");
+	developer_role = DCC_FindRoleById("304377242912423936");
+	mapper_role = DCC_FindRoleById("307202417450024960");*/
+	/*head_role = DCC_FindRoleById("381566124325863434");
+	manager_role = DCC_FindRoleById("302170666646503445");
+	owner_role = DCC_FindRoleById("302171112077262849");*/
 
 	SetTimer("HGLoop", 1000, true);
 	ResetModeSettings();
@@ -961,11 +1146,18 @@ public OnGameModeInit()
 
 	MapAndreas_Init(MAP_ANDREAS_MODE_MINIMAL);
 
+	// Basic Config
+	/*GetServerVarAsString( "bind", str, 16);
+	if(strcmp(str, BIND_LOCAL) && strcmp(str, BIND_MAIN))
+	{
+		SetGameModeText( "fail" );
+		for( ;; ) print( "Sorry, mf is not authenticated to run on this server!" );
+	}*/
 	for(new i = 0; MAX_LABELS > i; i++) TextInfo[i][Label] = Text3D:0xFFFF;
-	SetGameModeText("Freeroam?Race?DM?Stunt?CnR?PUBG");
+	SetGameModeText("Freeroam¤Race¤DM¤Stunt¤CnR¤PUBG");
 	SendRconCommand("hostname \t       "HOSTNAME_1"");
-	SendRconCommand("mapname " "CHANGEME (Build "BUILD")");
-	SendRconCommand("weburl " "www.CHANGEMEserver.com");
+	SendRconCommand("mapname " "mf (Build "BUILD")");
+	SendRconCommand("weburl " "www.mfserver.com");
 	SendRconCommand("language " "Build "BUILD" [English]");
 	UsePlayerPedAnims();
 	EnableVehicleFriendlyFire();
@@ -978,18 +1170,29 @@ public OnGameModeInit()
 	//AddSnowObjects();
 
     gEveryonesPlaylist = CreatePlaylist("For All");
+	// Initialize the sscanf system
+	//SSCANF_Init(MAX_PLAYERS, INVALID_PLAYER_ID, MAX_PLAYER_NAME);
+
+	// Connect to MySQL
+	/*if(mysql_ping(1) != 0)
+	{
+		print("================ [ERROR] ================");
+		print("Connection to MySQL failed.");
+		SendRconCommand("exit");
+		return 1;
+	}*/
 
 
 
 	//PLEASE ONLY CHANGE SERVER_CONFIG, DO NOT EDIT MANUALLY.
 	#if TEST_SERVER == 2
-		mysql_connect("127.0.0.1", "root", "CHANGEME", "");  
+		mysql_connect("127.0.0.1", "root", "SERVER_INITIALS", "");  
 	#endif
 	#if TEST_SERVER == 1                            
-		mysql_connect("127.0.0.1", "testserver", "CHANGEME_test", "M2lyQDFNefgXilgA");   // TEST SERVER
+		mysql_connect("127.0.0.1", "testserver", "mf_test", "M2lyQDFNefgXilgA");   // TEST SERVER
 	#endif
 	#if TEST_SERVER == 0
-		mysql_connect("127.0.0.1", "CHANGEME", "CHANGEME_server", "wycbcSEntSudPfzw");       // MAIN SERVER
+		mysql_connect("127.0.0.1", "SERVER_INITIALS", "mf_server", "Dh9EhBeBF2Ml01pb");       // MAIN SERVER
 	#endif
 	//Do not edit manually ^
 
@@ -1119,7 +1322,7 @@ public OnGameModeInit()
 
 	//HQ
 	CreateDynamicCP(58.6891,2297.0420,26.6056, 2.0, -1, -1, -1, 100.0);
-	CreateDynamic3DTextLabel("CHANGEME\n"LB_E"HQ", COLOR_GREY, 58.6891,2297.0420,26.6056, 90.0, .testlos = 1); //HQ
+	CreateDynamic3DTextLabel("mf\n"LB_E"HQ", COLOR_GREY, 58.6891,2297.0420,26.6056, 90.0, .testlos = 1); //HQ
 	CreateDynamicCP(389.7614,173.6989,1008.3828, 2.0, -1, -1, -1, 100.0); //hq exit
 
 	CreateDynamicCP(1747.4559,-3008.4915,39.4380, 8.0, -1, -1, -1, 100.0); // Monster Challenge Reward
@@ -1368,14 +1571,14 @@ public OnGameModeInit()
 	CreateDynamic3DTextLabel("Bar", COLOR_ORANGE, -3957.7227,1312.4315,2.2741, 60.0, .testlos = 1); //Bar
 	CreateDynamic3DTextLabel("Bar", COLOR_ORANGE, 602.7739,-1520.6984,15.1956, 60.0, .testlos = 1); //Bar
 
-	CreateDynamic3DTextLabel("CHANGEME\n"GREEN_E"Abandoned Airport", COLOR_WHITE, 418.1797,2553.7546,19.8000, 80.0, .testlos = 1);
-	CreateDynamic3DTextLabel("CHANGEME\n"GREEN_E"AA Jump", COLOR_WHITE, 418.5897,3199.0986,739.8063, 80.0, .testlos = 1);
-	CreateDynamic3DTextLabel("CHANGEME\n"GREEN_E"Los Santos Airport", COLOR_WHITE, 2100.1575,-2598.9028,13.5469, 80.0, .testlos = 1);
-	CreateDynamic3DTextLabel("CHANGEME\n"GREEN_E"Mount Chilliad", COLOR_WHITE, -2340.5293,-1624.4954,483.8803, 80.0, .testlos = 1);
-	CreateDynamic3DTextLabel("CHANGEME\n"GREEN_E"Las Venturas", COLOR_WHITE, 2170.7761,1678.0466,10.8803, 80.0, .testlos = 1);
-	CreateDynamic3DTextLabel("CHANGEME\n"GREEN_E"San Fierro", COLOR_WHITE, -2617.1680,1384.0463,7.1911, 80.0, .testlos = 1);
-	CreateDynamic3DTextLabel("CHANGEME\n"GREEN_E"San Fierro Airport", COLOR_WHITE, -1231.4115,30.2661,14.3903, 80.0, .testlos = 1);
-	CreateDynamic3DTextLabel("CHANGEME\n"GREEN_E"Las Venturas Airport", COLOR_WHITE, 1319.8982,1312.0378,10.8268, 80.0, .testlos = 1);
+	CreateDynamic3DTextLabel("mf\n"GREEN_E"Abandoned Airport", COLOR_WHITE, 418.1797,2553.7546,19.8000, 80.0, .testlos = 1);
+	CreateDynamic3DTextLabel("mf\n"GREEN_E"AA Jump", COLOR_WHITE, 418.5897,3199.0986,739.8063, 80.0, .testlos = 1);
+	CreateDynamic3DTextLabel("mf\n"GREEN_E"Los Santos Airport", COLOR_WHITE, 2100.1575,-2598.9028,13.5469, 80.0, .testlos = 1);
+	CreateDynamic3DTextLabel("mf\n"GREEN_E"Mount Chilliad", COLOR_WHITE, -2340.5293,-1624.4954,483.8803, 80.0, .testlos = 1);
+	CreateDynamic3DTextLabel("mf\n"GREEN_E"Las Venturas", COLOR_WHITE, 2170.7761,1678.0466,10.8803, 80.0, .testlos = 1);
+	CreateDynamic3DTextLabel("mf\n"GREEN_E"San Fierro", COLOR_WHITE, -2617.1680,1384.0463,7.1911, 80.0, .testlos = 1);
+	CreateDynamic3DTextLabel("mf\n"GREEN_E"San Fierro Airport", COLOR_WHITE, -1231.4115,30.2661,14.3903, 80.0, .testlos = 1);
+	CreateDynamic3DTextLabel("mf\n"GREEN_E"Las Venturas Airport", COLOR_WHITE, 1319.8982,1312.0378,10.8268, 80.0, .testlos = 1);
 
 	CreateDynamic3DTextLabel("LVPD", COLOR_LB, 2287.0718,2432.3665,10.8203, 60.0, .testlos = 1);
 	CreateDynamic3DTextLabel("Bank", COLOR_GREEN, 2271.0574,2293.2908,10.8203, 60.0, .testlos = 1);
@@ -1437,6 +1640,12 @@ public OnGameModeInit()
 	CreateDynamicSphere(-49.1217,2499.1584,17.0169, 3.2); // AA Launcher (8)
 	CreateDynamicRectangle(2728.0, 1215.0, 2873.0, 1409.0, 20); // CnR Robbers Area 2 (9)
 	CreateDynamicSphere(2758.9465,1312.8584,11.9802, 9.0); // Robbers Gate 2 (10)
+
+	/*CreateDynamicCircle(351.0, 2502.0, 97.0); // AA No Weapon Zone (9)
+	CreateDynamicCircle(-2635.0, 1386.0, 80.0); // SF No Weapon Zone (10)
+	CreateDynamicCircle(-1228.0, 36.0, 75.0); // SFAir No Weapon Zone (11)
+	CreateDynamicCircle(2079.0, -2586.0, 80.0); // LSAir No Weapon Zone (12)
+	CreateDynamicCircle(2128.0, 1683.0, 50.0); // LV No Weapon Zone (13)*/
 
 
 	LoadCounterStrikeMap();
@@ -1596,7 +1805,7 @@ public OnGameModeInit()
 	CreateObject(8210, 2607.89, 1343.68, 80.05,   0.00, 0.00, 90.00,200);
 
 	StatsObject = CreateDynamicObject(7914, 402.31, 2433.15, 21.96,   0.00, 0.00, 180.03);
-	SetDynamicObjectMaterialText(StatsObject, 0, ""RED_E"CHANGEME :: xTreme Stunt Freeroam\n"ORANGE_E"Build "BUILD" "RED_E"- www.CHANGEMEserver.com\n\n"RED_E"Players Online: 0", OBJECT_MATERIAL_SIZE_256x128, "Arial", 22, 0, 0xFF0000FF, 9, 0);
+	SetDynamicObjectMaterialText(StatsObject, 0, ""RED_E"mf :: xTreme Stunt Freeroam\n"ORANGE_E"Build "BUILD" "RED_E"- www.mfserver.com\n\n"RED_E"Players Online: 0", OBJECT_MATERIAL_SIZE_256x128, "Arial", 22, 0, 0xFF0000FF, 9, 0);
 
 	SetTimer("CookieJar", 1730000, true);
 	SetTimer("Maths", 400000, true); 
@@ -1612,7 +1821,7 @@ public OnGameModeInit()
 	SetTimer("RespawnVehiclesAuto", 3600000, true);
 
 	print("\n - - - - - - - - - - - - - - - - - - -	");
-	print("\n       CHANGEME :: xTreme Stunt Freeroam	");
+	print("\n       mf :: xTreme Stunt Freeroam	");
 	print("\n      	(C) 2017 - Build "BUILD"!     	");
 	print("\n - - - - - - - - - - - - - - - - - - - ");
 	serverStartTime = gettime(); // Store the current UNIX timestamp.
@@ -1644,12 +1853,25 @@ public OnGameModeInit()
 	printf("Number of vehicles loaded: %d", (tmpVeh-1));
 	for(new veh = 0; veh != MAX_VEHICLES; ++veh)
 	{
-		SetVehicleNumberPlate(veh, ""RED_E"CHANGEME");
+		SetVehicleNumberPlate(veh, ""RED_E"SERVER_INITIALS");
 	}
 
 	UpdateDMText();
 
+	// Xeon House
 
+	/*CreateObject(-2001, 2104.370605, 1594.044311, 6.170308, 0.000000, 0.000000, 90.999984, 100.0);
+	CreateObject(1498, 2101.011230, 1593.801269, 10.460313, 0.000000, 0.000000, -88.600051, 100.0);
+	CreateObject(1498, 2108.142089, 1592.339355, 10.462545, 0.000000, 0.000000, 92.000000, 100.0);
+
+	VettelCars[0] = CreateVehicle(411, 2100.9714, 1604.6550, 10.1915, 90.8260, COLOR_BLUE, COLOR_RED, 30);
+	VettelCars[1] = CreateVehicle(451, 2101.5012, 1601.7942, 10.5286, 90.5742, COLOR_GREEN, COLOR_RED, 30);
+
+	CreateDynamic3DTextLabel(""RED_E"XeonTM"WHITE_E"'s Vehicles", -1, 2098.6582, 1603.0131, 10.8203, 100.0);
+	CreateDynamic3DTextLabel(""RED_E"XeonTM"WHITE_E"'s House", -1, 2097.3499, 1592.9003, 10.8203, 100.0);
+
+	CreateActor(163, 2098.8665, 1591.8114, 10.8203, 88.1020);
+	CreateActor(164, 2098.7053, 1594.1282, 10.8203, 94.3452);*/
 
 	VettelCars[0] = CreateVehicle(411, 763.1199, -507.6067, 17.0750, 180.9268, 153, 153, 60);
  	VettelCars[1] = CreateVehicle(411, 763.3351, -516.3939, 16.4395, 181.5221, 153, 153, 60);
@@ -1688,7 +1910,7 @@ public OnGameModeInit()
 	CreateActor(164, -1965.9806,-1191.7620,34.5625,357.2310);
 	CreateActor(165, -1936.1024,-1191.4988,34.5568,2.2209);
 
-	// CHANGEME Island
+	// mf Island
 	// Part I (Actors)
 
 	// 1st Serie (Bar)
@@ -1696,33 +1918,33 @@ public OnGameModeInit()
 	CreateDynamic3DTextLabel(""RED_E"[Bar]", -1, 948.8795,1770.6375,1395.5178, 100.0);
 
 	// 2st Serie (Bitches)
-	CHANGEMEi_Bitches[0] = CreateActor(244, 933.6581, 1715.9011, 1396.6276, 275.7344);
-	CHANGEMEi_Bitches[1] = CreateActor(246, 939.0660, 1711.3763, 1396.6276, 187.0604);
-	CHANGEMEi_Bitches[2] = CreateActor(257, 934.4635, 1706.1031, 1396.6276, 99.9529);
-	CHANGEMEi_Bitches[3] = CreateActor(256, 929.1562, 1710.5127, 1396.6276, 13.5845);
+	mfi_Bitches[0] = CreateActor(244, 933.6581, 1715.9011, 1396.6276, 275.7344);
+	mfi_Bitches[1] = CreateActor(246, 939.0660, 1711.3763, 1396.6276, 187.0604);
+	mfi_Bitches[2] = CreateActor(257, 934.4635, 1706.1031, 1396.6276, 99.9529);
+	mfi_Bitches[3] = CreateActor(256, 929.1562, 1710.5127, 1396.6276, 13.5845);
 
 	// 3th Serie (DJ)
-	CHANGEMEi_DJ[0] = CreateActor(178, 886.0068, 1740.3477, 1395.4980, 273.4460);
-	CHANGEMEi_DJ[1] = CreateActor(178, 888.4205, 1742.7144, 1395.4980, 271.5660);
-	CHANGEMEi_DJ[2] = CreateActor(178, 888.4203, 1737.2096, 1395.4980, 264.3593);
+	mfi_DJ[0] = CreateActor(178, 886.0068, 1740.3477, 1395.4980, 273.4460);
+	mfi_DJ[1] = CreateActor(178, 888.4205, 1742.7144, 1395.4980, 271.5660);
+	mfi_DJ[2] = CreateActor(178, 888.4203, 1737.2096, 1395.4980, 264.3593);
 
 	// 4th Serie (Dancers)
 
-	CHANGEMEi_Dancing[0] = CreateActor(12, 900.8261, 1745.9618, 1395.4980, 162.8384);
-	CHANGEMEi_Dancing[1] = CreateActor(17, 899.5042, 1736.1602, 1395.4980, 342.5251);
-	CHANGEMEi_Dancing[2] = CreateActor(59, 894.8812, 1739.0768, 1395.4980, 72.5250);
-	CHANGEMEi_Dancing[3] = CreateActor(170, 891.3968, 1736.3011, 1395.4980, 342.5251);
-	CHANGEMEi_Dancing[4] = CreateActor(188, 892.4300, 1744.1254, 1395.4980, 120.4655);
-	CHANGEMEi_Dancing[5] = CreateActor(192, 894.0394, 1739.7719, 1395.4980, 30.4655);
-	CHANGEMEi_Dancing[6] = CreateActor(216, 899.9917, 1732.4010, 1395.4980, 313.1673);
+	mfi_Dancing[0] = CreateActor(12, 900.8261, 1745.9618, 1395.4980, 162.8384);
+	mfi_Dancing[1] = CreateActor(17, 899.5042, 1736.1602, 1395.4980, 342.5251);
+	mfi_Dancing[2] = CreateActor(59, 894.8812, 1739.0768, 1395.4980, 72.5250);
+	mfi_Dancing[3] = CreateActor(170, 891.3968, 1736.3011, 1395.4980, 342.5251);
+	mfi_Dancing[4] = CreateActor(188, 892.4300, 1744.1254, 1395.4980, 120.4655);
+	mfi_Dancing[5] = CreateActor(192, 894.0394, 1739.7719, 1395.4980, 30.4655);
+	mfi_Dancing[6] = CreateActor(216, 899.9917, 1732.4010, 1395.4980, 313.1673);
 
 	// 5th Serie (Siting People)
-	CHANGEMEi_Siting[0] = CreateActor(223, 934.6729,1764.2766,1395.5178,87.0345);
-	CHANGEMEi_Siting[1] = CreateActor(224, 933.4960,1767.4211,1395.5178,177.1070);
-	CHANGEMEi_Siting[2] = CreateActor(233, 931.2798,1767.5198,1395.5178,177.1070);
-	CHANGEMEi_Siting[3] = CreateActor(249, 930.2480,1763.3760,1395.5178,263.4428);
-	CHANGEMEi_Siting[4] = CreateActor(263, 930.0859,1774.9424,1395.5178,273.3970);
-	CHANGEMEi_Siting[5] = CreateActor(293, 934.7422,1775.1680,1395.5178,90.7946);
+	mfi_Siting[0] = CreateActor(223, 934.6729,1764.2766,1395.5178,87.0345);
+	mfi_Siting[1] = CreateActor(224, 933.4960,1767.4211,1395.5178,177.1070);
+	mfi_Siting[2] = CreateActor(233, 931.2798,1767.5198,1395.5178,177.1070);
+	mfi_Siting[3] = CreateActor(249, 930.2480,1763.3760,1395.5178,263.4428);
+	mfi_Siting[4] = CreateActor(263, 930.0859,1774.9424,1395.5178,273.3970);
+	mfi_Siting[5] = CreateActor(293, 934.7422,1775.1680,1395.5178,90.7946);
 
 
 	Garage[0] = CreateDynamicObject(11327,1530.496,768.535,12.471,0.000,0.000,-90.100,-1,-1,-1,300.000,300.000);
@@ -1745,19 +1967,19 @@ public OnGameModeInit()
 	// Part II (Animations)
 	for(new i = 0; i < 2; i++)
 	{
-		for(new ii = 0; ii < 3; ii++) ApplyActorAnimation(CHANGEMEi_DJ[ii], "RAPPING", "RAP_B_Loop", 4.1, 1, 0, 0, 1, 0);
-		for(new ii = 0; ii < 4; ii++) ApplyActorAnimation(CHANGEMEi_Bitches[ii], "BAR", "dnk_stndF_loop", 4.1, 1, 0, 0, 1, 0);
-		for(new ii = 0; ii < 7; ii++) ApplyActorAnimation(CHANGEMEi_Dancing[ii], "DANCING", "dance_loop", 4.1, 1, 0, 0, 1, 0);
-		for(new ii = 0; ii < 6; ii++) ApplyActorAnimation(CHANGEMEi_Siting[ii], "PED","SEAT_down", 4.1, 0, 1, 1, 1, 1);
+		for(new ii = 0; ii < 3; ii++) ApplyActorAnimation(mfi_DJ[ii], "RAPPING", "RAP_B_Loop", 4.1, 1, 0, 0, 1, 0);
+		for(new ii = 0; ii < 4; ii++) ApplyActorAnimation(mfi_Bitches[ii], "BAR", "dnk_stndF_loop", 4.1, 1, 0, 0, 1, 0);
+		for(new ii = 0; ii < 7; ii++) ApplyActorAnimation(mfi_Dancing[ii], "DANCING", "dance_loop", 4.1, 1, 0, 0, 1, 0);
+		for(new ii = 0; ii < 6; ii++) ApplyActorAnimation(mfi_Siting[ii], "PED","SEAT_down", 4.1, 0, 1, 1, 1, 1);
 	}
 
 	// Part III (Checkpoints)
-	CHANGEMEi_CP[4] = CreateDynamicCP(948.8795,1770.6375,1395.5178, 4.0, -1, -1, -1, 40.0);
+	mfi_CP[4] = CreateDynamicCP(948.8795,1770.6375,1395.5178, 4.0, -1, -1, -1, 40.0);
 
-	CHANGEMEi_CP[0] = CreateDynamicCP(928.8619, 1712.5627, 1395.4980, 4.0, -1, -1, -1, 40.0);
-	CHANGEMEi_CP[1] = CreateDynamicCP(932.4051, 1716.1498, 1395.4980, 4.0, -1, -1, -1, 40.0);
-	CHANGEMEi_CP[2] = CreateDynamicCP(939.2830, 1712.7633, 1395.4980, 4.0, -1, -1, -1, 40.0);
-	CHANGEMEi_CP[3] = CreateDynamicCP(935.6843, 1705.8818, 1395.4980, 4.0, -1, -1, -1, 40.0);
+	mfi_CP[0] = CreateDynamicCP(928.8619, 1712.5627, 1395.4980, 4.0, -1, -1, -1, 40.0);
+	mfi_CP[1] = CreateDynamicCP(932.4051, 1716.1498, 1395.4980, 4.0, -1, -1, -1, 40.0);
+	mfi_CP[2] = CreateDynamicCP(939.2830, 1712.7633, 1395.4980, 4.0, -1, -1, -1, 40.0);
+	mfi_CP[3] = CreateDynamicCP(935.6843, 1705.8818, 1395.4980, 4.0, -1, -1, -1, 40.0);
 
 	lsbank = CreateDynamicCP(2527.2336,-1523.2710,24.0118, 1.5, -1, -1, -1, 75.0);
 	
@@ -1910,9 +2132,9 @@ public OnPlayerDeath(playerid, killerid, reason)
 		{
 			if(ChasePlayer == playerid)
 			{
-				format(str, sizeof(str), ""RED_E"["CHANGEME" "RED_E"Chase]: %s (%d) is DEAD!, Big thanks to our protector %s (%d), Good job!", pName[playerid], playerid, pName[killerid], killerid);
+				format(str, sizeof(str), ""RED_E"["SERVER_INITIALS" "RED_E"Chase]: %s (%d) is DEAD!, Big thanks to our protector %s (%d), Good job!", pName[playerid], playerid, pName[killerid], killerid);
 				SendClientMessageToAll(-1, str);
-				format(str, sizeof(str), ""RED_E"["CHANGEME" "RED_E"Chase]: %s (%d) has been rewarded by $%s, for killing the terrorist.", pName[killerid], killerid, ToCurrency(ChasePrice));
+				format(str, sizeof(str), ""RED_E"["SERVER_INITIALS" "RED_E"Chase]: %s (%d) has been rewarded by $%s, for killing the terrorist.", pName[killerid], killerid, ToCurrency(ChasePrice));
 				SendClientMessageToAll(-1, str);
 
 				GivePlayerCash(killerid, ChasePrice);
@@ -2058,7 +2280,7 @@ public OnPlayerDeath(playerid, killerid, reason)
 				SendClientMessageToAll(COLOR_GREY2, str);
 				format(str, sizeof(str), "3%s(%i)2 has been jailed for club dming.", giveplayer, killerid);
 				IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
-				SendClientMessage(killerid, COLOR_GREY, ""CHANGEME" "RED_E"You have been jailed for 20 seconds for killing someone while in the club.");
+				SendClientMessage(killerid, COLOR_GREY, ""SERVER_INITIALS" "RED_E"You have been jailed for 20 seconds for killing someone while in the club.");
 				pJail[killerid] = 20;
 				JailPlayer(killerid);
 				doingStunt[killerid] = 0;
@@ -2340,7 +2562,7 @@ public OnPlayerDeath(playerid, killerid, reason)
 		KillStreak(killerid);
 		if(bounty[playerid] > 0 && GetPVarInt(playerid, "Hitman") != killerid)
 		{
-			format(str, sizeof(str), ""CHANGEME" {%06x}%s(%d) "DARK_E"has earned a bounty of "LG_E"$%s "DARK_E"for killing %s(%d).", pColor[killerid], pName[killerid], killerid, ToCurrency(bounty[playerid]), pName[playerid], playerid);
+			format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%d) "DARK_E"has earned a bounty of "LG_E"$%s "DARK_E"for killing %s(%d).", pColor[killerid], pName[killerid], killerid, ToCurrency(bounty[playerid]), pName[playerid], playerid);
 			SendClientMessageToAll(COLOR_DARK, str);
 
 			if(pAch16[killerid] == 0)
@@ -2350,7 +2572,7 @@ public OnPlayerDeath(playerid, killerid, reason)
 				MySQL_updateQuery(query);
 				GivePlayerAchievement(killerid, "Hitman", "Congrats you completed a hit!~n~~y~+$100000 and 5 score!~n~~w~Type /ach to view your achievements.");
 			}
-			format(str, sizeof(str), ""CHANGEME" "LB2_E"You earned a bounty of "LG_E"$%d "LB2_E"for killing %s.", bounty[playerid], pName[playerid]);
+			format(str, sizeof(str), ""SERVER_INITIALS" "LB2_E"You earned a bounty of "LG_E"$%d "LB2_E"for killing %s.", bounty[playerid], pName[playerid]);
 			SendClientMessage(killerid, COLOR_LB, str);
 			GivePlayerCash(killerid, bounty[playerid]);
 			bounty[playerid] = 0;
@@ -2488,7 +2710,7 @@ public OnGameModeExit()
 	printf("==================================================");
 	printf("|        Unloaded on: %d/%d/%d at %d:%d:%d        |", year, month, day, hour, minute, second);
 	printf("==================================================");
-	printf("|                 CHANGEME unloaded!					  |");
+	printf("|                 mf unloaded!					  |");
 	printf("==================================================");
  	PUBG_OnGameModeExit();
 	return true;
@@ -2523,13 +2745,13 @@ public OnPlayerConnect(playerid)
 
 	UpdateDMText();
 	SetTimerEx("MoveCamera", 2000, false, "i", playerid);
-	PlayAudioStreamForPlayer(playerid, "http://CHANGEMEserver.com/CHANGEME-introb60.mp3");
+	PlayAudioStreamForPlayer(playerid, "http://mfserver.com/mf-introb60.mp3");
 	for(new l; l < 10; l++) SendClientMessage(playerid, COLOR_GREY2, "\n");
-	//SendClientMessage(playerid, -1, ""CHANGEME" "YELLOW_E"Checking your files, Hold on..");
+	//SendClientMessage(playerid, -1, ""SERVER_INITIALS" "YELLOW_E"Checking your files, Hold on..");
 	SendClientMessage(playerid, 0xE65555FF, "----------------------------------------------------------------------------------------------------");
-	SendClientMessage(playerid, COLOR_SBLUE, "{FF0000}*** "SBLUE_E"Welcome to CHANGEME "RED_E":: "SBLUE_E"xTreme Stunt Freeroam!");
+	SendClientMessage(playerid, COLOR_SBLUE, "{FF0000}*** "SBLUE_E"Welcome to mf "RED_E":: "SBLUE_E"xTreme Stunt Freeroam!");
 	SendClientMessage(playerid, COLOR_SBLUE, "{FF0000}*** "SBLUE_E"Teleports: "LB_E"/tele {FF0000}|| "SBLUE_E"Commands: "LB_E"/cmds {FF0000}|| "SBLUE_E"Rules: "LB_E"/rules");
-	SendClientMessage(playerid, COLOR_SBLUE, "{FF0000}*** "SBLUE_E"          www.CHANGEMEserver.com");
+	SendClientMessage(playerid, COLOR_SBLUE, "{FF0000}*** "SBLUE_E"          www.mfserver.com");
 	//SendClientMessage(playerid, COLOR_SBLUE, "{FF0000}*** "SBLUE_E"We wish everyone a Merry Christmas and a Happy New Year! ");
 	SendClientMessage(playerid, 0xE65555FF, "----------------------------------------------------------------------------------------------------");
 	GetPlayerName(playerid, PlayerName, 24);
@@ -2715,7 +2937,7 @@ function OnCommandCheck(playerid)
 	cache_get_field_content(0, "Name", tmp);
 	cache_get_field_content(0, "Reason", query, 25);
 	pBlocked[playerid] = cache_get_field_content_int(0, "Time");
-	format(str, sizeof(str), ""CHANGEME" "RED_E"Your commands were blocked by %s for %d seconds [Reason: %s]", tmp, pBlocked[playerid], query);
+	format(str, sizeof(str), ""SERVER_INITIALS" "RED_E"Your commands were blocked by %s for %d seconds [Reason: %s]", tmp, pBlocked[playerid], query);
 	SendClientMessage(playerid, -1, str);
 	SetPVarInt(playerid, "OfflineBlocked", 1);
 	return 1;
@@ -2732,14 +2954,18 @@ public OnUserDataLoad(playerid)
 		SetPlayerInterior(playerid, 14);
 		SetPlayerCameraPos(playerid, -1484.6588,1640.4684,1060.6719);
 		SetPlayerCameraLookAt(playerid, -1425.3961,1598.7845,1052.5313);
-		SendClientMessage(playerid, COLOR_WHITEP, ""CHANGEME" "WHITEP_E"This account is not registered. Register your account to gain access to more commands and features!");
+		SendClientMessage(playerid, COLOR_WHITEP, ""SERVER_INITIALS" "WHITEP_E"This account is not registered. Register your account to gain access to more commands and features!");
 		ShowRegisterDialog(playerid);
 
 		format(tmp, sizeof(tmp), "02[Join] 03%s(%d) has connected 1[%d/420]", pName[playerid], playerid, Iter_Count(Player));
 		IRC_GroupSay(ircGroup, IRC_CHANNEL, tmp);
 		format(tmp, sizeof(tmp), "02[Join] 03%s(%d) has connected 1(IP: %s)", pName[playerid], playerid, PlayerIP);
 		IRC_GroupSay(ircGroup, IRC_aCHANNEL, tmp);
-		
+		/*format(tmp, sizeof(tmp), "02[Join] 03%s(%d) has joined the server. 1[%d/420]", pName[playerid], playerid, Iter_Count(Player));
+		IRC_GroupSay(ircGroup, IRC_CHANNEL, tmp);
+		format(tmp, sizeof(tmp), "02[Join] 03%s(%d) has joined the server. 1(IP: %s)", pName[playerid], playerid, PlayerIP);
+		IRC_GroupSay(ircGroup, IRC_aCHANNEL, tmp);*/
+		//format(tmp, sizeof(tmp), "[Join] %s (%d) has joined the server. (%s)", pName[playerid], playerid, PlayerIP);
 	}
 	else
 	{
@@ -2898,13 +3124,13 @@ public OnUserDataLoad(playerid)
 			GameTextForPlayer(playerid, " ", 1000, 3); // Hides Gametext
 			if(autoLogin[playerid] == 0)
 			{
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"This account requires a manual login, enter your password in the dialog below to login.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"This account requires a manual login, enter your password in the dialog below to login.");
 				format(line, sizeof(line), ""WHITE_E"Welcome to xTreme Stunt Freeroam, "YELLOW_E"%s\n\n"RED_E"This account requires a manual login.\n"WHITE_E"Enter your password below to login.\n\n"RED_E"Note:\n- "WHITE_E"You can auto log the next time you connect using /autologin.\n"RED_E"- "WHITE_E"If this is not your account please quit and change your name.", pName[playerid]);
 				ShowPlayerDialog(playerid, 5, DIALOG_STYLE_PASSWORD, ""LB_E"Login", line , "Login", "");
 			}
 			else
 			{
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"This account is registered, enter your password in the dialog below to login.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"This account is registered, enter your password in the dialog below to login.");
 				format(line, sizeof(line), ""WHITE_E"Welcome to xTreme Stunt Freeroam, "YELLOW_E"%s\n\n"RED_E"This account is registered.\n"WHITE_E"Enter your password below to login\n\n"RED_E"Note:\n- "WHITE_E"You will not be able to spawn until you login.\n"RED_E"- "WHITE_E"If this is not your account please quit and change your name.", pName[playerid]);
 				ShowPlayerDialog(playerid, 5, DIALOG_STYLE_PASSWORD, ""LB_E"Login", line , "Login", "");
 			}
@@ -2912,7 +3138,10 @@ public OnUserDataLoad(playerid)
 			IRC_GroupSay(ircGroup, IRC_CHANNEL, tmp);
 			format(tmp, sizeof(tmp), "02[Join] 03%s(%d) has connected from %s. 1(IP: %s)", pName[playerid], playerid, PlayerIP);
 			IRC_GroupSay(ircGroup, IRC_aCHANNEL, tmp);
-			
+			/*format(tmp, sizeof(tmp), "02[Join] 03%s(%d) has joined the server. 1[%d/420]", pName[playerid], playerid, Iter_Count(Player));
+			IRC_GroupSay(ircGroup, IRC_CHANNEL, tmp);
+			format(tmp, sizeof(tmp), "02[Join] 03%s(%d) has joined the server. 1(IP: %s)", pName[playerid], playerid, PlayerIP);
+			IRC_GroupSay(ircGroup, IRC_aCHANNEL, tmp);*/
 		}
 	}
 
@@ -2922,6 +3151,16 @@ public OnUserDataLoad(playerid)
 
 		foreach(new i : Player) {
 			if(pAdmin[i]> 0 && GetPVarInt(i, "AGetIP")) {
+				/*format(str, sizeof(str), ""LG_E"<> "LB_E"%s(%i) "LB2_E"has joined the server. "GREY2_E"[%d/420]", pName[playerid], playerid, Iter_Count(Player));
+				SendClientMessage(i, COLOR_LB, str);
+				format(str, sizeof(str), "%i", playerid);
+				cmd_getip(i, str);
+				new isps[128], country[50];
+			    GetPlayerCountry(playerid,country);
+
+			    GetPlayerCity(playerid,isps);
+				format(str, sizeof(str), "Server: "WHITE_E"%s is from "ORANGE_E"%s"WHITE_E" and their ISP is "ORANGE_E"%s",pName[playerid],country,isps);
+				SendClientMessage(i, COLOR_RED, str);*/
 				format(str, sizeof(str), "%i", playerid);
 				cmd_getip(i, str);
 
@@ -2967,17 +3206,17 @@ OnUserLogin(playerid)
 	{
 		if(Helper[playerid] == 1)
 		{
-			format(str, sizeof(str), ""RED_E"[CHANGEME] "YELLOW_E"Community Helper {%06x}%s(%i) "YELLOW_E"has been auto-logged in.", pColor[playerid], pName[playerid], playerid);
+			format(str, sizeof(str), ""RED_E"[mf] "YELLOW_E"Community Helper {%06x}%s(%i) "YELLOW_E"has been auto-logged in.", pColor[playerid], pName[playerid], playerid);
 			SendClientMessageToAll(COLOR_YELLOW, str);
 		}
 		if(pMapper[playerid] == 1)
 		{
-			format(str, sizeof(str), ""RED_E"[CHANGEME] "YELLOW_E"Community Mapper {%06x}%s(%i) "YELLOW_E"has been auto-logged in.", pColor[playerid], pName[playerid], playerid);
+			format(str, sizeof(str), ""RED_E"[mf] "YELLOW_E"Community Mapper {%06x}%s(%i) "YELLOW_E"has been auto-logged in.", pColor[playerid], pName[playerid], playerid);
 			SendClientMessageToAll(COLOR_YELLOW, str);
 		}
 		if(pDeveloper[playerid] == 1)
 		{
-			format(str, sizeof(str), ""RED_E"[CHANGEME] "YELLOW_E"Community Developer {%06x}%s(%i) "YELLOW_E"has been auto-logged in.", pColor[playerid], pName[playerid], playerid);
+			format(str, sizeof(str), ""RED_E"[mf] "YELLOW_E"Community Developer {%06x}%s(%i) "YELLOW_E"has been auto-logged in.", pColor[playerid], pName[playerid], playerid);
 			SendClientMessageToAll(COLOR_YELLOW, str);
 		}
 	}
@@ -2985,8 +3224,11 @@ OnUserLogin(playerid)
 	{
 		if(pHidden[playerid] == 0)
 		{
-			format(str, sizeof(str), ""RED_E"[CHANGEME] "YELLOW_E"%s {%06x}%s(%i) "YELLOW_E"has been auto-logged in.", GetPlayerAdminLevelName(playerid), pColor[playerid], pName[playerid], playerid);
+			format(str, sizeof(str), ""RED_E"[mf] "YELLOW_E"%s {%06x}%s(%i) "YELLOW_E"has been auto-logged in.", GetPlayerAdminLevelName(playerid), pColor[playerid], pName[playerid], playerid);
 			SendClientMessageToAll(COLOR_YELLOW, str);
+
+			/*if(!strcmp(pName[playerid], "Gabie", false))
+				SendBotMsg("Oh shit it's Gabie, run for your lives, kids!");*/
 		}
 		if(premiumExpired[playerid] != 0)
 		{
@@ -2998,7 +3240,7 @@ OnUserLogin(playerid)
 				pChatColor[playerid] = 0;
 				pIDColor[playerid] = 0;
 				speedBoost[playerid] = 1.3;
-				Info(playerid, "Your premium membership has been expired today! You can renew on our site at CHANGEMEserver.com!");
+				Info(playerid, "Your premium membership has been expired today! You can renew on our site at mfserver.com!");
 			}
 		}
 	}
@@ -3046,19 +3288,19 @@ OnUserManualLogin(playerid)
 	{
 		if(Helper[playerid] == 1)
 		{
-			format(str, sizeof(str), ""RED_E"[CHANGEME] "YELLOW_E"Community Helper {%06x}%s(%i) "YELLOW_E"has been logged in.", pColor[playerid], pName[playerid], playerid);
+			format(str, sizeof(str), ""RED_E"[mf] "YELLOW_E"Community Helper {%06x}%s(%i) "YELLOW_E"has been logged in.", pColor[playerid], pName[playerid], playerid);
 			SendClientMessageToAll(COLOR_YELLOW, str);
 		}
 		if(pMapper[playerid] == 1)
 		{
-			format(str, sizeof(str), ""RED_E"[CHANGEME] "YELLOW_E"Community Mapper {%06x}%s(%i) "YELLOW_E"has been logged in.", pColor[playerid], pName[playerid], playerid);
+			format(str, sizeof(str), ""RED_E"[mf] "YELLOW_E"Community Mapper {%06x}%s(%i) "YELLOW_E"has been logged in.", pColor[playerid], pName[playerid], playerid);
 			SendClientMessageToAll(COLOR_YELLOW, str);
 		}
  		if(pHidden[playerid] == 0)
 		{
 			if(pDeveloper[playerid] == 1)
 			{
-				format(str, sizeof(str), ""RED_E"[CHANGEME] "YELLOW_E"Community Developer {%06x}%s(%i) "YELLOW_E"has been logged in.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""RED_E"[mf] "YELLOW_E"Community Developer {%06x}%s(%i) "YELLOW_E"has been logged in.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_YELLOW, str);
 			}
 		}
@@ -3067,7 +3309,7 @@ OnUserManualLogin(playerid)
 	{
 		if(pHidden[playerid] == 0)
 		{
-			format(str, sizeof(str), ""RED_E"[CHANGEME] "YELLOW_E"%s {%06x}%s(%i) "YELLOW_E"has been logged in.", GetPlayerAdminLevelName(playerid), pColor[playerid], pName[playerid], playerid);
+			format(str, sizeof(str), ""RED_E"[mf] "YELLOW_E"%s {%06x}%s(%i) "YELLOW_E"has been logged in.", GetPlayerAdminLevelName(playerid), pColor[playerid], pName[playerid], playerid);
 			SendClientMessageToAll(COLOR_YELLOW, str);
 
 		}
@@ -3081,7 +3323,7 @@ OnUserManualLogin(playerid)
 				pChatColor[playerid] = 0;
 				pIDColor[playerid] = 0;
 				speedBoost[playerid] = 1.3;
-				Info(playerid, "Your premium membership has been expired today! You can renew on our site at CHANGEMEserver.com!");
+				Info(playerid, "Your premium membership has been expired today! You can renew on our site at mfserver.com!");
 			}
 		}
 	}
@@ -3125,13 +3367,20 @@ OnUserManualLogin(playerid)
 
 ShowRegisterDialog(playerid)
 {
-	format(line, sizeof(line), ""WHITEP_E"Welcome to CHANGEME "RED_E":: "WHITEP_E"xTreme Stunt Freeroam, "YELLOW_E"%s\n\n"WHITE_E"You are not registered yet on this server.\nEnter your password below to register.\nYou can also continue without reigstering however your stats won't be saved!\n\n"RED_E"Info:\n- "WHITE_E"Your password must contain at least 4 characters\n"RED_E"- "WHITE_E"Remember your password, you will need it for your next login", pName[playerid]);
+	format(line, sizeof(line), ""WHITEP_E"Welcome to mf "RED_E":: "WHITEP_E"xTreme Stunt Freeroam, "YELLOW_E"%s\n\n"WHITE_E"You are not registered yet on this server.\nEnter your password below to register.\nYou can also continue without reigstering however your stats won't be saved!\n\n"RED_E"Info:\n- "WHITE_E"Your password must contain at least 4 characters\n"RED_E"- "WHITE_E"Remember your password, you will need it for your next login", pName[playerid]);
 	ShowPlayerDialog(playerid, 4, DIALOG_STYLE_PASSWORD, ""LB2_E"Register your account", line, "Register", "Continue");
 }
 
 public OnPlayerDisconnect(playerid, reason)
 {
 	
+	/*if(GetPVarInt(playerid, "nameChanged"))
+	{
+		GetPlayerName(playerid, PlayerName, 24);
+		strdel(PlayerName, 0, 5);
+		SetPlayerName(playerid, PlayerName);
+		DeletePVar(playerid, "nameChanged");
+	}*/
 
 	if(Iter_Contains(LotteryIter, playerid)) {
 		Iter_Remove(LotteryIter, playerid);
@@ -3153,7 +3402,7 @@ public OnPlayerDisconnect(playerid, reason)
 			ChaseBonus = false;
 			ChasePlayer = INVALID_PLAYER_ID;
 			ChasePrice = 0;
-			format(str, sizeof(str), "["CHANGEME" Chase]: %s (Id: %d) has left the server. Good luck next time!", pName[ChasePlayer], ChasePlayer);
+			format(str, sizeof(str), "["SERVER_INITIALS" Chase]: %s (Id: %d) has left the server. Good luck next time!", pName[ChasePlayer], ChasePlayer);
 			SendClientMessageToAll(-1, str);
 
 			format(str, sizeof(str), "~r~Chase is over! ~g~%s(%d) left the server.", pName[ChasePlayer], ChasePlayer);
@@ -3180,7 +3429,12 @@ public OnPlayerDisconnect(playerid, reason)
 	rektPlayers[playerid] = 0;
 	 // Check if name needs to be changed.
 	GetPlayerName(playerid, PlayerName, sizeof(PlayerName));
-
+	/*if(AFK[playerid] == 1)
+	{
+		AFK[playerid] = 0;
+		strdel(PlayerName, 0, 5);
+		SetPlayerName(playerid, PlayerName);
+	}*/
 	if(GetPVarInt(playerid, "pBugged"))
 	{
 		format(str, sizeof(str), "unbanip %s", pIP[playerid]);
@@ -3417,7 +3671,25 @@ public OnPlayerDisconnect(playerid, reason)
 	{
 		DeleteSnow(playerid);
 	}
+	//if(GetPVarInt(playerid, "RedTeam") == 1) RedCount--;
+	//else if(GetPVarInt(playerid, "BlueTeam") == 1) BlueCount--;
 
+	/*if(bounty[playerid] > 0)
+	{
+		// Give bountys back
+		foreach(new ii : Player)
+		{
+			if(GetPVarInt(ii, "hitAmount") != -1)
+			{
+				new cashback = GetPVarInt(ii, "hitAmount");
+				GivePlayerCash(ii, cashback);
+				format(str, sizeof(str), ""RED_E"[HIT] "WHITEP_E"%s(%d) has disconnected, you have received back %s.", pName[playerid], playerid, ToCurrency(bounty[playerid]));
+				SendClientMessage(ii, COLOR_WHITEP, str);
+			}
+			SetPVarInt(ii, "hitMan", -1);
+			DeletePVar(ii, "hitAmount");
+		}
+	}*/
 
 	if(InEvent[playerid] != 0 || ParticipatingWar[playerid] == 1)
 	{
@@ -3467,7 +3739,7 @@ public OnPlayerDisconnect(playerid, reason)
    		DestroyDynamic3DTextLabel(Text3D:GetPVarInt(playerid, "MusicLabel"));
 	    if(GetPVarType(playerid, "MusicArea"))
 	    {
-			format(string, sizeof(string), ""CHANGEME" %s(%d) has been disconnected, Musicbox removed!", GetName(playerid) , playerid);
+			format(string, sizeof(string), ""SERVER_INITIALS" %s(%d) has been disconnected, Musicbox removed!", GetName(playerid) , playerid);
       		foreach(new i : Player)
 			{
         		if(IsPlayerInDynamicArea(i, GetPVarInt(playerid, "MusicArea")))
@@ -3524,13 +3796,13 @@ public OnPlayerRequestClass(playerid, classid)
 	SetTimerEx("HideConnectTD", 3000, false, "ib", playerid, true);
 
 
-	TextDrawShowForPlayer(playerid, CHANGEME_TD[0]);
-	TextDrawShowForPlayer(playerid, CHANGEME_TD[1]);
-	TextDrawShowForPlayer(playerid, CHANGEME_TD[2]);
-	TextDrawShowForPlayer(playerid, CHANGEME_TD[3]);
-	TextDrawShowForPlayer(playerid, CHANGEME_TD[4]);
-	TextDrawShowForPlayer(playerid, CHANGEME_TD[5]);
-	TextDrawShowForPlayer(playerid, CHANGEME_TD[6]);
+	TextDrawShowForPlayer(playerid, Server_TD[0]);
+	TextDrawShowForPlayer(playerid, Server_TD[1]);
+	TextDrawShowForPlayer(playerid, Server_TD[2]);
+	TextDrawShowForPlayer(playerid, Server_TD[3]);
+	TextDrawShowForPlayer(playerid, Server_TD[4]);
+	TextDrawShowForPlayer(playerid, Server_TD[5]);
+	TextDrawShowForPlayer(playerid, Server_TD[6]);
 	TextDrawShowForPlayer(playerid, SEv2Box);
 	TextDrawShowForPlayer(playerid, DMTextdraw);
 
@@ -3538,7 +3810,7 @@ public OnPlayerRequestClass(playerid, classid)
 	if(pInfo[playerid][pSaveSkin] != 999)
 	{
 		// Enable spectating so the default spawn selection shit does not show
-		SendClientMessage(playerid, COLOR_YELLOW, ""CHANGEME" "YELLOW_E"You have skin saving enabled, class selection being skipped..");
+		SendClientMessage(playerid, COLOR_YELLOW, ""SERVER_INITIALS" "YELLOW_E"You have skin saving enabled, class selection being skipped..");
 		TogglePlayerSpectating(playerid, true);
 		SetSpawnInfo(playerid, 0, pInfo[playerid][pSaveSkin], 324.2835,2549.4883,17.0000,181.596, 0, 0, 0, 0, 0, 0);
 		TogglePlayerSpectating(playerid, false);
@@ -3757,7 +4029,7 @@ public OnPlayerRequestClass(playerid, classid)
 			if(GetPVarInt(playerid, "sentMSG") == 0)
 			{
 				SetPVarInt(playerid, "sentMSG", 1);
-				SendClientMessage(playerid, COLOR_YELLOW, ""CHANGEME" The staff classes are reserved for administrators only.");
+				SendClientMessage(playerid, COLOR_YELLOW, ""SERVER_INITIALS" The staff classes are reserved for administrators only.");
 			}
 
 			GameTextForPlayer(playerid, "~r~staff only", 2500, 6);
@@ -3769,7 +4041,7 @@ public OnPlayerRequestClass(playerid, classid)
 			if(GetPVarInt(playerid, "sentMSG") == 0)
 			{
 				SetPVarInt(playerid, "sentMSG", 1);
-				SendClientMessage(playerid, COLOR_RED, ""CHANGEME" The staff classes are reserved for administrators only.");
+				SendClientMessage(playerid, COLOR_RED, ""SERVER_INITIALS" The staff classes are reserved for administrators only.");
 			}
 
 			GameTextForPlayer(playerid, "~r~staff only", 2500, 6);
@@ -3798,7 +4070,7 @@ public OnPlayerRequestSpawn(playerid)
 	if(pRegID[playerid] != 0 && pLogged[playerid] == false)
 	{
 		PlayerPlaySound(playerid, 1085, 0, 0, 0);
-		SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" This account is registered, please login with your password below in order to spawn!");
+		SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" This account is registered, please login with your password below in order to spawn!");
 
 		format(line, sizeof(line), ""WHITE_E"Welcome to xTreme Stunt Freeroam, "YELLOW_E"%s\n\n"RED_E"This account is registered.\n"WHITE_E"Enter your password below to login\n\n"RED_E"Note:\n- "WHITE_E"You will not be able to spawn until you login.\n"RED_E"- "WHITE_E"If this is not your account please quit and change your name.", pName[playerid]);
 		ShowPlayerDialog(playerid, 5, DIALOG_STYLE_PASSWORD, ""ORANGE_E"Login", line, "Login", "");
@@ -3880,43 +4152,43 @@ public OnPlayerSpawn(playerid)
 
 	if(pWelcome[playerid] == 1)
 	{
-		ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "PINK_E"Unregistered Player Help", ""RED_E"""\n\
+		ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "PINK_E"Unregistered Player Help", ""RED_E"""\n\
 	    "WHITE_E"Your name is not registered. Please use the "LB_E"/register "WHITE_E"command to automatically save your stats. If you register an acount,\n\
 		"WHITE_E"you will receive money and score every few minutes you play and you will have access to more server features!\n\
 		"WHITE_E"\n\
-		"WHITE_E"Command "LB_E"/help"WHITE_E" for helpful information about CHANGEME.\n\
+		"WHITE_E"Command "LB_E"/help"WHITE_E" for helpful information about mf.\n\
 		"WHITE_E"\n\
-		"WHITE_E"On CHANGEME we have many different commands. Command "LB_E"/c"WHITE_E" to receive useful information about server commands.\n\
+		"WHITE_E"On mf we have many different commands. Command "LB_E"/c"WHITE_E" to receive useful information about server commands.\n\
 		"WHITE_E"\n\
 		"WHITE_E"Command "LB_E"/teles"WHITE_E" to view many fun stunts and areas to teleport to.\n\
 		"WHITE_E"\n\
 		"WHITE_E"If you want to spawn a vehicle, command"LB_E" /v (name/id)"WHITE_E" or use the vehicle menu by using "LB_E"/v\n\
 		"WHITE_E"\n\
-		"WHITE_E"To keep CHANGEME fun for everyone, we set a few rules. If you are new, please read our rules, command"LB_E" /rules\n\
+		"WHITE_E"To keep mf fun for everyone, we set a few rules. If you are new, please read our rules, command"LB_E" /rules\n\
 		"WHITE_E"\n\
-		"WHITE_E"For more help, tips and useful information, please visit our website at"LB_E" www.CHANGEMEserver.com\n\
+		"WHITE_E"For more help, tips and useful information, please visit our website at"LB_E" www.mfserver.com\n\
 	    ", "Close", "");
 		pWelcome[playerid] = 0;
 	}
 	if(pWelcomeR[playerid] == 1)
 	{
-		ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "PINK_E"Newly Registered Player Help", ""RED_E"\
-		"WHITE_E"Welcome to CHANGEME!\n\
+		ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "PINK_E"Newly Registered Player Help", ""RED_E"\
+		"WHITE_E"Welcome to mf!\n\
 		"WHITE_E"\n\
 		"WHITE_E"Your account has succesfully been registered, your stats will now be saved, you will receive money and score every few minutes you play\n\
 		"WHITE_E"and you now have access to more server features!\n\
 		"WHITE_E"\n\
-		"WHITE_E"Command "LB_E"/help"WHITE_E" for helpful information about CHANGEME.\n\
+		"WHITE_E"Command "LB_E"/help"WHITE_E" for helpful information about mf.\n\
 		"WHITE_E"\n\
-		"WHITE_E"On CHANGEME we have many different commands. Command "LB_E"/c"WHITE_E" to receive useful information about server commands.\n\
+		"WHITE_E"On mf we have many different commands. Command "LB_E"/c"WHITE_E" to receive useful information about server commands.\n\
 		"WHITE_E"\n\
 		"WHITE_E"Command "LB_E"/teles"WHITE_E" to view many fun stunts and areas to teleport to.\n\
 		"WHITE_E"\n\
 		"WHITE_E"If you want to spawn a vehicle, command"LB_E" /v (name/id)"WHITE_E" or use the vehicle menu by using "LB_E"/v\n\
 		"WHITE_E"\n\
-		"WHITE_E"To keep CHANGEME fun for everyone, we set a few rules. If you are new, please read our rules, command"LB_E" /rules\n\
+		"WHITE_E"To keep mf fun for everyone, we set a few rules. If you are new, please read our rules, command"LB_E" /rules\n\
 		"WHITE_E"\n\
-		"WHITE_E"For more help, tips and useful information, please visit our website at"LB_E" www.CHANGEMEserver.com\n\
+		"WHITE_E"For more help, tips and useful information, please visit our website at"LB_E" www.mfserver.com\n\
 	    ", "Close", "");
 		pWelcomeR[playerid] = 0;
 	}
@@ -4039,7 +4311,7 @@ public OnPlayerSpawn(playerid)
 		GangZoneShowForPlayer(playerid, Zone[8], 0xFF000555);
 		if(pMute[playerid] > 0)
 		{
-			format(str, sizeof(str), ""CHANGEME" "GREY_E"You still have %d seconds left of your mute time!", pMute[playerid]);
+			format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"You still have %d seconds left of your mute time!", pMute[playerid]);
 			SendClientMessage(playerid, COLOR_GREY, str);
 		}
 	}
@@ -4052,7 +4324,7 @@ public OnPlayerSpawn(playerid)
 	{
 		pSpectating[playerid] = -1;
 		LoadPlayerPosition(playerid);
-		SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"You have been put back to your old position.");
+		SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"You have been put back to your old position.");
 	}
 	else SetPlayerPosOnSpawn(playerid);
 	if(GOD[playerid] == 0)
@@ -4074,7 +4346,7 @@ public OnPlayerSpawn(playerid)
 	{
 		hour = GetPlayerVirtualWorld(playerid);
 		minute = GetPlayerInterior(playerid);
-		format(str, sizeof(str), ""CHANGEME" %s(%i) has respawned.", pName[playerid], playerid);
+		format(str, sizeof(str), ""SERVER_INITIALS" %s(%i) has respawned.", pName[playerid], playerid);
 		foreach(new ii : Player)
 		{
 			if(pSpectating[ii] == playerid)
@@ -4095,11 +4367,11 @@ public OnPlayerSpawn(playerid)
 	if(pJail[playerid] > 0)
 	{
 		JailPlayer(playerid);
-		format(str, sizeof(str), ""CHANGEME" "GREY_E"You still have %d seconds left of your jail time!", pJail[playerid]);
+		format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"You still have %d seconds left of your jail time!", pJail[playerid]);
 		SendClientMessage(playerid, COLOR_GREY, str);
 		new tmp_reason[60];
 		GetPVarString(playerid, "JailedReason", tmp_reason, 60);
-		format(str, sizeof(str), ""CHANGEME" "GREY_E"You were jailed for %s!", tmp_reason);
+		format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"You were jailed for %s!", tmp_reason);
 		SendClientMessage(playerid, COLOR_GREY, str);
 		SetPVarInt(playerid, "JailedByAdmin", 1);
 		SetPlayerSpecialAction(playerid, SPECIAL_ACTION_CUFFED);
@@ -4127,6 +4399,25 @@ public OnVehicleStreamIn(vehicleid, forplayerid)
 	}
 }
 
+/*public OnVehicleMod(playerid, vehicleid, componentid)
+{
+	printf("[OnVehicleMod]: '%s(%d)' has attached %d on %d", pName[playerid], playerid, componentid, vehicleid);
+	if(GetPlayerInterior(playerid) == 0)
+	{
+		format(str, sizeof(str), "* ADMIN-MSG: "GREY_E"%s(%i) has attempted to install an invalid vehicle mod.", pName[playerid], playerid);
+		SendAdminMessage(COLOR_RED, str);
+		return 0;
+	}
+	if(BoughtVehicle[playerid][0] == true || BoughtVehicle[playerid][1] == true)
+	{
+		if(vehicleid == PlayerVehicle[playerid][0] || vehicleid == PlayerVehicle[playerid][1])
+		{
+			SavePVComponents(playerid, componentid);
+		}
+	}
+	return 1;
+}
+*/
 public OnVehiclePaintjob(playerid, vehicleid, paintjobid)
 {
 	if(BoughtVehicle[playerid][0] == true || BoughtVehicle[playerid][1] == true)
@@ -4177,7 +4468,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 	                IsBombPlanter = INVALID_PLAYER_ID;
 	                ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.0, 0, 0, 0, 0, 4000);
 	                GivePlayerCash(playerid, 1000);
-	                SendClientMessage(playerid, -1, ""CHANGEME" +1000 for planting the bomb");
+	                SendClientMessage(playerid, -1, ""SERVER_INITIALS" +1000 for planting the bomb");
 	                foreach(new i : Player) if(IsPlayerConnected(i) && InEvent[i]) PlayAudioStreamForPlayer(i, "https://ia800808.us.archive.org/11/items/csgosounds/BOMB_PLANTED.mp3");
 	                SetTimer("BombPlanted", 4000, false);
 	            }
@@ -4185,7 +4476,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 	            {
 	                if(!IsBombPlanted) return Error(playerid, "Bomb isn't planted.");
 	                ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.0, 0, 0, 0, 0, 4000);
-	                SendClientMessage(playerid, -1, ""CHANGEME" +10000 for defusing the bomb");
+	                SendClientMessage(playerid, -1, ""SERVER_INITIALS" +10000 for defusing the bomb");
 	                GivePlayerCash(playerid, 1000);
 	                SetTimer("BombDefused", 4000, false);
 	            }
@@ -4242,7 +4533,7 @@ public OnPlayerEnterVehicle(playerid, vehicleid, ispassenger)
 {
 	if((vehicleid == VettelCars[0] || vehicleid == VettelCars[1]) && strcmp(pName[playerid], "Neo", true))
 	{
-  		SendClientMessage(playerid, -1, ""CHANGEME" "YELLOW_E"Aw, you aren't Neo, Get outta here!");
+  		SendClientMessage(playerid, -1, ""SERVER_INITIALS" "YELLOW_E"Aw, you aren't Neo, Get outta here!");
   		ClearAnimations(playerid, 1);
   		RemovePlayerFromVehicle(playerid);
   		return 1;
@@ -4528,7 +4819,7 @@ public OnPlayerStateChange(playerid, newstate, oldstate)
 							}
 							ChangeVehiclePaintjob(vID, random(3));
 							PlayerPlaySound(playerid, 1056, 0.0, 0.0, 0.0);
-							format(str, sizeof(str), ""CHANGEME" "YELLOW_E"Your "PINK_E"'%s' "YELLOW_E"has been automatically tuned ('/autotune' to disable)", vehName[vv - 400]);
+							format(str, sizeof(str), ""SERVER_INITIALS" "YELLOW_E"Your "PINK_E"'%s' "YELLOW_E"has been automatically tuned ('/autotune' to disable)", vehName[vv - 400]);
 							SendClientMessage(playerid, COLOR_YELLOW, str);
 						}
 					}
@@ -4554,7 +4845,7 @@ public OnPlayerStateChange(playerid, newstate, oldstate)
 				{
 					if(pLastVehicle[playerid] != vID)
 					{
-						format(str, sizeof(str), ""CHANGEME" "YELLOW_E"Antifall is enabled on your %s. Type /antifall to disable it.", vehName[vv - 400]);
+						format(str, sizeof(str), ""SERVER_INITIALS" "YELLOW_E"Antifall is enabled on your %s. Type /antifall to disable it.", vehName[vv - 400]);
 						SendClientMessage(playerid, COLOR_GOLD, str);
 					}
 				}
@@ -4609,7 +4900,7 @@ public OnPlayerStateChange(playerid, newstate, oldstate)
 				{
 					pInfo[playerid][pRainbow] = 0;
 					KillTimer(RainbowTimer[playerid]);
-					SendClientMessage(playerid, COLOR_YELLOW, ""CHANGEME" The Rainbow Effect is no longer enabled (you left your vehicle).");
+					SendClientMessage(playerid, COLOR_YELLOW, ""SERVER_INITIALS" The Rainbow Effect is no longer enabled (you left your vehicle).");
 				}
 			}
 		}
@@ -4783,7 +5074,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 				if(GetPVarInt(playerid, "txtSent") == 0 && pTotalHours[playerid] < 6)
 				{
 					SetPVarInt(playerid, "txtSent", 1);
-					SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"Type "YELLOW_E"/settings "GREY_E"to view your user control panel.");
+					SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"Type "YELLOW_E"/settings "GREY_E"to view your user control panel.");
 				}
 				vID = GetPlayerVehicleID(playerid);
 				if(IsNosVehicleModel(GetVehicleModel(vID)))
@@ -5051,7 +5342,32 @@ public OnPlayerGiveDamage(playerid, damagedid, Float:amount, weaponid, bodypart)
 		}
 		if(GetPVarInt(playerid, "HitSound") == 1) 
 			PlayerPlaySound(playerid, 17802, 0, 0, 0);
-		
+		/*if(!PlayerHit[damagedid])
+		{
+			PlayerHit[damagedid] = true;
+			SetPlayerAttachedObject(damagedid, 8, 1240,2,0.440999,0.000000,0.023000,-1.799999,84.099983,0.000000,1.000000,1.000000,1.000000);
+			SetTimerEx("RemoveHealth", 800, false, "i", damagedid);
+		}
+		if(g_sDefaultWeaponInfo[weaponid][wepType] == WEAPON_TYPE_MELEE || g_sDefaultWeaponInfo[weaponid][wepType] == WEAPON_TYPE_SPRAY) {
+			DamageVar[damagedid] = 1;
+			new Float:armour, Float:HP;
+			GetPlayerArmour(damagedid, armour);
+			GetPlayerHealth(damagedid, HP);
+
+			new Float:damage = g_sDefaultWeaponInfo[weaponid][wepDamage];
+			if(armour != 0.0) {
+					if(armour - damage <= 0.0)
+						SetPlayerArmour(damagedid, 0.0);
+					else
+						SetPlayerArmour(damagedid, (armour - damage));
+					damage -= armour;
+				}
+			if(damage && !armour) {
+				if(HP - damage <= 0.0)
+					SetPlayerHealth(damagedid, 0.0);
+				else
+					SetPlayerHealth(damagedid, HP - damage);
+			}*/
 	}
 	return false;
 }
@@ -5070,8 +5386,8 @@ public OnPlayerTakeDamage(playerid, issuerid, Float:amount, weaponid, bodypart)
 		{
 			new Float:x, Float:y, Float:z;
 			GetPlayerPos(issuerid, x, y, z);
-			PlayAudioStreamForPlayer(issuerid, "https://CHANGEMEserver.com/mp3/headshot.mp3");
-			PlayAudioStreamForPlayer(playerid, "https://CHANGEMEserver.com/mp3/headshot.mp3");
+			PlayAudioStreamForPlayer(issuerid, "https://mfserver.com/mp3/headshot.mp3");
+			PlayAudioStreamForPlayer(playerid, "https://mfserver.com/mp3/headshot.mp3");
 			GameTextForPlayer(playerid, "~r~Ouch, Headshot!!", 2000, 6);
 			GameTextForPlayer(issuerid, "~r~Headshot!!", 2000, 6);
 			new Float:armour;
@@ -5155,7 +5471,44 @@ public OnPlayerWeaponShot(playerid, weaponid, hittype, hitid, Float:fX, Float:fY
 		}
 	}
  	PUBG_OnPlayerWeaponShot(playerid, weaponid, hittype, hitid, Float:fX, Float:fY, Float:fZ);
-	
+		/*case BULLET_HIT_TYPE_PLAYER:
+		{
+			if((InDM[playerid] == 13 && InDM[hitid] == 13) || (InDM[playerid] == 10 && InDM[hitid] == 10))
+			{
+				if(GetPlayerTeam(hitid) == GetPlayerTeam(playerid))
+				{
+					GameTextForPlayer(playerid, "~r~Don't shoot teammates~w~!", 2500, 5);
+					return 0;
+				}
+			}
+
+			if(hitid != INVALID_PLAYER_ID && pSpawned[hitid] && !GOD[hitid]) {
+				DamageVar[hitid] = 1;
+				new Float:x, Float:y, Float:z;
+				GetPlayerPos(playerid, x, y, z);
+
+				//new Float:distance = VectorSize(x-fX,y-fY,z-fZ);
+				new Float:damage = g_sDefaultWeaponInfo[weaponid][wepDamage];
+				new Float:HP;
+				new Float:armour_optd;
+				GetPlayerArmour(hitid, armour_optd);
+				GetPlayerHealth(hitid, HP);
+
+				if(armour_optd != 0.0) {
+					if(armour_optd - damage <= 0.0)
+						SetPlayerArmour(hitid, 0.0);
+					else
+						SetPlayerArmour(hitid, (armour_optd - damage));
+					damage -= armour_optd;
+				}
+				if(HP - damage <= 0.0) SetPVarInt(hitid, "killerID", playerid), SetPVarInt(hitid, "killerWeapon", weaponid);
+				if(damage && !armour_optd) {
+					if(HP - damage <= 0.0)
+						SetPlayerHealth(hitid, 0.0);
+					else
+						SetPlayerHealth(hitid, HP - damage);
+				}
+		}*/
 	return 1;
 }
 
@@ -5163,7 +5516,14 @@ public OnPlayerStreamOut(playerid, forplayerid)
 {
 	if(playerSpectated[playerid] != 0)
 	{
-	
+		/*foreach(new ii : Player)
+		{
+			if(pSpectating[ii] == playerid && GetPlayerState(ii) == PLAYER_STATE_SPECTATING)
+			{
+				SetPlayerInterior(ii, newinteriorid);
+				SendClientMessage(ii, COLOR_WHITEP, str);
+			}
+		}*/
 		if(pSpectating[forplayerid] == playerid && GetPlayerState(forplayerid) == PLAYER_STATE_SPECTATING)
 		{
 			PlayerSpectatePlayer(forplayerid, playerid);
@@ -5178,7 +5538,7 @@ public OnPlayerUpdate(playerid)
 	/*if(doingStunt[playerid] != 9 && doingStunt[playerid] != 0 && GetPlayerWeapon(playerid) != 0)
 	{
 		ResetPlayerWeapons(playerid);
-		SendClientMessage(playerid, -1, ""CHANGEME" "RED_E"Weapons are forbidden in freeroam/stunt zones.");
+		SendClientMessage(playerid, -1, ""SERVER_INITIALS" "RED_E"Weapons are forbidden in freeroam/stunt zones.");
 	}*/
 	if(GetPVarInt(playerid, "BadSports"))
 	{
@@ -5246,7 +5606,7 @@ public OnPlayerUpdate(playerid)
 	{
 		foreach(new ii : Player) ShowPlayerNameTagForPlayer(ii, playerid, true);
 		DeletePVar(playerid, "nameTagOFF");
-		SendClientMessage(playerid, COLOR_WHITEP, ""CHANGEME" "WHITEP_E"Your nametag has been automatically enabled, other players will now to able to see your name.");
+		SendClientMessage(playerid, COLOR_WHITEP, ""SERVER_INITIALS" "WHITEP_E"Your nametag has been automatically enabled, other players will now to able to see your name.");
 	}
     if(GetPlayerWeapon(playerid) == 4)//if the player have a knife -- checking for stabbing
     {
@@ -5302,6 +5662,19 @@ public OnPlayerUpdate(playerid)
 	        }
 		}
     }
+	/*static lastServerUpdate;
+	iTemp = GetTickCount();
+	if(lastServerUpdate != 0 && (iTemp - lastServerUpdate) > 500)
+	{
+		format(str, sizeof(str), "* ADMIN-MSG: "GREY_E"Possible server lag detected (tick %i) (length %dms)",  iTemp, (iTemp - lastServerUpdate));
+		SendAdminMessage(COLOR_RED, str, 3);
+		foreach(new i : Player)
+		{
+			if(pAdmin[i] > 3) SendClientMessage(i, COLOR_RED, str);
+		}
+		print(str);
+	}
+	lastServerUpdate = iTemp;*/
 
 	if(cAFK[playerid] > 60)
 	{
@@ -5323,7 +5696,33 @@ public OnPlayerUpdate(playerid)
 			InfoTD_MSG(playerid, 4000, "~w~You have received a PM while you were AFK!~N~Type ~r~~h~/checkpms ~w~to view your private messages.");
 		}
 	}
-	
+	/*vID = GetPlayerVehicleID(playerid);
+	if(vID == 0) GetPlayerPos(playerid, LastFootPos[0][playerid], LastFootPos[1][playerid], LastFootPos[2][playerid]);
+
+	if(vID != LastState[playerid] && vID != 0 && GetPlayerState(playerid) == PLAYER_STATE_DRIVER && InDerby[playerid] == 0)
+	{
+		new Float: fDistance = GetVehicleDistanceFromPoint(vID, LastFootPos[0][playerid], LastFootPos[1][playerid], LastFootPos[2][playerid]),
+			Float: fOffset = 10.0;
+
+		if((GetVehicleModel(vID) == 577 ) || (GetVehicleModel(vID) == 592)) fOffset = 25.0; // Andromanda | AT-400
+
+		if(fDistance > fOffset)
+		{
+			// Hacks Detected
+			new hwarns = GetPVarInt(playerid, "VehHacks") + 1;
+			SetPVarInt(playerid, "VehHacks", hwarns);
+			if(GetPVarInt(playerid, "VehHacks") == 3)
+			{
+				GetVehiclePos(vID, POS[0], POS[1], POS[2]);
+				OnPlayerExitVehicle(playerid, GetPlayerVehicleID(playerid));
+				SetPlayerPos(playerid, POS[0]+4, POS[1], POS[2]+1);
+				return 0;
+			}
+			return 0;
+		}
+		GetPlayerPos(playerid, LastFootPos[0][playerid], LastFootPos[1][playerid], LastFootPos[2][playerid]);
+		LastState[playerid] = vID;
+	}*/
 	if(AFK[playerid] != 1)
 	{
 		cAFK[playerid] = 0;
@@ -5544,9 +5943,9 @@ public PassChange_OnForcedPassCheck(playerid, password[])
 		
 		mysql_format(g_SQL_handle, query, sizeof(query), "UPDATE players SET pass=SHA1('%e'), passchanged = 1 WHERE reg_id=%d", password, pRegID[playerid]);
 		MySQL_updateQuery(query);
-		format(str, sizeof(str), ""CHANGEME" "YELLOW_E"Your password has been changed to '"LB2_E"%s'!", password);
+		format(str, sizeof(str), ""SERVER_INITIALS" "YELLOW_E"Your password has been changed to '"LB2_E"%s'!", password);
 		SendClientMessage(playerid, COLOR_YELLOW, str);
-		SendClientMessage(playerid, COLOR_YELLOW, ""CHANGEME" "YELLOW_E"Please note your password and remember it for your next login.");
+		SendClientMessage(playerid, COLOR_YELLOW, ""SERVER_INITIALS" "YELLOW_E"Please note your password and remember it for your next login.");
 		format(str, sizeof(str), "~w~Password changed to ~r~%s", password);
 		InfoTD_MSG(playerid, 3000, str);
 		SetPVarInt(playerid, "PasswordChange", 1);
@@ -5565,7 +5964,7 @@ public OnPlayerLoginAuth(playerid, inserted_pass[])
 {
 	if(!MySQL_rowCount())
 	{
-		SendClientMessage(playerid, COLOR_ORANGE, ""CHANGEME" "ORANGE_E"This account is not registered. Register your account to gain access to bonus commands and features!");
+		SendClientMessage(playerid, COLOR_ORANGE, ""SERVER_INITIALS" "ORANGE_E"This account is not registered. Register your account to gain access to bonus commands and features!");
 		ShowRegisterDialog(playerid);
 	}
 	else
@@ -5575,7 +5974,30 @@ public OnPlayerLoginAuth(playerid, inserted_pass[])
 		cache_get_field_content(0, "pass", real_pass_hash, 42);
 		sha1(inserted_pass, inserted_pass_hash);
 		if(strcmp(real_pass_hash, inserted_pass_hash, false) != 0)
-		{
+		{/*
+			// Wrong password
+			datez = GetPVarInt(playerid, "FailedLogin") + 1;
+			if(datez == 3)
+			{
+				//format(str, sizeof(str), ""RED_E"Server: "GREY2_E"%s's name has been changed to %s_%d.", pName[playerid], pName[playerid], newname);
+				//SendClientMessageToAllEx(playerid, COLOR_GREY2, str);
+				format(tmp, sizeof(tmp), "2Server:3 %s(%i) 4 has been kicked for too many failed login attempts.", pName[playerid], playerid);
+				IRC_GroupSay(ircGroup, IRC_aCHANNEL, tmp), IRC_GroupSay(ircGroup, IRC_CHANNEL, tmp);
+				format(str, sizeof(str), ""RED_E"Server: "LB2_E"%s(%i) has been kicked for too many failed login attempts.", pName[playerid], playerid);
+				SendClientMessageToAll(COLOR_LB, str);
+				KickEx(playerid);
+				return true;
+			}
+			SetPVarInt(playerid, "FailedLogin", datez);
+
+			format(str, sizeof(str), ""RED_E"ERROR: "DARK_E"Wrong Password! [%d/3]", GetPVarInt(playerid, "FailedLogin"));
+			SendClientMessage(playerid, COLOR_DARK, str);
+			SendClientMessage(playerid, COLOR_DARK, "If you forgot your password, recover it at mfserver.com!");
+			InfoTD_MSG(playerid, 4000, "~r~~h~Error logging in!~n~~w~Wrong password. Go to mfserver.com to recover your password!");
+
+			format(line, sizeof(line), ""RED_E"Welcome back, "YELLOW_E"%s\n\n"RED_E"This account is registered.\n"WHITE_E"Enter your password below to login\n\n"RED_E"Wrong Password. %d attempts left!\n"RED_E"Note:\n- "WHITE_E"You will not be able to spawn until you login.\n"PINK_E"- "WHITE_E"If this is not your account please quit and change your name.", pName[playerid], (3 - GetPVarInt(playerid, "FailedLogin")));
+			ShowPlayerDialog(playerid, 5, DIALOG_STYLE_PASSWORD, ""ORANGE_E"Login", line, "Login", "");*/
+			// Wrong password
 			datez = GetPVarInt(playerid, "FailedLogin") + 1;
 			if(datez == 3)
 			{
@@ -5603,8 +6025,8 @@ public OnPlayerLoginAuth(playerid, inserted_pass[])
 
 			format(str, sizeof(str), ""RED_E"ERROR: "DARK_E"Wrong Password! [%d/3]", GetPVarInt(playerid, "FailedLogin"));
 			SendClientMessage(playerid, COLOR_DARK, str);
-			SendClientMessage(playerid, COLOR_DARK, "If you forgot your password, recover it at CHANGEMEserver.com!");
-			InfoTD_MSG(playerid, 4000, "~r~~h~Error logging in!~n~~w~Wrong password. Go to CHANGEMEserver.com to recover your password!");
+			SendClientMessage(playerid, COLOR_DARK, "If you forgot your password, recover it at mfserver.com!");
+			InfoTD_MSG(playerid, 4000, "~r~~h~Error logging in!~n~~w~Wrong password. Go to mfserver.com to recover your password!");
 
 			format(line, sizeof(line), ""RED_E"Welcome back, "YELLOW_E"%s\n\n"RED_E"This account is registered.\n"WHITE_E"Enter your password below to login\n\n"RED_E"Wrong Password. %d attempts left!\n"RED_E"Note:\n- "WHITE_E"You will not be able to spawn until you login.\n"PINK_E"- "WHITE_E"If this is not your account please quit and change your name.", pName[playerid], (3 - GetPVarInt(playerid, "FailedLogin")));
 			ShowPlayerDialog(playerid, 5, DIALOG_STYLE_PASSWORD, ""ORANGE_E"Login", line, "Login", "");
@@ -5818,24 +6240,24 @@ public OnPlayerRegister(playerid, passwd[])
 	pRegs++;
 
 	GetPlayerName(playerid, PlayerName, sizeof(PlayerName));
-	format(str, sizeof str, ""RED_E"[CHANGEME] {%06x}%s(%i) "GREEN_E"has registered, making the server have a total of "LB2_E"%s "GREEN_E"players registered.", pColor[playerid], PlayerName, playerid, ToCurrency(pRegID[playerid]));
+	format(str, sizeof str, ""RED_E"[mf] {%06x}%s(%i) "GREEN_E"has registered, making the server have a total of "LB2_E"%s "GREEN_E"players registered.", pColor[playerid], PlayerName, playerid, ToCurrency(pRegID[playerid]));
 	SendClientMessageToAll(COLOR_GREEN, str);
 	format(str, sizeof(str), "5,9- RegServ -3,0 %s(%i) has registered making the server have a total of %s players registered.", PlayerName, playerid, ToCurrency(pRegID[playerid]));
 	IRC_GroupSay(ircGroup, IRC_CHANNEL, str);
 	RegisteredPlayers = pRegID[playerid];
 
-	SendClientMessage(playerid, COLOR_WHITEP, ""CHANGEME" "WHITEP_E"You are now registered and have been auto logged in!");
+	SendClientMessage(playerid, COLOR_WHITEP, ""SERVER_INITIALS" "WHITEP_E"You are now registered and have been auto logged in!");
 
 	new nStr[700];
 	new rStr[800];
-	format(nStr, sizeof(nStr), ""WHITE_E"Thank you %s for registering here at xTreme Stunt Freeroam!\nYou can also register on our website at CHANGEMEserver.com.\n\n"DARK_E"Benefits of registering:\n"dot"All of your stats are now saved (/stats)\n"dot"You now have access to all commands (/cmds)", PlayerName);
+	format(nStr, sizeof(nStr), ""WHITE_E"Thank you %s for registering here at xTreme Stunt Freeroam!\nYou can also register on our website at mfserver.com.\n\n"DARK_E"Benefits of registering:\n"dot"All of your stats are now saved (/stats)\n"dot"You now have access to all commands (/cmds)", PlayerName);
 	strcat(rStr, nStr);
 	format(nStr, sizeof(nStr), "\n"dot"You can now purchase houses and private vehicles.\n"dot"All your attached objects are saved (/toys)\n"dot"You can now access your user control panel (/settings)\n"dot"Remember your password ("LB_E"%s"WHITE_E") and set your /email to receive important news.\n\nYou are now logged in and received "GREEN_E"$"WHITE_E"50,000 as a bonus for registering.", passwd);
 	strcat(rStr, nStr);
 
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""WHITE_E"CHANGEME "ORANGE_E":: "WHITE_E"xTreme Stunt Freeraom", rStr, "OK", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""WHITE_E"mf "ORANGE_E":: "WHITE_E"xTreme Stunt Freeraom", rStr, "OK", "");
 
-	format(str, sizeof(str), "~b~~h~~h~Welcome to CHANGEME, ~w~%s~b~~h~!~n~~b~~h~~h~You have successfully registered and logged in!", pName[playerid]);
+	format(str, sizeof(str), "~b~~h~~h~Welcome to mf, ~w~%s~b~~h~!~n~~b~~h~~h~You have successfully registered and logged in!", pName[playerid]);
 	InfoTD_MSG(playerid, 5500, str);
 	GivePlayerCash(playerid, 50000);
 
@@ -5852,7 +6274,7 @@ public SendWelcomeMessage(playerid)
 	{
 		case 0:
 		{
-			format(str, sizeof(str), "Hey %s, welcome to CHANGEME!", pName[playerid]);
+			format(str, sizeof(str), "Hey %s, welcome to mf!", pName[playerid]);
 			SendBotMsgToPlayer(playerid, str);
 		}
 		case 1:
@@ -5913,7 +6335,7 @@ public LotteryFinish() {
 		if(IsPlayerConnected(winnerID)) {
 		    new tempStr[150], tempPlayerName[24];
 			GetPlayerName(winnerID, tempPlayerName, sizeof tempPlayerName);
-		    format(tempStr, sizeof tempStr, "{FF0000}[LOTTERY] {FFFFFF}Winner of the CHANGEME Lottery is %s[%i] - %i$! Congratulations!", tempPlayerName, winnerID, LotteryInfo[lotteryValue]);
+		    format(tempStr, sizeof tempStr, "{FF0000}[LOTTERY] {FFFFFF}Winner of the mf Lottery is %s[%i] - %i$! Congratulations!", tempPlayerName, winnerID, LotteryInfo[lotteryValue]);
 			SendClientMessageToAll(-1, tempStr);
 			GivePlayerCash(winnerID, LotteryInfo[lotteryValue]);
 			format(LotteryInfo[lastWinner], 24, tempPlayerName);
@@ -5928,7 +6350,7 @@ public LotteryFinish() {
 		}
 		if(canceled == 1) {
 		    format(LotteryInfo[lastWinner], 24, "{FF0000}Canceled");
-		    SendClientMessageToAll(-1, "{FF0000}[LOTTERY] {FFFFFF}CHANGEME Lottery has been canceled due to winner leaving the game!");
+		    SendClientMessageToAll(-1, "{FF0000}[LOTTERY] {FFFFFF}mf Lottery has been canceled due to winner leaving the game!");
 		}
 		foreach(new i : Player) {
 		    lottCount[i] = 0;
@@ -5975,55 +6397,55 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		            {
 		            	format(longstr, sizeof(longstr), "{FF0000}Hayclimb Statistics:\n"LB_E"> Hayclimb 1: "WHITE_E"%d\n"LB_E"> Hayclimb 2: "WHITE_E"%d\n"LB_E"> Hayclimb 3: "WHITE_E"%d\n"LB_E"> Hayclimb 4: "WHITE_E"%d\n"LB_E"> Hayclimb 5: "WHITE_E"%d\n"LB_E"> Hayclimb 6: "WHITE_E"%d\n"LB_E"> Hayclimb 7: "WHITE_E"%d\n"LB_E"> Hayclimb 8: "WHITE_E"%d",HayclimbChallenge[playerid],\
 						Hayclimb2Challenge[playerid] , Hayclimb3Challenge[playerid] , Hayclimb4Challenge[playerid] , Hayclimb5Challenge[playerid] , Hayclimb6Challenge[playerid] , Hayclimb7Challenge[playerid] , Hayclimb8Challenge[playerid]);
-	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "WHITE_E"Challenge Statistics",longstr, "Close", "");
+	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Challenge Statistics",longstr, "Close", "");
 					}
 		            case 1:
 		            {
 		            	format(longstr, sizeof(longstr), "{FF0000}Parkour Statistics:\n"LB_E"> Parkour 1: "WHITE_E"%d\n"LB_E"> Parkour 2: "WHITE_E"%d\n"LB_E"> Parkour 3: "WHITE_E"%d\n"LB_E"> Parkour 4: "WHITE_E"%d\n"LB_E"> Parkour 5: "WHITE_E"%d\n"LB_E"> Parkour 6: "WHITE_E"%d\n"LB_E"> Parkour 7: "WHITE_E"%d\n"LB_E"> Parkour 8: "WHITE_E"%d",ParkourChallenge[playerid],\
 						Parkour2Challenge[playerid] , Parkour3Challenge[playerid] , Parkour4Challenge[playerid] , Parkour5Challenge[playerid] , Parkour6Challenge[playerid] , Parkour7Challenge[playerid] , Parkour8Challenge[playerid]);
-	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "WHITE_E"Challenge Statistics",longstr, "Close", "");
+	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Challenge Statistics",longstr, "Close", "");
 					}
 	 	            case 2:
 		            {
 		            	format(longstr, sizeof(longstr), "{FF0000}Monster Challenge Statistics:\n"LB_E"> Monster Challenge 1: "WHITE_E"%d\n"LB_E"> Monster Challenge 2: "WHITE_E"%d",MonsterChallenge[playerid],MC2Challenge[playerid]);
-	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "WHITE_E"Challenge Statistics",longstr, "Close", "");
+	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Challenge Statistics",longstr, "Close", "");
 					}
 					case 3:
 					{
 	   					format(longstr, sizeof(longstr), "{FF0000}Quad Challenge Statistics:\n"LB_E"> Quad Challenge 1: "WHITE_E"%d\n"LB_E"> Quad Challenge 2: "WHITE_E"%d\n"LB_E"> Quad Challenge 3: "WHITE_E"%d",QuadChallenge[playerid],Quad2Challenge[playerid] , Quad3Challenge[playerid] );
-	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "WHITE_E"Challenge Statistics",longstr, "Close", "");
+	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Challenge Statistics",longstr, "Close", "");
 					}
 					case 4:
 					{
 		            	format(longstr, sizeof(longstr), "{FF0000}Skydive Statistics:\n"LB_E"> Skydive 1: "WHITE_E"%d\n"LB_E"> Skydive 2: "WHITE_E"%d\n"LB_E"> Skydive 3: "WHITE_E"%d\n"LB_E"> Skydive 4: "WHITE_E"%d\n"LB_E"> Skydive 5: "WHITE_E"%d\n"LB_E"> Skydive 6: "WHITE_E"%d\n"LB_E"> Skydive 7: "WHITE_E"%d",Skydive1Challenge[playerid],\
 						Skydive2Challenge[playerid] , Skydive3Challenge[playerid] , Skydive4Challenge[playerid] , Skydive5Challenge[playerid] , Skydive6Challenge[playerid] ,Skydive7Challenge[playerid]);
-	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "WHITE_E"Challenge Statistics",longstr, "Close", "");
+	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Challenge Statistics",longstr, "Close", "");
 					}
 	 				case 5:
 					{
 	   					format(longstr, sizeof(longstr), "{FF0000}BMX Challenge Statistics:\n"LB_E"> BMX Challenge 1: "WHITE_E"%d",BMXChallenge[playerid]);
-	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "WHITE_E"Challenge Statistics",longstr, "Close", "");
+	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Challenge Statistics",longstr, "Close", "");
 					}
 	  				case 6:
 					{
 	   					format(longstr, sizeof(longstr), "{FF0000}Multi Parkour Statistics:\n"LB_E"> Multi Parkour 1: "WHITE_E"%d",MultiPChallenge[playerid]);
-	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "WHITE_E"Challenge Statistics",longstr, "Close", "");
+	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Challenge Statistics",longstr, "Close", "");
 					}
 					case 7:
 					{
 		            	format(longstr, sizeof(longstr), "{FF0000}Skydive Statistics:\n"LB_E"> Bike Parkour 1: "WHITE_E"%d\n"LB_E"> Bike Parkour 2: "WHITE_E"%d\n"LB_E"> Bike Parkour 3: "WHITE_E"%d\n"LB_E"> Bike Parkour 4: "WHITE_E"%d\n"LB_E"> Bike Parkour 5: "WHITE_E"%d\n"LB_E"> Bike Parkour 6: "WHITE_E"%d\n"LB_E"> Bike Parkour 7: "WHITE_E"%d\n"LB_E"> Bike Parkour 8: "WHITE_E"%d\n"LB_E"> Bike Parkour 9: "WHITE_E"%d\n"LB_E"> Bike Parkour 10: "WHITE_E"%d",BP1Challenge[playerid],\
 						BP2Challenge[playerid] , BP3Challenge[playerid] , BP4Challenge[playerid] , BP5Challenge[playerid] , BP6Challenge[playerid] ,BP7Challenge[playerid],BP8Challenge[playerid],BP9Challenge[playerid],BP10Challenge[playerid]);
-	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "WHITE_E"Challenge Statistics",longstr, "Close", "");
+	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Challenge Statistics",longstr, "Close", "");
 					}
 	  	            case 8:
 		            {
 		            	format(longstr, sizeof(longstr), "{FF0000}Bike Challenge Statistics:\n"LB_E"> Bike Challenge 1: "WHITE_E"%d\n"LB_E"> Bike Challenge 2: "WHITE_E"%d\n"LB_E"> Bike Challenge 3: "WHITE_E"%d\n"LB_E"> Bike Challenge 4: "WHITE_E"%d\n"LB_E"> Bike Challenge 5: "WHITE_E"%d",Bike1Challenge[playerid],BC2Challenge[playerid],BC3Challenge[playerid],BC4Challenge[playerid],BC5Challenge[playerid]);
-	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "WHITE_E"Challenge Statistics",longstr, "Close", "");
+	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Challenge Statistics",longstr, "Close", "");
 					}
 	 				case 9:
 					{
 	   					format(longstr, sizeof(longstr), "{FF0000}Sanchez Parkour Statistics:\n"LB_E"> Sanchez Parkour 1: "WHITE_E"%d\n"LB_E"> Sanchez Parkour 2: "WHITE_E"%d\n"LB_E"> Sanchez Parkour 3: "WHITE_E"%d",SanchezChallenge[playerid],Sanchez2Challenge[playerid] , Sanchez3Challenge[playerid] );
-	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "WHITE_E"Challenge Statistics",longstr, "Close", "");
+	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Challenge Statistics",longstr, "Close", "");
 					}
 				}
 			}
@@ -6136,7 +6558,21 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		{
 			return cmd_new(playerid);
 		}
-		
+		/*case 118:
+		{
+			new color[14];
+			switch(listitem)
+			{
+				case 0: format(color, 14, RED_E);
+				case 1: format(color, 14, BLUE_E);
+				case 2: format(color, 14, WHITE_E);
+				case 3: format(color, 14, PINK_E);
+				case 4: format(color, 14, GREY_E);
+				case 5: format(color, 14, ORANGE_E);
+			}
+			format(GroupColor[pGroupID[playerid]], 14, color);
+			SendClientMessage(playerid, COLOR_GREEN, "You have succesfully changed your gang color.");
+		}*/
 		case 10345:
 		{	if(!response) return 1;
 			if(PlayerInfoVeh[playerid][listitem][Locked] == 1)
@@ -6147,7 +6583,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 			SetPVarInt(playerid, "VehicleP", listitem);
 			format(line, sizeof(line), ""dot"Spawn Vehicle\n"dot"Attach Neon\n"dot"Vehicle Locked: %s\n"dot"Change Number Plate\n"dot"Change Vehicle Color\n"dot""GREY_E"Sell vehicle", tmp);
-			ShowPlayerDialog(playerid, CARBUY_DIALOG+9, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Private Vehicle Menu", line, "Select", "Cancel");
+			ShowPlayerDialog(playerid, CARBUY_DIALOG+9, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Private Vehicle Menu", line, "Select", "Cancel");
 		}
 	}
 	if(dialogid == DIALOG_MUSICBOX)
@@ -6159,7 +6595,10 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			{
 			    ShowPlayerDialog(playerid,DIALOG_MUSICBOX_1,DIALOG_STYLE_INPUT, ""LB_E"Musicbox - Input Link", "Please input a MP3 link below to play", "Okay", "Cancel"); //https://www.youtube.com/watch?v={FFFFFF}sI66hcu9fIs
 			}
-			
+			/*case 1:
+			{
+			    ShowPlayerDialog(playerid,DIALOG_MUSICBOX_2,DIALOG_STYLE_INPUT, ""LB_E"Musicbox - Input Youtube Link", "Please put a Youtube Link below to play", "Okay", "Cancel");
+			}*/
 			case 1:
 			{
 				cmd_pickupmusicbox(playerid,"");
@@ -6168,8 +6607,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			{
                 if(GetPVarType(playerid, "MusicArea"))
 			    {
-			        format(str,sizeof(str),""CHANGEME"%s(%d) has turned off the Musicbox" , GetName(playerid) , playerid);
-					SendClientMessage(playerid,-1,""CHANGEME"You've succesfully turned off your Musicbox");
+			        format(str,sizeof(str),""SERVER_INITIALS"%s(%d) has turned off the Musicbox" , GetName(playerid) , playerid);
+					SendClientMessage(playerid,-1,""SERVER_INITIALS"You've succesfully turned off your Musicbox");
                     foreach(new i : Player)
 					{
 			            if(IsPlayerInDynamicArea(i, GetPVarInt(playerid, "MusicArea")))
@@ -6290,9 +6729,9 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				GivePlayerCash(otherid, money);
 				GivePlayerCash(playerid, -money);
 
-				format(str, sizeof(str), ""CHANGEME" "YELLOW_E"You have sent %s(%i) "GREEN_E"$%s", pName[otherid], otherid, ToCurrency(money));
+				format(str, sizeof(str), ""SERVER_INITIALS" "YELLOW_E"You have sent %s(%i) "GREEN_E"$%s", pName[otherid], otherid, ToCurrency(money));
 				SendClientMessage(playerid, COLOR_GREY, str);
-				format(str, sizeof(str), ""CHANGEME" "YELLOW_E"%s(%i) has sent you "GREEN_E"$%s", pName[playerid], playerid, ToCurrency(money));
+				format(str, sizeof(str), ""SERVER_INITIALS" "YELLOW_E"%s(%i) has sent you "GREEN_E"$%s", pName[playerid], playerid, ToCurrency(money));
 				SendClientMessage(otherid, COLOR_GREY, str);
 				InfoTD_MSG(playerid, 3500, "~g~~h~Money Sent!");
 				InfoTD_MSG(otherid, 3500, "~g~~h~Money received!");
@@ -6315,18 +6754,18 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					return Error(playerid, "Player not connected!");
 				if(cookies == 1)
 				{
-					format(str, sizeof(str), ""CHANGEME" "WHITE_E"%s(%d) has offered you 1 cookie for "LG_E"$%s"WHITE_E"! ", pName[playerid], playerid, ToCurrency(price));
+					format(str, sizeof(str), ""SERVER_INITIALS" "WHITE_E"%s(%d) has offered you 1 cookie for "LG_E"$%s"WHITE_E"! ", pName[playerid], playerid, ToCurrency(price));
 					SendClientMessage(otherid, COLOR_WHITE, str);
-					SendClientMessage(otherid, COLOR_WHITE, ""CHANGEME" "WHITE_E"Type /buycookie to accept this offer or /deny to decline the offer.");
-					format(str, sizeof(str), ""CHANGEME" "WHITE_E"You have offered %s(%d) 1 cookie for $%s. wait for the player to accept your offer.", pName[otherid], otherid, ToCurrency(price));
+					SendClientMessage(otherid, COLOR_WHITE, ""SERVER_INITIALS" "WHITE_E"Type /buycookie to accept this offer or /deny to decline the offer.");
+					format(str, sizeof(str), ""SERVER_INITIALS" "WHITE_E"You have offered %s(%d) 1 cookie for $%s. wait for the player to accept your offer.", pName[otherid], otherid, ToCurrency(price));
 					SendClientMessage(playerid, COLOR_WHITE, str);
 				}
 				else
 				{
-					format(str, sizeof(str), ""CHANGEME" "WHITE_E"%s(%d) has offered you %d cookies for "LG_E"$%s"WHITE_E"! ", pName[playerid], playerid, cookies, ToCurrency(price));
+					format(str, sizeof(str), ""SERVER_INITIALS" "WHITE_E"%s(%d) has offered you %d cookies for "LG_E"$%s"WHITE_E"! ", pName[playerid], playerid, cookies, ToCurrency(price));
 					SendClientMessage(otherid, COLOR_WHITE, str);
-					SendClientMessage(otherid, COLOR_WHITE, ""CHANGEME" "WHITE_E"Type /buycookies to accept this offer or /deny to decline the offer.");
-					format(str, sizeof(str), ""CHANGEME" "WHITE_E"You have offered %s(%d) %d cookies for $%s. wait for the player to accept your offer.", pName[otherid], otherid, cookies, ToCurrency(price));
+					SendClientMessage(otherid, COLOR_WHITE, ""SERVER_INITIALS" "WHITE_E"Type /buycookies to accept this offer or /deny to decline the offer.");
+					format(str, sizeof(str), ""SERVER_INITIALS" "WHITE_E"You have offered %s(%d) %d cookies for $%s. wait for the player to accept your offer.", pName[otherid], otherid, cookies, ToCurrency(price));
 					SendClientMessage(playerid, COLOR_WHITE, str);
 				}
 				SetPVarInt(playerid, "sellingCookies", 1);
@@ -6382,8 +6821,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 					pCookies[playerid] -= 10;
 					SetPlayerHealth(playerid, 98);
-					SendClientMessage(playerid, COLOR_GREEN,""CHANGEME" "GREEN_E"Your health have been 50percent refiled");
-					format(str, sizeof(str), ""CHANGEME" "WHITEP_E"%s(%d) has purchased half health for 5 cookies!", pName[playerid], playerid);
+					SendClientMessage(playerid, COLOR_GREEN,""SERVER_INITIALS" "GREEN_E"Your health have been 50percent refiled");
+					format(str, sizeof(str), ""SERVER_INITIALS" "WHITEP_E"%s(%d) has purchased half health for 5 cookies!", pName[playerid], playerid);
 					SendClientMessageToAll(COLOR_WHITEP, str);
 				}
 				case 1: // Heal
@@ -6393,8 +6832,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 					pCookies[playerid] -= 10;
 					SetPlayerHealth(playerid, 98);
-					SendClientMessage(playerid, COLOR_GREEN,""CHANGEME" "GREEN_E"You have healed yourself!");
-					format(str, sizeof(str), ""CHANGEME" "WHITEP_E"%s(%d) has purchased health for 10 cookies!", pName[playerid], playerid);
+					SendClientMessage(playerid, COLOR_GREEN,""SERVER_INITIALS" "GREEN_E"You have healed yourself!");
+					format(str, sizeof(str), ""SERVER_INITIALS" "WHITEP_E"%s(%d) has purchased health for 10 cookies!", pName[playerid], playerid);
 					SendClientMessageToAll(COLOR_WHITEP, str);
 				}
 				case 2: // Armour
@@ -6403,8 +6842,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					if(InDM[playerid] == 16 || InDM[playerid] == 18) return Error(playerid, "You can't armour health in OneShot DM!");
 					pCookies[playerid] -= 20;
 					SetPlayerArmour(playerid, 97.0);
-					SendClientMessage(playerid, COLOR_YELLOW, ""CHANGEME" "LG_E"Armour Purchased!");
-					format(str, sizeof(str), ""CHANGEME" "WHITEP_E"%s(%d) has purchased Armour for 20 cookies!", pName[playerid], playerid);
+					SendClientMessage(playerid, COLOR_YELLOW, ""SERVER_INITIALS" "LG_E"Armour Purchased!");
+					format(str, sizeof(str), ""SERVER_INITIALS" "WHITEP_E"%s(%d) has purchased Armour for 20 cookies!", pName[playerid], playerid);
 					SendClientMessageToAll(COLOR_WHITEP, str);
 				}
 				case 3: // Jetpack
@@ -6424,7 +6863,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						}
 					}
 					SetPlayerSpecialAction(playerid, SPECIAL_ACTION_USEJETPACK);
-					SendClientMessage(playerid, COLOR_YELLOW, ""CHANGEME" "LG_E"Jetpack Purchased!");
+					SendClientMessage(playerid, COLOR_YELLOW, ""SERVER_INITIALS" "LG_E"Jetpack Purchased!");
 					pCookies[playerid] -= 20;
 				}
 				case 4: // Name Change
@@ -6442,7 +6881,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					if(300 > pCookies[playerid]) return Error(playerid, "You don't have enough cookies to make this transaction.");
 					if(pPremium[playerid] > 0) return Error(playerid, "You are already a premium member!");
 					pPremium[playerid] = 1;
-					format(str, sizeof(str), ""CHANGEME" "WHITEP_E"%s(%d) has purchased Temporary Premium Level 1 for 300 cookies!", pName[playerid], playerid);
+					format(str, sizeof(str), ""SERVER_INITIALS" "WHITEP_E"%s(%d) has purchased Temporary Premium Level 1 for 300 cookies!", pName[playerid], playerid);
 					SendClientMessageToAll(COLOR_WHITEP, str);
 					Info(playerid, "You have purchased Premium Level 1 for 300 cookies, type /premium to view your commands!");
 					Info(playerid, "Your premium is only temporary and will be removed once you exit the game!");
@@ -6454,7 +6893,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					if(pPremium[playerid] > 1) return Error(playerid, "You are already a premium member!");
 					if(500 > pCookies[playerid]) return Error(playerid, "You don't have enough cookies to make this transaction.");
 					pPremium[playerid] = 2;
-					format(str, sizeof(str), ""CHANGEME" "WHITEP_E"%s(%d) has purchased Temporary Premium Level 2 for 500 cookies!", pName[playerid], playerid);
+					format(str, sizeof(str), ""SERVER_INITIALS" "WHITEP_E"%s(%d) has purchased Temporary Premium Level 2 for 500 cookies!", pName[playerid], playerid);
 					SendClientMessageToAll(COLOR_WHITEP, str);
 					Info(playerid, "You have purchased Premium Level 2 for 500 cookies, type /premium to view your commands!");
 					Info(playerid, "Your premium is only temporary and will be removed once you exit the game!");
@@ -6466,7 +6905,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					if(pPremium[playerid] > 2) return Error(playerid, "You are already a VIP member!");
 					if(1200 > pCookies[playerid]) return Error(playerid, "You don't have enough cookies to make this transaction.");
 					pPremium[playerid] = 3;
-					format(str, sizeof(str), ""CHANGEME" "WHITEP_E"%s(%d) has purchased Temporary VIP for 1200 cookies!", pName[playerid], playerid);
+					format(str, sizeof(str), ""SERVER_INITIALS" "WHITEP_E"%s(%d) has purchased Temporary VIP for 1200 cookies!", pName[playerid], playerid);
 					SendClientMessageToAll(COLOR_WHITEP, str);
 					Info(playerid, "You have purchased VIP for 1200 cookies, type /premium to view your commands!");
 					Info(playerid, "Your VIP is only temporary and will be removed once you exit the game!");
@@ -6478,7 +6917,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					if(4000 > pCookies[playerid]) return Error(playerid, "You don't have enough cookies to make this transaction.");
 					if(pPremium[playerid] > 1) return Error(playerid, "You are already a premium member!");
 					pPremium[playerid] = 2;
-					format(str, sizeof(str), ""CHANGEME" "WHITEP_E"%s(%d) has purchased Premium Level 2 (7 Days) for 4000 cookies!", pName[playerid], playerid);
+					format(str, sizeof(str), ""SERVER_INITIALS" "WHITEP_E"%s(%d) has purchased Premium Level 2 (7 Days) for 4000 cookies!", pName[playerid], playerid);
 					SendClientMessageToAll(COLOR_WHITEP, str);
 					Info(playerid, "You have purchased Premium Level 2 (7 Days) for 4000 cookies, type /premium to view your commands!");
 					Info(playerid, "Your premium is only temporary and will last for 7 days!");
@@ -6494,7 +6933,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					if(pPremium[playerid] > 2) return Error(playerid, "You are already a VIP member!");
 					if(12000 > pCookies[playerid]) return Error(playerid, "You don't have enough cookies to make this transaction.");
 					pPremium[playerid] = 3;
-					format(str, sizeof(str), ""CHANGEME" "WHITEP_E"%s(%d) has purchased VIP (7 Days) for 12000 cookies!", pName[playerid], playerid);
+					format(str, sizeof(str), ""SERVER_INITIALS" "WHITEP_E"%s(%d) has purchased VIP (7 Days) for 12000 cookies!", pName[playerid], playerid);
 					SendClientMessageToAll(COLOR_WHITEP, str);
 					Info(playerid, "You have purchased VIP for 12000 cookies, type /premium to view your commands!");
 					Info(playerid, "Your VIP is only temporary and will last for 7 days!");
@@ -6528,13 +6967,13 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			mysql_format(g_SQL_handle, query, sizeof(query), "UPDATE players SET country='%e' WHERE reg_id=%d", inputtext, pRegID[playerid]);
 			MySQL_updateQuery(query);
 			format(pCountry[playerid], 44, inputtext);
-			format(str, sizeof(str), ""CHANGEME" "YELLOW_E"Your country has been set to '"LB2_E"%s"YELLOW_E"'!", inputtext);
+			format(str, sizeof(str), ""SERVER_INITIALS" "YELLOW_E"Your country has been set to '"LB2_E"%s"YELLOW_E"'!", inputtext);
 			SendClientMessage(playerid, COLOR_YELLOW, str);
 			format(str, sizeof(str), "~w~Country changed to ~b~~h~%s", inputtext);
 			InfoTD_MSG(playerid, 4000, str);
 			format(str, sizeof(str), "4Server:3 %s(%i) has changed their country to %s.", pName[playerid], playerid, inputtext);
 			IRC_GroupSay(ircGroup, IRC_CHANNEL, str);
-			format(str, sizeof(str), ""CHANGEME" "WHITEP_E"%s(%d) has bought a country name change for 200 cookies!", pName[playerid], playerid);
+			format(str, sizeof(str), ""SERVER_INITIALS" "WHITEP_E"%s(%d) has bought a country name change for 200 cookies!", pName[playerid], playerid);
 			SendClientMessageToAll(COLOR_WHITEP, str);
 			pCookies[playerid] -= 200;
 			return true;
@@ -6556,10 +6995,10 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				if(!IsPlayerConnected(otherid))
 					return Error(playerid, "The seller is no longer ingame");
 
-				format(str, sizeof(str), ""CHANGEME" "WHITE_E"You have successfully purchased "LG_E"%d "WHITE_E"cookies for "LG_E"$%s!", cookies, ToCurrency(price));
+				format(str, sizeof(str), ""SERVER_INITIALS" "WHITE_E"You have successfully purchased "LG_E"%d "WHITE_E"cookies for "LG_E"$%s!", cookies, ToCurrency(price));
 				SendClientMessage(playerid, COLOR_WHITE, str);
 
-				format(str, sizeof(str), ""CHANGEME" "WHITE_E"You have successfully sold "LG_E"%d "WHITE_E"cookies to %s(%d) for "LG_E"$%s!", cookies, pName[playerid], playerid, ToCurrency(price));
+				format(str, sizeof(str), ""SERVER_INITIALS" "WHITE_E"You have successfully sold "LG_E"%d "WHITE_E"cookies to %s(%d) for "LG_E"$%s!", cookies, pName[playerid], playerid, ToCurrency(price));
 				SendClientMessage(otherid, COLOR_WHITE, str);
 
 				pCookies[playerid] += cookies;
@@ -6605,12 +7044,12 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 			format(str, sizeof(str), "4Server:3 %s(%i) has reset their kills and deaths for 1500 cookies", pName[playerid], playerid);
 			IRC_GroupSay(ircGroup, IRC_CHANNEL, str);
-			format(str, sizeof(str), ""CHANGEME" "WHITEP_E"%s(%d) has bought a KDR Reset for 1500 cookies!", pName[playerid], playerid);
+			format(str, sizeof(str), ""SERVER_INITIALS" "WHITEP_E"%s(%d) has bought a KDR Reset for 1500 cookies!", pName[playerid], playerid);
 			SendClientMessageToAll(COLOR_WHITEP, str);
 			pCookies[playerid] -= 1500;
 
 			InfoTD_MSG(playerid, 4000, "~g~~h~KDR Reset!");
-			SendClientMessage(playerid, COLOR_YELLOW, ""CHANGEME" "YELLOW_E"Your have successfully reset your kills and deaths!");
+			SendClientMessage(playerid, COLOR_YELLOW, ""SERVER_INITIALS" "YELLOW_E"Your have successfully reset your kills and deaths!");
 		}
 		case GROUP_DIALOG:
 		{
@@ -6681,7 +7120,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					SetPlayerVehiclePosition(playerid, sPOS3_X[playerid], sPOS3_Y[playerid], sPOS3_Z[playerid], 0);
 				}
 				else SetPlayerPosFindZ(playerid, sPOS3_X[playerid], sPOS3_Y[playerid], sPOS3_Z[playerid]);
-				format(str, sizeof(str), ""CHANGEME" "LB_E"You have teleported to your selection position! X: %d, Y:%d, Z:%d.", sPOS3_X[playerid], sPOS3_Y[playerid], sPOS3_Z[playerid]);
+				format(str, sizeof(str), ""SERVER_INITIALS" "LB_E"You have teleported to your selection position! X: %d, Y:%d, Z:%d.", sPOS3_X[playerid], sPOS3_Y[playerid], sPOS3_Z[playerid]);
 				SendClientMessage(playerid, COLOR_LB, str);
 
 				//make them unable to pick up this
@@ -7266,7 +7705,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						}
 						else
 						{
-							ShowPlayerDialog(playerid, TOY_DIALOG + 1, DIALOG_STYLE_LIST, ""RED_E"CHANGEME: "WHITE_E"Player Toys", ""dot"Edit Toy Position\n"dot"Change Bone\n"dot""GREY_E"Remove Toy", "Select", "Cancel");
+							ShowPlayerDialog(playerid, TOY_DIALOG + 1, DIALOG_STYLE_LIST, ""RED_E"mf: "WHITE_E"Player Toys", ""dot"Edit Toy Position\n"dot"Change Bone\n"dot""GREY_E"Remove Toy", "Select", "Cancel");
 						}
 					}
 					case 1: //slot 2
@@ -7278,7 +7717,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						}
 						else
 						{
-							ShowPlayerDialog(playerid, TOY_DIALOG + 1, DIALOG_STYLE_LIST, ""RED_E"CHANGEME: "WHITE_E"Player Toys", ""dot"Edit Toy Position\n"dot"Change Bone\n"dot""GREY_E"Remove Toy", "Select", "Cancel");
+							ShowPlayerDialog(playerid, TOY_DIALOG + 1, DIALOG_STYLE_LIST, ""RED_E"mf: "WHITE_E"Player Toys", ""dot"Edit Toy Position\n"dot"Change Bone\n"dot""GREY_E"Remove Toy", "Select", "Cancel");
 						}
 					}
 					case 2: //slot 3
@@ -7290,7 +7729,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						}
 						else
 						{
-							ShowPlayerDialog(playerid, TOY_DIALOG + 1, DIALOG_STYLE_LIST, ""RED_E"CHANGEME: "WHITE_E"Player Toys", ""dot"Edit Toy Position\n"dot"Change Bone\n"dot""GREY_E"Remove Toy", "Select", "Cancel");
+							ShowPlayerDialog(playerid, TOY_DIALOG + 1, DIALOG_STYLE_LIST, ""RED_E"mf: "WHITE_E"Player Toys", ""dot"Edit Toy Position\n"dot"Change Bone\n"dot""GREY_E"Remove Toy", "Select", "Cancel");
 						}
 					}
 					case 3: //slot 4
@@ -7302,7 +7741,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						}
 						else
 						{
-							ShowPlayerDialog(playerid, TOY_DIALOG + 1, DIALOG_STYLE_LIST, ""RED_E"CHANGEME: "WHITE_E"Player Toys", ""dot"Edit Toy Position\n"dot"Change Bone\n"dot""GREY_E"Remove Toy", "Select", "Cancel");
+							ShowPlayerDialog(playerid, TOY_DIALOG + 1, DIALOG_STYLE_LIST, ""RED_E"mf: "WHITE_E"Player Toys", ""dot"Edit Toy Position\n"dot"Change Bone\n"dot""GREY_E"Remove Toy", "Select", "Cancel");
 						}
 					}
 					case 4: //slot 5
@@ -7314,7 +7753,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						}
 						else
 						{
-							ShowPlayerDialog(playerid, TOY_DIALOG + 1, DIALOG_STYLE_LIST, ""RED_E"CHANGEME: "WHITE_E"Player Toys", ""dot"Edit Toy Position\n"dot"Change Bone\n"dot""GREY_E"Remove Toy", "Select", "Cancel");
+							ShowPlayerDialog(playerid, TOY_DIALOG + 1, DIALOG_STYLE_LIST, ""RED_E"mf: "WHITE_E"Player Toys", ""dot"Edit Toy Position\n"dot"Change Bone\n"dot""GREY_E"Remove Toy", "Select", "Cancel");
 						}
 					}
 					case 5: //slot 6
@@ -7326,7 +7765,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						}
 						else
 						{
-							ShowPlayerDialog(playerid, TOY_DIALOG + 1, DIALOG_STYLE_LIST, ""RED_E"CHANGEME: "WHITE_E"Player Toys", ""dot"Edit Toy Position\n"dot"Change Bone\n"dot""GREY_E"Remove Toy", "Select", "Cancel");
+							ShowPlayerDialog(playerid, TOY_DIALOG + 1, DIALOG_STYLE_LIST, ""RED_E"mf: "WHITE_E"Player Toys", ""dot"Edit Toy Position\n"dot"Change Bone\n"dot""GREY_E"Remove Toy", "Select", "Cancel");
 						}
 					}
 				}
@@ -7351,7 +7790,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						strcat(finstring, ""dot"Spine\n"dot"Head\n"dot"Left upper arm\n"dot"Right upper arm\n"dot"Left hand\n"dot"Right hand\n"dot"Left thigh\n"dot"Right thigh\n"dot"Left foot\n"dot"Right foot");
 						strcat(finstring, "\n"dot"Right calf\n"dot"Left calf\n"dot"Left forearm\n"dot"Right forearm\n"dot"Left clavicle\n"dot"Right clavicle\n"dot"Neck\n"dot"Jaw");
 
-						ShowPlayerDialog(playerid, TOY_DIALOG + 2, DIALOG_STYLE_LIST, ""RED_E"CHANGEME: "WHITE_E"Player Toys", finstring, "Select", "Cancel");
+						ShowPlayerDialog(playerid, TOY_DIALOG + 2, DIALOG_STYLE_LIST, ""RED_E"mf: "WHITE_E"Player Toys", finstring, "Select", "Cancel");
 					}
 					case 2: // remove toy
 					{
@@ -7539,8 +7978,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		{
 			if(!response)
 			{
-				SendClientMessage(playerid, COLOR_RED, ""CHANGEME" {DB881A}You have chosen to not register. Note that your statistics won't be saved.");
-				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""WHITE_E"CHANGEME", ""WHITE_E"You have chosen not to register.\n\n"RED_E"Please note:\n"dot"Your statistics won't be saved.\n"dot"You will be limited to some features.\n"dot"You can register at anytime using /register.\n\nEnjoy playing here at CHANGEME!", "OK", "");
+				SendClientMessage(playerid, COLOR_RED, ""SERVER_INITIALS" {DB881A}You have chosen to not register. Note that your statistics won't be saved.");
+				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""WHITE_E"SERVER_INITIALS", ""WHITE_E"You have chosen not to register.\n\n"RED_E"Please note:\n"dot"Your statistics won't be saved.\n"dot"You will be limited to some features.\n"dot"You can register at anytime using /register.\n\nEnjoy playing here at mf!", "OK", "");
 				pWelcome[playerid] = 1;
 				return true;
 			}
@@ -7551,7 +7990,13 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				ShowRegisterDialog(playerid);
 				return true;
 			}
-			
+			/*if(!IsValidPassword(inputtext))
+			{
+				Error(playerid, "Password can contain only A-Z, a-z, 0-9, _, [ ], ( )");
+				InfoTD_MSG(playerid, 3000, "~r~~h~Error registering!~n~~w~Invalid character(s) in password.");
+				ShowRegisterDialog(playerid);
+				return true;
+			}*/
 
 		
 			GetPlayerIp(playerid, PlayerIP, sizeof(PlayerIP));
@@ -7566,18 +8011,31 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			if(!response)
 			{
 				Error(playerid, "This account is registered, you must login or connect with a new name!");
-				format(line, sizeof(line), ""WHITE_E"Welcome to CHANGEME :: xTreme Stunt Freeroam, "YELLOW_E"%s\n\n"RED_E"This account is registered.\n"WHITE_E"Enter your password below to login\n\n"RED_E"Note:\n- "WHITE_E"You will not be able to spawn until you login.\n"RED_E"- "WHITE_E"If this is not your account please quit and change your name.", pName[playerid]);
+				format(line, sizeof(line), ""WHITE_E"Welcome to mf :: xTreme Stunt Freeroam, "YELLOW_E"%s\n\n"RED_E"This account is registered.\n"WHITE_E"Enter your password below to login\n\n"RED_E"Note:\n- "WHITE_E"You will not be able to spawn until you login.\n"RED_E"- "WHITE_E"If this is not your account please quit and change your name.", pName[playerid]);
 				ShowPlayerDialog(playerid, 5, DIALOG_STYLE_PASSWORD, ""RED_E"Login", line, "Login", "");
 				return true;
 			}
 			if(!(3 < strlen(inputtext) < 18))
 			{
 				Error(playerid, "Please insert a valid password! Must be between 4-18 characters.");
-				format(line, sizeof(line), ""WHITE_E"Welcome to CHANGEME :: xTreme Stunt Freeroam, "YELLOW_E"%s\n\n"RED_E"This account is registered.\n"WHITE_E"Enter your password below to login\n\n"RED_E"Note:\n- "WHITE_E"You will not be able to spawn until you login.\n"RED_E"- "WHITE_E"If this is not your account please quit and change your name.", pName[playerid]);
+				format(line, sizeof(line), ""WHITE_E"Welcome to mf :: xTreme Stunt Freeroam, "YELLOW_E"%s\n\n"RED_E"This account is registered.\n"WHITE_E"Enter your password below to login\n\n"RED_E"Note:\n- "WHITE_E"You will not be able to spawn until you login.\n"RED_E"- "WHITE_E"If this is not your account please quit and change your name.", pName[playerid]);
 				ShowPlayerDialog(playerid, 5, DIALOG_STYLE_PASSWORD, "Password must be 4-28 characters", line, "Login", "");
 				return true;
 			}
-			
+			/*if(!IsValidPassword(inputtext))
+			{
+				Error(playerid, "Password can contain only A-Z, a-z, 0-9, _, [ ], ( )");
+				InfoTD_MSG(playerid, 3000, "~r~~h~Error logging in!~n~~w~Invalid character(s) in password.");
+				format(line, sizeof(line), ""WHITE_E"Welcome to mf :: xTreme Stunt Freeroam, "YELLOW_E"%s\n\n"RED_E"This account is registered.\n"WHITE_E"Enter your password below to login\n\n"RED_E"Note:\n- "WHITE_E"You will not be able to spawn until you login.\n"RED_E"- "WHITE_E"If this is not your account please quit and change your name.", pName[playerid]);
+				ShowPlayerDialog(playerid, 5, DIALOG_STYLE_PASSWORD, "Invalid Characters", line, "Login", "");
+				return true;
+			}*/
+			// Load User Data
+			// new cVar[700];
+			// strcat(cVar, "reg_id,pass,IP,adminlevel,hours,minutes,seconds,kills,deaths,money,score,premium,saveskin,spawnplace,seepms,cookies,events_won,races_won,MB_found,keyflip,savedvehicle,speedboost,wheels,reg_time,last_time,color,goto,autofix,god,bmoney,rtests,arrests,plate,bounce,speedo,autotune,superman,");
+			// strcat(cVar, "killstreak,description,duels_won,hidden,weapon_set,fallouts,country,group_id,group_rank,derby_wins,time,weather,v_expired,chat_color,hideMSGs,autoLogin,duels_off,cookiejars,Muted,Jailed,report_points,id_color,house_id,maths,takedowns,robberies,probberies,times_arrested,cop_kills,helper,specoff,togpms,hitsound,admOnTime,gSpawnX,gSpawnY,gSpawnZ,pmhidden,TogArmour,JailedReason,togcorty,bschat");
+
+			// Load User Data
 			
 			new cQuery[800];
 			format(cQuery, sizeof(cQuery), "SELECT * FROM players WHERE reg_id=%d", pRegID[playerid]);
@@ -7594,12 +8052,12 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				{
 					if(speedBoost[playerid] != 0.0)
 					{
-						SendClientMessage(playerid, COLOR_RED, ""CHANGEME" "GREY_E"You have "RED_E"disabled "GREY_E"speedboosting.");
+						SendClientMessage(playerid, COLOR_RED, ""SERVER_INITIALS" "GREY_E"You have "RED_E"disabled "GREY_E"speedboosting.");
 						speedBoost[playerid] = 0.0;
 					}
 					else
 					{
-						SendClientMessage(playerid, COLOR_RED, ""CHANGEME" "GREY_E"You have "GREEN_E"enabled "GREY_E"speedboosting.");
+						SendClientMessage(playerid, COLOR_RED, ""SERVER_INITIALS" "GREY_E"You have "GREEN_E"enabled "GREY_E"speedboosting.");
 						Info(playerid, "Press the FIRE KEY while in a vehicle to activate it");
 						speedBoost[playerid] = 1.3;
 					}
@@ -7642,11 +8100,11 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				case 6: // Color
 				{
 					SendClientMessage(playerid, COLOR_GREY, ""RED_E"Server: "YELLOW_E"You can also set your own color using RGB values. /color <0-255> <0-255> <0-255>");
-					ShowPlayerDialog(playerid, 6, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "LB_E"Colors", ""RED_E"Red\n"BLUE_E"Blue\n"WHITE_E"White\n{FFFF82}Ivory\n"PINK_E"Pink\n"YELLOW_E"Yellow\n"GREEN_E"Green\n"LB_E"Lightblue\n"GREY_E"Grey\n"ORANGE_E"Orange\n{800080}Purple\n"LG_E"Light Green\n{B0C4DE}Steelblue", "Select", "Exit");
+					ShowPlayerDialog(playerid, 6, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "LB_E"Colors", ""RED_E"Red\n"BLUE_E"Blue\n"WHITE_E"White\n{FFFF82}Ivory\n"PINK_E"Pink\n"YELLOW_E"Yellow\n"GREEN_E"Green\n"LB_E"Lightblue\n"GREY_E"Grey\n"ORANGE_E"Orange\n{800080}Purple\n"LG_E"Light Green\n{B0C4DE}Steelblue", "Select", "Exit");
 				}
 				case 7: // Wheels
 				{
-					ShowPlayerDialog(playerid, 504, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "RED_E"Wheels", ""RED_E"Random\nOffroad\nMega\nWires\nTwist\nGrove\nImport\nAtomic\nAhab\nVirtual\nAccess\nTrance\nShadow\nRimshine\nClassic\nCutter\nSwitch\nDollar\n"RED_E"Remove Wheels", "Apply", "Back");
+					ShowPlayerDialog(playerid, 504, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "RED_E"Wheels", ""RED_E"Random\nOffroad\nMega\nWires\nTwist\nGrove\nImport\nAtomic\nAhab\nVirtual\nAccess\nTrance\nShadow\nRimshine\nClassic\nCutter\nSwitch\nDollar\n"RED_E"Remove Wheels", "Apply", "Back");
 				}
 				case 8: // SpawnPlace
 				{
@@ -7718,7 +8176,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			{
 				SetPlayerWeather(playerid, 24);
 				pWeather[playerid] = -1;
-				SendClientMessage(playerid, COLOR_YELLOW, ""CHANGEME" Your weather has been set back to the server default (24)");
+				SendClientMessage(playerid, COLOR_YELLOW, ""SERVER_INITIALS" Your weather has been set back to the server default (24)");
 				format(str, sizeof(str), "2%s(%i)1 has changed their weather to the server default weather (24)", pName[playerid], playerid);
 				IRC_GroupSay(ircGroup, IRC_CHANNEL, str);
 				if(pLogged[playerid] == true)
@@ -7739,7 +8197,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			}
 			SetPlayerWeather(playerid, weatherz);
 			pWeather[playerid] = weatherz;
-			format(str, sizeof(str), ""CHANGEME" Your weather has been set to %d", weatherz);
+			format(str, sizeof(str), ""SERVER_INITIALS" Your weather has been set to %d", weatherz);
 			SendClientMessage(playerid, COLOR_YELLOW, str);
 			format(str, sizeof(str), "2%s(%i)1 has changed their weather to %d", pName[playerid], playerid, weatherz);
 			IRC_GroupSay(ircGroup, IRC_CHANNEL, str);
@@ -7756,7 +8214,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			{
 				SetPlayerTime(playerid, 10, 0);
 				pTime[playerid] = -1;
-				SendClientMessage(playerid, COLOR_YELLOW, ""CHANGEME" Your time has been set back to the server default (10)");
+				SendClientMessage(playerid, COLOR_YELLOW, ""SERVER_INITIALS" Your time has been set back to the server default (10)");
 				format(str, sizeof(str), "2%s(%i)1 has changed their time to the server default time (10)", pName[playerid], playerid);
 				IRC_GroupSay(ircGroup, IRC_CHANNEL, str);
 				if(pLogged[playerid] == true)
@@ -7777,7 +8235,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			}
 			SetPlayerTime(playerid, timez, 0);
 			pTime[playerid] = timez;
-			format(str, sizeof(str), ""CHANGEME" Your time has been set to %d:00", timez);
+			format(str, sizeof(str), ""SERVER_INITIALS" Your time has been set to %d:00", timez);
 			SendClientMessage(playerid, COLOR_YELLOW, str);
 			format(str, sizeof(str), "2%s(%i)1 has changed their time to %d:00", pName[playerid], playerid, timez);
 			IRC_GroupSay(ircGroup, IRC_CHANNEL, str);
@@ -7795,9 +8253,9 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			if(InDM[teleportID] != 0) return Error(playerid, "You can no longer teleport to this player (Joined Deathmatch)");
 			if(doingStunt[teleportID] != 0) return Error(playerid, "You can no longer teleport to this player (Joined Minigame or Challenge)");
 			if(RaceParticipant[teleportID] != 0) return Error(playerid, "You can no longer teleport to this player (Joined Race)");
-			format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) has teleported you to themself.", pName[teleportID], teleportID);
+			format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"%s(%i) has teleported you to themself.", pName[teleportID], teleportID);
 			SendClientMessage(playerid, COLOR_GREY, str);
-			format(str, sizeof(str), ""CHANGEME" "GREY_E"You have teleported %s(%i) to yourself.", pName[playerid], playerid);
+			format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"You have teleported %s(%i) to yourself.", pName[playerid], playerid);
 			SendClientMessage(teleportID, COLOR_GREY, str);
 			format(str, sizeof(str), "4Server:3 %s(%i) has teleported %s(%i) to themselves", pName[teleportID], teleportID, pName[playerid], playerid);
 			IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
@@ -7857,19 +8315,19 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			}
 			if(pInfo[playerid][pSaveSkin] == skinz)
 			{
-				format(str, sizeof(str), ""CHANGEME" Your saved skin already is %d!", skinz);
+				format(str, sizeof(str), ""SERVER_INITIALS" Your saved skin already is %d!", skinz);
 				SendClientMessage(playerid, COLOR_RED, str);
 				ShowPlayerDialog(playerid, 158, DIALOG_STYLE_INPUT, "Change your Skin", "Insert new Skin ID(0-311):", "Enter", "Exit");
 				return true;
 			}
 			if(pInfo[playerid][pSaveSkin] != 999)
 			{
-				format(str, sizeof(str), ""CHANGEME" Your saved skin has been changed from %d to %d.", pInfo[playerid][pSaveSkin], skinz);
+				format(str, sizeof(str), ""SERVER_INITIALS" Your saved skin has been changed from %d to %d.", pInfo[playerid][pSaveSkin], skinz);
 				format(tmp, sizeof(tmp), "4Server:3 %s(%i)2 has changed their saved skin from %d to %d.", pName[playerid], playerid, pInfo[playerid][pSaveSkin], skinz);
 			}
 			else
 			{
-				format(str, sizeof(str), ""CHANGEME" Your saved skin has been set to %d.", skinz);
+				format(str, sizeof(str), ""SERVER_INITIALS" Your saved skin has been set to %d.", skinz);
 				format(tmp, sizeof(tmp), "4Server:3 %s(%i)2 has set their saved skin to %d.", pName[playerid], playerid, skinz);
 			}
 			SendClientMessage(playerid, COLOR_YELLOW, str);
@@ -7906,7 +8364,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				}
 			}
 			SavedVehicle[playerid] = spawnModel;
-			format(str, sizeof(str), ""CHANGEME" "YELLOW_E"You have selected "LB2_E"%s "YELLOW_E"as your saved vehicle, spawn it anytime using /myv!", vehName[spawnModel - 400]);
+			format(str, sizeof(str), ""SERVER_INITIALS" "YELLOW_E"You have selected "LB2_E"%s "YELLOW_E"as your saved vehicle, spawn it anytime using /myv!", vehName[spawnModel - 400]);
 			SendClientMessage(playerid, COLOR_BLUE, str);
 			format(query, sizeof(query), "UPDATE players SET savedvehicle=%d WHERE reg_id=%d", spawnModel, pRegID[playerid]);
 			MySQL_updateQuery(query);
@@ -7923,7 +8381,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			// Since players _CAN_ send invalid data to the server here, check validity
 			vv = GetVehicleModel(vID);
 			AddVehicleComponent(vID, componentid);
-			format(str, sizeof(str), ""CHANGEME" "YELLOW_E"Component %d (%s) added to your %s!", componentid, componentName[componentid-1000], vehName[vv-400]);
+			format(str, sizeof(str), ""SERVER_INITIALS" "YELLOW_E"Component %d (%s) added to your %s!", componentid, componentName[componentid-1000], vehName[vv-400]);
 			SendClientMessage(playerid, COLOR_GREY, str);
 			if(BoughtVehicle[playerid][0] == true)
 			{
@@ -7953,22 +8411,22 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					case 0: // Beer
 					{
 						SetPlayerSpecialAction(playerid, SPECIAL_ACTION_DRINK_BEER);
-						SendClientMessage(playerid, COLOR_BLUE, ""CHANGEME" "YELLOW_E"You have purchased Beer. Click on the fire key to take a sip!");
+						SendClientMessage(playerid, COLOR_BLUE, ""SERVER_INITIALS" "YELLOW_E"You have purchased Beer. Click on the fire key to take a sip!");
 					}
 					case 1: // Wine
 					{
 						SetPlayerSpecialAction(playerid, SPECIAL_ACTION_DRINK_WINE);
-						SendClientMessage(playerid, COLOR_BLUE, ""CHANGEME" "YELLOW_E"You have purchased Wine. Click on the fire key to take a sip!");
+						SendClientMessage(playerid, COLOR_BLUE, ""SERVER_INITIALS" "YELLOW_E"You have purchased Wine. Click on the fire key to take a sip!");
 					}
 					case 2: // Soda
 					{
 						SetPlayerSpecialAction(playerid, SPECIAL_ACTION_DRINK_SPRUNK);
-						SendClientMessage(playerid, COLOR_BLUE, ""CHANGEME" "YELLOW_E"You have purchased Soda. Click on the fire key to take a sip!");
+						SendClientMessage(playerid, COLOR_BLUE, ""SERVER_INITIALS" "YELLOW_E"You have purchased Soda. Click on the fire key to take a sip!");
 					}
 					case 3: // Cigar
 					{
 						SetPlayerSpecialAction(playerid, SPECIAL_ACTION_SMOKE_CIGGY);
-						SendClientMessage(playerid, COLOR_BLUE, ""CHANGEME" "YELLOW_E"You have purchased a Cigar. Click on the fire key to take a pull!");
+						SendClientMessage(playerid, COLOR_BLUE, ""SERVER_INITIALS" "YELLOW_E"You have purchased a Cigar. Click on the fire key to take a pull!");
 					}
 
 				}
@@ -8008,12 +8466,12 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			if(response)
 			{
 				new line3[2600];
-				strcat(line3, ""PINK_E"Other Commands:\n"IVORY_E"/changename\t"RED_E"? "WHITE_E"Change your ingame nickname.\n"IVORY_E"/spawnplace\t"RED_E"? "WHITE_E"Choose your own spawn area.\n"IVORY_E"/textdraw\t"RED_E"? "WHITE_E"Enable/disable server textdraws.\n"IVORY_E"/tour\t\t"RED_E"? "WHITE_E"Get a basic tour of the server.\n"IVORY_E"/checkpms\t"RED_E"? "WHITE_E"Check your latest private messages.");
-				strcat(line3, "\n"IVORY_E"/myhouse\t"RED_E"? "WHITE_E"Displays a list of your houses\n"IVORY_E"/helmet\t"RED_E"? "WHITE_E"Enable/disable bike helmet\n"IVORY_E"/admins\t"RED_E"? "WHITE_E"Displays a list of admins.\n"IVORY_E"/music\t\t"RED_E"? "WHITE_E"Select your own custom ingame music.\n"IVORY_E"/radio\t\t"RED_E"? "WHITE_E"Play the server's custom radio.\n"IVORY_E"/drift\t\t"RED_E"? "WHITE_E"List of drift teleports.");
-				strcat(line3, "\n"IVORY_E"/dive\t\t"RED_E"? "WHITE_E"Throw yourself 500 feet.\n"IVORY_E"/irc\t\t"RED_E"? "WHITE_E"Send a message to the IRC channel.\n"IVORY_E"/ircpm\t\t"RED_E"? "WHITE_E"Send a PM to a player on the IRC channel.\n"IVORY_E"/answer\t"RED_E"? "WHITE_E"Answer a math question.\n"IVORY_E"/bug\t\t"RED_E"? "WHITE_E"Report a bug.\n"IVORY_E"/cookiehelp\t"RED_E"? "WHITE_E"Information on the cookie(karma) system.");
-				strcat(line3, "\n"IVORY_E"/drunklevel\t"RED_E"? "WHITE_E"Set your drunk level.\n"IVORY_E"/reclass\t"RED_E"? "WHITE_E"Force yourself back to the class selection.\n"IVORY_E"/myworld\t"RED_E"? "WHITE_E"Change your virtual world.\n"IVORY_E"/richlist\t"RED_E"? "WHITE_E"View the richest people currently ingame.\n"IVORY_E"/hit\t\t"RED_E"? "WHITE_E"Place a bounty on a player.");
-				strcat(line3, "\n"IVORY_E"/bounties\t"RED_E"? "WHITE_E"View the players that have a hit on them.\n"IVORY_E"/ignore\t\t"RED_E"? "WHITE_E"Block a player from PMing you.\n"IVORY_E"/loc\t\t"RED_E"? "WHITE_E"Locate a player.\n"IVORY_E"/afklist\t\t"RED_E"? "WHITE_E"View a list of AFK players.\n"IVORY_E"/tag\t\t"RED_E"? "WHITE_E"Set a 3D Text label above your name.\n"IVORY_E"/ostats\t\t"RED_E"? "WHITE_E"View statistics of offline players.");
-				ShowPlayerDialog(playerid, 224, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "WHITE_E"Player Commands (2/2)", line3, "Back", "Exit");
+				strcat(line3, ""PINK_E"Other Commands:\n"IVORY_E"/changename\t"RED_E"» "WHITE_E"Change your ingame nickname.\n"IVORY_E"/spawnplace\t"RED_E"» "WHITE_E"Choose your own spawn area.\n"IVORY_E"/textdraw\t"RED_E"» "WHITE_E"Enable/disable server textdraws.\n"IVORY_E"/tour\t\t"RED_E"» "WHITE_E"Get a basic tour of the server.\n"IVORY_E"/checkpms\t"RED_E"» "WHITE_E"Check your latest private messages.");
+				strcat(line3, "\n"IVORY_E"/myhouse\t"RED_E"» "WHITE_E"Displays a list of your houses\n"IVORY_E"/helmet\t"RED_E"» "WHITE_E"Enable/disable bike helmet\n"IVORY_E"/admins\t"RED_E"» "WHITE_E"Displays a list of admins.\n"IVORY_E"/music\t\t"RED_E"» "WHITE_E"Select your own custom ingame music.\n"IVORY_E"/radio\t\t"RED_E"» "WHITE_E"Play the server's custom radio.\n"IVORY_E"/drift\t\t"RED_E"» "WHITE_E"List of drift teleports.");
+				strcat(line3, "\n"IVORY_E"/dive\t\t"RED_E"» "WHITE_E"Throw yourself 500 feet.\n"IVORY_E"/irc\t\t"RED_E"» "WHITE_E"Send a message to the IRC channel.\n"IVORY_E"/ircpm\t\t"RED_E"» "WHITE_E"Send a PM to a player on the IRC channel.\n"IVORY_E"/answer\t"RED_E"» "WHITE_E"Answer a math question.\n"IVORY_E"/bug\t\t"RED_E"» "WHITE_E"Report a bug.\n"IVORY_E"/cookiehelp\t"RED_E"» "WHITE_E"Information on the cookie(karma) system.");
+				strcat(line3, "\n"IVORY_E"/drunklevel\t"RED_E"» "WHITE_E"Set your drunk level.\n"IVORY_E"/reclass\t"RED_E"» "WHITE_E"Force yourself back to the class selection.\n"IVORY_E"/myworld\t"RED_E"» "WHITE_E"Change your virtual world.\n"IVORY_E"/richlist\t"RED_E"» "WHITE_E"View the richest people currently ingame.\n"IVORY_E"/hit\t\t"RED_E"» "WHITE_E"Place a bounty on a player.");
+				strcat(line3, "\n"IVORY_E"/bounties\t"RED_E"» "WHITE_E"View the players that have a hit on them.\n"IVORY_E"/ignore\t\t"RED_E"» "WHITE_E"Block a player from PMing you.\n"IVORY_E"/loc\t\t"RED_E"» "WHITE_E"Locate a player.\n"IVORY_E"/afklist\t\t"RED_E"» "WHITE_E"View a list of AFK players.\n"IVORY_E"/tag\t\t"RED_E"» "WHITE_E"Set a 3D Text label above your name.\n"IVORY_E"/ostats\t\t"RED_E"» "WHITE_E"View statistics of offline players.");
+				ShowPlayerDialog(playerid, 224, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Player Commands (2/2)", line3, "Back", "Exit");
 			}
 		}
 		case 224: //Command Menu
@@ -8034,7 +8492,15 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					cmd_changepass(playerid);
 					return true;
 				}
-				
+				/*if(!IsValidPassword(inputtext))
+				{
+					Error(playerid, "Password can contain only A-Z, a-z, 0-9, _, [ ], ( )");
+					cmd_changepass(playerid);
+					InfoTD_MSG(playerid, 3000, "~r~~h~Error changing password!~n~~w~Invalid character(s) in password.");
+					return true;
+				}*/
+
+				// Escaping the string should not be necessary as we have IsValidPassword!
 				mysql_format(g_SQL_handle, query, sizeof(query), "SELECT reg_id FROM players WHERE reg_id=%d AND pass=SHA1('%e')", pRegID[playerid], inputtext);
 				MySQL_query(query, true, "PassChange_OnPassCheck", "i", playerid);
 			}
@@ -8045,7 +8511,13 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			if(!response && GetPVarInt(playerid, "PasswordChange") == 0) return KickEx(playerid);
 			if(response)
 			{
-				
+				/*if(!IsValidPassword(inputtext))
+				{
+					Error(playerid, "Password can contain only A-Z, a-z, 0-9, _, [ ], ( )");
+					ShowPlayerDialog(playerid, 199, DIALOG_STYLE_INPUT, ""WHITE_E"Change your password", "Enter your new password!\n\n"dot"All passwords are hashed on our database.\n"dot"All passwords are case-sensitive.\n"dot"Remember your password, you will need it for your next login.\n", "Enter", "Exit");
+					InfoTD_MSG(playerid, 3000, "~r~~h~Error changing password!~n~~w~Invalid character(s) in password.");
+					return true;
+				}*/
 				if(!(3 < strlen(inputtext) < 18))
 				{
 					Error(playerid, "Please insert a valid password! Must be between 4-18 characters.");
@@ -8062,9 +8534,9 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				{
 					mysql_format(g_SQL_handle, query, sizeof(query), "UPDATE players SET pass=SHA1('%e'), passchanged = 1 WHERE reg_id=%d", inputtext, pRegID[playerid]);
 					MySQL_updateQuery(query);
-					format(str, sizeof(str), ""CHANGEME" "YELLOW_E"Your password has been changed to '"LB2_E"%s'!", inputtext);
+					format(str, sizeof(str), ""SERVER_INITIALS" "YELLOW_E"Your password has been changed to '"LB2_E"%s'!", inputtext);
 					SendClientMessage(playerid, COLOR_YELLOW, str);
-					SendClientMessage(playerid, COLOR_YELLOW, ""CHANGEME" "YELLOW_E"Please note your password and remember it for your next login.");
+					SendClientMessage(playerid, COLOR_YELLOW, ""SERVER_INITIALS" "YELLOW_E"Please note your password and remember it for your next login.");
 					format(str, sizeof(str), "~w~Password changed to ~r~%s", inputtext);
 					InfoTD_MSG(playerid, 3000, str);
 				}
@@ -8100,7 +8572,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				}
 				mysql_format(g_SQL_handle, query, sizeof(query), "UPDATE players SET email='%e' WHERE reg_id=%d", inputtext, pRegID[playerid]);
 				MySQL_updateQuery(query);
-				format(str, sizeof(str), ""CHANGEME" "YELLOW_E"Your e-mail has been set to '"LB2_E"%s"YELLOW_E"'!", inputtext);
+				format(str, sizeof(str), ""SERVER_INITIALS" "YELLOW_E"Your e-mail has been set to '"LB2_E"%s"YELLOW_E"'!", inputtext);
 				SendClientMessage(playerid, COLOR_YELLOW, str);
 				format(pEmail[playerid], 40, inputtext);
 				format(str, sizeof(str), "~w~Email changed to ~b~~h~%s", inputtext);
@@ -8141,7 +8613,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				mysql_format(g_SQL_handle, query, sizeof(query), "UPDATE players SET description='%e' WHERE reg_id=%d", inputtext, pRegID[playerid]);
 				MySQL_updateQuery(query);
 				format(pDescription[playerid], 40, "%s", inputtext);
-				format(str, sizeof(str), ""CHANGEME" "YELLOW_E"Your description has been set to '"LB2_E"%s"YELLOW_E"'", inputtext);
+				format(str, sizeof(str), ""SERVER_INITIALS" "YELLOW_E"Your description has been set to '"LB2_E"%s"YELLOW_E"'", inputtext);
 				SendClientMessage(playerid, COLOR_YELLOW, str);
 			}
 			return 1;
@@ -8164,7 +8636,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     if(GOD[playerid] == 1) SetPVarInt(playerid, "HadGod", 1); else SetPVarInt(playerid, "HadGod", 0);
 					SetPVarInt(playerid, "RedTeam", 1);
 					//if(GetPVarInt(playerid, "RedTeam") == 1) RedCount++;
-					SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "RED_E"You have joined the Red Team!");
+					SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "RED_E"You have joined the Red Team!");
 					GameTextForPlayer(playerid, "~w~You have joined the ~r~Red Team~w~!", 4000, 4);
 					SetPlayerColor(playerid, COLOR_RED);
 					ResetPlayerWeapons(playerid);
@@ -8195,7 +8667,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     if(GOD[playerid] == 1) SetPVarInt(playerid, "HadGod", 1); else SetPVarInt(playerid, "HadGod", 0);
 					SetPVarInt(playerid, "BlueTeam", 1);
 					//if(GetPVarInt(playerid, "BlueTeam") == 1) BlueCount++;
-					SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "BLUE_E"You have joined the Blue Team!");
+					SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "BLUE_E"You have joined the Blue Team!");
 					GameTextForPlayer(playerid, "~w~You have joined the ~b~Blue Team~w~!", 4000, 4);
 					SetPlayerColor(playerid, COLOR_BLUE);
 					ResetPlayerWeapons(playerid);
@@ -8250,7 +8722,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     if(GOD[playerid] == 1) SetPVarInt(playerid, "HadGod", 1); else SetPVarInt(playerid, "HadGod", 0);
 					SetPVarInt(playerid, "RedTeam2", 1);
 					//if(GetPVarInt(playerid, "RedTeam") == 1) RedCount++;
-					SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "RED_E"You have joined the Red Team!");
+					SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "RED_E"You have joined the Red Team!");
 					GameTextForPlayer(playerid, "~w~You have joined the ~r~Red Team~w~!", 4000, 4);
 					SetPlayerColor(playerid, COLOR_RED);
 					ResetPlayerWeapons(playerid);
@@ -8276,7 +8748,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     if(GOD[playerid] == 1) SetPVarInt(playerid, "HadGod", 1); else SetPVarInt(playerid, "HadGod", 0);
 					SetPVarInt(playerid, "BlueTeam2", 1);
 					//if(GetPVarInt(playerid, "BlueTeam") == 1) BlueCount++;
-					SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "BLUE_E"You have joined the Blue Team!");
+					SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "BLUE_E"You have joined the Blue Team!");
 					GameTextForPlayer(playerid, "~w~You have joined the ~b~Blue Team~w~!", 4000, 4);
 					SetPlayerColor(playerid, COLOR_BLUE);
 					ResetPlayerWeapons(playerid);
@@ -8352,7 +8824,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						case 479: AttachDynamicObjectToVehicle(SirenObject[playerid], vID, 0.009999, -0.019999, 1.0, 0.0, 0.0, 0.0); // FBI Rancher
 						default: AttachDynamicObjectToVehicle(SirenObject[playerid], vID, 0.009999, -0.019999, 0.6500, 0.000000, 0.000000, 0.000000); // All Other Vehicles
 					}
-					SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "YELLOW_E"You've added police sirens to your vehicle!");
+					SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "YELLOW_E"You've added police sirens to your vehicle!");
 					Siren[playerid] = 1;
 					return 1;
 				}
@@ -8394,7 +8866,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						case 561: AttachDynamicObjectToVehicle(SirenObject[playerid], vID, -0.35, 0.1, 0.85, -3, 0.0, 0.0); // Stratum
 						default: AttachDynamicObjectToVehicle(SirenObject[playerid], vID, -0.43, 0.0, 0.730, 0.0, 0.1, 0.0);
 					}
-					SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "YELLOW_E"You've added undercover sirens to your vehicle!");
+					SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "YELLOW_E"You've added undercover sirens to your vehicle!");
 					return 1;
 				}
 				case 2:
@@ -8406,7 +8878,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					}
 					Siren[playerid] = 0;
 					if(IsValidDynamicObject(SirenObject[playerid])) DestroyDynamicObject(SirenObject[playerid]);
-					SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "RED_E"You have removed your siren.");
+					SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "RED_E"You have removed your siren.");
 					return 1;
 				}
 			}
@@ -8724,7 +9196,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						InfoTD_MSG(playerid, 4000, str);
 					}
 				}
-				SendClientMessage(playerid, COLOR_GREEN, ""CHANGEME" "LB2_E"Change your time to night using /mytime 0 to view your neon.");
+				SendClientMessage(playerid, COLOR_GREEN, ""SERVER_INITIALS" "LB2_E"Change your time to night using /mytime 0 to view your neon.");
 			}
 		}
 		case 993:
@@ -8736,61 +9208,61 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					case 0:
 					{
 						pSpawnPlace[playerid] = 0;
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "ORANGE_E"You have set your spawnpoint to San Fierro.");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "ORANGE_E"You have set your spawnpoint to San Fierro.");
 					}
 					case 1:
 					{
 						pSpawnPlace[playerid] = 1;
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "ORANGE_E"You have set your spawnpoint to BaySide.");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "ORANGE_E"You have set your spawnpoint to BaySide.");
 					}
 					case 2:
 					{
 						pSpawnPlace[playerid] = 2;
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "ORANGE_E"You have set your spawnpoint to Abandoned Airport.");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "ORANGE_E"You have set your spawnpoint to Abandoned Airport.");
 					}
 					case 3:
 					{
 						pSpawnPlace[playerid] = 3;
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "ORANGE_E"You have set your spawnpoint to Las Venturas Airport");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "ORANGE_E"You have set your spawnpoint to Las Venturas Airport");
 					}
 					case 4:
 					{
 						pSpawnPlace[playerid] = 4;
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "ORANGE_E"You have set your spawnpoint to HalfPipe.");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "ORANGE_E"You have set your spawnpoint to HalfPipe.");
 					}
 					case 5:
 					{
 						pSpawnPlace[playerid] = 5;
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "ORANGE_E"You have set your spawnpoint to San Fierro Airport.");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "ORANGE_E"You have set your spawnpoint to San Fierro Airport.");
 					}
 					case 6:
 					{
 						pSpawnPlace[playerid] = 7;
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "ORANGE_E"You have set your spawnpoint to Los Santos Airport.");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "ORANGE_E"You have set your spawnpoint to Los Santos Airport.");
 					}
 					case 7:
 					{
 						pSpawnPlace[playerid] = 8;
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "ORANGE_E"You have set your spawnpoint to Abandoned Farm.");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "ORANGE_E"You have set your spawnpoint to Abandoned Farm.");
 					}
 					case 8:
 					{
 						pSpawnPlace[playerid] = 9;
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "ORANGE_E"You have set your spawnpoint to Sherman Dam.");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "ORANGE_E"You have set your spawnpoint to Sherman Dam.");
 					}
 					case 9:
 					{
 						if(GetOwnedHouses(playerid) == 0) return Error(playerid, "You do not own a house!");
 
 						pSpawnPlace[playerid] = 6;
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "ORANGE_E"You have set your spawnpoint to your house.");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "ORANGE_E"You have set your spawnpoint to your house.");
 
 					}
 					case 10:
 					{
 					    if(pGroupID[playerid] != -1) {
 							pSpawnPlace[playerid] = 11;
-							SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "ORANGE_E"You have set your spawnpoint to your group's spawnpoint.");
+							SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "ORANGE_E"You have set your spawnpoint to your group's spawnpoint.");
 						}
 						else Error(playerid, "You must be in a group in order to set its spawnpoint.");
 					}
@@ -8799,12 +9271,12 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						GetPlayerPos(playerid,pSpawnPos[playerid][0] , pSpawnPos[playerid][1] , pSpawnPos[playerid][2]);
 						GetPlayerFacingAngle(playerid, pSpawnPos[playerid][3]);
 						pSpawnPlace[playerid] = 12;
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "ORANGE_E"You have set your spawnpoint to: Custom");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "ORANGE_E"You have set your spawnpoint to: Custom");
 					}
 					case 12:
 					{
 						pSpawnPlace[playerid] = -1;
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "ORANGE_E"You have set your spawnpoint to the default random spawnpoint.");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "ORANGE_E"You have set your spawnpoint to the default random spawnpoint.");
 					}
 				}
 				Info(playerid, "This will be your permanent spawnpoint, type /spawnplace to change it at anytime.");
@@ -8821,7 +9293,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				{
 					if(PlayersJoined >= 30)
 					{
-						SendClientMessage(playerid, COLOR_YELLOW, ""CHANGEME" "GREY_E"Sorry you can no longer join the derby, it has reached its max players!");
+						SendClientMessage(playerid, COLOR_YELLOW, ""SERVER_INITIALS" "GREY_E"Sorry you can no longer join the derby, it has reached its max players!");
 						return 1;
 					}
 					if(EventGoingOn == 0) return Error(playerid, "There is no event active!");
@@ -8885,7 +9357,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					SetPVarInt(playerid, "DerbyVeh", 1);
 					GivePlayerWeapon(playerid, 29, 6000); //MP5
 					SendClientMessage(playerid, COLOR_RED, "{F42626}[DERBY]"GREY_E" You have joined the Derby event, you must eliminate all players till your in the last vehicle standing.");
-					SendClientMessage(playerid, COLOR_YELLOW, ""CHANGEME" "GREY_E"You will be frozen until the event starts.");
+					SendClientMessage(playerid, COLOR_YELLOW, ""SERVER_INITIALS" "GREY_E"You will be frozen until the event starts.");
 					format(tmp, sizeof(tmp), "2,9DERBY3 %s(%i) has entered the derby, type /je ingame to join.", pName[playerid], playerid);
 					IRC_GroupSay(ircGroup, IRC_CHANNEL, tmp);
 					if(pPremium[playerid] != 3) TogglePlayerControllable(playerid, false);
@@ -8967,7 +9439,66 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					Error(playerid, "This event is currently disabled.");
 					return 1;
 				}
-				
+				/*case 2: // Derby
+				{
+					if(GetPVarInt(playerid, "startedEvent") == 3) {
+						EventDialogPlayer = false;
+						KillTimer(EventDialogTimer);
+						return Error(playerid, "You have recently started a derby, you must wait before starting another.");
+					}
+					// Start the Derby
+					PlayersJoined = 0;
+					DerbyPlayers = 0;
+					EventGoingOn = 2;
+					DerbyEvent = 1;
+					format(str,sizeof(str),""PINK_E"[DERBY]"LB_E" Derby is starting in 20 seconds! Use "YELLOW_E"/je"LB_E" to join the derby!");
+					SendClientMessageToAll(COLOR_LB,str);
+
+					if(!pHidden[playerid]) format(str, sizeof(str), ""EVENT" This event was started by %s(%i)!", pName[playerid], playerid);
+					else format(str, sizeof(str), ""EVENT" This event was started by an administrator.");
+					SendClientMessageToAll(COLOR_WHITE, str);
+					if(pHidden[playerid] == 0)
+						format(line, sizeof(line), ""WHITEP_E"%s(%i) has started a "PINK_E"DERBY!\n\n"LB2_E"Derby starts in 20 seconds, click on 'join' to join the event.\nOtherwise click 'Cancel' to ignore this dialog.\n\n\n"WHITE_E"Would you like to join the derby?", pName[playerid], playerid);
+					else
+						format(line, sizeof(line), ""WHITEP_E"Derby event has been started by an Administrator!\n\n"LB2_E"Derby starts in 20 seconds, click on 'join' to join the event.\nOtherwise click 'Cancel' to ignore this dialog.\n\n\n"WHITE_E"Would you like to join the derby?");
+
+					foreach(new ii : Player)
+					{
+						DeletePVar(ii, "DerbyVeh");
+						if(canUseKey[ii] == true && AFK[ii] == 0 && pSpawned[ii] == 1 && doingStunt[ii] == 0 && pSpectating[ii] == -1 && cAFK[ii] < 10 && pJail[ii] == 0 && pEventDialog[playerid])
+						{
+							ShowPlayerDialog(ii, EVENTDERBY, DIALOG_STYLE_MSGBOX, ""WHITE_E"EVENT - "PINK_E"DERBY", line, "Join", "Cancel");
+						}
+					}
+					dcd = 20;
+					DerbyStartTimer = SetTimer("PrepareDerby", 1000, 1);
+					TextDrawSetString(InfoTD2, "~y~Derby event is starting in less than 10 seconds! To join type: ~r~/je");
+					foreach(new ii : Player)
+					{
+						if(Speedo[ii] == 1) PlayerTextDrawHide(ii, vSpeed[ii]), TextDrawHideForPlayer(ii, vSpeedBox);
+					}
+					TextDrawShowForAll(InfoTD2);
+					SetTimer("HideInfoTD", 4000, false);
+					IRC_GroupSay(ircGroup, IRC_CHANNEL, "2,9DERBY3,0 Derby is starting in 20 seconds, /je ingame to join.");
+					SetPVarInt(playerid, "startedEvent", 3);
+					EventDialogPlayer = false;
+					KillTimer(EventDialogTimer);
+					SetTimerEx("resetEvent", 300000, false, "i", playerid);
+				}
+				case 3:
+				{
+					EventDialogPlayer = false;
+					KillTimer(EventDialogTimer);
+					Error(playerid, "This event is currently disabled.");
+					return 1;
+
+					if(GetPVarInt(playerid, "startedEvent") == 4) {
+						EventDialogPlayer = false;
+						KillTimer(EventDialogTimer);
+						return Error(playerid, "You have recently started a Kill the president event, you must wait before starting another one");
+					}
+					//ShowPlayerDialog(playerid, DIALOG_KTP, DIALOG_STYLE_INPUT, ""RED_E"mf Events: "WHITE_E"Kill the president", "Please choose a player to be the president", "Next", "Cancel");
+				}*/
 			}
 			return 1;
 		}
@@ -8982,12 +9513,12 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		    if(!IsPlayerConnected(id))
 		    {
 		    	Error(playerid, "This player isn't connected.");
-		    	ShowPlayerDialog(playerid, DIALOG_KTP, DIALOG_STYLE_INPUT, ""RED_E"CHANGEME Events: "WHITE_E"Kill The President", "Please choose a player to be the president", "Next", "Back");
+		    	ShowPlayerDialog(playerid, DIALOG_KTP, DIALOG_STYLE_INPUT, ""RED_E"mf Events: "WHITE_E"Kill The President", "Please choose a player to be the president", "Next", "Back");
 		    	return 1;
 		    }
 
 		    President = id;
-		    ShowPlayerDialog(playerid, DIALOG_KTP2, DIALOG_STYLE_INPUT, ""RED_E"CHANGEME Events: "WHITE_E"Kill The President", "Cool, Now Please insert 3 ids of guards\n Ex: 2 3 4", "Next", "Back");
+		    ShowPlayerDialog(playerid, DIALOG_KTP2, DIALOG_STYLE_INPUT, ""RED_E"mf Events: "WHITE_E"Kill The President", "Cool, Now Please insert 3 ids of guards\n Ex: 2 3 4", "Next", "Back");
 		    return 1;
 		}
 		case DIALOG_KTP2:
@@ -8995,15 +9526,15 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		    if (!response)
 		    {
 		    	President = INVALID_PLAYER_ID;
-		    	ShowPlayerDialog(playerid, DIALOG_KTP, DIALOG_STYLE_INPUT, ""RED_E"CHANGEME Events: "WHITE_E"Kill The President", "Please choose a player to be the president", "Next", "Back");
+		    	ShowPlayerDialog(playerid, DIALOG_KTP, DIALOG_STYLE_INPUT, ""RED_E"mf Events: "WHITE_E"Kill The President", "Please choose a player to be the president", "Next", "Back");
 		    	return 1;
 		    }
-		    if(sscanf(inputtext, "ddd", Guards[0], Guards[1], Guards[2])) return ShowPlayerDialog(playerid, DIALOG_KTP2, DIALOG_STYLE_INPUT, ""RED_E"CHANGEME Events: "WHITE_E"Kill The President", "Please choose a player to be the president", "Next", "Back");
-		   	if(!IsPlayerConnected(Guards[0])) return Error(playerid, "Player 1 isn't connected."), ShowPlayerDialog(playerid, DIALOG_KTP2, DIALOG_STYLE_INPUT, ""RED_E"CHANGEME Events: "WHITE_E"Kill The President", "Cool, Now Please insert 3 ids of guards\n Ex: 2 3 4", "Next", "Back");
-		    if(!IsPlayerConnected(Guards[1])) return Error(playerid, "Player 2 isn't connected."), ShowPlayerDialog(playerid, DIALOG_KTP2, DIALOG_STYLE_INPUT, ""RED_E"CHANGEME Events: "WHITE_E"Kill The President", "Cool, Now Please insert 3 ids of guards\n Ex: 2 3 4", "Next", "Back");
-		    if(!IsPlayerConnected(Guards[2])) return Error(playerid, "Player 3 isn't connected."), ShowPlayerDialog(playerid, DIALOG_KTP2, DIALOG_STYLE_INPUT, ""RED_E"CHANGEME Events: "WHITE_E"Kill The President", "Cool, Now Please insert 3 ids of guards\n Ex: 2 3 4", "Next", "Back");
+		    if(sscanf(inputtext, "ddd", Guards[0], Guards[1], Guards[2])) return ShowPlayerDialog(playerid, DIALOG_KTP2, DIALOG_STYLE_INPUT, ""RED_E"mf Events: "WHITE_E"Kill The President", "Please choose a player to be the president", "Next", "Back");
+		   	if(!IsPlayerConnected(Guards[0])) return Error(playerid, "Player 1 isn't connected."), ShowPlayerDialog(playerid, DIALOG_KTP2, DIALOG_STYLE_INPUT, ""RED_E"mf Events: "WHITE_E"Kill The President", "Cool, Now Please insert 3 ids of guards\n Ex: 2 3 4", "Next", "Back");
+		    if(!IsPlayerConnected(Guards[1])) return Error(playerid, "Player 2 isn't connected."), ShowPlayerDialog(playerid, DIALOG_KTP2, DIALOG_STYLE_INPUT, ""RED_E"mf Events: "WHITE_E"Kill The President", "Cool, Now Please insert 3 ids of guards\n Ex: 2 3 4", "Next", "Back");
+		    if(!IsPlayerConnected(Guards[2])) return Error(playerid, "Player 3 isn't connected."), ShowPlayerDialog(playerid, DIALOG_KTP2, DIALOG_STYLE_INPUT, ""RED_E"mf Events: "WHITE_E"Kill The President", "Cool, Now Please insert 3 ids of guards\n Ex: 2 3 4", "Next", "Back");
 
-		    SendClientMessage(playerid, -1, ""CHANGEME" Okay, Announcing it....");
+		    SendClientMessage(playerid, -1, ""SERVER_INITIALS" Okay, Announcing it....");
 
 		    EventGoingOn = 3;
 			format(str,sizeof(str),""PINK_E"[KTP]"LB_E" Kill the president is starting in 20 seconds! Use "YELLOW_E"/je"LB_E" to join the derby!");
@@ -9145,7 +9676,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			{
 				if(NumEventPlayers >= 20)
 				{
-					SendClientMessage(playerid, COLOR_YELLOW, ""CHANGEME" "GREY_E"Sorry you can no longer join the event, it has reached its max players! Watch the event using /watchevent.");
+					SendClientMessage(playerid, COLOR_YELLOW, ""SERVER_INITIALS" "GREY_E"Sorry you can no longer join the event, it has reached its max players! Watch the event using /watchevent.");
 					return 1;
 				}
 				if(EventGoingOn == 0) return Error(playerid, "There is no event active!");
@@ -9190,7 +9721,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						InEvent[playerid] = 1;
 						canUseKey[playerid] = false;
 						SendClientMessage(playerid, COLOR_GREY, ""EVENT""GREY_E" You have joined the cage fight event, you must eliminate all players till your the last man standing.");
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"You will be frozen until the event starts.");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"You will be frozen until the event starts.");
 						format(tmp, sizeof(tmp), "2,9EVENT3 %s(%i) has entered the event, type /je ingame to join.", pName[playerid], playerid);
 						IRC_GroupSay(ircGroup, IRC_CHANNEL, tmp);
 						SetPlayerWorldBounds(playerid, 2828.125,2632.8125,-1664.0625,-1855.46875);
@@ -9367,7 +9898,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						InEvent[playerid] = 2;
 						canUseKey[playerid] = false;
 						SendClientMessage(playerid, COLOR_GREY, ""EVENT""GREY_E" You have joined the field fight event, you must eliminate all players till your the last man standing.");
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"You will be frozen until the event starts.");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"You will be frozen until the event starts.");
 						format(tmp, sizeof(tmp), "2,9EVENT3 %s(%i) has entered the field fight, type /je ingame to join.", pName[playerid], playerid);
 						IRC_GroupSay(ircGroup, IRC_CHANNEL, tmp);
 						if(pPremium[playerid] == 0 && pAdmin[playerid] == 0) TogglePlayerControllable(playerid, false);
@@ -9543,7 +10074,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					{
 						if(pWeaponSet[playerid] == 0) return Error(playerid, "You already have the default weapon set!");
 						pWeaponSet[playerid] = 0;
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"You now have the default weapon set!");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"You now have the default weapon set!");
 						InfoTD_MSG(playerid, 4000, "~g~~h~Default Weapon Set!");
 					}
 				}
@@ -9802,7 +10333,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				format(query, sizeof(query), "UPDATE players SET color=%d WHERE reg_id=%d", GetPlayerColor(playerid), pRegID[playerid]);
 				MySQL_updateQuery(query);
 				pColor[playerid] = StripAlpha(GetPlayerColor(playerid));
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"Your nick color has been saved, you will spawn with this color on every connect.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"Your nick color has been saved, you will spawn with this color on every connect.");
 			}
 		}
 		case 10:
@@ -9985,7 +10516,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 			if(strlen(inputtext) > 20)
 			{
-				SendClientMessage(playerid, COLOR_RED, ""CHANGEME" "GREY_E"New name can't be longer than 20 characters!");
+				SendClientMessage(playerid, COLOR_RED, ""SERVER_INITIALS" "GREY_E"New name can't be longer than 20 characters!");
 
 				GetPlayerName(controlPlayer[playerid], giveplayer, sizeof(giveplayer));
 				format(tmp, sizeof(tmp), "Rename %s(%i)", giveplayer, controlPlayer[playerid]);
@@ -9994,7 +10525,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			}
 			if(strlen(inputtext) < 4)
 			{
-				SendClientMessage(playerid, COLOR_RED, ""CHANGEME" "GREY_E"New name can't be shorter than 4 characters!");
+				SendClientMessage(playerid, COLOR_RED, ""SERVER_INITIALS" "GREY_E"New name can't be shorter than 4 characters!");
 
 				GetPlayerName(controlPlayer[playerid], giveplayer, sizeof(giveplayer));
 				format(tmp, sizeof(tmp), "Rename %s(%i)", giveplayer, controlPlayer[playerid]);
@@ -10077,12 +10608,12 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			}
 
 			pMute[otherid] = muteSec[otherid];
-			format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) muted %s(%i) for \"%s\" (%d seconds)", pName[playerid], playerid, giveplayer, otherid, inputtext, muteSec[otherid]);
+			format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"%s(%i) muted %s(%i) for \"%s\" (%d seconds)", pName[playerid], playerid, giveplayer, otherid, inputtext, muteSec[otherid]);
 			SendClientMessageToAll(COLOR_GREY, str);
 
 			if(strfind(tmp, "spam", true) != -1 || strfind(tmp, "flame", true) != -1 || strfind(tmp, "insult", true) != -1)
 			{
-				format(str, sizeof(str), ""CHANGEME" "GREY_E"You were muted for '%s'. Please read the server rules (/rules).", tmp);
+				format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"You were muted for '%s'. Please read the server rules (/rules).", tmp);
 				SendClientMessage(otherid, COLOR_GREY, str);
 			}
 			format(str, sizeof(str), "4Server:3 %s(%i) muted %s(%i) for \"%s\" (%d seconds)", pName[playerid], playerid, giveplayer, otherid, inputtext, muteSec[otherid]);
@@ -10095,7 +10626,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			{
 				switch(listitem)
 				{
-					case 0: str = "http://CHANGEMEserver.com:8000/stream/0/";
+					case 0: str = "http://mfserver.com:8000/stream/0/";
 					case 1: str = "http://cnr-radio.com/listen.m3u";
 					case 2: str = "http://listen.radionomy.com/americantop40";
 					case 3: str = "http://sc-01.deep.fm/";
@@ -10130,22 +10661,22 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			{
 				switch(listitem)
 				{
-					case 0: str = "http://CHANGEMEserver.com/music/despacito.mp3";
-					case 1: str = "http://CHANGEMEserver.com/music/migente.mp3";
-					case 2: str = "http://CHANGEMEserver.com/music/friends.mp3";
-					case 3: str = "http://CHANGEMEserver.com/music/wildthoughts.mp3";
-					case 4: str = "http://CHANGEMEserver.com/music/feels.mp3";
-					case 5: str = "http://CHANGEMEserver.com/music/newrules.mp3";
-					case 6: str = "http://CHANGEMEserver.com/music/2u.mp3";
-					case 7: str = "http://CHANGEMEserver.com/music/shapeofyou.mp3";
-					case 8: str = "http://CHANGEMEserver.com/music/attention.mp3";
-					case 9: str = "http://CHANGEMEserver.com/music/theone.mp3";
-					case 10: str = "http://CHANGEMEserver.com/music/StripThatDown.mp3";
-					case 11: str = "http://CHANGEMEserver.com/music/sorrynotsorry.mp3";
-					case 12: str = "http://CHANGEMEserver.com/music/thunder.mp3";
-					case 13: str = "http://CHANGEMEserver.com/music/stressedout.mp3";
-					case 14: str = "http://CHANGEMEserver.com/music/morethanyouknow.mp3";
-					case 15: str = "http://CHANGEMEserver.com/music/merehuso.mp3";
+					case 0: str = "http://mfserver.com/music/despacito.mp3";
+					case 1: str = "http://mfserver.com/music/migente.mp3";
+					case 2: str = "http://mfserver.com/music/friends.mp3";
+					case 3: str = "http://mfserver.com/music/wildthoughts.mp3";
+					case 4: str = "http://mfserver.com/music/feels.mp3";
+					case 5: str = "http://mfserver.com/music/newrules.mp3";
+					case 6: str = "http://mfserver.com/music/2u.mp3";
+					case 7: str = "http://mfserver.com/music/shapeofyou.mp3";
+					case 8: str = "http://mfserver.com/music/attention.mp3";
+					case 9: str = "http://mfserver.com/music/theone.mp3";
+					case 10: str = "http://mfserver.com/music/StripThatDown.mp3";
+					case 11: str = "http://mfserver.com/music/sorrynotsorry.mp3";
+					case 12: str = "http://mfserver.com/music/thunder.mp3";
+					case 13: str = "http://mfserver.com/music/stressedout.mp3";
+					case 14: str = "http://mfserver.com/music/morethanyouknow.mp3";
+					case 15: str = "http://mfserver.com/music/merehuso.mp3";
 					case 16: return cmd_radio(playerid);
 					case 17:
 					{
@@ -10266,12 +10797,12 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				switch(pWheels[playerid])
 				{
 					case 0:
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREEN_E"You have changed your wheels to random");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREEN_E"You have changed your wheels to random");
 					case 999:
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "RED_E"Custom wheels disabled");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "RED_E"Custom wheels disabled");
 					default:
 					{
-						format(str, sizeof(str), ""CHANGEME" "GREEN_E"You have changed your wheels to %d", pWheels[playerid]);
+						format(str, sizeof(str), ""SERVER_INITIALS" "GREEN_E"You have changed your wheels to %d", pWheels[playerid]);
 						SendClientMessage(playerid, COLOR_WHITE, str);
 						SendClientMessage(playerid, COLOR_GREY, ""RED_E"Server: "GREY2_E"Your wheels has been saved, you will enter every vehicle with these wheels.");
 					}
@@ -10364,7 +10895,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					case 8:
 					{
 						new line3[2000];
-						strcat(line3, ""LB_E"Welcome to CHANGEME :: xTreme Stunt Freeroam!\n\n"PINK_E"How to earn money?\n"WHITE_E"There are many different ways you can earn cash on this server!\n- Complete stunt/challenges listed in /teles (/challenges)\n- Win reaction tests/answer math questions\n- You can earn cash just by spending your time on the server.");
+						strcat(line3, ""LB_E"Welcome to mf :: xTreme Stunt Freeroam!\n\n"PINK_E"How to earn money?\n"WHITE_E"There are many different ways you can earn cash on this server!\n- Complete stunt/challenges listed in /teles (/challenges)\n- Win reaction tests/answer math questions\n- You can earn cash just by spending your time on the server.");
 						strcat(line3, "\n- Find moneybags\n- Win deathmatch and derby events for massive amount of cash\n- Eliminating players in /dm zones\n"PINK_E"What can I do with my money?\n"WHITE_E"You can purchase your own house/house interiors around the server.\nPurchase /toys for your chararacter and private vehicles (/vshop)\nPurchase /weapons in DM zones.\nThere will be more things you can use your money for coming soon, stay tuned and stack that mula!");
 						strcat(line3, "\n\n"PINK_E"How to earn score?\n"WHITE_E"There are many ways to earn score on this server!\n- Complete reaction tests and math questions\n- Complete challenges and stunts listed in /teles.\n- Participate in events and try to win!\n- Kill as much people as you can in /DMs!\n- Find moneybags!");
 						strcat(line3, "\n- You can earn score and money every 10 minutes you play!\n"PINK_E"What can I do with my score?\n"WHITE_E"There's nothing much you can do with score now besides show it off\nHowever score does determine how active a player is on the server/how long they've been playing.\nThere will be uses for score in the near future, so stack up your score!");
@@ -10375,7 +10906,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					case 9:
 					{
 						new line3[1350];
-						strcat(line3, ""LB_E"Welcome to CHANGEME :: xTreme Stunt Freeroam!\n\n"PINK_E"What can you do on this server?\n"WHITE_E"There are many things you can do in this server. ranging from stunts to DMs!\n"LB2_E"Stunting "WHITE_E"- We have many stunting locations and challenges, check out /teles -> StuntZones and Challenges.");
+						strcat(line3, ""LB_E"Welcome to mf :: xTreme Stunt Freeroam!\n\n"PINK_E"What can you do on this server?\n"WHITE_E"There are many things you can do in this server. ranging from stunts to DMs!\n"LB2_E"Stunting "WHITE_E"- We have many stunting locations and challenges, check out /teles -> StuntZones and Challenges.");
 						strcat(line3, "\n"LB2_E"Racing "WHITE_E"- Compete in races with players! Races usually start every 5-10 minutes, you can also request a race to one of our admins.\n"LB2_E"Events/Minigames "WHITE_E"- Our admins host events/derbys multiple times a day, be sure to join in for special prizes!");
 						strcat(line3, "\n"LB2_E"Duels "WHITE_E"- Challenge other players using /duel for score and money!\n"LB2_E"DeathMatch "WHITE_E"- We have many interesting deathmatch locations! Compete with your fellow players for score/money.. check out /dm!\nYou can also freeroam and do whatever you like as long as you dont break any rules :D!");
 						ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""PINK_E"What can you do on this server?", line3, "OK", "");
@@ -10421,8 +10952,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						SetPVarInt(playerid, "Robber", 0);
 						SetPVarInt(playerid, "Cop", 1);
 
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "BLUE_E"You have joined the LVPD!");
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "BLUE_E"Your mission is to arrests any robbers and keep the streets of LV clean!");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "BLUE_E"You have joined the LVPD!");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "BLUE_E"Your mission is to arrests any robbers and keep the streets of LV clean!");
 						GameTextForPlayer(playerid, "~w~You have joined the ~b~cops team~w~!", 4000, 4);
 						SetPlayerColor(playerid, 0x1F75FEFF);
 						ResetPlayerWeapons(playerid);
@@ -10467,8 +10998,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						SetPVarInt(playerid, "Cop", 0);
 
 						PreloadAnimLib(playerid, "SHOP");
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "ORANGE_E"You have joined the Robbers!");
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "ORANGE_E"Your mission is create mayhem in LV and evade cops!");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "ORANGE_E"You have joined the Robbers!");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "ORANGE_E"Your mission is create mayhem in LV and evade cops!");
 						GameTextForPlayer(playerid, "~w~You have joined the ~r~Robbers team~w~!", 4000, 4);
 						SetPlayerColor(playerid, COLOR_ORANGE);
 						ResetPlayerWeapons(playerid);
@@ -10522,8 +11053,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						SetPVarInt(playerid, "Cop", 0);
 
 						PreloadAnimLib(playerid, "SHOP");
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "RED_E"You have joined the MOB!");
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "RED_E"This is the pro version of the robbers, Your mission is create mayhem in LV and evade cops!");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "RED_E"You have joined the MOB!");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "RED_E"This is the pro version of the robbers, Your mission is create mayhem in LV and evade cops!");
 						GameTextForPlayer(playerid, "~w~You have joined the ~r~pro Robbers team~w~!", 4000, 4);
 						SetPlayerColor(playerid, COLOR_ORANGE2);
 						ResetPlayerWeapons(playerid);
@@ -10577,8 +11108,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						SetPVarInt(playerid, "Robber", 0);
 						SetPVarInt(playerid, "Cop", 3);
 
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "PURPLE_E"You have joined the Army Task Force!");
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "PURPLE_E"Your mission is to arrests any robbers and keep the streets of LV clean!");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "PURPLE_E"You have joined the Army Task Force!");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "PURPLE_E"Your mission is to arrests any robbers and keep the streets of LV clean!");
 						GameTextForPlayer(playerid, "~w~You have joined the ~p~army team~w~!", 4000, 4);
 						SetPlayerColor(playerid, COLOR_PURPLE);
 						ResetPlayerWeapons(playerid);
@@ -10622,8 +11153,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 
 
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "BLUE_E"You have joined the SWAT TEAM!");
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "BLUE_E"This is an elite team higher ranked than cops, do your job well!");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "BLUE_E"You have joined the SWAT TEAM!");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "BLUE_E"This is an elite team higher ranked than cops, do your job well!");
 						GameTextForPlayer(playerid, "~w~You have joined the ~b~SWAT TEAM~w~!", 4000, 4);
 						SetPlayerColor(playerid, COLOR_BLUE);
 						ResetPlayerWeapons(playerid);
@@ -10675,8 +11206,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						SetPVarInt(playerid, "Cop", 0);
 
 						PreloadAnimLib(playerid, "SHOP");
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "RED_E"You have joined the Elite Robbers!");
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "RED_E"This is the elite version of the robbers, Your mission is create mayhem in LV and evade cops!");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "RED_E"You have joined the Elite Robbers!");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "RED_E"This is the elite version of the robbers, Your mission is create mayhem in LV and evade cops!");
 						GameTextForPlayer(playerid, "~w~You have joined the ~r~elite Robbers team~w~!", 4000, 4);
 						SetPlayerColor(playerid, COLOR_RED);
 						ResetPlayerWeapons(playerid);
@@ -10721,13 +11252,13 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				pColor[playerid] = StripAlpha(GetPlayerColor(playerid));
 				TextDrawHideForPlayer(playerid, SEv2Box);
 				TextDrawHideForPlayer(playerid, helpTD);
-				TextDrawHideForPlayer(playerid, CHANGEME_TD[0]);
-				TextDrawHideForPlayer(playerid, CHANGEME_TD[1]);
-				TextDrawHideForPlayer(playerid, CHANGEME_TD[2]);
-				TextDrawHideForPlayer(playerid, CHANGEME_TD[3]);
-				TextDrawHideForPlayer(playerid, CHANGEME_TD[4]);
-				TextDrawHideForPlayer(playerid, CHANGEME_TD[5]);
-				TextDrawHideForPlayer(playerid, CHANGEME_TD[6]);
+				TextDrawHideForPlayer(playerid, Server_TD[0]);
+				TextDrawHideForPlayer(playerid, Server_TD[1]);
+				TextDrawHideForPlayer(playerid, Server_TD[2]);
+				TextDrawHideForPlayer(playerid, Server_TD[3]);
+				TextDrawHideForPlayer(playerid, Server_TD[4]);
+				TextDrawHideForPlayer(playerid, Server_TD[5]);
+				TextDrawHideForPlayer(playerid, Server_TD[6]);
 
 				TextDrawShowForPlayer(playerid, cnrTD);
 				TextDrawShowForPlayer(playerid, cnrTD2);
@@ -11048,7 +11579,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			SetPlayerCameraPos(playerid, -2591.6941, 1353.3341, 23.0);
 			SetPlayerCameraLookAt(playerid, -2665.5579, 1340.2844, 17.0);
 			new line3[500];
-			strcat(line3, "Here on CHANGEME we have strict rules against cheating.\nCheats give an unfair advantage to the user, thus making the game less fun for others.\nHacking is also not allowed and any hacker (DoS'ers in particular) will be severely punished.");
+			strcat(line3, "Here on mf we have strict rules against cheating.\nCheats give an unfair advantage to the user, thus making the game less fun for others.\nHacking is also not allowed and any hacker (DoS'ers in particular) will be severely punished.");
 			strcat(line3, "\nAnyone that is caught cheating and/or hacking will be permanently banned from the server.\nPlease abide by the /rules and dont give admins a hard time, otherwise there will be consequences.");
 			ShowPlayerDialog(playerid, 556, DIALOG_STYLE_MSGBOX, "Part 2: "LB2_E"Cheating and Hacking", line3, "Next", "");
 		}
@@ -11135,7 +11666,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						case 15: return cmd_wallride(playerid);
 						case 16: return cmd_skatepark(playerid);
 						case 17: return cmd_waterpark(playerid);
-						case 18: return cmd_CHANGEMEisland(playerid);
+						case 18: return cmd_mfisland(playerid);
 						case 19: return cmd_rlounge(playerid);
 						case 20: ShowTeleportMenu(playerid);
 					}
@@ -11282,7 +11813,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					switch(listitem)
 					{
 						case 0: return cmd_party(playerid);
-						case 1: return cmd_CHANGEMEisland(playerid);
+						case 1: return cmd_mfisland(playerid);
 						case 2: return cmd_mc2(playerid);
 						case 3: return cmd_rlounge(playerid);
 						case 6: ShowTeleportMenu(playerid);
@@ -11358,7 +11889,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				switch(listitem)
 				{
 
-				    case 0: { SendClientMessage(playerid, COLOR_RED, ""CHANGEME" "YELLOW_E"This feature is temporary disabled.") , ShowPlayerDialog(playerid, 3131, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "LB_E"Vehicle List", ""PINK_E"Special Vehicles\n"LG_E"Bikes\n"WHITE_E"Convertibles\nIndustrial\nLowriders\nOff Road\nPublic Service Vehicles\nSaloons\n"LG_E"Sport Vehicles\n"WHITE_E"Station Wagons\nUnique Vehicles", "Next", "Exit"); return 1; }
+				    case 0: { SendClientMessage(playerid, COLOR_RED, ""SERVER_INITIALS" "YELLOW_E"This feature is temporary disabled.") , ShowPlayerDialog(playerid, 3131, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "LB_E"Vehicle List", ""PINK_E"Special Vehicles\n"LG_E"Bikes\n"WHITE_E"Convertibles\nIndustrial\nLowriders\nOff Road\nPublic Service Vehicles\nSaloons\n"LG_E"Sport Vehicles\n"WHITE_E"Station Wagons\nUnique Vehicles", "Next", "Exit"); return 1; }
 
 					//case 0: ShowPlayerDialog(playerid, 3449, DIALOG_STYLE_LIST,
 					//	""YELLOW_E"Special Vehicles", ""RED_E"Custom Cheetah\n"DARK_E"Custom Infernus\n"LB_E"Police Infernus\n"YELLOW_E"Custom NRG\n"GREEN_E"Custom Bullet\n"WHITE_E"Custom Huntley", "Select", "Back");
@@ -11388,8 +11919,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			{
 				if(!IsPlayerInAnyVehicle(playerid) && RaceParticipant[playerid] != 0)
 				{
-					SendClientMessage(playerid, COLOR_RED, ""CHANGEME" "YELLOW_E"You must have a vehicle in order to participate in the race!");
-					ShowPlayerDialog(playerid, 3131, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "LB_E"Vehicle List", ""PINK_E"Special Vehicles\n"LG_E"Bikes\n"WHITE_E"Convertibles\nIndustrial\nLowriders\nOff Road\nPublic Service Vehicles\nSaloons\n"LG_E"Sport Vehicles\n"WHITE_E"Station Wagons\nUnique Vehicles", "Next", "Exit");
+					SendClientMessage(playerid, COLOR_RED, ""SERVER_INITIALS" "YELLOW_E"You must have a vehicle in order to participate in the race!");
+					ShowPlayerDialog(playerid, 3131, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "LB_E"Vehicle List", ""PINK_E"Special Vehicles\n"LG_E"Bikes\n"WHITE_E"Convertibles\nIndustrial\nLowriders\nOff Road\nPublic Service Vehicles\nSaloons\n"LG_E"Sport Vehicles\n"WHITE_E"Station Wagons\nUnique Vehicles", "Next", "Exit");
 					InfoTD_MSG(playerid, 2500, "~r~~h~You need a vehicle to participate!");
 				}
 			}
@@ -11400,7 +11931,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			{
 				switch(listitem)
 				{
-					case 0: return SendClientMessage(playerid, COLOR_RED, ""CHANGEME" "YELLOW_E"This feature is temporary disabled.");/*ShowPlayerDialog(playerid, 3449, DIALOG_STYLE_LIST, ""GREEN_E"Special Vehicles", ""RED_E"Custom Cheetah\n"DARK_E"Custom Infernus\n"LB_E"Police Infernus\n"YELLOW_E"Custom NRG\n"GREEN_E"Custom Bullet\n"WHITE_E"Custom Huntley", "Select", "Back");*/
+					case 0: return SendClientMessage(playerid, COLOR_RED, ""SERVER_INITIALS" "YELLOW_E"This feature is temporary disabled.");/*ShowPlayerDialog(playerid, 3449, DIALOG_STYLE_LIST, ""GREEN_E"Special Vehicles", ""RED_E"Custom Cheetah\n"DARK_E"Custom Infernus\n"LB_E"Police Infernus\n"YELLOW_E"Custom NRG\n"GREEN_E"Custom Bullet\n"WHITE_E"Custom Huntley", "Select", "Back");*/
 					case 1: ShowAirplanes(playerid);
 					case 2: ShowHelicopters(playerid);
 					case 3: ShowBikes(playerid);
@@ -11729,7 +12260,18 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							case 20: spawnModel = 539;
 						}
 					}
-					
+					/*case 3449:
+					{
+						switch(listitem)
+						{
+							case 0: return cmd_v70(playerid);
+							case 1: return cmd_v75(playerid);
+							case 2: return cmd_v71(playerid);
+							case 3: return cmd_v74(playerid);
+							case 4: return cmd_v73(playerid);
+							case 5: return cmd_v72(playerid);
+						}
+					}*/
 					case 3450:
 					{
 						switch(listitem)
@@ -11778,7 +12320,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					{
 						AddVehicleComponent(GetPlayerVehicleID(playerid),1087);
 						PlayerPlaySound(playerid, 1133, 0.0, 0.0, 0.0);
-						SendClientMessage(playerid,COLOR_WHITE,""CHANGEME" "GREEN_E"You have added hydraulics to your vehicle.");
+						SendClientMessage(playerid,COLOR_WHITE,""SERVER_INITIALS" "GREEN_E"You have added hydraulics to your vehicle.");
 						ShowTuneMenu(playerid);
 					}
 					case 4: // Nitrous Oxide
@@ -11789,12 +12331,12 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					{
 						SetVehicleHealth(GetPlayerVehicleID(playerid), 1000);
 						PlayerPlaySound(playerid, 1133, 0.0, 0.0, 0.0);
-						SendClientMessage(playerid,COLOR_WHITE,""CHANGEME" "GREEN_E"You have successfully repaired your vehicle.");
+						SendClientMessage(playerid,COLOR_WHITE,""SERVER_INITIALS" "GREEN_E"You have successfully repaired your vehicle.");
 						ShowTuneMenu(playerid);
 					}
 					case 6: // Neon
 					{
-						ShowPlayerDialog(playerid, 2679, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "LB_E"Neon Colors","Red\nBlue\nGreen\nYellow\nWhite\nPink\nRemove Neon", "Add", "Exit");
+						ShowPlayerDialog(playerid, 2679, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "LB_E"Neon Colors","Red\nBlue\nGreen\nYellow\nWhite\nPink\nRemove Neon", "Add", "Exit");
 					}
 					case 7: // Extra Mods
 					{
@@ -11854,13 +12396,13 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						vv == 558)
 						{
 							ChangeVehiclePaintjob(vID, 0);
-							SendClientMessage(playerid,COLOR_WHITE,""CHANGEME" "GREEN_E"You have successfully added paintjob your vehicle.");
+							SendClientMessage(playerid,COLOR_WHITE,""SERVER_INITIALS" "GREEN_E"You have successfully added paintjob your vehicle.");
 							ShowPlayerDialog(playerid, DIALOG_TYPE_PAINTJOBS, DIALOG_STYLE_LIST, "Paintjobs", "Paint Job 1\nPaint Job 2\nPaint Job 3\nPaint Job 4\nPaint Job 5\n \nBack", "Apply", "Close");
 							PlayerPlaySound(playerid, 1134, 0.0, 0.0, 0.0);
 						}
 						else
 						{
-						   SendClientMessage(playerid,COLOR_WHITE,""CHANGEME" "GREEN_E"Paintjob is only for Wheel Arch Angrls and Loco Low Co types of cars");
+						   SendClientMessage(playerid,COLOR_WHITE,""SERVER_INITIALS" "GREEN_E"Paintjob is only for Wheel Arch Angrls and Loco Low Co types of cars");
 						   ShowPlayerDialog(playerid, DIALOG_TYPE_PAINTJOBS, DIALOG_STYLE_LIST, "Paintjobs", "Paint Job 1\nPaint Job 2\nPaint Job 3\nPaint Job 4\nPaint Job 5\n \nBack", "Apply", "Close");
 						}
 					}
@@ -11881,13 +12423,13 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						{
 
 							ChangeVehiclePaintjob(vID,1);
-							SendClientMessage(playerid,COLOR_WHITE,""CHANGEME" "GREEN_E"You have successfully added paintjob to vID");
+							SendClientMessage(playerid,COLOR_WHITE,""SERVER_INITIALS" "GREEN_E"You have successfully added paintjob to vID");
 							ShowPlayerDialog(playerid, DIALOG_TYPE_PAINTJOBS, DIALOG_STYLE_LIST, "Paintjobs", "Paint Job 1\nPaint Job 2\nPaint Job 3\nPaint Job 4\nPaint Job 5\n \nBack", "Apply", "Close");
 							PlayerPlaySound(playerid, 1134, 0.0, 0.0, 0.0);
 						}
 						else
 						{
-							SendClientMessage(playerid,COLOR_WHITE,""CHANGEME" "GREEN_E"Paintjob is only for Wheel Arch Angrls and Loco Low Co types of cars");
+							SendClientMessage(playerid,COLOR_WHITE,""SERVER_INITIALS" "GREEN_E"Paintjob is only for Wheel Arch Angrls and Loco Low Co types of cars");
 							ShowPlayerDialog(playerid, DIALOG_TYPE_PAINTJOBS, DIALOG_STYLE_LIST, "Paintjobs", "Paint Job 1\nPaint Job 2\nPaint Job 3\nPaint Job 4\nPaint Job 5\n \nBack", "Apply", "Close");
 						}
 					}
@@ -11908,13 +12450,13 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						{
 
 							ChangeVehiclePaintjob(vID,2);
-							SendClientMessage(playerid,COLOR_WHITE,""CHANGEME" "GREEN_E"You have successfully added paintjob to vID");
+							SendClientMessage(playerid,COLOR_WHITE,""SERVER_INITIALS" "GREEN_E"You have successfully added paintjob to vID");
 							ShowPlayerDialog(playerid, DIALOG_TYPE_PAINTJOBS, DIALOG_STYLE_LIST, "Paintjobs", "Paint Job 1\nPaint Job 2\nPaint Job 3\nPaint Job 4\nPaint Job 5\n \nBack", "Apply", "Close");
 							PlayerPlaySound(playerid, 1134, 0.0, 0.0, 0.0);
 						}
 						else
 						{
-							SendClientMessage(playerid,COLOR_WHITE,""CHANGEME" "GREEN_E"Paintjob is only for Wheel Arch Angrls and Loco Low Co types of cars");
+							SendClientMessage(playerid,COLOR_WHITE,""SERVER_INITIALS" "GREEN_E"Paintjob is only for Wheel Arch Angrls and Loco Low Co types of cars");
 							ShowPlayerDialog(playerid, DIALOG_TYPE_PAINTJOBS, DIALOG_STYLE_LIST, "Paintjobs", "Paint Job 1\nPaint Job 2\nPaint Job 3\nPaint Job 4\nPaint Job 5\n \nBack", "Apply", "Close");
 						}
 					}
@@ -11935,13 +12477,13 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						{
 
 							ChangeVehiclePaintjob(vID,3);
-							SendClientMessage(playerid,COLOR_WHITE,""CHANGEME" "GREEN_E"You have successfully added paintjob to vID");
+							SendClientMessage(playerid,COLOR_WHITE,""SERVER_INITIALS" "GREEN_E"You have successfully added paintjob to vID");
 							ShowPlayerDialog(playerid, DIALOG_TYPE_PAINTJOBS, DIALOG_STYLE_LIST, "Paintjobs", "Paint Job 1\nPaint Job 2\nPaint Job 3\nPaint Job 4\nPaint Job 5\n \nBack", "Apply", "Close");
 							PlayerPlaySound(playerid, 1134, 0.0, 0.0, 0.0);
 						}
 						else
 						{
-							SendClientMessage(playerid,COLOR_WHITE,""CHANGEME" "GREEN_E"Paintjob is only for Wheel Arch Angrls and Loco Low Co types of cars");
+							SendClientMessage(playerid,COLOR_WHITE,""SERVER_INITIALS" "GREEN_E"Paintjob is only for Wheel Arch Angrls and Loco Low Co types of cars");
 							ShowPlayerDialog(playerid, DIALOG_TYPE_PAINTJOBS, DIALOG_STYLE_LIST, "Paintjobs", "Paint Job 1\nPaint Job 2\nPaint Job 3\nPaint Job 4\nPaint Job 5\n \nBack", "Apply", "Close");
 						}
 					}
@@ -11962,13 +12504,13 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						{
 
 							ChangeVehiclePaintjob(vID,4);
-							SendClientMessage(playerid,COLOR_WHITE,""CHANGEME" "GREEN_E"You have successfully added paintjob to vID");
+							SendClientMessage(playerid,COLOR_WHITE,""SERVER_INITIALS" "GREEN_E"You have successfully added paintjob to vID");
 							ShowPlayerDialog(playerid, DIALOG_TYPE_PAINTJOBS, DIALOG_STYLE_LIST, "Paintjobs", "Paint Job 1\nPaint Job 2\nPaint Job 3\nPaint Job 4\nPaint Job 5\n \nBack", "Apply", "Close");
 							PlayerPlaySound(playerid, 1134, 0.0, 0.0, 0.0);
 						}
 						else
 						{
-							SendClientMessage(playerid,COLOR_WHITE,""CHANGEME" "GREEN_E"Paintjob is only for Wheel Arch Angrls and Loco Low Co types of cars");
+							SendClientMessage(playerid,COLOR_WHITE,""SERVER_INITIALS" "GREEN_E"Paintjob is only for Wheel Arch Angrls and Loco Low Co types of cars");
 							ShowPlayerDialog(playerid, DIALOG_TYPE_PAINTJOBS, DIALOG_STYLE_LIST, "Paintjobs", "Paint Job 1\nPaint Job 2\nPaint Job 3\nPaint Job 4\nPaint Job 5\n \nBack", "Apply", "Close");
 						}
 					}
@@ -11998,7 +12540,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					case 0:
 					{
 						ChangeVehicleColor(GetPlayerVehicleID(playerid),0,0);
-						SendClientMessage(playerid,COLOR_WHITE,""CHANGEME" "GREEN_E"You have successfully repainted your vehicle.");
+						SendClientMessage(playerid,COLOR_WHITE,""SERVER_INITIALS" "GREEN_E"You have successfully repainted your vehicle.");
 						if(GetPlayerVehicleID(playerid) == PlayerVehicle[playerid][id])
 						{
 							PlayerInfoVeh[playerid][id][Color1] = 0;
@@ -12008,7 +12550,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					case 1:
 					{
 						ChangeVehicleColor(GetPlayerVehicleID(playerid),1,1);
-						SendClientMessage(playerid,COLOR_WHITE,""CHANGEME" "GREEN_E"You have successfully repainted your vehicle.");
+						SendClientMessage(playerid,COLOR_WHITE,""SERVER_INITIALS" "GREEN_E"You have successfully repainted your vehicle.");
 						if(GetPlayerVehicleID(playerid) == PlayerVehicle[playerid][id])
 						{
 							PlayerInfoVeh[playerid][id][Color1] = 1;
@@ -12018,7 +12560,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					case 2:
 					{
 						ChangeVehicleColor(GetPlayerVehicleID(playerid),3,3);
-						SendClientMessage(playerid,COLOR_WHITE,""CHANGEME" "GREEN_E"You have successfully repainted your vehicle.");
+						SendClientMessage(playerid,COLOR_WHITE,""SERVER_INITIALS" "GREEN_E"You have successfully repainted your vehicle.");
 						if(GetPlayerVehicleID(playerid) == PlayerVehicle[playerid][id])
 						{
 							PlayerInfoVeh[playerid][id][Color1] = 3;
@@ -12028,7 +12570,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					case 3:
 					{
 						ChangeVehicleColor(GetPlayerVehicleID(playerid),79,79);
-						SendClientMessage(playerid,COLOR_WHITE,""CHANGEME" "GREEN_E"You have successfully repainted your vehicle.");
+						SendClientMessage(playerid,COLOR_WHITE,""SERVER_INITIALS" "GREEN_E"You have successfully repainted your vehicle.");
 						if(GetPlayerVehicleID(playerid) == PlayerVehicle[playerid][id])
 						{
 							PlayerInfoVeh[playerid][id][Color1] = 79;
@@ -12038,7 +12580,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					case 4:
 					{
 						ChangeVehicleColor(GetPlayerVehicleID(playerid),86,86);
-						SendClientMessage(playerid,COLOR_WHITE,""CHANGEME" "GREEN_E"You have successfully repainted your vehicle.");
+						SendClientMessage(playerid,COLOR_WHITE,""SERVER_INITIALS" "GREEN_E"You have successfully repainted your vehicle.");
 						if(GetPlayerVehicleID(playerid) == PlayerVehicle[playerid][id])
 						{
 							PlayerInfoVeh[playerid][id][Color1] = 86;
@@ -12048,7 +12590,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					case 5:
 					{
 						ChangeVehicleColor(GetPlayerVehicleID(playerid),6,6);
-						SendClientMessage(playerid,COLOR_WHITE,""CHANGEME" "GREEN_E"You have successfully repainted your vehicle.");
+						SendClientMessage(playerid,COLOR_WHITE,""SERVER_INITIALS" "GREEN_E"You have successfully repainted your vehicle.");
 						if(GetPlayerVehicleID(playerid) == PlayerVehicle[playerid][id])
 						{
 							PlayerInfoVeh[playerid][id][Color1] = 6;
@@ -12058,7 +12600,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					case 6:
 					{
 						ChangeVehicleColor(GetPlayerVehicleID(playerid),126,126);
-						SendClientMessage(playerid,COLOR_WHITE,""CHANGEME" "GREEN_E"You have successfully repainted your vehicle.");
+						SendClientMessage(playerid,COLOR_WHITE,""SERVER_INITIALS" "GREEN_E"You have successfully repainted your vehicle.");
 						if(GetPlayerVehicleID(playerid) == PlayerVehicle[playerid][id])
 						{
 							PlayerInfoVeh[playerid][id][Color1] = 126;
@@ -12068,7 +12610,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					case 7:
 					{
 						ChangeVehicleColor(GetPlayerVehicleID(playerid),66,66);
-						SendClientMessage(playerid,COLOR_WHITE,""CHANGEME" "GREEN_E"You have successfully repainted your vehicle.");
+						SendClientMessage(playerid,COLOR_WHITE,""SERVER_INITIALS" "GREEN_E"You have successfully repainted your vehicle.");
 						if(GetPlayerVehicleID(playerid) == PlayerVehicle[playerid][id])
 						{
 							PlayerInfoVeh[playerid][id][Color1] = 66;
@@ -12078,7 +12620,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					case 8:
 					{
 						ChangeVehicleColor(GetPlayerVehicleID(playerid),24,24);
-						SendClientMessage(playerid,COLOR_WHITE,""CHANGEME" "GREEN_E"You have successfully repainted your vehicle.");
+						SendClientMessage(playerid,COLOR_WHITE,""SERVER_INITIALS" "GREEN_E"You have successfully repainted your vehicle.");
 						if(GetPlayerVehicleID(playerid) == PlayerVehicle[playerid][id])
 						{
 							PlayerInfoVeh[playerid][id][Color1] = 24;
@@ -12088,7 +12630,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					case 9:
 					{
 						ChangeVehicleColor(GetPlayerVehicleID(playerid),123,123);
-						SendClientMessage(playerid,COLOR_WHITE,""CHANGEME" "GREEN_E"You have successfully repainted your vehicle.");
+						SendClientMessage(playerid,COLOR_WHITE,""SERVER_INITIALS" "GREEN_E"You have successfully repainted your vehicle.");
 						if(GetPlayerVehicleID(playerid) == PlayerVehicle[playerid][id])
 						{
 							PlayerInfoVeh[playerid][id][Color1] = 123;
@@ -12098,7 +12640,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					case 10:
 					{
 						ChangeVehicleColor(GetPlayerVehicleID(playerid),53,53);
-						SendClientMessage(playerid,COLOR_WHITE,""CHANGEME" "GREEN_E"You have successfully repainted your vehicle.");
+						SendClientMessage(playerid,COLOR_WHITE,""SERVER_INITIALS" "GREEN_E"You have successfully repainted your vehicle.");
 						if(GetPlayerVehicleID(playerid) == PlayerVehicle[playerid][id])
 						{
 							PlayerInfoVeh[playerid][id][Color1] = 53;
@@ -12108,7 +12650,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					case 11:
 					{
 						ChangeVehicleColor(GetPlayerVehicleID(playerid),93,93);
-						SendClientMessage(playerid,COLOR_WHITE,""CHANGEME" "GREEN_E"You have successfully repainted your vehicle.");
+						SendClientMessage(playerid,COLOR_WHITE,""SERVER_INITIALS" "GREEN_E"You have successfully repainted your vehicle.");
 						if(GetPlayerVehicleID(playerid) == PlayerVehicle[playerid][id])
 						{
 							PlayerInfoVeh[playerid][id][Color1] = 93;
@@ -12118,7 +12660,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					case 12:
 					{
 						ChangeVehicleColor(GetPlayerVehicleID(playerid),83,83);
-						SendClientMessage(playerid,COLOR_WHITE,""CHANGEME" "GREEN_E"You have successfully repainted your vehicle.");
+						SendClientMessage(playerid,COLOR_WHITE,""SERVER_INITIALS" "GREEN_E"You have successfully repainted your vehicle.");
 						if(GetPlayerVehicleID(playerid) == PlayerVehicle[playerid][id])
 						{
 							PlayerInfoVeh[playerid][id][Color1] = 83;
@@ -12128,7 +12670,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					case 13:
 					{
 						ChangeVehicleColor(GetPlayerVehicleID(playerid),60,60);
-						SendClientMessage(playerid,COLOR_WHITE,""CHANGEME" "GREEN_E"You have successfully repainted your vehicle.");
+						SendClientMessage(playerid,COLOR_WHITE,""SERVER_INITIALS" "GREEN_E"You have successfully repainted your vehicle.");
 						if(GetPlayerVehicleID(playerid) == PlayerVehicle[playerid][id])
 						{
 							PlayerInfoVeh[playerid][id][Color1] = 60;
@@ -12139,7 +12681,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					case 14:
 					{
 						ChangeVehicleColor(GetPlayerVehicleID(playerid),161,161);
-						SendClientMessage(playerid,COLOR_WHITE,""CHANGEME" "GREEN_E"You have successfully repainted your vehicle.");
+						SendClientMessage(playerid,COLOR_WHITE,""SERVER_INITIALS" "GREEN_E"You have successfully repainted your vehicle.");
 						if(GetPlayerVehicleID(playerid) == PlayerVehicle[playerid][id])
 						{
 							PlayerInfoVeh[playerid][id][Color1] = 161;
@@ -12149,7 +12691,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					case 15:
 					{
 						ChangeVehicleColor(GetPlayerVehicleID(playerid),153,153);
-						SendClientMessage(playerid,COLOR_WHITE,""CHANGEME" "GREEN_E"You have successfully repainted your vehicle.");
+						SendClientMessage(playerid,COLOR_WHITE,""SERVER_INITIALS" "GREEN_E"You have successfully repainted your vehicle.");
 						if(GetPlayerVehicleID(playerid) == PlayerVehicle[playerid][id])
 						{
 							PlayerInfoVeh[playerid][id][Color1] = 244;
@@ -12182,21 +12724,21 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					{
 						AddVehicleComponent(GetPlayerVehicleID(playerid),1025);
 						PlayerPlaySound(playerid, 1133, 0.0, 0.0, 0.0);
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREEN_E"You have successfully added Offroad Wheels ");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREEN_E"You have successfully added Offroad Wheels ");
 						ShowPlayerDialog(playerid, DIALOG_TYPE_WHEELS, DIALOG_STYLE_LIST, "Wheels", "Offroad\nMega\nWires\nTwist\nGrove\nImport\nAtomic\nAhab\nVirtual\nAccess\nTrance\nShadow\nRimshine\nClassic\nCutter\nSwitch\nDollar\n \nBack", "Apply", "Close");
 					}
 					case 1:
 					{
 						AddVehicleComponent(GetPlayerVehicleID(playerid),1074);
 						PlayerPlaySound(playerid, 1133, 0.0, 0.0, 0.0);
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREEN_E"You have successfully added Mega Wheels");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREEN_E"You have successfully added Mega Wheels");
 						ShowPlayerDialog(playerid, DIALOG_TYPE_WHEELS, DIALOG_STYLE_LIST, "Wheels", "Offroad\nMega\nWires\nTwist\nGrove\nImport\nAtomic\nAhab\nVirtual\nAccess\nTrance\nShadow\nRimshine\nClassic\nCutter\nSwitch\nDollar\n \nBack", "Apply", "Close");
 					}
 					case 2:
 					{
 						AddVehicleComponent(GetPlayerVehicleID(playerid),1076);
 						PlayerPlaySound(playerid, 1133, 0.0, 0.0, 0.0);
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREEN_E"You have successfully added Wires Wheels");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREEN_E"You have successfully added Wires Wheels");
 						ShowPlayerDialog(playerid, DIALOG_TYPE_WHEELS, DIALOG_STYLE_LIST, "Wheels", "Offroad\nMega\nWires\nTwist\nGrove\nImport\nAtomic\nAhab\nVirtual\nAccess\nTrance\nShadow\nRimshine\nClassic\nCutter\nSwitch\nDollar\n \nBack", "Apply", "Close");
 
 					}
@@ -12204,7 +12746,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					{
 						AddVehicleComponent(GetPlayerVehicleID(playerid),1078);
 						PlayerPlaySound(playerid, 1133, 0.0, 0.0, 0.0);
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREEN_E"You have successfully added Twist Wheels");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREEN_E"You have successfully added Twist Wheels");
 						ShowPlayerDialog(playerid, DIALOG_TYPE_WHEELS, DIALOG_STYLE_LIST, "Wheels", "Offroad\nMega\nWires\nTwist\nGrove\nImport\nAtomic\nAhab\nVirtual\nAccess\nTrance\nShadow\nRimshine\nClassic\nCutter\nSwitch\nDollar\n \nBack", "Apply", "Close");
 
 					}
@@ -12212,7 +12754,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					{
 						AddVehicleComponent(GetPlayerVehicleID(playerid),1081);
 						PlayerPlaySound(playerid, 1133, 0.0, 0.0, 0.0);
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREEN_E"You have successfully added Grove Wheels");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREEN_E"You have successfully added Grove Wheels");
 						ShowPlayerDialog(playerid, DIALOG_TYPE_WHEELS, DIALOG_STYLE_LIST, "Wheels", "Offroad\nMega\nWires\nTwist\nGrove\nImport\nAtomic\nAhab\nVirtual\nAccess\nTrance\nShadow\nRimshine\nClassic\nCutter\nSwitch\nDollar\n \nBack", "Apply", "Close");
 
 					}
@@ -12220,7 +12762,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					{
 						AddVehicleComponent(GetPlayerVehicleID(playerid),1082);
 						PlayerPlaySound(playerid, 1133, 0.0, 0.0, 0.0);
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREEN_E"You have successfully added Import Wheels");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREEN_E"You have successfully added Import Wheels");
 						ShowPlayerDialog(playerid, DIALOG_TYPE_WHEELS, DIALOG_STYLE_LIST, "Wheels", "Offroad\nMega\nWires\nTwist\nGrove\nImport\nAtomic\nAhab\nVirtual\nAccess\nTrance\nShadow\nRimshine\nClassic\nCutter\nSwitch\nDollar\n \nBack", "Apply", "Close");
 
 					}
@@ -12228,7 +12770,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					{
 						AddVehicleComponent(GetPlayerVehicleID(playerid),1085);
 						PlayerPlaySound(playerid, 1133, 0.0, 0.0, 0.0);
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREEN_E"You have successfully added Atomic Wheels");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREEN_E"You have successfully added Atomic Wheels");
 						ShowPlayerDialog(playerid, DIALOG_TYPE_WHEELS, DIALOG_STYLE_LIST, "Wheels", "Offroad\nMega\nWires\nTwist\nGrove\nImport\nAtomic\nAhab\nVirtual\nAccess\nTrance\nShadow\nRimshine\nClassic\nCutter\nSwitch\nDollar\n \nBack", "Apply", "Close");
 
 					}
@@ -12236,7 +12778,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					{
 						AddVehicleComponent(GetPlayerVehicleID(playerid),1096);
 						PlayerPlaySound(playerid, 1133, 0.0, 0.0, 0.0);
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREEN_E"You have successfully added Ahab Wheels");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREEN_E"You have successfully added Ahab Wheels");
 						ShowPlayerDialog(playerid, DIALOG_TYPE_WHEELS, DIALOG_STYLE_LIST, "Wheels", "Offroad\nMega\nWires\nTwist\nGrove\nImport\nAtomic\nAhab\nVirtual\nAccess\nTrance\nShadow\nRimshine\nClassic\nCutter\nSwitch\nDollar\n \nBack", "Apply", "Close");
 
 					}
@@ -12244,7 +12786,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					{
 						AddVehicleComponent(GetPlayerVehicleID(playerid),1097);
 						PlayerPlaySound(playerid, 1133, 0.0, 0.0, 0.0);
-						SendClientMessage(playerid,COLOR_WHITE,""CHANGEME" "GREEN_E"You have successfully added Virtual Wheels");
+						SendClientMessage(playerid,COLOR_WHITE,""SERVER_INITIALS" "GREEN_E"You have successfully added Virtual Wheels");
 						ShowPlayerDialog(playerid, DIALOG_TYPE_WHEELS, DIALOG_STYLE_LIST, "Wheels", "Offroad\nMega\nWires\nTwist\nGrove\nImport\nAtomic\nAhab\nVirtual\nAccess\nTrance\nShadow\nRimshine\nClassic\nCutter\nSwitch\nDollar\n \nBack", "Apply", "Close");
 
 					}
@@ -12252,7 +12794,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					{
 						AddVehicleComponent(GetPlayerVehicleID(playerid),1098);
 						PlayerPlaySound(playerid, 1133, 0.0, 0.0, 0.0);
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREEN_E"You have successfully added Access Wheels");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREEN_E"You have successfully added Access Wheels");
 						ShowPlayerDialog(playerid, DIALOG_TYPE_WHEELS, DIALOG_STYLE_LIST, "Wheels", "Offroad\nMega\nWires\nTwist\nGrove\nImport\nAtomic\nAhab\nVirtual\nAccess\nTrance\nShadow\nRimshine\nClassic\nCutter\nSwitch\nDollar\n \nBack", "Apply", "Close");
 
 					}
@@ -12260,7 +12802,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					{
 						AddVehicleComponent(GetPlayerVehicleID(playerid),1084);
 						PlayerPlaySound(playerid, 1133, 0.0, 0.0, 0.0);
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREEN_E"You have successfully added Trance Wheels ");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREEN_E"You have successfully added Trance Wheels ");
 						ShowPlayerDialog(playerid, DIALOG_TYPE_WHEELS, DIALOG_STYLE_LIST, "Wheels", "Offroad\nMega\nWires\nTwist\nGrove\nImport\nAtomic\nAhab\nVirtual\nAccess\nTrance\nShadow\nRimshine\nClassic\nCutter\nSwitch\nDollar\n \nBack", "Apply", "Close");
 
 					}
@@ -12268,7 +12810,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					{
 						AddVehicleComponent(GetPlayerVehicleID(playerid),1073);
 						PlayerPlaySound(playerid, 1133, 0.0, 0.0, 0.0);
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREEN_E"You have successfully added Shadow Wheels");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREEN_E"You have successfully added Shadow Wheels");
 						ShowPlayerDialog(playerid, DIALOG_TYPE_WHEELS, DIALOG_STYLE_LIST, "Wheels", "Offroad\nMega\nWires\nTwist\nGrove\nImport\nAtomic\nAhab\nVirtual\nAccess\nTrance\nShadow\nRimshine\nClassic\nCutter\nSwitch\nDollar\n \nBack", "Apply", "Close");
 
 					}
@@ -12276,7 +12818,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					{
 						AddVehicleComponent(GetPlayerVehicleID(playerid),1075);
 						PlayerPlaySound(playerid, 1133, 0.0, 0.0, 0.0);
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREEN_E"You have successfully added Rimshine Wheels");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREEN_E"You have successfully added Rimshine Wheels");
 						ShowPlayerDialog(playerid, DIALOG_TYPE_WHEELS, DIALOG_STYLE_LIST, "Wheels", "Offroad\nMega\nWires\nTwist\nGrove\nImport\nAtomic\nAhab\nVirtual\nAccess\nTrance\nShadow\nRimshine\nClassic\nCutter\nSwitch\nDollar\n \nBack", "Apply", "Close");
 
 					}
@@ -12284,7 +12826,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					{
 						AddVehicleComponent(GetPlayerVehicleID(playerid),1077);
 						PlayerPlaySound(playerid, 1133, 0.0, 0.0, 0.0);
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREEN_E"You have successfully added Classic Wheels");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREEN_E"You have successfully added Classic Wheels");
 						ShowPlayerDialog(playerid, DIALOG_TYPE_WHEELS, DIALOG_STYLE_LIST, "Wheels", "Offroad\nMega\nWires\nTwist\nGrove\nImport\nAtomic\nAhab\nVirtual\nAccess\nTrance\nShadow\nRimshine\nClassic\nCutter\nSwitch\nDollar\n \nBack", "Apply", "Close");
 
 					}
@@ -12292,7 +12834,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					{
 						AddVehicleComponent(GetPlayerVehicleID(playerid),1079);
 						PlayerPlaySound(playerid, 1133, 0.0, 0.0, 0.0);
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREEN_E"You have successfully added Cutter Wheels");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREEN_E"You have successfully added Cutter Wheels");
 						ShowPlayerDialog(playerid, DIALOG_TYPE_WHEELS, DIALOG_STYLE_LIST, "Wheels", "Offroad\nMega\nWires\nTwist\nGrove\nImport\nAtomic\nAhab\nVirtual\nAccess\nTrance\nShadow\nRimshine\nClassic\nCutter\nSwitch\nDollar\n \nBack", "Apply", "Close");
 
 					}
@@ -12300,7 +12842,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					{
 						AddVehicleComponent(GetPlayerVehicleID(playerid),1080);
 						PlayerPlaySound(playerid, 1133, 0.0, 0.0, 0.0);
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREEN_E"You have successfully added Switch Wheels");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREEN_E"You have successfully added Switch Wheels");
 						ShowPlayerDialog(playerid, DIALOG_TYPE_WHEELS, DIALOG_STYLE_LIST, "Wheels", "Offroad\nMega\nWires\nTwist\nGrove\nImport\nAtomic\nAhab\nVirtual\nAccess\nTrance\nShadow\nRimshine\nClassic\nCutter\nSwitch\nDollar\n \nBack", "Apply", "Close");
 
 					}
@@ -12308,7 +12850,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					{
 						AddVehicleComponent(GetPlayerVehicleID(playerid),1083);
 						PlayerPlaySound(playerid, 1133, 0.0, 0.0, 0.0);
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREEN_E"You have successfully added Dollar Wheels");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREEN_E"You have successfully added Dollar Wheels");
 						ShowPlayerDialog(playerid, DIALOG_TYPE_WHEELS, DIALOG_STYLE_LIST, "Wheels", "Offroad\nMega\nWires\nTwist\nGrove\nImport\nAtomic\nAhab\nVirtual\nAccess\nTrance\nShadow\nRimshine\nClassic\nCutter\nSwitch\nDollar\n \nBack", "Apply", "Close");
 
 					}
@@ -12337,21 +12879,21 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					{
 						AddVehicleComponent(vID, 1008);
 						PlayerPlaySound(playerid, 1133, 0.0, 0.0, 0.0);
-						SendClientMessage(playerid,COLOR_WHITE,""CHANGEME" "GREEN_E"Component successfully added.");
+						SendClientMessage(playerid,COLOR_WHITE,""SERVER_INITIALS" "GREEN_E"Component successfully added.");
 						ShowTuneMenu(playerid);
 					}
 					case 1:
 					{
 						AddVehicleComponent(vID, 1009);
 						PlayerPlaySound(playerid, 1133, 0.0, 0.0, 0.0);
-						SendClientMessage(playerid,COLOR_WHITE,""CHANGEME" "GREEN_E"Component successfully added.");
+						SendClientMessage(playerid,COLOR_WHITE,""SERVER_INITIALS" "GREEN_E"Component successfully added.");
 						ShowTuneMenu(playerid);
 					}
 					case 2:
 					{
 						AddVehicleComponent(vID, 1010);
 						PlayerPlaySound(playerid, 1133, 0.0, 0.0, 0.0);
-						SendClientMessage(playerid,COLOR_WHITE,""CHANGEME" "GREEN_E"Component successfully added.");
+						SendClientMessage(playerid,COLOR_WHITE,""SERVER_INITIALS" "GREEN_E"Component successfully added.");
 						ShowTuneMenu(playerid);
 					}
 					case 3:
@@ -12370,17 +12912,17 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				case 0: // Deposit
 				{
 					format(line, sizeof(line), "{F6F6F6}You have "LB_E"$%s {F6F6F6}in bank account.\n\nType in the amount you want to deposit below:", ToCurrency(BankMoney[playerid]));
-					ShowPlayerDialog(playerid, 127, DIALOG_STYLE_INPUT, ""ORANGE_E"CHANGEME: "LB_E"Bank", line, "Deposit", "Cancel");
+					ShowPlayerDialog(playerid, 127, DIALOG_STYLE_INPUT, ""ORANGE_E"mf: "LB_E"Bank", line, "Deposit", "Cancel");
 				}
 				case 1: // Withdraw
 				{
 					format(line, sizeof(line), "{F6F6F6}You have "LB_E"$%s {F6F6F6}in your bank account.\n\nType in the amount you want to withdraw below:", ToCurrency(BankMoney[playerid]));
-					ShowPlayerDialog(playerid, 128, DIALOG_STYLE_INPUT, ""ORANGE_E"CHANGEME: "LB_E"Bank", line, "Withdraw", "Cancel");
+					ShowPlayerDialog(playerid, 128, DIALOG_STYLE_INPUT, ""ORANGE_E"mf: "LB_E"Bank", line, "Withdraw", "Cancel");
 				}
 				case 2: // Check Balance
 				{
 					format(str, sizeof(str), "{F6F6F6}You have "LB_E"$%s {F6F6F6}in your bank account.", ToCurrency(BankMoney[playerid]));
-					ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "LB_E"Bank", str, "Close", "");
+					ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "LB_E"Bank", str, "Close", "");
 				}
 			}
 			return 1;
@@ -12405,7 +12947,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				format(query, sizeof(query), "UPDATE players SET bmoney=%d,money=%d WHERE reg_id=%d", BankMoney[playerid], pCash[playerid], pRegID[playerid]);
 				MySQL_updateQuery(query);
 				format(line, sizeof(line), "{F6F6F6}You have successfully deposited "LB_E"$%s {F6F6F6}into your bank account.\n"LB_E"Current Balance: {F6F6F6}$%s", ToCurrency(amount), ToCurrency(BankMoney[playerid]));
-				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "LB_E"Bank", line, "Close", "");
+				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "LB_E"Bank", line, "Close", "");
 			}
 			return 1;
 		}
@@ -12427,7 +12969,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				format(query, sizeof(query), "UPDATE players SET bmoney=%d,money=%d WHERE reg_id=%d", BankMoney[playerid], pCash[playerid], pRegID[playerid]);
 				MySQL_updateQuery(query);
 				format(line, sizeof(line), "{F6F6F6}You have successfully withdrawed "LB_E"$%s {F6F6F6}from your bank account.\n"LB_E"Current Balance: {F6F6F6}$%s", ToCurrency(amount), ToCurrency(BankMoney[playerid]));
-				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "LB_E"Bank", line, "Close", "");
+				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "LB_E"Bank", line, "Close", "");
 			}
 			return 1;
 		}
@@ -12671,7 +13213,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 			if(inserted == 0)
 			{
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"No houses currently available on this page");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"No houses currently available on this page");
 				return 1;
 			}
 			else
@@ -12694,7 +13236,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			GetHouseElements(housestring,3,left,inserted);
 			if(inserted == 0)
 			{
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"No houses currently available on this page");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"No houses currently available on this page");
 				return 1;
 			}
 			else
@@ -12718,7 +13260,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 			if(inserted == 0)
 			{
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"No houses currently available on this page");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"No houses currently available on this page");
 				return 1;
 			}
 			else
@@ -12742,7 +13284,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 			if(inserted == 0)
 			{
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"No houses currently available on this page");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"No houses currently available on this page");
 				return 1;
 			}
 			else
@@ -12766,7 +13308,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 			if(inserted == 0)
 			{
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"No houses currently available on this page");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"No houses currently available on this page");
 				return 1;
 			}
 			else
@@ -12790,7 +13332,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 			if(inserted == 0)
 			{
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"No houses currently available on this page");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"No houses currently available on this page");
 				return 1;
 			}
 			else
@@ -12814,7 +13356,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 			if(inserted == 0)
 			{
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"No houses currently available on this page");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"No houses currently available on this page");
 				return 1;
 			}
 			else
@@ -12838,7 +13380,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 			if(inserted == 0)
 			{
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"No houses currently available on this page");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"No houses currently available on this page");
 				return 1;
 			}
 			else
@@ -14779,7 +15321,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					return 1;
 				}
 			}
-			SendClientMessage(playerid, COLOR_BLUE, ""CHANGEME" "YELLOW_E"Object attached! Use /dropobject to remove the object!");
+			SendClientMessage(playerid, COLOR_BLUE, ""SERVER_INITIALS" "YELLOW_E"Object attached! Use /dropobject to remove the object!");
 			return true;
 		}
 		case DIALOG_HOLD+19:
@@ -15346,7 +15888,7 @@ public OnPlayerLeaveDynamicCP(playerid, checkpointid)
     	if(InEvent[playerid] != 1 && CSEvent != true) return 1;
         IsInBombSite = false;
         if(IsBombPlanter != playerid) return 1;
-        SendClientMessage(playerid, -1, ""CHANGEME" You have left the Bombing site.");
+        SendClientMessage(playerid, -1, ""SERVER_INITIALS" You have left the Bombing site.");
     }
 	return 1;
 }
@@ -15361,15 +15903,15 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
     {
     	if(InEvent[playerid] != 1 && CSEvent != true) return 1;
         if(IsBombPlanter != playerid && IsBombPlanted == false) return Error(playerid, "You don't have any c4/detonante to plant");
-        if(GetPlayerTeam(playerid) == PLAYER_TEAM_TERRORIST && IsBombPlanter == playerid) SendClientMessage(playerid, -1, ""CHANGEME" Press on shoot button to start planting the bomb");
-        if(GetPlayerTeam(playerid) == PLAYER_TEAM_COUNTER_TERRORIST) SendClientMessage(playerid, -1, ""CHANGEME" Press on shoot button to start defusing the bomb");
+        if(GetPlayerTeam(playerid) == PLAYER_TEAM_TERRORIST && IsBombPlanter == playerid) SendClientMessage(playerid, -1, ""SERVER_INITIALS" Press on shoot button to start planting the bomb");
+        if(GetPlayerTeam(playerid) == PLAYER_TEAM_COUNTER_TERRORIST) SendClientMessage(playerid, -1, ""SERVER_INITIALS" Press on shoot button to start defusing the bomb");
         if(checkpointid == BombSite[A2] && GetPlayerTeam(playerid) == PLAYER_TEAM_TERRORIST) PlantedBombSite = 1;
         if(checkpointid == BombSite[B] && GetPlayerTeam(playerid) == PLAYER_TEAM_TERRORIST) PlantedBombSite = 2;
         IsInBombSite = true;
     }
 
 	if(pSpectating[playerid] != -1) return true;
-	if(checkpointid == CHANGEMEi_CP[4])
+	if(checkpointid == mfi_CP[4])
 	{
 		if(GetPlayerMoney(playerid) < 1000) return Error(playerid, "You should carry $1000 in order to buy a Winsky bottle");
 		if(GetPlayerDrunkLevel(playerid) > 1000) SetPlayerDrunkLevel(playerid, GetPlayerDrunkLevel(playerid)*4);
@@ -15377,14 +15919,14 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 
 		SetPlayerSpecialAction(playerid, SPECIAL_ACTION_DRINK_WINE);
 	}
-	if(checkpointid == CHANGEMEi_CP[0] || checkpointid == CHANGEMEi_CP[1] || checkpointid == CHANGEMEi_CP[2] || checkpointid == CHANGEMEi_CP[3])
+	if(checkpointid == mfi_CP[0] || checkpointid == mfi_CP[1] || checkpointid == mfi_CP[2] || checkpointid == mfi_CP[3])
 	{
 		GivePlayerCash(playerid, -100);
 		ApplyAnimation(playerid, "PED", "KAT_Throw_K", 4.1, 0, 1, 1, 0, 2000, 1);
 	}
 	if(checkpointid == lsbank)
 	{
-	    ShowPlayerDialog(playerid, 126, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "LB_E"Bank", "Deposit Money\nWithdraw Money\nCheck Balance", "Select", "Cancel");
+	    ShowPlayerDialog(playerid, 126, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "LB_E"Bank", "Deposit Money\nWithdraw Money\nCheck Balance", "Select", "Cancel");
 	}
 	switch(checkpointid)
 	{
@@ -15432,7 +15974,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				SetPlayerTime(playerid, 0, 0);
 				doingStunt[playerid] = 20;
 				SetPVarInt(playerid, "TimeChanged", 2);
-				SendClientMessage(playerid, COLOR_YELLOW, ""CHANGEME" Welcome to the Regular Players Club!");
+				SendClientMessage(playerid, COLOR_YELLOW, ""SERVER_INITIALS" Welcome to the Regular Players Club!");
 			}
 		}
 		case 7: //Regular players club SF/AA exit
@@ -15462,7 +16004,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
                 if(GOD[playerid] == 1) SetPVarInt(playerid, "HadGod", 1); else SetPVarInt(playerid, "HadGod", 0);
 				SetPlayerPosition(playerid, 965.5705,-53.1208,1001.1246,91.1551, 3);
 				SetPlayerVirtualWorld(playerid, 10);
-				SendClientMessage(playerid, COLOR_YELLOW, ""CHANGEME" Welcome to the LV Regular Players Club!");
+				SendClientMessage(playerid, COLOR_YELLOW, ""SERVER_INITIALS" Welcome to the LV Regular Players Club!");
 				doingStunt[playerid] = 20;
 			}
 		}
@@ -15473,16 +16015,16 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 			SetPlayerVirtualWorld(playerid, 0);
 			doingStunt[playerid] = 0;
 		}
-		case 10: // CHANGEME HQ
+		case 10: // mf HQ
 		{
 			if(GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
 			{
 				SetPlayerPosition(playerid, 377.6150,173.7396,1008.3828,89.7775, 3);
 				SetPlayerVirtualWorld(playerid, 10);
-				SendClientMessage(playerid, COLOR_BLUE, ""CHANGEME" "YELLOW_E"Welcome to the CHANGEME HeadQuarters.");
+				SendClientMessage(playerid, COLOR_BLUE, ""SERVER_INITIALS" "YELLOW_E"Welcome to the mf HeadQuarters.");
 			}
 		}
-		case 11: // CHANGEME HQ exit
+		case 11: // mf HQ exit
 		{
 			SetPlayerPosition(playerid, 58.0462,2301.5356,26.7352,359.0816);
 			SetPlayerVirtualWorld(playerid, 0);
@@ -15564,7 +16106,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished the bike challenge.",6000,5);
 
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /bikec.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /bikec.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 2);
 				GivePlayerCash(playerid, 20000);
@@ -15598,7 +16140,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished the skydive challenge.",6000,5);
 
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /skydive.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /skydive.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 3);
 				GivePlayerCash(playerid, 30000);
@@ -15636,7 +16178,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished the skydive2 challenge.",6000,5);
 
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /skydive2.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /skydive2.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				doingStunt[playerid] = 0;
 				SetPlayerVirtualWorld(playerid, 0);
@@ -15736,7 +16278,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 		{
 			if(GOD[playerid] == 1 && InDM[playerid] != 13) return Error(playerid, "You can't purchase weapons with godmode enabled!");
 
-			if(InDM[playerid] == 13) ShowPlayerDialog(playerid, WEAPON_DIALOG, DIALOG_STYLE_LIST, ""YELLOW_E"CHANGEME: "RED_E"Weapons", ""dot"Rifles\t\t\t"LG_E"$8000\n"dot"Submachine Guns\t"LG_E"$5000\n"dot"Shot Guns\t\t"LG_E"$6000\n"dot"Hand Guns\t\t"LG_E"$4000\n"dot"Melee Weapons\t"LG_E"$1000\n"dot"Special Weapons\t"LG_E"$10000\n"dot"VIP Weapons", "Select", "Cancel");
+			if(InDM[playerid] == 13) ShowPlayerDialog(playerid, WEAPON_DIALOG, DIALOG_STYLE_LIST, ""YELLOW_E"mf: "RED_E"Weapons", ""dot"Rifles\t\t\t"LG_E"$8000\n"dot"Submachine Guns\t"LG_E"$5000\n"dot"Shot Guns\t\t"LG_E"$6000\n"dot"Hand Guns\t\t"LG_E"$4000\n"dot"Melee Weapons\t"LG_E"$1000\n"dot"Special Weapons\t"LG_E"$10000\n"dot"VIP Weapons", "Select", "Cancel");
 			else ShowWeaponMenu(playerid);
 		}
 		case 30: //PD Refill
@@ -15771,7 +16313,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished the BMX challenge.",6000,5);
 
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /bmx.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /bmx.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 5);
 				GivePlayerCash(playerid, 20000);
@@ -15940,7 +16482,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 		}
 		case 54: // Bank CP
 		{
-			ShowPlayerDialog(playerid, 126, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "LB_E"Bank", "Deposit Money\nWithdraw Money\nCheck Balance", "Select", "Cancel");
+			ShowPlayerDialog(playerid, 126, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "LB_E"Bank", "Deposit Money\nWithdraw Money\nCheck Balance", "Select", "Cancel");
 		}
 		case 55: // Wang's Private Vehicles
 		{
@@ -15994,7 +16536,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished the skydive challenge.",6000,5);
 
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /skydive3.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /skydive3.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 3);
 				GivePlayerCash(playerid, 40000);
@@ -16043,7 +16585,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished the Multi-Parkour challenge.",6000,5);
 
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /multiparkour.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /multiparkour.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 5);
 				GivePlayerCash(playerid, 50000);
@@ -16074,7 +16616,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished the Bike-Parkour challenge.",6000,5);
 
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /bp1.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /bp1.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 3);
 				GivePlayerCash(playerid, 30000);
@@ -16095,7 +16637,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				SetVehicleVirtualWorld(GetPlayerVehicleID(playerid), 0);
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished the Bike-Parkour 2 challenge.",6000,5);
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /bp2.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /bp2.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 3);
 				GivePlayerCash(playerid, 30000);
@@ -16126,7 +16668,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				SetVehicleVirtualWorld(GetPlayerVehicleID(playerid), 0);
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished the Bike-Parkour 3 challenge.",6000,5);
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /bp3.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /bp3.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 3);
 				GivePlayerCash(playerid, 30000);
@@ -16156,7 +16698,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				SetVehicleVirtualWorld(GetPlayerVehicleID(playerid), 0);
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished the Bike-Parkour 4 challenge.",6000,5);
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /bp4.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /bp4.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 3);
 				GivePlayerCash(playerid, 30000);
@@ -16187,7 +16729,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished the parkour2 challenge.",6000,0);
 
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /parkour2.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /parkour2.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 2);
 				GivePlayerCash(playerid, 8000);
@@ -16408,7 +16950,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				SetVehicleVirtualWorld(GetPlayerVehicleID(playerid), 0);
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished the bike 2 challenge.",6000,5);
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /bikec2.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /bikec2.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 4);
 				GivePlayerCash(playerid, 50000);
@@ -16436,7 +16978,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				SetPlayerVirtualWorld(playerid, 0);
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished the parkour3 challenge.",6000,0);
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /parkour3.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /parkour3.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 4);
 				GivePlayerCash(playerid, 20000);
@@ -16468,7 +17010,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				SetPlayerVirtualWorld(playerid, 0);
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished the skydive 4 challenge.",6000,5);
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /skydive4.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /skydive4.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 4);
 				GivePlayerCash(playerid, 40000);
@@ -16497,7 +17039,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				SetPlayerVirtualWorld(playerid, 0);
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished the hayclimb 2 challenge.",6000,0);
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /hayclimb2.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /hayclimb2.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 2);
 				GivePlayerCash(playerid, 10000);
@@ -16525,7 +17067,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				SetPlayerVirtualWorld(playerid, 0);
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished the hayclimb 3 challenge.",6000,0);
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /hayclimb3.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /hayclimb3.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 4);
 				GivePlayerCash(playerid, 50000);
@@ -16555,7 +17097,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				SetVehicleVirtualWorld(GetPlayerVehicleID(playerid), 0);
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished bike parkour 5!",6000,5);
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /bp5.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /bp5.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 4);
 				GivePlayerCash(playerid, 80000);
@@ -16584,7 +17126,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				SetVehicleVirtualWorld(GetPlayerVehicleID(playerid), 0);
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished bike parkour 6!",6000,5);
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /bp6.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /bp6.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 2);
 				GivePlayerCash(playerid, 10000);
@@ -16613,7 +17155,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				SetVehicleVirtualWorld(GetPlayerVehicleID(playerid), 0);
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished bike parkour 7!",6000,5);
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /bp7.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /bp7.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 4);
 				GivePlayerCash(playerid, 80000);
@@ -16642,7 +17184,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				SetVehicleVirtualWorld(GetPlayerVehicleID(playerid), 0);
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished Hayclimb 4!",6000,5);
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /hayclimb4.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /hayclimb4.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 5);
 				GivePlayerCash(playerid, 80000);
@@ -16670,7 +17212,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				SetVehicleVirtualWorld(GetPlayerVehicleID(playerid), 0);
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished Quad Parkour 2!",6000,5);
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /quadparkour2.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /quadparkour2.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 6);
 				GivePlayerCash(playerid, 100000);
@@ -16699,7 +17241,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				SetVehicleVirtualWorld(GetPlayerVehicleID(playerid), 0);
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished bike parkour 8!",6000,5);
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /bp8.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /bp8.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 4);
 				GivePlayerCash(playerid, 80000);
@@ -16727,7 +17269,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				SetPlayerVirtualWorld(playerid, 0);
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished the hayclimb 5 challenge.",6000,0);
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /hayclimb5.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /hayclimb5.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 4);
 				GivePlayerCash(playerid, 80000);
@@ -16755,7 +17297,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				SetPlayerVirtualWorld(playerid, 0);
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished the hayclimb 6 challenge.",6000,0);
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /hayclimb6.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /hayclimb6.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 4);
 				GivePlayerCash(playerid, 80000);
@@ -16783,7 +17325,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				SetPlayerVirtualWorld(playerid, 0);
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished the hayclimb 7 challenge.",6000,0);
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /hayclimb7.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /hayclimb7.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 4);
 				GivePlayerCash(playerid, 80000);
@@ -16812,7 +17354,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				SetVehicleVirtualWorld(GetPlayerVehicleID(playerid), 0);
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished sanchez parkour!",6000,5);
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /sanchezparkour.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /sanchezparkour.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 4);
 				GivePlayerCash(playerid, 80000);
@@ -16841,7 +17383,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				SetVehicleVirtualWorld(GetPlayerVehicleID(playerid), 0);
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished the Sanchez Parkour 2.",6000,5);
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /sparkour2.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /sparkour2.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 5);
 				GivePlayerCash(playerid, 80000);
@@ -16870,7 +17412,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				SetVehicleVirtualWorld(GetPlayerVehicleID(playerid), 0);
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished Bike Challenge 3!",6000,5);
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /bikechallenge3.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /bikechallenge3.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 6);
 				GivePlayerCash(playerid, 100000);
@@ -16898,7 +17440,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				SetPlayerVirtualWorld(playerid, 0);
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished the parkour4 challenge.",6000,0);
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /parkour4.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /parkour4.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 4);
 				GivePlayerCash(playerid, 50000);
@@ -16930,7 +17472,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				SetPlayerVirtualWorld(playerid, 0);
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished the skydive 5 challenge.",6000,5);
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /skydive5.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /skydive5.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 5);
 				GivePlayerCash(playerid, 50000);
@@ -16960,7 +17502,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				SetPlayerVirtualWorld(playerid, 0);
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished the parkour5 challenge.",6000,0);
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /parkour5.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /parkour5.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 4);
 				GivePlayerCash(playerid, 50000);
@@ -17008,7 +17550,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				SetPlayerVirtualWorld(playerid, 0);
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished the skydive 6 challenge.",6000,5);
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /skydive6.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /skydive6.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 2);
 				GivePlayerCash(playerid, 10000);
@@ -17044,7 +17586,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				SetPlayerVirtualWorld(playerid, 0);
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished the parkour6 challenge.",6000,0);
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /parkour6.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /parkour6.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 4);
 				GivePlayerCash(playerid, 50000);
@@ -17072,7 +17614,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished the parkour7 challenge.",6000,0);
 
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /parkour7.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /parkour7.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 4);
 				GivePlayerCash(playerid, 50000);
@@ -17103,7 +17645,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished bike parkour 9!",6000,5);
 
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /bp9.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /bp9.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 4);
 				GivePlayerCash(playerid, 80000);
@@ -17133,7 +17675,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished the bike challenge 4.",6000,5);
 
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /bc4.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /bc4.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 5);
 				GivePlayerCash(playerid, 80000);
@@ -17162,7 +17704,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished parkour 8.",6000,5);
 
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /parkour8.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /parkour8.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 5);
 				GivePlayerCash(playerid, 20000);
@@ -17189,7 +17731,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished Bike Parkour 10.",6000,5);
 
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /bp10.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /bp10.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 5);
 				GivePlayerCash(playerid, 20000);
@@ -17217,7 +17759,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished Quad Parkour 3.",6000,5);
 
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /quad3.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /quad3.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 5);
 				GivePlayerCash(playerid, 20000);
@@ -17246,7 +17788,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished the hayclimb 8 challenge.",6000,0);
 
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /hayclimb8.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /hayclimb8.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 6);
 				GivePlayerCash(playerid, 85000);
@@ -17276,7 +17818,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished the Sanchez Parkour 3.",6000,5);
 
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /sparkour3.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /sparkour3.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 7);
 				GivePlayerCash(playerid, 85000);
@@ -17305,7 +17847,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 			}
 			GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished the skydive7 challenge.",6000,5);
 			ChallengeCompleted(playerid);
-			format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /skydive7.", pColor[playerid], pName[playerid], playerid);
+			format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /skydive7.", pColor[playerid], pName[playerid], playerid);
 			SendClientMessageToAll(COLOR_PINK, str);
 			SpawnPlayer(playerid);
 			doingStunt[playerid] = 0;
@@ -17339,7 +17881,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished the monster challenge 2.",6000,5);
 
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /monsterchallenge2.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /monsterchallenge2.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 4);
 				GivePlayerCash(playerid, 15000);
@@ -17370,7 +17912,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished the bike challenge 5.",6000,5);
 
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /bc5.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /bc5.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 10);
 				GivePlayerCash(playerid, 1000000);
@@ -17384,7 +17926,18 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 	return 1;
 }
 
-
+/*public OnPlayerPickUpPickup(playerid, pickupid) // Using normal pickups for gifts
+{
+	for(new i = 0; i < MAX_GIFTS; i++)
+	{
+		if(pickupid == GiftsPickup[i])
+		{
+			OnPlayerPickUpGift(playerid, i);
+			return 1;
+		}
+	}
+	return 1;
+}*/
 
 public OnPlayerPickUpDynamicPickup(playerid, pickupid)
 {
@@ -17403,7 +17956,7 @@ public OnPlayerPickUpDynamicPickup(playerid, pickupid)
 			if(GetPlayerState(playerid) == PLAYER_STATE_DRIVER || GetPlayerWeapon(playerid) == 46) return true;
 			GivePlayerWeapon(playerid, 46, 1);
 			InfoTD_MSG(playerid, 2000, "~g~~h~Parachute!");
-			SendClientMessage(playerid, COLOR_YELLOW, ""CHANGEME" "YELLOW_E"You have received a paracute!");
+			SendClientMessage(playerid, COLOR_YELLOW, ""SERVER_INITIALS" "YELLOW_E"You have received a paracute!");
 		}
 		case BarPC, BarPC2:
 		{
@@ -17437,7 +17990,7 @@ public OnPlayerPickUpDynamicPickup(playerid, pickupid)
 			SendClientMessageToAll(COLOR_LB, str);
 			format(str, sizeof(str), "4Moneybag: 2%s(%i) has found the money bag worth $%s in %2d.%03d seconds, located in %s.", pName[playerid], playerid, ToCurrency(money), second, datez, MoneyBagLocation);
 			IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
-			format(str, sizeof(str),  ""CHANGEME" "LG_E"You have found the moneybag! You have received $%s and 1 score!", ToCurrency(money));
+			format(str, sizeof(str),  ""SERVER_INITIALS" "LG_E"You have found the moneybag! You have received $%s and 1 score!", ToCurrency(money));
 			SendClientMessage(playerid, COLOR_WHITE, str);
 			format(str, sizeof(str), "~g~~h~Congrats you found the moneybag~w~!~n~~w~+~g~$~w~%s and +1 score", ToCurrency(money));
 			InfoTD_MSG(playerid, 4000, str);
@@ -17497,7 +18050,7 @@ public OnPlayerPickUpDynamicPickup(playerid, pickupid)
 			SendClientMessageToAll(COLOR_GREEN, str);
 			format(str, sizeof(str), "4CookieJar: 2%s(%i) has found the cookie jar with %d cookies in %2d.%03d seconds, located in %s.", pName[playerid], playerid, cookies, second, datez, CookieJarLocation);
 			IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
-			format(str, sizeof(str),  ""CHANGEME" "LG_E"You have found the cookie jar! You have received %d cookies!", cookies);
+			format(str, sizeof(str),  ""SERVER_INITIALS" "LG_E"You have found the cookie jar! You have received %d cookies!", cookies);
 			SendClientMessage(playerid, COLOR_WHITE, str);
 			format(str, sizeof(str), "~g~~h~Congrats you found the cookie jar~w~!~n~~w~+%d cookies,", cookies);
 			InfoTD_MSG(playerid, 4000, str);
@@ -17564,7 +18117,7 @@ public OnPlayerPickUpDynamicPickup(playerid, pickupid)
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished the hayclimb challenge.",6000,0);
 
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /hayclimb.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /hayclimb.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 4);
 				GivePlayerCash(playerid, 50000);
@@ -17591,7 +18144,7 @@ public OnPlayerPickUpDynamicPickup(playerid, pickupid)
 				GameTextForPlayer(playerid,"~r~~h~Congrats!~n~~w~You finished the parkour challenge.",6000,0);
 
 				ChallengeCompleted(playerid);
-				format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"has successfully completed /parkour1.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"has successfully completed /parkour1.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_PINK, str);
 				GivePlayerScore(playerid, 4);
 				GivePlayerCash(playerid, 50000);
@@ -17682,11 +18235,11 @@ public OnPlayerPickUpDynamicPickup(playerid, pickupid)
 							case 0:
 							{
 								format(line, sizeof(line), ""WHITE_E"This house belongs to "WHITEP_E"%s. "WHITE_E"It is currently locked by the owner.\n\n"GREY2_E"Commands:\n"RED_E"- "WHITE_E"Use /enter <password> to enter this house using a password.\n"RED_E"- "WHITE_E"Type /breakin to attempt to break into the house.", hInfo[h][HouseOwner]);
-								ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "LB_E"Houses", line, "Close", "");
+								ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "LB_E"Houses", line, "Close", "");
 							}
 							case 1:
 							{
-								format(str, sizeof(str), ""CHANGEME" "LB2_E"Welcome to "LB_E"%s! "LB2_E"This house is open for visitors.", hInfo[h][HouseName]);
+								format(str, sizeof(str), ""SERVER_INITIALS" "LB2_E"Welcome to "LB_E"%s! "LB2_E"This house is open for visitors.", hInfo[h][HouseName]);
 								SendClientMessage(playerid, COLOR_LB, str);
 								SetPlayerHouseInterior(playerid, h);
 								if(hInfo[h][HouseForSale] != 0) Info(playerid, "This house is for sale, type /buyhouse to purchase it!");
@@ -17739,7 +18292,53 @@ DisplayStats(playerid, p2)
 	new line4[750];
 	new line3[2100];
 	new str3[80], str4[80], str5[80], str7[80], str11[140];
-	
+	/*if(GetPVarInt(p2, "FullHidden") == 1)
+	{
+		str3 = ""LB2_E"> Status: "WHITE_E"Regular Player";
+		format(str11, sizeof(str11), ""LB2_E"> Group: "WHITE_E"None "RED_E"|| "LB2_E"Rank: "WHITE_E"None");
+		format(line4, sizeof(line4), "{%06x}%s (ID: %i) "LB_E"stats:\n\n{FF4545}Main Statistics:\n%s\n\
+		"LB2_E"> Score: "WHITE_E"%d\n"LB2_E"> Cookies: "WHITE_E"%d\n"LB2_E"> Money: "LG_E"$"WHITE_E"%s\n"LB2_E"> Bank Money: "LG_E"$"WHITE_E"%s\n%s\n"LB2_E"> Rank: "WHITE_E"%s\n\n", pColor[p2], giveplayer, p2, str3, random(10), random(10), ToCurrency(random(1000)), ToCurrency(random(19288)), str11, GetLevelName(p2));
+		strcat(line3, line4);
+
+		format(str4, sizeof(str4), ""LB2_E"> Total Online Time: "WHITE_E"%d hours and %d minutes", random(20), random(20));
+		format(str5, sizeof(str5), ""LB2_E"> Current Online Time: "WHITE_E"%d minutes and %d seconds", random(20), random(20));
+		new Year, Month, Day, Days;
+		Days = getdate(Year, Month, Day);
+		format(line4, sizeof(line4),  "{FF4545}General Statistics:\n"LB2_E"> Member Since: "WHITE_E"%s\n%s\n%s\n", Year, Moneth, Day, str5, str4);
+		strcat(line3, line4);
+
+		format(line4, sizeof(line4), ""LB2_E"> Kills: "WHITE_E"%d / "LB2_E"Deaths: "WHITE_E"%d "RED_E"|| "LB2_E"KDR: "WHITE_E"%0.2f\n"LB2_E"> Highest Killstreak: "WHITE_E"%d\n\
+		"LB2_E"> Achievements Completed: "WHITE_E"%d"RED_E"/"WHITE_E"28\n", random(100), random(500), Float:random(100) / Float:random(500), random(5), 0);
+		strcat(line3, line4);
+
+		// Other Statistics
+		switch(pSpawnPlace[p2])
+		{
+			case -1: str7 = ""LB2_E"> Spawn Place: "WHITE_E"Random.";
+			case 0: str7 = ""LB2_E"> Spawn Place: "WHITE_E"San Fierro";
+			case 1: str7 = ""LB2_E"> Spawn Place: "WHITE_E"Bayside";
+			case 2: str7 = ""LB2_E"> Spawn Place: "WHITE_E"Abandoned Airport";
+			case 3: str7 = ""LB2_E"> Spawn Place: "WHITE_E"Las Venturas Airport";
+			case 4: str7 = ""LB2_E"> Spawn Place: "WHITE_E"HalfPipe";
+			case 5: str7 = ""LB2_E"> Spawn Place: "WHITE_E"San Fierro Airport";
+			case 6: str7 = ""LB2_E"> Spawn Place: "WHITE_E"Own House.";
+			case 11: str7 = ""LB2_E"> Spawn Place: "WHITE_E"Group spawn.";
+		}
+		format(line4, sizeof(line4), "{FF4545}Other Statistics:\n"LB2_E"> Country: "WHITE_E"Pakistan\n"LB2_E"> Skin ID: "WHITE_E"%d\n"LB2_E"> Duels Won: "WHITE_E"%d\n"LB2_E"> Events Won: "WHITE_E"%d\n"LB2_E"> Arrests: "WHITE_E"%d\n\
+		"LB2_E"> Races Won: "WHITE_E"%d\n"LB2_E"> Moneybags Found: "WHITE_E"%d\n", str7, GetPlayerSkin(p2), random(20), random(29), 0, random(10), random(19));
+		strcat(line3, line4);
+
+		format(line4, sizeof(line4), ""LB2_E"> Cookie Jars Found: "WHITE_E"%d\n"LB2_E"> Reactions Won: "WHITE_E"%d\n"LB2_E"> Math Quizzes Won: "WHITE_E"%d\n"LB2_E"> Fallouts Won: "WHITE_E"%d\n"LB2_E"> Derbies Won: "WHITE_E"%d\n\
+		"LB2_E"> Report Points: "WHITE_E"0\n\n"LB2_E"> Description:\n None"WHITEP_E"\n", random(29), 10, random(82), random(19));
+		strcat(line3, line4);
+
+		if(p2 == playerid)
+		{
+			ShowPlayerDialog(playerid, DESCRIPTION_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Statistics", line3, "Edit", "Close");
+		}
+		else ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Statistics", line3, "Close", "");
+		return 1;
+	}*/
 
 	// Main Statistics
 	switch(pAdmin[p2])
@@ -17858,9 +18457,9 @@ DisplayStats(playerid, p2)
 
 	if(p2 == playerid)
 	{
-		ShowPlayerDialog(playerid, DESCRIPTION_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "WHITE_E"Statistics", line3, "Edit", "Close");
+		ShowPlayerDialog(playerid, DESCRIPTION_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Statistics", line3, "Edit", "Close");
 	}
-	else ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "WHITE_E"Statistics", line3, "Close", "");
+	else ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Statistics", line3, "Close", "");
 	return true;
 }
 DisplayCnRStats(playerid, p2)
@@ -17873,7 +18472,7 @@ DisplayCnRStats(playerid, p2)
 	else format(longstr, sizeof(longstr), "{%06x}%s (ID: %i) "WHITEP_E"stats:\n\n{FF4545}Cops and Robbers Stats:\n"LB_E"> Arrests: "WHITE_E"0\n"LB_E"> Takedowns: "WHITE_E"0\n\
 			"LB_E"> Robberies: "WHITE_E"0\n"LB_E"> Player Robberies: "WHITE_E"0\n"LB_E"> Cops Killed: "WHITE_E"0\n"LB_E"> Times Arrested: "WHITE_E"0", pColor[p2], pName[p2], p2);
 
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "WHITE_E"CnR Statistics", longstr, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"CnR Statistics", longstr, "Close", "");
 	return true;
 }
 DisplayPUBGStats(playerid, p2)
@@ -17883,7 +18482,7 @@ DisplayPUBGStats(playerid, p2)
 	new longstr[900];
 	if(!pHidden[p2]) format(longstr, sizeof(longstr), "{%06x}%s (ID: %i) "WHITEP_E"stats:\n\n{FF4545}PUBG Statistics:\n"LB_E"> PUBG Wins: "WHITE_E"%d\n"LB_E"> PUBG Rank Points: "WHITE_E"%d\n"LB_E"> PUBG Kill Points: "WHITE_E"%d\n"LB_E"> PUBG Kills: "WHITE_E"%d\n"LB_E"> PUBG Deaths: "WHITE_E"%d\n"LB_E"> PUBG KDR: "WHITE_E"%.2f", pColor[p2], pName[p2], p2, PUBG_Wins[p2] , PUBG_RP[p2],PUBG_KP[p2] , PUBG_Kills[p2] , PUBG_Deaths[p2] ,Float:PUBG_Kills[p2] / PUBG_Deaths[p2]);
 	else format(longstr, sizeof(longstr), "{%06x}%s (ID: %i) "WHITEP_E"stats:\n\n{FF4545}PUBG Statistics:\n"LB_E"> PUBG Wins: "WHITE_E"%d\n"LB_E"> PUBG Points: "WHITE_E"%d\n"LB_E"> PUBG Kills: "WHITE_E"%d\n"LB_E"> PUBG Deaths: "WHITE_E"%d\n"LB_E"> PUBG KDR: "WHITE_E"%.2f", pColor[p2], pName[p2], p2,0,0,0,0.0);
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "WHITE_E"CnR Statistics", longstr, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"CnR Statistics", longstr, "Close", "");
 	return true;
 }
 new p3 = 420;
@@ -17996,7 +18595,9 @@ function LoadOfflineStats(playerid, PlayersName[])
 		   format(str11, sizeof(str11), ""LB2_E"> Group: "WHITE_E"%s "RED_E"|| "LB2_E"Rank: "WHITE_E"%s", pGroupName[p3],  GetGroupRank(pGroupID[p3],pGroupRank[p3]));
 		}
 		else format(str11, sizeof(str11), ""LB2_E"> Group: "WHITE_E"None "RED_E"|| "LB2_E"Rank: "WHITE_E"None");
-		
+		/*GetPlayerCity(p3, pCity, sizeof(pCity));
+		format(str9, sizeof(str9), ""LB2_E"> Country: "WHITE_E"%s "RED_E"|| "LB2_E"City: "WHITE_E"%s "RED_E"|| "LB2_E"GMT: "WHITE_E"%d", pCountry[p3], pCity, GetPlayerGMT(p3));*/
+		//format(str9, sizeof(str9), ""LB2_E"> Country: "WHITE_E"- "RED_E"|| "LB2_E"City: "WHITE_E"- "RED_E"|| "LB2_E"GMT: "WHITE_E"-");
 		format(line4, sizeof(line4), ""WHITEP_E"%s's stats:\n\n{FF4545}Main Statistics:\n%s\n\
 		"LB2_E"> Score: "WHITE_E"%d\n"LB2_E"> Cookies: "WHITE_E"%d\n"LB2_E"> Money: "LG_E"$"WHITE_E"%s\n"LB2_E"> Bank Money: "LG_E"$"WHITE_E"%s\n%s\n\n", PlayersName, str3, pScore[p3], pCookies[p3], ToCurrency(pCash[p3]), ToCurrency(BankMoney[p3]), str11);
 		strcat(line3, line4);
@@ -18048,7 +18649,7 @@ function LoadOfflineStats(playerid, PlayersName[])
 		\n\n"LB2_E"> Description:\n   "WHITEP_E"%s\n", reactionsWon[p3], mathsWon[p3], pFallouts[p3], pDerbys[p3], pReportPoints[p3], pDescription[p3]);
 		strcat(line3, line4);
 
-		ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "WHITE_E"Offline Statistics", line3, "Close", "");
+		ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Offline Statistics", line3, "Close", "");
 	}
 	return true;
 }
@@ -18063,7 +18664,7 @@ GivePlayerAchievement(playerid, achname[], stuffz[])
 	GivePlayerScore(playerid, 5);
 
 	InfoTD_MSG(playerid, 5000, "~g~Congratulations, you've earned an achivement!~n~~g~$~w~100000 and 5 score!");
-	format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "GREEN_E"has unlocked the achievement '%s'!", pColor[playerid], pName[playerid], playerid, achname);
+	format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "GREEN_E"has unlocked the achievement '%s'!", pColor[playerid], pName[playerid], playerid, achname);
 	SendClientMessageToAll(COLOR_GREEN, str);
 	SendClientMessage(playerid, COLOR_WHITEP, ""GREEN_E"*** "WHITEP_E"Type "WHITE_E"/ach "WHITEP_E"to view the achievements you have completed.");
 	format(str, sizeof(str), "4Server:3 %s(%i) has unlocked the achievement '%s'!", pName[playerid], playerid, achname);
@@ -18082,7 +18683,7 @@ GivePlayerAchievementNoReward(playerid, achname[], stuffz[])
 	GivePlayerScore(playerid, 5);
 
 	InfoTD_MSG(playerid, 5000, "~g~Congratulations, you've earned an achivement!~n~~g~$~w~100000 and 5 score!");
-	format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "GREEN_E"has unlocked the achievement '%s'!", pColor[playerid], pName[playerid], playerid, achname);
+	format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "GREEN_E"has unlocked the achievement '%s'!", pColor[playerid], pName[playerid], playerid, achname);
 	SendClientMessageToAll(COLOR_GREEN, str);
 	SendClientMessage(playerid, COLOR_WHITEP, ""GREEN_E"*** "WHITEP_E"Type "WHITE_E"/ach "WHITEP_E"to view the achievements you have completed.");
 	format(str, sizeof(str), "4Server:3 %s(%i) has unlocked the achievement '%s'!", pName[playerid], playerid, achname);
@@ -18133,7 +18734,7 @@ CheckPlayerAchievementCompleted(playerid)
 	   pAch19[playerid] == 1 && pAch20[playerid] == 1 && pAch21[playerid] == 1 && pAch22[playerid] == 1 && pAch23[playerid] == 1 && pAch24[playerid] == 1&& pAch25[playerid] == 1 && pAch26[playerid] == 1 && pAch27[playerid] == 1 && pAch28[playerid] == 1)
 	{
 		InfoTD_MSG(playerid, 5000, "~g~Congratulations, you completed all achievements! ~w~+~g~~h~2000 cookies!");
-		format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "GREEN_E"has completed all their achievements and received 2000 cookies!", pColor[playerid], pName[playerid], playerid);
+		format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "GREEN_E"has completed all their achievements and received 2000 cookies!", pColor[playerid], pName[playerid], playerid);
 		SendClientMessageToAll(COLOR_GREEN, str);
 		SendClientMessage(playerid, COLOR_GREEN, ""RED_E"*** "GREEN_E"Congratulations, you have completed all your achievements and received 2000 cookies!");
 		pCookies[playerid] += 2000;
@@ -18146,53 +18747,53 @@ DisplayAch(playerid, player2)
 	new tmp3[20], tmp4[20], tmp5[20], tmp6[20], tmp7[20], tmp8[20], tmp9[20], tmp10[20],tmp11[20], tmp12[20], tmp13[20], tmp14[20], tmp15[20], tmp16[20], tmp17[20];
 	new line3[1800];
 	if(pAch1[player2] == 1)
-		tmp = ""GREEN_E"?";
-	else tmp = ""RED_E"?";
+		tmp = ""GREEN_E"•";
+	else tmp = ""RED_E"•";
 	if(pAch2[player2] == 1)
-		tmp3 = ""GREEN_E"?";
-	else tmp3 = ""RED_E"?";
+		tmp3 = ""GREEN_E"•";
+	else tmp3 = ""RED_E"•";
 	if(pAch3[player2] == 1)
-		tmp4 = ""GREEN_E"?";
-	else tmp4 = ""RED_E"?";
+		tmp4 = ""GREEN_E"•";
+	else tmp4 = ""RED_E"•";
 	if(pAch4[player2] == 1)
-		tmp5 = ""GREEN_E"?";
-	else tmp5 = ""RED_E"?";
+		tmp5 = ""GREEN_E"•";
+	else tmp5 = ""RED_E"•";
 	if(pAch5[player2] == 1)
-		tmp6 = ""GREEN_E"?";
-	else tmp6 = ""RED_E"?";
+		tmp6 = ""GREEN_E"•";
+	else tmp6 = ""RED_E"•";
 	if(pAch6[player2] == 1)
-		tmp7 = ""GREEN_E"?";
-	else tmp7 = ""RED_E"?";
+		tmp7 = ""GREEN_E"•";
+	else tmp7 = ""RED_E"•";
 	if(pAch7[player2] == 1)
-		tmp8 = ""GREEN_E"?";
-	else tmp8 = ""RED_E"?";
+		tmp8 = ""GREEN_E"•";
+	else tmp8 = ""RED_E"•";
 	if(pAch8[player2] == 1)
-		tmp9 = ""GREEN_E"?";
-	else tmp9 = ""RED_E"?";
+		tmp9 = ""GREEN_E"•";
+	else tmp9 = ""RED_E"•";
 	if(pAch9[player2] == 1)
-		tmp10 = ""GREEN_E"?";
-	else tmp10 = ""RED_E"?";
+		tmp10 = ""GREEN_E"•";
+	else tmp10 = ""RED_E"•";
 	if(pAch10[player2] == 1)
-		tmp11 = ""GREEN_E"?";
-	else tmp11 = ""RED_E"?";
+		tmp11 = ""GREEN_E"•";
+	else tmp11 = ""RED_E"•";
 	if(pAch11[player2] == 1)
-		tmp12 = ""GREEN_E"?";
-	else tmp12 = ""RED_E"?";
+		tmp12 = ""GREEN_E"•";
+	else tmp12 = ""RED_E"•";
 	if(pAch12[player2] == 1)
-		tmp13 = ""GREEN_E"?";
-	else tmp13 = ""RED_E"?";
+		tmp13 = ""GREEN_E"•";
+	else tmp13 = ""RED_E"•";
 	if(pAch13[player2] == 1)
-		tmp14 = ""GREEN_E"?";
-	else tmp14 = ""RED_E"?";
+		tmp14 = ""GREEN_E"•";
+	else tmp14 = ""RED_E"•";
 	if(pAch14[player2] == 1)
-		tmp15 = ""GREEN_E"?";
-	else tmp15 = ""RED_E"?";
+		tmp15 = ""GREEN_E"•";
+	else tmp15 = ""RED_E"•";
 	if(pAch15[player2] == 1)
-		tmp16 = ""GREEN_E"?";
-	else tmp16 = ""RED_E"?";
+		tmp16 = ""GREEN_E"•";
+	else tmp16 = ""RED_E"•";
 	if(pAch16[player2] == 1)
-		tmp17 = ""GREEN_E"?";
-	else tmp17 = ""RED_E"?";
+		tmp17 = ""GREEN_E"•";
+	else tmp17 = ""RED_E"•";
 
 
 	format(str, sizeof(str), "{%06x}%s(%d)"LB_E"'s Achievements:\n\n", pColor[player2], pName[player2], player2);
@@ -18232,48 +18833,48 @@ DisplayAch(playerid, player2)
 	strcat(line3, str);
 
 	SetPVarInt(playerid, "achPlayer", player2);
-	ShowPlayerDialog(playerid, 221, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "GREY_E"Achievements", line3, "Next", "");
+	ShowPlayerDialog(playerid, 221, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "GREY_E"Achievements", line3, "Next", "");
 }
 DisplayAch2(playerid, player2)
 {
 	new tmp18[20], tmp19[20], tmp20[20], tmp21[20], tmp22[20], tmp23[20], tmp24[20], tmp25[20], tmp26[20], tmp27[20], tmp28[20], tmp29[20];
 	new line3[1500];
 	if(pAch17[player2] == 1)
-		tmp18 = ""GREEN_E"?";
-	else tmp18 = ""RED_E"?";
+		tmp18 = ""GREEN_E"•";
+	else tmp18 = ""RED_E"•";
 	if(pAch18[player2] == 1)
-		tmp19 = ""GREEN_E"?";
-	else tmp19 = ""RED_E"?";
+		tmp19 = ""GREEN_E"•";
+	else tmp19 = ""RED_E"•";
 	if(pAch19[player2] == 1)
-		tmp20 = ""GREEN_E"?";
-	else tmp20 = ""RED_E"?";
+		tmp20 = ""GREEN_E"•";
+	else tmp20 = ""RED_E"•";
 	if(pAch20[player2] == 1)
-		tmp21 = ""GREEN_E"?";
-	else tmp21 = ""RED_E"?";
+		tmp21 = ""GREEN_E"•";
+	else tmp21 = ""RED_E"•";
 	if(pAch21[player2] == 1)
-		tmp22 = ""GREEN_E"?";
-	else tmp22 = ""RED_E"?";
+		tmp22 = ""GREEN_E"•";
+	else tmp22 = ""RED_E"•";
 	if(pAch22[player2] == 1)
-		tmp23 = ""GREEN_E"?";
-	else tmp23 = ""RED_E"?";
+		tmp23 = ""GREEN_E"•";
+	else tmp23 = ""RED_E"•";
 	if(pAch23[player2] == 1)
-		tmp24 = ""GREEN_E"?";
-	else tmp24 = ""RED_E"?";
+		tmp24 = ""GREEN_E"•";
+	else tmp24 = ""RED_E"•";
 	if(pAch24[player2] == 1)
-		tmp25 = ""GREEN_E"?";
-	else tmp25 = ""RED_E"?";
+		tmp25 = ""GREEN_E"•";
+	else tmp25 = ""RED_E"•";
 	if(pAch25[player2] == 1)
-		tmp26 = ""GREEN_E"?";
-	else tmp26 = ""RED_E"?";
+		tmp26 = ""GREEN_E"•";
+	else tmp26 = ""RED_E"•";
 	if(pAch26[player2] == 1)
-		tmp27 = ""GREEN_E"?";
-	else tmp27 = ""RED_E"?";
+		tmp27 = ""GREEN_E"•";
+	else tmp27 = ""RED_E"•";
 	if(pAch27[player2] == 1)
-		tmp28 = ""GREEN_E"?";
-	else tmp28 = ""RED_E"?";
+		tmp28 = ""GREEN_E"•";
+	else tmp28 = ""RED_E"•";
 	if(pAch28[player2] == 1)
-		tmp29 = ""GREEN_E"?";
-	else tmp29 = ""RED_E"?";
+		tmp29 = ""GREEN_E"•";
+	else tmp29 = ""RED_E"•";
 
 	format(str, sizeof(str), "\n"WHITE_E"17) [%s"WHITE_E"] "LB_E"Pro Racer\t\t"RED_E"Requirement: "LB_E"Beat a Race Record.", tmp18);
 	strcat(line3, str);
@@ -18303,9 +18904,9 @@ DisplayAch2(playerid, player2)
 	format(str, sizeof(str), "\n\n"ORANGE_E"> "LB_E"%d/28 Achievements Completed.", GetPlayerAchievement(player2));
 	strcat(line3, str);
 
-	format(line, sizeof(line), "\n"WHITE_E"["GREEN_E"?"WHITE_E"] - "LB_E"Completed. "RED_E"|| "WHITE_E"["RED_E"?"WHITE_E"] - "LB_E"Not Completed "RED_E"|| "LB_E"Complete all and get 2000 cookies!");
+	format(line, sizeof(line), "\n"WHITE_E"["GREEN_E"•"WHITE_E"] - "LB_E"Completed. "RED_E"|| "WHITE_E"["RED_E"•"WHITE_E"] - "LB_E"Not Completed "RED_E"|| "LB_E"Complete all and get 2000 cookies!");
 	strcat(line3, line);
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "GREY_E"Achievements", line3, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "GREY_E"Achievements", line3, "Close", "");
 
 	DeletePVar(playerid, "achPlayer");
 }
@@ -18594,24 +19195,24 @@ BanPlayerMSG(playerid, adminid, reason[], bool:serverBan = false)
 	SendClientMessage(playerid, COLOR_RED, "YOU HAVE BEEN BANNED!");
 	if(serverBan == false)
 	{
-		format(str, sizeof(str), ""CHANGEME" "GREY_E"Admin: %s(%i)", pName[adminid], adminid);
+		format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"Admin: %s(%i)", pName[adminid], adminid);
 	}
-	else SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"Admin: System Anti-Cheat");
+	else SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"Admin: System Anti-Cheat");
 	SendClientMessage(playerid, COLOR_GREY, str);
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"Reason: %s", reason);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"Reason: %s", reason);
 	SendClientMessage(playerid, COLOR_GREY, str);
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"The time is %02d:%02d (%02d/%02d/%d)", hour, minute, month, day, year);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"The time is %02d:%02d (%02d/%02d/%d)", hour, minute, month, day, year);
 	SendClientMessage(playerid, COLOR_GREY, str);
-	SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"Go to CHANGEMEserver.com/forums to appeal your ban. Include a screenshot of your ban.");
+	SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"Go to mfserver.com/forums to appeal your ban. Include a screenshot of your ban.");
 	GameTextForPlayer(playerid, "~r~~h~Banned!", 4000, 5);
 
 	if(GetPVarInt(adminid, "FullHidden"))
 	{
 		new name[24];
 		GetPVarString(adminid, "OldNick", name, sizeof(name));
-		format(line, sizeof(line), ""RED_E"You have been banned!\n\n"LB2_E"Ban Info:\n"RED_E"Name: "GREY2_E"%s\n"RED_E"IP: "GREY2_E"%s\n"RED_E"Admin: "GREY2_E"%s\n"RED_E"Ban Reason: "GREY2_E"%s\n"RED_E"Ban Date: "GREY2_E"%02d:%02d (%02d/%02d/%d)\n\n"WHITE_E"Feel that you were wrongfully banned? Appeal at CHANGEMEserver.com/forums", pName[playerid], pIP[playerid], name, reason, hour, minute, month, day, year);
+		format(line, sizeof(line), ""RED_E"You have been banned!\n\n"LB2_E"Ban Info:\n"RED_E"Name: "GREY2_E"%s\n"RED_E"IP: "GREY2_E"%s\n"RED_E"Admin: "GREY2_E"%s\n"RED_E"Ban Reason: "GREY2_E"%s\n"RED_E"Ban Date: "GREY2_E"%02d:%02d (%02d/%02d/%d)\n\n"WHITE_E"Feel that you were wrongfully banned? Appeal at mfserver.com/forums", pName[playerid], pIP[playerid], name, reason, hour, minute, month, day, year);
 	}
-	else format(line, sizeof(line), ""RED_E"You have been banned!\n\n"LB2_E"Ban Info:\n"RED_E"Name: "GREY2_E"%s\n"RED_E"IP: "GREY2_E"%s\n"RED_E"Admin: "GREY2_E"%s\n"RED_E"Ban Reason: "GREY2_E"%s\n"RED_E"Ban Date: "GREY2_E"%02d:%02d (%02d/%02d/%d)\n\n"WHITE_E"Feel that you were wrongfully banned? Appeal at CHANGEMEserver.com/forums", pName[playerid], pIP[playerid], pName[adminid], reason, hour, minute, month, day, year);
+	else format(line, sizeof(line), ""RED_E"You have been banned!\n\n"LB2_E"Ban Info:\n"RED_E"Name: "GREY2_E"%s\n"RED_E"IP: "GREY2_E"%s\n"RED_E"Admin: "GREY2_E"%s\n"RED_E"Ban Reason: "GREY2_E"%s\n"RED_E"Ban Date: "GREY2_E"%02d:%02d (%02d/%02d/%d)\n\n"WHITE_E"Feel that you were wrongfully banned? Appeal at mfserver.com/forums", pName[playerid], pIP[playerid], pName[adminid], reason, hour, minute, month, day, year);
 	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""RED_E"BANNED", line, "Exit", "");
 }
 
@@ -18714,7 +19315,7 @@ SetPlayerPosEx(playerid, Float:X, Float:Y, Float:Z, interior, location[])
 	SetPlayerPos(playerid, X, Y, Z);
 	SetPlayerInterior(playerid,interior);
 	SetPlayerVirtualWorld(playerid, 0);
-	format(str, 128, ""CHANGEME" You've teleported to %s. [X: %0.2f | Y: %0.2f | Z: %0.2f | Interior: %d].", location, X, Y, Z, interior);
+	format(str, 128, ""SERVER_INITIALS" You've teleported to %s. [X: %0.2f | Y: %0.2f | Z: %0.2f | Interior: %d].", location, X, Y, Z, interior);
 	SendClientMessage(playerid, COLOR_YELLOW, str);
 	SetPlayerWorldBounds(playerid, 20000, -20000, 20000, -20000);
 	return 1;
@@ -18768,7 +19369,7 @@ TeleMSG(playerid, telename[])
 	if(InDM[playerid] != 0)
 	{
 		RemovePlayerFromDM(playerid);
-		SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"You have been removed from your previous DM.");
+		SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"You have been removed from your previous DM.");
 	}
 	if(GetPlayerVirtualWorld(playerid) != 0 && doingStunt[playerid] == 0)
 	{
@@ -18914,7 +19515,7 @@ function RemoveFromDeathmatch(playerid)
 	RemovePlayerFromDM(playerid);
 	pSpawned[playerid] = 1;
 	SetPlayerHealth(playerid, 98);
-	SendClientMessage(playerid, COLOR_GREY2, ""CHANGEME" "GREY2_E"You have left the deathmatch.");
+	SendClientMessage(playerid, COLOR_GREY2, ""SERVER_INITIALS" "GREY2_E"You have left the deathmatch.");
 	TogglePlayerControllable(playerid, true);
 	LoadPlayerPosition(playerid);
 	DeletePVar(playerid, "hackWarns");
@@ -18944,7 +19545,7 @@ SendToDM(playerid)
 		{
 			hour = GetPlayerVirtualWorld(playerid);
 			minute = GetPlayerInterior(playerid);
-			format(str, sizeof(str), ""CHANGEME" %s(%i) has respawned.", pName[playerid], playerid);
+			format(str, sizeof(str), ""SERVER_INITIALS" %s(%i) has respawned.", pName[playerid], playerid);
 			foreach(new ii : Player)
 			{
 				if(pSpectating[ii] == playerid)
@@ -18982,8 +19583,8 @@ SendToDM(playerid)
 					case 6: SetPlayerPosition(playerid, -973.5475, 1023.6379, 1345.0494, 93.4210, 10);
 				}
                 if(GOD[playerid] == 1) SetPVarInt(playerid, "HadGod", 1); else SetPVarInt(playerid, "HadGod", 0);
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "RED_E"You have respawned in Battlefield.");
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"Type /leave to exit the deathmatch.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "RED_E"You have respawned in Battlefield.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"Type /leave to exit the deathmatch.");
 				switch(GetPVarInt(playerid, "BFWeaps"))
 				{
 					case 1: // Weapon Set 1
@@ -19042,8 +19643,8 @@ SendToDM(playerid)
 				if(GOD[playerid] == 1) SetPVarInt(playerid, "HadGod", 1); else SetPVarInt(playerid, "HadGod", 0);
 				TogglePlayerControllable(playerid, false);
 				SetTimerEx("unfreezePlayer", 3000, false, "i", playerid);
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "RED_E"You have respawned in DM Island");
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"Type /leave to exit the deathmatch.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "RED_E"You have respawned in DM Island");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"Type /leave to exit the deathmatch.");
 				GivePlayerWeapon(playerid, 3, 1);
 				GivePlayerWeapon(playerid, 24, 5000);
 				GivePlayerWeapon(playerid, 25, 5000);
@@ -19070,8 +19671,8 @@ SendToDM(playerid)
 					case 8: SetPlayerPosition(playerid, 1228.9032,-807.8831,1084.0078,185.7248);
 				}
                 if(GOD[playerid] == 1) SetPVarInt(playerid, "HadGod", 1); else SetPVarInt(playerid, "HadGod", 0);
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "RED_E"You have respawned in Minigun DM 2.");
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"Type /leave to exit the deathmatch.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "RED_E"You have respawned in Minigun DM 2.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"Type /leave to exit the deathmatch.");
 				InDM[playerid] = 3;
 				SetPlayerInterior(playerid, 5);
 				GivePlayerWeapon(playerid, 38, 9999);
@@ -19088,8 +19689,8 @@ SendToDM(playerid)
 					case 5: SetPlayerPosition(playerid, 1215.5587, 2835.2925, 10.8125, 0);
 				}
                 if(GOD[playerid] == 1) SetPVarInt(playerid, "HadGod", 1); else SetPVarInt(playerid, "HadGod", 0);
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "RED_E"You have respawned in Rocket DM.");
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"Type /leave to exit the deathmatch.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "RED_E"You have respawned in Rocket DM.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"Type /leave to exit the deathmatch.");
 				InDM[playerid] = 4;
 				GivePlayerWeapon(playerid, 35, 9999);
 				SetPlayerWorldBounds(playerid, 1443.253, 1080.102, 2869.626, 2699.431);
@@ -19106,8 +19707,8 @@ SendToDM(playerid)
 					case 5: SetPlayerPosition(playerid, 213.260, 1888.249, 14.772, 7.0);
 				}
                 if(GOD[playerid] == 1) SetPVarInt(playerid, "HadGod", 1); else SetPVarInt(playerid, "HadGod", 0);
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "RED_E"You have respawned in War.");
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"Type /leave to exit the deathmatch.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "RED_E"You have respawned in War.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"Type /leave to exit the deathmatch.");
 				GivePlayerWeapon(playerid, 3, 1);
 				GivePlayerWeapon(playerid, 24, 7000);
 				GivePlayerWeapon(playerid, 25, 7000);
@@ -19128,8 +19729,8 @@ SendToDM(playerid)
 					case 1: SetPlayerPosition(playerid, -2674.9097, 1913.0454, 56.8005, 166.2851);
 				}
                 if(GOD[playerid] == 1) SetPVarInt(playerid, "HadGod", 1); else SetPVarInt(playerid, "HadGod", 0);
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "RED_E"You have respawned in Tank DM.");
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"Type /leave to exit the deathmatch.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "RED_E"You have respawned in Tank DM.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"Type /leave to exit the deathmatch.");
 				GivePlayerWeapon(playerid, 3, 1);
 				GivePlayerWeapon(playerid, 24, 7000);
 				GivePlayerWeapon(playerid, 25, 7000);
@@ -19160,8 +19761,8 @@ SendToDM(playerid)
 
 				}
                 if(GOD[playerid] == 1) SetPVarInt(playerid, "HadGod", 1); else SetPVarInt(playerid, "HadGod", 0);
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "RED_E"You have respawned in Minigun DM.");
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"Type /leave to exit the deathmatch.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "RED_E"You have respawned in Minigun DM.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"Type /leave to exit the deathmatch.");
 				InDM[playerid] = 7;
 				GivePlayerWeapon(playerid, 38, 9999);
 				SetPlayerWorldBounds(playerid, 2794.921875,2490.234375,2888.671875,2589.84375);
@@ -19181,8 +19782,8 @@ SendToDM(playerid)
 
 				}
                 if(GOD[playerid] == 1) SetPVarInt(playerid, "HadGod", 1); else SetPVarInt(playerid, "HadGod", 0);
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "RED_E"You have respawned in Ship DM.");
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"Type /leave to exit the deathmatch.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "RED_E"You have respawned in Ship DM.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"Type /leave to exit the deathmatch.");
 				GivePlayerWeapon(playerid, 3, 1);
 				GivePlayerWeapon(playerid, 24, 7000);
 				GivePlayerWeapon(playerid, 25, 7000);
@@ -19207,8 +19808,8 @@ SendToDM(playerid)
 					case 4: SetPlayerPosition(playerid, -2264.3628,2493.5432,-42.5701,264.1534);
 				}
                 if(GOD[playerid] == 1) SetPVarInt(playerid, "HadGod", 1); else SetPVarInt(playerid, "HadGod", 0);
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "RED_E"You have respawned in UnderWater DM.");
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"Type /leave to exit the deathmatch.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "RED_E"You have respawned in UnderWater DM.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"Type /leave to exit the deathmatch.");
 				GivePlayerWeapon(playerid, 3, 1);
 				GivePlayerWeapon(playerid, 24, 7000);
 				GivePlayerWeapon(playerid, 25, 7000);
@@ -19225,8 +19826,8 @@ SendToDM(playerid)
 				if(GetPVarInt(playerid, "inTDM") == 1) //Red Team
 				{
 				    if(GOD[playerid] == 1) SetPVarInt(playerid, "HadGod", 1); else SetPVarInt(playerid, "HadGod", 0);
-					SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "RED_E"You have respawned in the Red Team!");
-					SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"Type /leave to exit this TDM.");
+					SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "RED_E"You have respawned in the Red Team!");
+					SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"Type /leave to exit this TDM.");
 					SetPlayerColor(playerid, COLOR_RED);
 					ResetPlayerWeapons(playerid);
 					GivePlayerWeapon(playerid, 8, 500); //Knife
@@ -19252,8 +19853,8 @@ SendToDM(playerid)
 				else //Blue Team
 				{
 				    if(GOD[playerid] == 1) SetPVarInt(playerid, "HadGod", 1); else SetPVarInt(playerid, "HadGod", 0);
-					SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "BLUE_E"You have respawned in the Blue Team!");
-					SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"Type /leave to exit this TDM.");
+					SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "BLUE_E"You have respawned in the Blue Team!");
+					SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"Type /leave to exit this TDM.");
 					SetPlayerColor(playerid, COLOR_BLUE);
 					ResetPlayerWeapons(playerid);
 					GivePlayerWeapon(playerid, 6, 500); //Knife
@@ -19292,8 +19893,8 @@ SendToDM(playerid)
 					case 6: SetPlayerPositionEx(playerid, -3059.7729,3148.5239,17.7458,329.1971);
 				}
                 if(GOD[playerid] == 1) SetPVarInt(playerid, "HadGod", 1); else SetPVarInt(playerid, "HadGod", 0);
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "RED_E"You have respawned in Minigun DM 3.");
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"Type /leave to exit the deathmatch.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "RED_E"You have respawned in Minigun DM 3.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"Type /leave to exit the deathmatch.");
 				InDM[playerid] = 11;
 				GivePlayerWeapon(playerid, 38, 10000);
 			}
@@ -19306,8 +19907,8 @@ SendToDM(playerid)
 					    if(GOD[playerid] == 1) SetPVarInt(playerid, "HadGod", 1); else SetPVarInt(playerid, "HadGod", 0);
 						SetPVarInt(playerid, "Robber", 1);
 						SetPVarInt(playerid, "Cop", 0);
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "RED_E"You have respawned as a Robber!");
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"Type /leave to exit the deathmatch.");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "RED_E"You have respawned as a Robber!");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"Type /leave to exit the deathmatch.");
 						//GameTextForPlayer(playerid, "~w~You have joined the ~r~Robbers team~w~!", 4000, 4);
 						SetPlayerColor(playerid, COLOR_ORANGE);
 						ResetPlayerWeapons(playerid);
@@ -19350,8 +19951,8 @@ SendToDM(playerid)
 						SetPVarInt(playerid, "Cop", 0);
 						InDM[playerid] = 13;
 						PreloadAnimLib(playerid, "SHOP");
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "RED_E"You have respawned as a Pro Robber!");
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"Type /leave to exit the deathmatch.");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "RED_E"You have respawned as a Pro Robber!");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"Type /leave to exit the deathmatch.");
 						SetPlayerColor(playerid, COLOR_ORANGE2);
 						ResetPlayerWeapons(playerid);
 						GivePlayerWeapon(playerid, 4, 500); // Knife
@@ -19388,8 +19989,8 @@ SendToDM(playerid)
 						SetPVarInt(playerid, "Cop", 0);
 						InDM[playerid] = 13;
 						PreloadAnimLib(playerid, "SHOP");
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "RED_E"You have respawned as a Elite Robber!");
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"Type /leave to exit the deathmatch.");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "RED_E"You have respawned as a Elite Robber!");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"Type /leave to exit the deathmatch.");
 						SetPlayerColor(playerid, COLOR_ORANGE2);
 						ResetPlayerWeapons(playerid);
 						GivePlayerWeapon(playerid, 4, 500); // Knife
@@ -19429,8 +20030,8 @@ SendToDM(playerid)
 						SetPVarInt(playerid, "Cop", 1);
 						SetPVarInt(playerid, "Robber", 0);
 						PreloadAnimLib(playerid, "PED");
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "LB_E"You have respawned as a Cop!");
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"Type /leave to exit the deathmatch.");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "LB_E"You have respawned as a Cop!");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"Type /leave to exit the deathmatch.");
 						//GameTextForPlayer(playerid, "~w~You have joined the ~b~cops team~w~!", 4000, 4);
 						SetPlayerColor(playerid, 0x1F75FEFF);
 						ResetPlayerWeapons(playerid);
@@ -19464,8 +20065,8 @@ SendToDM(playerid)
 						SetPVarInt(playerid, "Robber", 0);
 						SetPVarInt(playerid, "Cop", 2);
 						InDM[playerid] = 13;
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "LB_E"You have respawned as a Swat!");
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"Type /leave to exit the deathmatch.");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "LB_E"You have respawned as a Swat!");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"Type /leave to exit the deathmatch.");
 						//GameTextForPlayer(playerid, "~w~You have joined the ~b~SWAT TEAM~w~!", 4000, 4);
 						SetPlayerColor(playerid, COLOR_BLUE);
 						ResetPlayerWeapons(playerid);
@@ -19497,8 +20098,8 @@ SendToDM(playerid)
 						SetPVarInt(playerid, "Robber", 0);
 						SetPVarInt(playerid, "Cop", 3);
 						InDM[playerid] = 13;
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "PURPLE_E"You have respawned as an Army Personel!");
-						SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"Type /leave to exit the deathmatch.");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "PURPLE_E"You have respawned as an Army Personel!");
+						SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"Type /leave to exit the deathmatch.");
 						//GameTextForPlayer(playerid, "~w~You have joined the ~p~army team~w~!", 4000, 4);
 						SetPlayerColor(playerid, COLOR_PURPLE);
 						ResetPlayerWeapons(playerid);
@@ -19538,8 +20139,8 @@ SendToDM(playerid)
 				GivePlayerWeapon(playerid, 30, 9999);
 				GivePlayerWeapon(playerid, 34, 6);
 				GivePlayerWeapon(playerid, 4, 1);
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "RED_E"You have respawned in Field DM.");
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"Type /leave to exit the deathmatch.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "RED_E"You have respawned in Field DM.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"Type /leave to exit the deathmatch.");
 			}
 			case 16: // OneShot-DM
 			{
@@ -19552,8 +20153,8 @@ SendToDM(playerid)
 					case 4: SetPlayerPosition(playerid, -3654.5635,-749.5915,9.8656,359.7866);
 					case 5: SetPlayerPosition(playerid, -3653.6282,-671.4750,9.8656,138.3154);
 				}
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "RED_E"You have respawned in OneShot DM.");
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"Type /leave to exit the deathmatch.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "RED_E"You have respawned in OneShot DM.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"Type /leave to exit the deathmatch.");
 				GivePlayerWeapon(playerid, 23, 9999);
 				SetPlayerArmour(playerid, 0.0);
 				SetPlayerHealth(playerid, 2.0);
@@ -19575,8 +20176,8 @@ SendToDM(playerid)
 				GivePlayerWeapon(playerid, 34, 9999);
 				SetPlayerWorldBounds(playerid, 432.0814, -81.74512, 2125.373, 1646.58);
 				SetPlayerVirtualWorld(playerid, 18);
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "RED_E"You have respawned in Sniper DM.");
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"Type /leave to exit the deathmatch.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "RED_E"You have respawned in Sniper DM.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"Type /leave to exit the deathmatch.");
 			}
 			case 18: // OneShot2-DM
 			{
@@ -19589,8 +20190,8 @@ SendToDM(playerid)
 					case 4: SetPlayerPosition(playerid, -1333.3208,2500.5798,87.0469,291.6472);
 					case 5: SetPlayerPosition(playerid, -1307.2798,2530.7917,87.7202,288.8469);
 				}
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "RED_E"You have respawned in OneShot 2 DM.");
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"Type /leave to exit the deathmatch.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "RED_E"You have respawned in OneShot 2 DM.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"Type /leave to exit the deathmatch.");
 				GivePlayerWeapon(playerid, 23, 9999);
 				SetPlayerArmour(playerid, 0.0);
 				SetPlayerHealth(playerid, 2.0);
@@ -19601,8 +20202,8 @@ SendToDM(playerid)
 				if(GetPVarInt(playerid, "inTDM") == 1) //Red Team
 				{
 				    if(GOD[playerid] == 1) SetPVarInt(playerid, "HadGod", 1); else SetPVarInt(playerid, "HadGod", 0);
-					SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "RED_E"You have respawned in the Red Team!");
-					SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"Type /leave to exit this TDM.");
+					SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "RED_E"You have respawned in the Red Team!");
+					SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"Type /leave to exit this TDM.");
 					SetPlayerColor(playerid, COLOR_RED);
 					ResetPlayerWeapons(playerid);
 					GivePlayerWeapon(playerid, 8, 500); //Knife
@@ -19624,8 +20225,8 @@ SendToDM(playerid)
 				else //Blue Team
 				{
 				    if(GOD[playerid] == 1) SetPVarInt(playerid, "HadGod", 1); else SetPVarInt(playerid, "HadGod", 0);
-					SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "BLUE_E"You have respawned in the Blue Team!");
-					SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"Type /leave to exit this TDM.");
+					SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "BLUE_E"You have respawned in the Blue Team!");
+					SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"Type /leave to exit this TDM.");
 					SetPlayerColor(playerid, COLOR_BLUE);
 					ResetPlayerWeapons(playerid);
 					GivePlayerWeapon(playerid, 6, 500); //Knife
@@ -19672,8 +20273,8 @@ SendToDM(playerid)
 				GivePlayerWeapon(playerid, 39, 2);
 				GivePlayerWeapon(playerid, 17, 10);
 				GivePlayerWeapon(playerid, 10, 1);
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "RED_E"You have respawned in Castle DM.");
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"Type /leave to exit the deathmatch.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "RED_E"You have respawned in Castle DM.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"Type /leave to exit the deathmatch.");
 			}
 			case 50: //deagle sniper shotgun dm
 			{
@@ -19697,8 +20298,8 @@ SendToDM(playerid)
 				SetPlayerHealth(playerid, 97);
 
 
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "RED_E"You have respawned in DSS DM.");
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"Type /leave to exit the deathmatch.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "RED_E"You have respawned in DSS DM.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"Type /leave to exit the deathmatch.");
 
 			}
 			case 800: // SniperDM2
@@ -19715,8 +20316,8 @@ SendToDM(playerid)
                 if(GOD[playerid] == 1) SetPVarInt(playerid, "HadGod", 1); else SetPVarInt(playerid, "HadGod", 0);
 				GivePlayerWeapon(playerid, 34, 9999);
 				SetPlayerVirtualWorld(playerid, 87463);
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "RED_E"You have respawned in Sniper DM2.");
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"Type /leave to exit the deathmatch.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "RED_E"You have respawned in Sniper DM2.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"Type /leave to exit the deathmatch.");
 			}
 			case SawnDM::ID: //deagle sniper shotgun dm
 			{
@@ -19733,8 +20334,8 @@ SendToDM(playerid)
 				SetPlayerHealth(playerid, 97);
 				SetPlayerVirtualWorld(playerid, SawnDM::VIRTUAL_WORLD);
 
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "RED_E"You have respawned in the Sawnoff DM.");
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"Type /exit to leave the deathmatch.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "RED_E"You have respawned in the Sawnoff DM.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"Type /exit to leave the deathmatch.");
 			}
 			case DeagleDM::ID: //deagle sniper shotgun dm
 			{
@@ -19754,15 +20355,15 @@ SendToDM(playerid)
 				//Make sure we know that they're here!
 				InDM[playerid] = DeagleDM::ID;
 
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "RED_E"You have respawned in the Deagle DM.");
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"Type /exit to leave the deathmatch.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "RED_E"You have respawned in the Deagle DM.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"Type /exit to leave the deathmatch.");
 			}
 		}
 		if(pSpectating[playerid] != -1)
 		{
 			pSpectating[playerid] = -1;
 			LoadPlayerPositionEx(playerid);
-			SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"You have been put back to your old position.");
+			SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"You have been put back to your old position.");
 		}
 		return true;
 }
@@ -19792,13 +20393,13 @@ RemovePlayerFromDM(playerid)
 		TextDrawHideForPlayer(playerid, cnrTD);
 		TextDrawHideForPlayer(playerid, cnrTD2);
 		//TextDrawShowForPlayer(playerid, TeleTD);
-		TextDrawShowForPlayer(playerid, CHANGEME_TD[0]);
-		TextDrawShowForPlayer(playerid, CHANGEME_TD[1]);
-		TextDrawShowForPlayer(playerid, CHANGEME_TD[2]);
-		TextDrawShowForPlayer(playerid, CHANGEME_TD[3]);
-		TextDrawShowForPlayer(playerid, CHANGEME_TD[4]);
-		TextDrawShowForPlayer(playerid, CHANGEME_TD[5]);
-		TextDrawShowForPlayer(playerid, CHANGEME_TD[6]);
+		TextDrawShowForPlayer(playerid, Server_TD[0]);
+		TextDrawShowForPlayer(playerid, Server_TD[1]);
+		TextDrawShowForPlayer(playerid, Server_TD[2]);
+		TextDrawShowForPlayer(playerid, Server_TD[3]);
+		TextDrawShowForPlayer(playerid, Server_TD[4]);
+		TextDrawShowForPlayer(playerid, Server_TD[5]);
+		TextDrawShowForPlayer(playerid, Server_TD[6]);
 		TextDrawShowForPlayer(playerid, SEv2Box);
 
 
@@ -19827,7 +20428,8 @@ RemovePlayerFromDM(playerid)
 		pColor[playerid] = StripAlpha(GetPlayerColor(playerid));
 		DeletePVar(playerid, "inTDM");
 		SetPlayerTeam(playerid, 255);
-		
+		/*if(GetPVarInt(playerid, "RedTeam") == 1) RedCount--;
+		else if(GetPVarInt(playerid, "BlueTeam") == 1) BlueCount--;*/
 		DeletePVar(playerid, "BlueTeam"), DeletePVar(playerid, "BlueTeam2");
 		DeletePVar(playerid, "RedTeam"), DeletePVar(playerid, "RedTeam2");
 	}
@@ -19863,7 +20465,7 @@ RemovePlayerFromDM(playerid)
 	else
 	{
 		InfoTD_MSG(playerid, 4000, "~y~~h~You have ~r~disabled ~y~~h~godmode!");
-		SendClientMessage(playerid, COLOR_RED, ""CHANGEME" "GREY_E"You have disabled god-mode. You can now lose health in stunt zones.");
+		SendClientMessage(playerid, COLOR_RED, ""SERVER_INITIALS" "GREY_E"You have disabled god-mode. You can now lose health in stunt zones.");
 		SendClientMessage(playerid, COLOR_RED, "> "YELLOW_E"You can now freely use weapons.");
 		GOD[playerid] = 0;
 		SetPlayerHealth(playerid, 98);
@@ -19930,7 +20532,21 @@ IsValidName(const name[])
 	}
 	return true;
 }
+/*
+IsValidPassword(const name[])
+{
+	new len = strlen(name);
 
+	for(new ch = 0; ch != len; ch++)
+	{
+		switch(name[ch])
+		{
+			case 'A' .. 'Z', 'a' .. 'z', '0' .. '9', ']', '[', '(', ')', '_', '.', '@', '#', '-': continue;
+			default: return false;
+		}
+	}
+	return true;
+}*/
 IsValidChar(const name[])
 {
 	new len = strlen(name);
@@ -20287,8 +20903,8 @@ function RandMsgs()
 	{
 		case 1:
 		{
-			TextDrawSetString(msgTD, "      Join our ~r~~h~forums~w~! Register at ~b~~h~CHANGEMEserver.com!");
-			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"CHANGEME "RED_E":: "LB2_E"Looking for a "LB_E"speedboost"LB2_E"? Type "LB_E"/sb "LB2_E"to activate it!");
+			TextDrawSetString(msgTD, "      Join our ~r~~h~forums~w~! Register at ~b~~h~mfserver.com!");
+			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"Looking for a "LB_E"speedboost"LB2_E"? Type "LB_E"/sb "LB2_E"to activate it!");
 		}
 		case 2:
 		{
@@ -20297,24 +20913,24 @@ function RandMsgs()
 		case 3:
 		{
 			TextDrawSetString(msgTD, "Want access to ~y~bonus commands~w~? Check out ~r~/premium~w~!");
-			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"CHANGEME "RED_E":: "LB2_E"Access your personal user control panel using "LB_E"/settings!");
+			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"Access your personal user control panel using "LB_E"/settings!");
 		}
 		case 4: TextDrawSetString(msgTD, "      In for a challenge? Check out ~g~/loop ~w~and ~g~/tugfun!");
 		case 5:
 		{
 			TextDrawSetString(msgTD, "        Check out our ~y~Team Deathmatch ~w~- ~r~/tdm");
-			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"CHANGEME "RED_E":: "LB2_E"Type "LB_E"/teles"LB2_E" for teleports and "LB_E"/cmds "LB2_E"for commands!");
+			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"Type "LB_E"/teles"LB2_E" for teleports and "LB_E"/cmds "LB2_E"for commands!");
 		}
 		case 6:
 		{
-			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"CHANGEME "RED_E":: "LB2_E"See a cheater? Don't scream in chat, use /report and it will be handled!");
+			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"See a cheater? Don't scream in chat, use /report and it will be handled!");
 			TextDrawSetString(msgTD, "Looking for an ~y~Infernus paradise? ~w~Check out ~r~/ip ~w~and ~r~/ip2");
 		}
 		case 7: TextDrawSetString(msgTD, "Don't wanna get killed in stuntzones? Enable ~g~/god!");
 		case 8:
 		{
 			TextDrawSetString(msgTD, "    Need a ~b~~h~~h~vehicle?~w~ Spawn one using ~r~/v ~w~or ~r~/v <ID>~w~!");
-			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"CHANGEME "RED_E":: "LB2_E"We are currently looking for "LB_E"new helpers"LB2_E" apply at "LB_E"www.CHANGEMEserver.com/forums"); // Going to replace this in build 56.
+			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"We are currently looking for "LB_E"new helpers"LB2_E" apply at "LB_E"www.mfserver.com/forums"); // Going to replace this in build 56.
 		}
 		case 9:
 		{
@@ -20323,71 +20939,71 @@ function RandMsgs()
 			foreach(new i : Player)
 				if(Helper[i])
 					count_helper++;
-			format(str, sizeof(str), ""RED_E":: "WHITEP_E"CHANGEME "RED_E":: "LB2_E"Need help? Type /ask to ask one of our server helpers! Helpers online: %i", count_helper);
+			format(str, sizeof(str), ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"Need help? Type /ask to ask one of our server helpers! Helpers online: %i", count_helper);
 			SendClientMessageToAll(COLOR_LB, str);
 		}
 		case 10: TextDrawSetString(msgTD, "         Make your car ~r~f~g~l~y~a~b~s~y~h~g~~h~~h~y~w~, use the ~r~/rainbow ~w~effect!");
 		case 11:
 		{
 			TextDrawSetString(msgTD, "       Type ~g~~h~~h~/cmds ~b~~h~~h~/teles~w~ for ~y~commands ~w~and ~y~teleports!");
-			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"CHANGEME "RED_E":: "LB2_E"Want access to bonus commands and features? Check out "LB_E"/premium!");
+			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"Want access to bonus commands and features? Check out "LB_E"/premium!");
 		}
 		case 12: TextDrawSetString(msgTD, "                 In for a ~g~~h~crazy spin!? ~w~Check out ~r~/spiral!");
 		case 13:
 		{
-			format(str, sizeof(str), ""CHANGEME" "GREY2_E"Players Online: "GREY_E"%d", Iter_Count(Player));
+			format(str, sizeof(str), ""SERVER_INITIALS" "GREY2_E"Players Online: "GREY_E"%d", Iter_Count(Player));
 			if(Iter_Count(Player) >= 50) SendClientMessageToAll(COLOR_GREY2, str);
 			TextDrawSetString(msgTD, "See a rulebreaker? Use ~r~/report ~w~and it will be handled!");
 		}
 		case 14:
 		{
 			TextDrawSetString(msgTD, "~w~Edit your server preferences and features using ~r~/settings~w~!");
-			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"CHANGEME "RED_E":: "LB2_E"Spawn any vehicle you like using the command "LB_E"/v or /v <ID>!");
+			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"Spawn any vehicle you like using the command "LB_E"/v or /v <ID>!");
 		}
 		case 15:
 		{
 			TextDrawSetString(msgTD, "     Prevent your vehicle from being stolen! Use ~r~~h~/lock~w~!");
-			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"CHANGEME "RED_E":: "LB2_E"Follow us on twitter (twitter.com/CHANGEMEdev) and facebook (facebook.com/CHANGEMEdev)!");
+			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"Follow us on twitter (twitter.com/mfdev) and facebook (facebook.com/mfdev)!");
 		}
 		case 16:
 		{
 			TextDrawSetString(msgTD, "  Do you want a ~g~~h~speedboost~w~? Type ~r~/sb ~w~to activate it!");
-			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"CHANGEME "RED_E":: "LB2_E"Visit "LB_E"/cshop "LB2_E"to purchase cool items with your cookies!");
+			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"Visit "LB_E"/cshop "LB2_E"to purchase cool items with your cookies!");
 		}
 		case 17:
 		{
 			TextDrawSetString(msgTD, "   Check out our new maps! ~r~/tm /tm2 ~w~and ~r~/tm3!");
-			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"CHANGEME "RED_E":: "LB2_E"Save your position using "LB_E"/spos "LB2_E"and load it using "LB_E"/lpos.");
+			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"Save your position using "LB_E"/spos "LB2_E"and load it using "LB_E"/lpos.");
 		}
 		case 18:
 		{
 			TextDrawSetString(msgTD, "~w~Attach permanent objects to your skin using ~b~~h~/toys~w~!");
-			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"CHANGEME "RED_E":: "LB2_E"Enjoying the server? Add our IP "LB_E"(samp.CHANGEMEserver.com) "LB2_E"to your favorites!");
+			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"Enjoying the server? Add our IP "LB_E"(samp.mfserver.com) "LB2_E"to your favorites!");
 		}
 		case 19:
 		{
 			TextDrawSetString(msgTD, "~w~Want to access ~y~bonus features~w~? Read up ~r~~h~/premium!");
-			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"CHANGEME "RED_E":: "LB2_E"Want to start a countdown? Use "LB_E"/count "LB2_E"instead of counting in chat!");
+			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"Want to start a countdown? Use "LB_E"/count "LB2_E"instead of counting in chat!");
 		}
 		case 20:
 		{
 			TextDrawSetString(msgTD, "         ~w~Press ~y~Y~w~ to open up the help menu!");
-			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"CHANGEME "RED_E":: "LB2_E"Press "YELLOW_E"Y "LB2_E"on your keyboard to open up the help menu.");
+			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"Press "YELLOW_E"Y "LB2_E"on your keyboard to open up the help menu.");
 		}
 		case 21:
 		{
 			TextDrawSetString(msgTD, "~w~Looking for a 1v1? Use ~r~/duel ~w~to challenge a player!");
-			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"CHANGEME "RED_E":: "LB2_E"Duel with your fellow players using the command "LB_E"/duel!");
+			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"Duel with your fellow players using the command "LB_E"/duel!");
 		}
 		case 22:
 		{
 			TextDrawSetString(msgTD, "   ~w~Check our ~b~~h~/vip ~w~for awesome command and features!");
-			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"CHANGEME "RED_E":: "LB2_E"That teleport message box on the bottom right annoying? Simply type /tpmsgs to disable it!");
+			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"That teleport message box on the bottom right annoying? Simply type /tpmsgs to disable it!");
 		}
 		case 23:
 		{
 			TextDrawSetString(msgTD, "        ~w~Cool statistics for the server - ~r~~h~/uptime!");
-			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"CHANGEME "RED_E":: "LB2_E"Check out "LB_E"/uptime "LB2_E"for cool statistics about the server!");
+			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"Check out "LB_E"/uptime "LB2_E"for cool statistics about the server!");
 			msgTDswitch = 0;
 		}
 	}
@@ -20413,19 +21029,19 @@ function RandBotMsgs()
 		case 11: BestRacer();
 		case 12: SendBotMsg("Most lipstick contains fish scales.");
 		case 13: SendBotMsg("Like fingerprints, everyone's tongue print is different.");
-		case 14: SendBotMsg("The longest serving administrator on CHANGEME is Fartman!");
+		case 14: SendBotMsg("The longest serving administrator on mf is Fartman!");
 		case 15: TopHours();
 		case 16: SendBotMsg("Hot water is heavier than cold.");
 		case 17: SendBotMsg("Your heart beats over 100,000 times a day.");
-		case 18: SendBotMsg("Coca-Cola would be green if colouring weren?t added to it.");
+		case 18: SendBotMsg("Coca-Cola would be green if colouring weren’t added to it.");
 		case 19: TopKills();
 		case 20: SendBotMsg("More people are killed each year from bees than from snakes. ");
 		case 21: SendBotMsg("Earth is the only planet not named after a god.");
-		case 22: SendBotMsg("You?re born with 300 bones, but by the time you become an adult, you only have 206.");
+		case 22: SendBotMsg("You’re born with 300 bones, but by the time you become an adult, you only have 206.");
 		case 23: SendBotMsg("BAZINGA!");
 		case 24:
 		{
-			format(str, sizeof(str), "CHANGEME currently has "WHITEP_E"%s "WHITE_E"registered users!", ToCurrency(RegisteredPlayers));
+			format(str, sizeof(str), "mf currently has "WHITEP_E"%s "WHITE_E"registered users!", ToCurrency(RegisteredPlayers));
 			SendBotMsg(str);
 		}
 		case 25: SendBotMsg("The longest recorded flight of a chicken is 13 seconds.");
@@ -20443,10 +21059,10 @@ function RandBotMsgs()
 		case 37: SendBotMsg("Starfish have no brains. That explains Patrick!");
 		case 38: SendBotMsg("Polar bears are left-handed.");
 		case 39: TopEvents();
-		case 40: SendBotMsg("CHANGEME was released on 18/09/2012.");
+		case 40: SendBotMsg("mf was released on 18/09/2012.");
 		case 41: SendBotMsg("There are 42 dots on a pair of dice.");
 		case 42: SendBotMsg("Adolf Hitler was a vegetarian, and had only ONE testicle.");
-		case 43: SendBotMsg("More people are allergic to cow?s milk than any other food.");
+		case 43: SendBotMsg("More people are allergic to cow’s milk than any other food.");
 		case 44: SendBotMsg("The average lead pencil will draw a line 35 miles long or write approximately 50,000 English words.");
 		case 45: SendBotMsg("One quarter of the bones in your body, are in your feet!");
 		case 46: SendBotMsg("Honey is the only food that does not spoil.");
@@ -20468,14 +21084,14 @@ function RandBotMsgs()
 		case 62: SendBotMsg("All swans in England belong to the queen.");
 		case 63: TopReportPoints();
 		case 64: SendBotMsg("Minnie Mouse full name is Minerva Mouse.");
-		case 65: SendBotMsg("At any one time about 0.7 percent of the world?s population is drunk.");
+		case 65: SendBotMsg("At any one time about 0.7 percent of the world’s population is drunk.");
 		case 66: SendBotMsg("Crocodile poop used to be used as contraception.");
-		case 67: SendBotMsg("Deer can?t eat hay.");
+		case 67: SendBotMsg("Deer can’t eat hay.");
 		case 68: SendBotMsg("For every non-porn webpage, there are five porn pages.");
 		case 69: SendBotMsg("Grapes explode when you put them in the microwave.");
 		case 70: SendBotMsg("Studies show that men actually experience more emotional pain post-breakup than women.");
 		case 71: SendBotMsg("The male seahorse carries the eggs until they hatch instead of the female.");
-		case 72: SendBotMsg("You can?t say happiness without saying penis.");
+		case 72: SendBotMsg("You can’t say happiness without saying penis.");
 		case 73: SendBotMsg("There are five calories in a teaspoon of semen.");
 		case 74:
 		{
@@ -20501,7 +21117,7 @@ function RandBotMsgs()
 		}
 		case 84: SendBotMsg("You can now participate and buy lottery tickets through /lottery!");
 		case 85: BestPUBG();
-		case 86: SendBotMsg("Check our new CHANGEME Vehicle Festival Event map (/festival)");
+		case 86: SendBotMsg("Check our new mf Vehicle Festival Event map (/festival)");
 		case 87..89: SendBotMsg("Check out our new upcoming vehicle festival on forums (/festival)");
 		case 90..93: SendBotMsg("Don't forget to participate in our Vehicle Festival Event, Check forums for more info");
 	}
@@ -20681,7 +21297,7 @@ function onlineTimer()
 		}
 	}
 	// Update AA Object Material
-	format(str, sizeof(str), ""RED_E"CHANGEME :: xTreme Stunt Freeroam\n"ORANGE_E"Build "BUILD" "RED_E"- www.CHANGEMEserver.com\n\n"RED_E"Players Online: %d", Iter_Count(Player));
+	format(str, sizeof(str), ""RED_E"mf :: xTreme Stunt Freeroam\n"ORANGE_E"Build "BUILD" "RED_E"- www.mfserver.com\n\n"RED_E"Players Online: %d", Iter_Count(Player));
 	SetDynamicObjectMaterialText(StatsObject, 0, str, OBJECT_MATERIAL_SIZE_256x128, "Arial", 22, 0, 0xFF0000FF, 9, 0);
 
 	// Derby
@@ -20821,9 +21437,39 @@ function onlineTimer()
 			format(tmp, sizeof(tmp),"%d ~y~~h~KMH", svalue);
 			PlayerTextDrawSetString(ii, vSpeed[ii], tmp);
 
-			
+			/*// Race Anti-Cheat
+			if(RaceParticipant[ii] != 0 && svalue > 320)
+			{
+				// Speedhacks
+				new sWarns = GetPVarInt(ii, "speedHacks") + 1;
+				SetPVarInt(ii, "speedHacks", sWarns);
+				format(str, sizeof(str), "* ADMIN-MSG: "GREY2_E"Possible speed hacks detected on %s(%i) "GREY_E"(Speed: %d KMH)", pName[ii], ii, svalue);
+				SendAdminMessage(COLOR_RED, str);
+				if(GetPVarInt(ii, "speedHacks") == 3)
+				{
+					GetPlayerName(ii, PlayerName, sizeof(PlayerName));
+					GetPlayerIp(ii, PlayerIP, sizeof(PlayerIP));
+					format(str, sizeof(str), ""GREY_E"Anti-Cheat: "RED_E"%s(%i) has been auto kicked for speed hacks!", PlayerName, ii);
+					SendClientMessageToAllEx(ii, COLOR_RED, str);
+					format(tmp, sizeof(tmp), "4AUTO-BAN: 3%s(%i) has been banned for speed hacks!", PlayerName, ii);
+					IRC_GroupSay(ircGroup, IRC_CHANNEL, tmp), IRC_GroupSay(ircGroup, IRC_aCHANNEL, tmp);
+					SendClientMessage(ii, COLOR_RED, "You have been kicked from the server for speed hacks!");
+					//BanPlayerMSG(ii, ii, "Speed Hacks", true);
+					//format(query, sizeof(query), "INSERT INTO bans(user_banned, bIP, user_banner, ban_reason, ban_timestamp, ban_time) VALUES ('%s', '%s', 'Server Ban', 'Speed Hacks', UNIX_TIMESTAMP(), 0)", PlayerName, PlayerIP);
+					//MySQL_updateQuery(query);
+					KickEx(ii);
+				}
+			}*/
 		}
-		
+		/*// Server Flood Checker
+		if(NetStats_MessagesRecvPerSecond(ii) > MAX_MESSAGE_RATE)  MessageInfractions[ii]++;
+		else MessageInfractions[ii] = 0;
+		if(MessageInfractions[ii] == MAX_MESSAGE_INFRACTIONS)
+		{
+			format(str, sizeof(str), ""GREY_E"Anti-Cheat: "RED_E"%s(%i) has been kicked for flooding the server!", pName[ii], ii);
+			SendClientMessageToAll(COLOR_RED, str);
+			Kick(ii);
+		}*/
 
 		if(pMute[ii] > 0)
 		{
@@ -20897,7 +21543,7 @@ function onlineTimer()
 		if(GetPVarInt(ii, "TempNickChangeTime") != 0 && GetPVarInt(ii, "TempNickChangeTime") < gettime()) {
 			GetPVarString(ii, "OldNick", pName[ii], MAX_PLAYER_NAME);
 			SetPlayerName(ii, pName[ii]);
-			SendClientMessage(ii, COLOR_GREY, ""CHANGEME" "GREY_E"Your name has now been changed back.");
+			SendClientMessage(ii, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"Your name has now been changed back.");
 			DeletePVar(ii, "OldNick");
 			DeletePVar(ii, "TempNickChangeTime");
 		}
@@ -20989,7 +21635,30 @@ function onlineTimer()
 						//SavePlayerStats(ii);
 						PlayerPlaySound(ii, 1139, 0.0, 0.0, 0.0);
 
-						
+						/*if(BankMoney[ii] >= 100000000) {
+							new _firstBalance = BankMoney[ii];
+							new Float:bnkInterest = (_firstBalance*0.25)/100;
+							new _bnkInterest = floatround(bnkInterest, floatround_floor);
+
+	                        BankMoney[ii] += _bnkInterest;
+	                        format(tmp, sizeof(tmp), "{FF0000}[BANK] {FFFFFF}Old balance: %s | New balance (with interest): %s", ToCurrency(_firstBalance), ToCurrency(BankMoney[ii]));
+	                        SendClientMessage(ii, -1, tmp);
+                        }
+                        else {
+                        
+                            new _firstBalance = BankMoney[ii];
+							new Float:bnkInterest = (_firstBalance*0.5)/100;
+							new _bnkInterest = floatround(bnkInterest, floatround_floor);
+                            if(BankMoney[ii] >= 2000000000)
+							{
+							    return 0;
+							}
+	                        BankMoney[ii] += _bnkInterest;
+	                        format(tmp, sizeof(tmp), "{FF0000}[BANK] {FFFFFF}Old balance: %s | New balance (with interest): %s", ToCurrency(_firstBalance), ToCurrency(BankMoney[ii]));
+	                        SendClientMessage(ii, -1, tmp);
+						}
+						format(query, sizeof(query), "UPDATE players SET bmoney=%d WHERE reg_id=%d", BankMoney[ii], pRegID[ii]);
+						MySQL_updateQuery(query);*/
 
 						if(pTotalHours[ii] != 1)
 						{
@@ -21064,7 +21733,7 @@ function onlineTimer()
 
 				pLevel[ii] = GetLevel(pScore[ii]);
 				new tmpstr[240];
-				format(tmpstr, sizeof(tmpstr), ""CHANGEME" "YELLOW_E"%s(%i) has %s to %s rank! Congratulations %s!", pName[ii], ii, tmpStr, GetLevelName(ii), pName[ii]);
+				format(tmpstr, sizeof(tmpstr), ""SERVER_INITIALS" "YELLOW_E"%s(%i) has %s to %s rank! Congratulations %s!", pName[ii], ii, tmpStr, GetLevelName(ii), pName[ii]);
 				SendClientMessageToAll(-1, tmpstr);
 			}
 
@@ -21228,6 +21897,13 @@ function ReactionTest()
 	format(xChars, sizeof(xChars), "");
 	for(new ii = 0; ii != xLength; ii++) format(xChars, sizeof(xChars), "%s%s", xChars, xCharacters[random(sizeof(xCharacters))][0]);
 
+/*««
+»»
+››
+›
+•
+·
+·*/
 
 	reactionAward = strlen(xChars) * 1000;
 	format(str, sizeof(str), ""RED_E"ReactionTest :: (%d) "LB_E"The first one to type '"YELLOW_E"%s"LB_E"' wins 2 score and "LG_E"$%d!",random(100), xChars, reactionAward);
@@ -21498,14 +22174,14 @@ SpawnPlayerVehicle(playerid, modelID, bool:byUser = true)
 	// Destroy the player's current spawned vehicle and remove any other players from it.
 	if(pSpawnVehicle[playerid] != -1)
 	{
-		format(str, sizeof(str), ""CHANGEME" "LB2_E"The vehicle you were in  was created by %s(%i) who has now spawned a new car.", pName[playerid], playerid);
+		format(str, sizeof(str), ""SERVER_INITIALS" "LB2_E"The vehicle you were in  was created by %s(%i) who has now spawned a new car.", pName[playerid], playerid);
 		foreach(new ii : Player)
 		{
 			if(ii == playerid || !IsPlayerInVehicle(ii, pSpawnVehicle[playerid])) continue;
 			RemovePlayerFromVehicle(ii);
 
 			SendClientMessage(ii, COLOR_LB, str);
-			SendClientMessage(ii, COLOR_LB, ""CHANGEME" "LB2_E"Spawn your own vehicle using "LB_E"/v");
+			SendClientMessage(ii, COLOR_LB, ""SERVER_INITIALS" "LB2_E"Spawn your own vehicle using "LB_E"/v");
 		}
 		DestroyVehicle(pSpawnVehicle[playerid]);
 	}
@@ -21521,7 +22197,7 @@ SpawnPlayerVehicle(playerid, modelID, bool:byUser = true)
 	}
 	else
 	{
-		SetVehicleNumberPlate(pSpawnVehicle[playerid], ""RED_E"CHANGEME");
+		SetVehicleNumberPlate(pSpawnVehicle[playerid], ""RED_E"SERVER_INITIALS");
 	}
 	SetVehicleToRespawn(pSpawnVehicle[playerid]);
 	ChangeVehicleColor(pSpawnVehicle[playerid], randomColors[random(23)], randomColors[random(23)]);
@@ -21593,7 +22269,16 @@ SpawnPlayerVehicle(playerid, modelID, bool:byUser = true)
 }*/
 RemoveComponents(playerid, bool:neon=false)
 {
-	
+	//printf("DEBUG: Remove Components called on %s(%d)", pName[playerid], playerid);
+	// Remove any extra customizations.
+	/*if(GetPVarInt(playerid, "CustomCar"))
+	{
+		for(new iit = 0; iit < sizeof(sObjects); iit++)
+		{
+			if(IsValidDynamicObject(sObjects[iit][playerid]))  DestroyDynamicObject(sObjects[iit][playerid]);
+		}
+		DeletePVar(playerid, "CustomCar");
+	}*/
 	if(neon == true)
 	{
 		if(GetPVarType(playerid, "Neon")) // Neon
@@ -21773,7 +22458,7 @@ SetPlayerPosOnSpawn(playerid)
 	if(SpawnPos[playerid][SpawnSavedPos] == 1 && ChasePlayer != playerid)
 	{
 		SetPlayerPosition(playerid, SpawnPos[playerid][sX], SpawnPos[playerid][sY], SpawnPos[playerid][sZ], SpawnPos[playerid][sA]);
-		SendClientMessage(playerid, COLOR_LB, ""CHANGEME" "LB2_E"You have spawned at your saved position.");
+		SendClientMessage(playerid, COLOR_LB, ""SERVER_INITIALS" "LB2_E"You have spawned at your saved position.");
 		return 1;
 	}
 
@@ -21840,17 +22525,17 @@ SetPlayerPosOnSpawn(playerid)
 			}
 			if(pLogged[playerid] == true)
 			{
-				format(str, sizeof(str), ""CHANGEME" "YELLOW_E"You have spawned at "LB_E"%s.", tmp);
+				format(str, sizeof(str), ""SERVER_INITIALS" "YELLOW_E"You have spawned at "LB_E"%s.", tmp);
 				//SendClientMessage(playerid, COLOR_WHITE, > ""GREY_E"Tyoe /newspawn to set  );
 			}
 			else
 			{
-				format(str, sizeof(str), ""CHANGEME" "YELLOW_E"You have spawned at "LB_E"%s. "YELLOW_E"Register to set your spawn place!", tmp);
+				format(str, sizeof(str), ""SERVER_INITIALS" "YELLOW_E"You have spawned at "LB_E"%s. "YELLOW_E"Register to set your spawn place!", tmp);
 			}
 		}
 		case 0:
 		{
-			str = ""CHANGEME" "YELLOW_E"Your spawn area is set to "LB_E"San Fierro (/SF)";
+			str = ""SERVER_INITIALS" "YELLOW_E"Your spawn area is set to "LB_E"San Fierro (/SF)";
 			switch(random(3))
 			{
 				case 0: SetPlayerPosition(playerid, -2672.5156, 1354.6123, 16.9978, 105.0531); // Jizzy
@@ -21861,60 +22546,60 @@ SetPlayerPosOnSpawn(playerid)
 		}
 		case 1:
 		{
-			str = ""CHANGEME" "YELLOW_E"Your spawn area is set to "LB_E"Bayside. (/bayside)";
+			str = ""SERVER_INITIALS" "YELLOW_E"Your spawn area is set to "LB_E"Bayside. (/bayside)";
 			SetPlayerPosition(playerid, -2231.7847, 2326.7224, 7.5469, 88.1624); // Bayside
 		}
 		case 2:
 		{
-			str = ""CHANGEME" "YELLOW_E"Your spawn area is set to "LB_E"Abandoned Airport. (/aa)";
+			str = ""SERVER_INITIALS" "YELLOW_E"Your spawn area is set to "LB_E"Abandoned Airport. (/aa)";
 			SetPlayerPosition(playerid, 405.0148,2444.5891,16.2500,0.1515); // AA
 
 		}
 		case 3:
 		{
-			str = ""CHANGEME" "YELLOW_E"Your spawn area is set to "LB_E"Las Venturas Airport.";
+			str = ""SERVER_INITIALS" "YELLOW_E"Your spawn area is set to "LB_E"Las Venturas Airport.";
 			SetPlayerPosition(playerid, 1319.0015,1252.1033,10.8268,357.7347); // LVAIR
 		}
 		case 4:
 		{
-			str = ""CHANGEME" "YELLOW_E"Your spawn area is set to "LB_E"HalfPipe. (/hp)";
+			str = ""SERVER_INITIALS" "YELLOW_E"Your spawn area is set to "LB_E"HalfPipe. (/hp)";
 			SetPlayerPosition(playerid, 2848.1548,-1977.4320,10.6646,271.6942); // HalfPipe (/hp)
 		}
 		case 5:
 		{
-			str = ""CHANGEME" "YELLOW_E"Your spawn area is set to "LB_E"San Fierro Airport. (/sfair)";
+			str = ""SERVER_INITIALS" "YELLOW_E"Your spawn area is set to "LB_E"San Fierro Airport. (/sfair)";
 			SetPlayerPosition(playerid, -1176.3743, 36.8599, 14.1484, 99.2665); // SF Airport (/sfair)
 
 		}
 		case 6: // own house
 		{
-			str = ""CHANGEME" "YELLOW_E"Your spawn area is set to your "LB_E"own house.";
+			str = ""SERVER_INITIALS" "YELLOW_E"Your spawn area is set to your "LB_E"own house.";
 			HouseSpawning(playerid);
 		}
 		case 7: // LSAir
 		{
-			str = ""CHANGEME" "YELLOW_E"Your spawn area is set to "LB_E"Los Santos Airport.";
+			str = ""SERVER_INITIALS" "YELLOW_E"Your spawn area is set to "LB_E"Los Santos Airport.";
 			SetPlayerPosition(playerid, 2044.5983,-2633.0313,13.5903,359.4063);
 
 		}
 		case 8: // Abandoned Farm
 		{
-			str = ""CHANGEME" "YELLOW_E"Your spawn area is set to "LB_E"Abandoned Farm.";
+			str = ""SERVER_INITIALS" "YELLOW_E"Your spawn area is set to "LB_E"Abandoned Farm.";
 			SetPlayerPosition(playerid, 109.0272,-113.3563,2.2422,61.0483);
 		}
 		case 9: // Sherman Dam
 		{
-			str = ""CHANGEME" "YELLOW_E"Your spawn area is set to "LB_E"Sherman Dam.";
+			str = ""SERVER_INITIALS" "YELLOW_E"Your spawn area is set to "LB_E"Sherman Dam.";
 			SetPlayerPosition(playerid, -488.2528,2227.9460,50.0297,91.4951);
 		}
 		case 11:
 		{
-		    str = ""CHANGEME" "YELLOW_E"Your spawn area is set to your "LB_E"Group Spawn.";
+		    str = ""SERVER_INITIALS" "YELLOW_E"Your spawn area is set to your "LB_E"Group Spawn.";
 			SetPlayerPosition(playerid, gSpawnPos[playerid][0], gSpawnPos[playerid][1], gSpawnPos[playerid][2], 0);
 		}
 		case 12:
 		{
-		    str = ""CHANGEME" "YELLOW_E"Your spawn area is set to your "LB_E"Custom Spawn.";
+		    str = ""SERVER_INITIALS" "YELLOW_E"Your spawn area is set to your "LB_E"Custom Spawn.";
 			SetPlayerPosition(playerid, pSpawnPos[playerid][0], pSpawnPos[playerid][1], pSpawnPos[playerid][2],  pSpawnPos[playerid][3]);
 		}
 	}
@@ -22353,7 +23038,7 @@ CMD:placemusicbox(playerid, params[])
 	SetPVarInt(playerid, "MusicVW", GetPlayerVirtualWorld(playerid));
  	if(GetPVarType(playerid, "MusicArea"))
  	{
-		format(string, sizeof(string), ""CHANGEME" %s has placed a Musicbox!", GetName(playerid));
+		format(string, sizeof(string), ""SERVER_INITIALS" %s has placed a Musicbox!", GetName(playerid));
 		foreach(new i : Player)
 		{
   			if(IsPlayerInDynamicArea(i, GetPVarInt(playerid, "MusicArea")))
@@ -22389,7 +23074,7 @@ CMD:pickupmusicbox(playerid, params[])
 	    if(GetPVarType(playerid, "MusicArea"))
 	    {
 	        new string[128];
-			format(string, sizeof(string), ""CHANGEME" %s has picked up his Musicbox.", GetName(playerid));
+			format(string, sizeof(string), ""SERVER_INITIALS" %s has picked up his Musicbox.", GetName(playerid));
 	        foreach(new i : Player)
 			{
 	            if(IsPlayerInDynamicArea(i, GetPVarInt(playerid, "MusicArea")))
@@ -22400,7 +23085,7 @@ CMD:pickupmusicbox(playerid, params[])
 			}
 	        DeletePVar(playerid, "MusicArea");
 		}
-		SendClientMessage(playerid, COLOR_WHITE, ""CHANGEME"You've picked up your Musicbox!");
+		SendClientMessage(playerid, COLOR_WHITE, ""SERVER_INITIALS"You've picked up your Musicbox!");
 	}
 	else
 	{
@@ -22439,7 +23124,7 @@ CMD:pickupmusicbox(playerid, params[])
 				}
 			}
 	    }
-	    SendClientMessage(playerid, COLOR_WHITE, ""CHANGEME"You don't have a Musicbox or you are not near one to be pickup");
+	    SendClientMessage(playerid, COLOR_WHITE, ""SERVER_INITIALS"You don't have a Musicbox or you are not near one to be pickup");
 	}
 	return 1;
 }
@@ -22450,12 +23135,12 @@ CMD:notices(playerid)
 	if(!pSpawned[playerid]) return Error(playerid, "You can't use this command while being in spectate mode/not spawned.");
 	if(MessagesNotices[playerid])
 	{
-		SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"You have disabled DM, CNR, LMS notifications.");
+		SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"You have disabled DM, CNR, LMS notifications.");
 		MessagesNotices[playerid] = false;
 	}
 	else
 	{
-		SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"You have enabled DM, CNR, LMS notifications.");
+		SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"You have enabled DM, CNR, LMS notifications.");
 		MessagesNotices[playerid] = true;
 	}
 	return 1;
@@ -22527,7 +23212,7 @@ CMD:c(playerid) return cmd_cmds(playerid);
 CMD:cmd(playerid) return cmd_cmds(playerid);
 CMD:cmds(playerid)
 {
-	ShowPlayerDialog(playerid, 222, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Commands", ""dot"Player Commands\t"DARK_E"(/pcmds)\n"dot"Vehicle Commands\t"DARK_E"(/vcmds)\n"dot"Group Commands\t"DARK_E"(/gcmds)\n"dot"Premium Commands\t"DARK_E"(/premium)\n"dot"Teleports\t\t"DARK_E"(/teles)", "Select", "Exit");
+	ShowPlayerDialog(playerid, 222, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Commands", ""dot"Player Commands\t"DARK_E"(/pcmds)\n"dot"Vehicle Commands\t"DARK_E"(/vcmds)\n"dot"Group Commands\t"DARK_E"(/gcmds)\n"dot"Premium Commands\t"DARK_E"(/premium)\n"dot"Teleports\t\t"DARK_E"(/teles)", "Select", "Exit");
 	return true;
 }
 CMD:buyhouse(playerid)// Purchase House
@@ -22583,11 +23268,11 @@ CMD:snow(playerid) // xMAS
 {
 	if(!snowOn[playerid]) {
 		CreateSnow(playerid);
-		SendClientMessage(playerid, COLOR_WHITE, ""CHANGEME" "WHITE_E"Let it snow, let it snow, let it snow!");
+		SendClientMessage(playerid, COLOR_WHITE, ""SERVER_INITIALS" "WHITE_E"Let it snow, let it snow, let it snow!");
 	}
 	else {
 		DeleteSnow(playerid);
-		SendClientMessage(playerid, COLOR_RED, ""CHANGEME" "RED_E"You stopped the snow.");
+		SendClientMessage(playerid, COLOR_RED, ""SERVER_INITIALS" "RED_E"You stopped the snow.");
 	}
 	return 1;
 }
@@ -22945,26 +23630,26 @@ function ShowTopReportpoints()
 CMD:pcmds(playerid)
 {
 	new line3[2650];
-	strcat(line3, ""PINK_E"Most Used Commands:\n"LB_E"/god\t\t"RED_E"? "WHITE_E"Enable godmode in stunt zones.\n"LB_E"/settings\t"RED_E"? "WHITE_E"Edit your ingame server settings.\n"LB_E"/teles\t\t"RED_E"? "WHITE_E"Open up the teleport dialog.\n"LB_E"/toys\t\t"RED_E"? "WHITE_E"Attach permanent objects to your character.\n"LB_E"/hold\t\t"RED_E"? "WHITE_E"Attach temporary custom objects to your character.");
-	strcat(line3, "\n"LB_E"/duel\t\t"RED_E"? "WHITE_E"Challenge a player to a duel\n"LB_E"/premium\t"RED_E"? "WHITE_E"Displays all premium info and commands.\n"LB_E"/tops\t\t"RED_E"? "WHITE_E"Displays top statistics for online players.\n"LB_E"/weaponset\t"RED_E"? "WHITE_E"Choose your custom spawn weapons.\n"LB_E"/tpmsgs\t"RED_E"? "WHITE_E"Toggle minigame/race and DM messages above speedometer.");
-	strcat(line3, "\n"LB_E"/v\t\t"RED_E"? "WHITE_E"Spawn your own vehicle, use /v <vehicle name> to chose your own.\n"LB_E"/anims\t\t"RED_E"? "WHITE_E"List of server animations.\n"LB_E"/skin\t\t"RED_E"? "WHITE_E"Select your own skin.\n"LB_E"/stats\t\t"RED_E"? "WHITE_E"View your personal server statistics.\n"LB_E"/goto\t\t"RED_E"? "WHITE_E"Teleport to any player in the server.");
-	strcat(line3, "\n\n"PINK_E"Regular Commands:\n"IVORY_E"/spos\t\t"RED_E"? "WHITE_E"Save your position.\n"IVORY_E"/lpos\t\t"RED_E"? "WHITE_E"Load your saved postion.\n"IVORY_E"/pm\t\t"RED_E"? "WHITE_E"Send a player a private message.\n"IVORY_E"/w\t\t"RED_E"? "WHITE_E"Send a message to the players closest to you.\n"IVORY_E"/count\t\t"RED_E"? "WHITE_E"Start a countdown in your area.\n"IVORY_E"/vmenu\t"RED_E"? "WHITE_E"Open Vehicle menu.\n");
-	strcat(line3, "\n"IVORY_E"/givecash\t"RED_E"? "WHITE_E"Send a player money.\n"IVORY_E"/savestats\t"RED_E"? "WHITE_E"Manually save your stats.\n"IVORY_E"/me\t\t"RED_E"? "WHITE_E"Perform an action.\n"IVORY_E"/afk\t\t"RED_E"? "WHITE_E"Teleport to an AFK area, adds [AFK] to your nick.\n"IVORY_E"/time\t\t"RED_E"? "WHITE_E"Set your own time.\n"IVORY_E"/weather\t"RED_E"? "WHITE_E"Set your own weather.");
+	strcat(line3, ""PINK_E"Most Used Commands:\n"LB_E"/god\t\t"RED_E"» "WHITE_E"Enable godmode in stunt zones.\n"LB_E"/settings\t"RED_E"» "WHITE_E"Edit your ingame server settings.\n"LB_E"/teles\t\t"RED_E"» "WHITE_E"Open up the teleport dialog.\n"LB_E"/toys\t\t"RED_E"» "WHITE_E"Attach permanent objects to your character.\n"LB_E"/hold\t\t"RED_E"» "WHITE_E"Attach temporary custom objects to your character.");
+	strcat(line3, "\n"LB_E"/duel\t\t"RED_E"» "WHITE_E"Challenge a player to a duel\n"LB_E"/premium\t"RED_E"» "WHITE_E"Displays all premium info and commands.\n"LB_E"/tops\t\t"RED_E"» "WHITE_E"Displays top statistics for online players.\n"LB_E"/weaponset\t"RED_E"» "WHITE_E"Choose your custom spawn weapons.\n"LB_E"/tpmsgs\t"RED_E"» "WHITE_E"Toggle minigame/race and DM messages above speedometer.");
+	strcat(line3, "\n"LB_E"/v\t\t"RED_E"» "WHITE_E"Spawn your own vehicle, use /v <vehicle name> to chose your own.\n"LB_E"/anims\t\t"RED_E"» "WHITE_E"List of server animations.\n"LB_E"/skin\t\t"RED_E"» "WHITE_E"Select your own skin.\n"LB_E"/stats\t\t"RED_E"» "WHITE_E"View your personal server statistics.\n"LB_E"/goto\t\t"RED_E"» "WHITE_E"Teleport to any player in the server.");
+	strcat(line3, "\n\n"PINK_E"Regular Commands:\n"IVORY_E"/spos\t\t"RED_E"» "WHITE_E"Save your position.\n"IVORY_E"/lpos\t\t"RED_E"» "WHITE_E"Load your saved postion.\n"IVORY_E"/pm\t\t"RED_E"» "WHITE_E"Send a player a private message.\n"IVORY_E"/w\t\t"RED_E"» "WHITE_E"Send a message to the players closest to you.\n"IVORY_E"/count\t\t"RED_E"» "WHITE_E"Start a countdown in your area.\n"IVORY_E"/vmenu\t"RED_E"» "WHITE_E"Open Vehicle menu.\n");
+	strcat(line3, "\n"IVORY_E"/givecash\t"RED_E"» "WHITE_E"Send a player money.\n"IVORY_E"/savestats\t"RED_E"» "WHITE_E"Manually save your stats.\n"IVORY_E"/me\t\t"RED_E"» "WHITE_E"Perform an action.\n"IVORY_E"/afk\t\t"RED_E"» "WHITE_E"Teleport to an AFK area, adds [AFK] to your nick.\n"IVORY_E"/time\t\t"RED_E"» "WHITE_E"Set your own time.\n"IVORY_E"/weather\t"RED_E"» "WHITE_E"Set your own weather.");
 	strcat(line3, "\n"IVORY_E"/weapons\t"RED_E" "WHITE_E"Opens up a weapon menu.\n"IVORY_E"/saveskin\t"RED_E" "WHITE_E"Spawn with your saved skin on every connect.\n"IVORY_E"/sync\t\t"RED_E" "WHITE_E"Use this command to sync yourself when stuck.\n"IVORY_E"/kill\t\t"RED_E" "WHITE_E"Commit suicide.");
-	strcat(line3, "\n"IVORY_E"/fightstyles\t"RED_E"? "WHITE_E"Select your fightstyle.\n"IVORY_E"/color\t\t"RED_E"? "WHITE_E"Set your nick color.\n"IVORY_E"/toggoto\t"RED_E"? "WHITE_E"Toggle players from teleporting to you.\n"IVORY_E"/cshop\t\t"RED_E"? "WHITE_E"Purchase items using your cookies\n"IVORY_E"/togeventann\t\t"RED_E"? "WHITE_E"Toggle the event dialog from appearing!");
-	ShowPlayerDialog(playerid, 223, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "WHITE_E"Player Commands (1/2)", line3, "Next", "Exit");
+	strcat(line3, "\n"IVORY_E"/fightstyles\t"RED_E"» "WHITE_E"Select your fightstyle.\n"IVORY_E"/color\t\t"RED_E"» "WHITE_E"Set your nick color.\n"IVORY_E"/toggoto\t"RED_E"» "WHITE_E"Toggle players from teleporting to you.\n"IVORY_E"/cshop\t\t"RED_E"» "WHITE_E"Purchase items using your cookies\n"IVORY_E"/togeventann\t\t"RED_E"» "WHITE_E"Toggle the event dialog from appearing!");
+	ShowPlayerDialog(playerid, 223, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Player Commands (1/2)", line3, "Next", "Exit");
 	return true;
 }
 
 CMD:vcmds(playerid)
 {
 	new line3[1700];
-	strcat(line3, ""IVORY_E"/vmenu\t"RED_E"? "WHITE_E"Open Vehicle menu.\n"IVORY_E"/carcolor\t"RED_E"? "WHITE_E"Set your own vehicle color.\n"IVORY_E"/sb\t\t"RED_E"? "WHITE_E"Toggle the speedboost feature\n"IVORY_E"/repair, /fix\t"RED_E"? "WHITE_E"Repair your vehicle.\n"IVORY_E"/autotune\t"RED_E"? "WHITE_E"Toggle the autotune feature.\n"IVORY_E"/flip\t\t"RED_E"? "WHITE_E"Flip your vehicle.\n"IVORY_E"/hyd\t\t"RED_E"? "WHITE_E"Add hydraullics to your vehicle.");
-	strcat(line3, "\n"IVORY_E"/tune\t\t"RED_E"? "WHITE_E"Vehicle tuning menu\n"IVORY_E"/wheels\t"RED_E"? "WHITE_E"Wheels menu\n"IVORY_E"/ramp\t\t"RED_E"? "WHITE_E"Enable ramp spawning.\n"IVORY_E"/lock\t\t"RED_E"? "WHITE_E"Lock your vehicle\n"IVORY_E"/unlock\t"RED_E"? "WHITE_E"Unlock your vehicle.\n"IVORY_E"/rainbow\t"RED_E"? "WHITE_E"Make your car flashy.");
-	strcat(line3, "\n"IVORY_E"/nos\t\t"RED_E"? "WHITE_E"Add nitro to your vehicle\n"IVORY_E"/paintjob\t"RED_E"? "WHITE_E"Change your vehicle paintjob\n"IVORY_E"/antifall\t\t"RED_E"? "WHITE_E"Enable antifall for bikes.\n"IVORY_E"/plate\t\t"RED_E"? "WHITE_E"Change your vehicle plate.\n"IVORY_E"/speedo\t"RED_E"? "WHITE_E"Enable the speedometer.\n"IVORY_E"/autofix\t"RED_E"? "WHITE_E"Toggle the auto vehicle fix.");
-	strcat(line3, "\n"IVORY_E"/siren\t\t"RED_E"? "WHITE_E"Add police sirens to your vehicle.\n"IVORY_E"/removewheels "RED_E"? "WHITE_E"Remove custom wheels from your vehicle.\n"IVORY_E"/lights\t\t"RED_E"? "WHITE_E"Toggle vehicle lights.\n"IVORY_E"/pv\t\t"RED_E"? "WHITE_E"Access your private vehicle controls.\n"IVORY_E"/eject\t\t"RED_E"? "WHITE_E"Eject a passenger from your vehicle.");
-	strcat(line3, "\n\n"WHITE_E"Shortcut Keys:\n"PINK_E"MMB - Teleport to your last vehicle\nNUM 2 - Flip your vehicle.\nCTRL - Add nos to your vehicle\n\n"RED_E"? "LB_E"Use /v or /veh <name> to spawn your own vehicle!");
-	ShowPlayerDialog(playerid, 224, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "WHITE_E"Vehicle Commands", line3, "Back", "Exit");
+	strcat(line3, ""IVORY_E"/vmenu\t"RED_E"» "WHITE_E"Open Vehicle menu.\n"IVORY_E"/carcolor\t"RED_E"» "WHITE_E"Set your own vehicle color.\n"IVORY_E"/sb\t\t"RED_E"» "WHITE_E"Toggle the speedboost feature\n"IVORY_E"/repair, /fix\t"RED_E"» "WHITE_E"Repair your vehicle.\n"IVORY_E"/autotune\t"RED_E"» "WHITE_E"Toggle the autotune feature.\n"IVORY_E"/flip\t\t"RED_E"» "WHITE_E"Flip your vehicle.\n"IVORY_E"/hyd\t\t"RED_E"» "WHITE_E"Add hydraullics to your vehicle.");
+	strcat(line3, "\n"IVORY_E"/tune\t\t"RED_E"» "WHITE_E"Vehicle tuning menu\n"IVORY_E"/wheels\t"RED_E"» "WHITE_E"Wheels menu\n"IVORY_E"/ramp\t\t"RED_E"» "WHITE_E"Enable ramp spawning.\n"IVORY_E"/lock\t\t"RED_E"» "WHITE_E"Lock your vehicle\n"IVORY_E"/unlock\t"RED_E"» "WHITE_E"Unlock your vehicle.\n"IVORY_E"/rainbow\t"RED_E"» "WHITE_E"Make your car flashy.");
+	strcat(line3, "\n"IVORY_E"/nos\t\t"RED_E"» "WHITE_E"Add nitro to your vehicle\n"IVORY_E"/paintjob\t"RED_E"» "WHITE_E"Change your vehicle paintjob\n"IVORY_E"/antifall\t\t"RED_E"» "WHITE_E"Enable antifall for bikes.\n"IVORY_E"/plate\t\t"RED_E"» "WHITE_E"Change your vehicle plate.\n"IVORY_E"/speedo\t"RED_E"» "WHITE_E"Enable the speedometer.\n"IVORY_E"/autofix\t"RED_E"» "WHITE_E"Toggle the auto vehicle fix.");
+	strcat(line3, "\n"IVORY_E"/siren\t\t"RED_E"» "WHITE_E"Add police sirens to your vehicle.\n"IVORY_E"/removewheels "RED_E"» "WHITE_E"Remove custom wheels from your vehicle.\n"IVORY_E"/lights\t\t"RED_E"» "WHITE_E"Toggle vehicle lights.\n"IVORY_E"/pv\t\t"RED_E"» "WHITE_E"Access your private vehicle controls.\n"IVORY_E"/eject\t\t"RED_E"» "WHITE_E"Eject a passenger from your vehicle.");
+	strcat(line3, "\n\n"WHITE_E"Shortcut Keys:\n"PINK_E"MMB - Teleport to your last vehicle\nNUM 2 - Flip your vehicle.\nCTRL - Add nos to your vehicle\n\n"RED_E"» "LB_E"Use /v or /veh <name> to spawn your own vehicle!");
+	ShowPlayerDialog(playerid, 224, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Vehicle Commands", line3, "Back", "Exit");
 	return true;
 }
 CMD:locate(playerid, params[]) return cmd_loc(playerid, params);
@@ -22981,12 +23666,45 @@ CMD:loc(playerid, params[])
 	if(pSpectating[otherid] != -1)
 		return Error(playerid, "Player is spectating.");
 
-	format(str, sizeof(str), ""CHANGEME" "WHITEP_E"%s(%d)'s Location: "WHITE_E"%s", pName[otherid], otherid, GetPlayerLocation(otherid));
+	format(str, sizeof(str), ""SERVER_INITIALS" "WHITEP_E"%s(%d)'s Location: "WHITE_E"%s", pName[otherid], otherid, GetPlayerLocation(otherid));
 	SendClientMessage(playerid, COLOR_WHITEP, str);
 	return true;
 }
 
 // Custom Text Editing
+/*CMD:createtext(playerid, params[])
+{
+	if(pAdmin[playerid] < 5)
+		return Error(playerid, "You are not authorized to use this command!");
+	ShowPlayerDialog(playerid, EDITOBJ_DIALOG, DIALOG_STYLE_INPUT, "Texture", "Enter Object ID\nDon't know Object id?\nUse Following\n19353", "Enter", "Cancel");
+	return 1;
+}
+CMD:edittext(playerid, params[])
+{
+	if(pAdmin[playerid] < 5)
+		return Error(playerid, "You are not authorized to use this command!");
+
+	if(isnull(params)) return Error(playerid, "Invalid Object");
+	new obje = strval(params);
+	EditDynamicObject(playerid, obje);
+
+	format(str,sizeof(str), "SERVER: You now edit the object with ID %d", obje);  //-> The number is 42.
+	SendClientMessage(playerid, COLOR_RED, str);
+	return 1;
+}
+CMD:deletetext(playerid, params[])
+{
+	if(pAdmin[playerid] < 5)
+		return Error(playerid, "You are not authorized to use this command!");
+
+	if(isnull(params)) return Error(playerid, "You must enter an object id!");
+	new obj = strval(params);
+	DestroyDynamicObject(obj);
+
+	format(str,sizeof(str), "SERVER: You deleted object the with ID %d", obj);  //-> The number is 42.
+	SendClientMessage(playerid, COLOR_RED, str);
+	return 1;
+}*/
 
 CMD:tram(playerid, params[])
 {
@@ -23100,7 +23818,24 @@ CMD:mypv(playerid, params[])
 	InfoTD_MSG(playerid, 3800, tmp);
 	format(PlayerInfoVeh[playerid][id][Owner], 24, pName[playerid]);
 
-
+/*	if(pAdmin[playerid] == 5 && GetVehicleModel(GetPlayerVehicleID(playerid)) == 415)
+	{
+		SetPVarInt(playerid, "CustomCar", 1);
+		// Cheetah
+		sObjects[0][playerid] = CreateDynamicObject(2985,0,0,-1000,0,0,0);
+		AttachDynamicObjectToVehicle(sObjects[0][playerid], PlayerVehicle[playerid][id], -0.450000,0.824999,-0.599999,-27.000003,-0.000000,-269.999877);
+		sObjects[1][playerid] = CreateDynamicObject(2985,0,0,-1000,0,0,0);
+		AttachDynamicObjectToVehicle(sObjects[1][playerid], PlayerVehicle[playerid][id], 0.524999,0.824999,-0.674999,21.599998,-0.000000,-269.999877);
+		sObjects[2][playerid] =  CreateDynamicObject(18647,0,0,-1000,0,0,0);
+		AttachDynamicObjectToVehicle(sObjects[2][playerid], PlayerVehicle[playerid][id], -1.049999,-0.150000,-0.524999,0.000000,0.000000,0.000000);
+		sObjects[3][playerid] = CreateDynamicObject(18647,0,0,-1000,0,0,0);
+		AttachDynamicObjectToVehicle(sObjects[3][playerid], PlayerVehicle[playerid][id], 1.049999,-0.150000,-0.524999,0.000000,0.000000,0.000000);
+		sObjects[4][playerid] = CreateDynamicObject(1254,0,0,-1000,0,0,0);
+		AttachDynamicObjectToVehicle(sObjects[4][playerid], PlayerVehicle[playerid][id], -0.000000,2.100000,0.000000,67.500007,0.000000,0.000000);
+		sObjects[5][playerid] = CreateDynamicObject(19314,0,0,-1000,0,0,0);
+		AttachDynamicObjectToVehicle(sObjects[5][playerid], PlayerVehicle[playerid][id], -0.000000,0.000000,0.599999,70.200004,89.099983,0.000000);
+	}*/
+	//SetTimerEx("spawnedV", 3000, false, "i", playerid);
 	return true;
 }
 
@@ -23269,12 +24004,12 @@ CMD:cduel(playerid)
 				SetPVarInt(i, "cookieSeller", -1);
 				DeletePVar(i, "cookieAmount");
 				DeletePVar(i, "cookiePrice");
-				format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%d) has canceled their offer for the cookies.",pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"%s(%d) has canceled their offer for the cookies.",pName[playerid], playerid);
 				SendClientMessage(i, COLOR_GREY, str);
 			}
 		}
 		DeletePVar(playerid, "sellingCookies");
-		SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"You have canceled your cookie offer, you can now make a new transaction.");
+		SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"You have canceled your cookie offer, you can now make a new transaction.");
 	}
 	return 1;
 }
@@ -23352,13 +24087,13 @@ CMD:nametags(playerid)
 	{
 		foreach(new ii : Player) ShowPlayerNameTagForPlayer(ii, playerid, false);
 		SetPVarInt(playerid, "nameTagOFF", 1);
-		SendClientMessage(playerid, COLOR_WHITEP, ""CHANGEME" "WHITEP_E"You have disabled your nametag, other players will not be able to see your name/health/armour.");
+		SendClientMessage(playerid, COLOR_WHITEP, ""SERVER_INITIALS" "WHITEP_E"You have disabled your nametag, other players will not be able to see your name/health/armour.");
 	}
 	else
 	{
 		foreach(new ii : Player) ShowPlayerNameTagForPlayer(ii, playerid, true);
 		DeletePVar(playerid, "nameTagOFF");
-		SendClientMessage(playerid, COLOR_WHITEP, ""CHANGEME" "WHITEP_E"You have enabled your nametag, other players will now to able to see your name.");
+		SendClientMessage(playerid, COLOR_WHITEP, ""SERVER_INITIALS" "WHITEP_E"You have enabled your nametag, other players will now to able to see your name.");
 	}
 	return 1;
 }
@@ -23400,7 +24135,7 @@ CMD:topkdr(playerid)
 			strcat(finstring, tmp);
 		}
 	}
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME - "WHITE_E"Top KDR", finstring, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf - "WHITE_E"Top KDR", finstring, "Close", "");
 	return 1;
 }
 CMD:top5(playerid) return cmd_tops(playerid);
@@ -23414,10 +24149,18 @@ CMD:tops(playerid)
 	strcat(tStr, "\n"dot"Top Race Wins\t"GREY_E"[/topracers]\n"dot"Top Moneybags Found "GREY_E"[/topmbs]\n"dot"Top Duel Wins\t\t"GREY_E"[/topduels]\n"dot"Top Cookies\t\t"GREY_E"[/topcookies]\n"dot"Top Groups\t\t"GREY_E"[/topgroups]\n"dot"Top Killstreaks\t"GREY_E"[/topks]");
 	strcat(tStr, "\n"dot"Top Reaction Wins\t"GREY_E"[/topreactions]\n"dot"Top Arrests\t\t"GREY_E"[/toparrests]\n"dot"Top Maths\t\t"GREY_E"[/topmaths]\n"dot"Top Kills & Deaths Rate\t\t"GREY_E"[/topkdr]\n"dot"Top PUBG\t\t"GREY_E"[/toppubg]");
 
-	ShowPlayerDialog(playerid, TOPLIST_DIALOG, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Top List", tStr, "Select", "Exit");
+	ShowPlayerDialog(playerid, TOPLIST_DIALOG, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Top List", tStr, "Select", "Exit");
 	return 1;
 }
-
+/*CMD:record(playerid) return cmd_records(playerid);
+CMD:records(playerid)
+{
+	new tStr[1200];
+	strcat(tStr, "Richest Player\nHighest Score\n");
+	strcat(tStr, "\n"dot"Top Race Wins\t"GREY_E"[/topracers]\n"dot"Top Moneybags Found "GREY_E"[/topmbs]\n"dot"Top Duel Wins\t\t"GREY_E"[/topduels]\n"dot"Top Cookies\t\t"GREY_E"[/topcookies]\n"dot"Top Groups\t\t"GREY_E"[/topgroups]\n"dot"Top Killstreaks\t\t"GREY_E"[/topks]");
+	strcat(tStr, "\n"dot"Top Reaction Wins\t"GREY_E"[/topreactions]\n"dot"Top Arrests\t"GREY_E"[/toparrests]");
+	return true;
+}*/
 
 CMD:groupwar(playerid, params[])
 {
@@ -23644,11 +24387,11 @@ CMD:groups(playerid)
 				break;
 			}
 		}
-		ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME - "WHITE_E"Groups Online", finstring, "OK", "");
+		ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf - "WHITE_E"Groups Online", finstring, "OK", "");
 	}
 	else
 	{
-		SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"There are no groups online!");
+		SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"There are no groups online!");
 	}
 	return 1;
 }
@@ -23683,7 +24426,7 @@ function ShowTopGroups(playerid)
 			strcat(finstring, tmp);
 			count++;
 		}
-		ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "WHITE_E"Top Groups", finstring, "OK", "");
+		ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Top Groups", finstring, "OK", "");
 	}
 }
 CMD:toprp(playerid)
@@ -23731,7 +24474,7 @@ function CheckRaceRecord(playerid,race[])
 		{
 		    return Error(playerid,"Race doesn't have a record yet.");
 		}
-		ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "WHITE_E"Race Record", string, "OK", "");
+		ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Race Record", string, "OK", "");
 	}
 	else
 	{
@@ -23765,7 +24508,7 @@ function RaceRecordLoad(playerid)
 				count++;
 			}
 		}
-		ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "WHITE_E"Last 10 Race Records", finstring, "OK", "");
+		ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Last 10 Race Records", finstring, "OK", "");
 	}
 }
 function ShowTopRP(playerid)
@@ -23794,7 +24537,7 @@ function ShowTopRP(playerid)
 				strcat(finstring, tmp);
 			}
 		}
-		ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "WHITE_E"Top Rank Points", finstring, "OK", "");
+		ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Top Rank Points", finstring, "OK", "");
 	}
 }
 CMD:score(playerid) return cmd_topscore(playerid);
@@ -23832,7 +24575,7 @@ CMD:topscore(playerid)
 			strcat(finstring, tmp);
 		}
 	}
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME - "WHITE_E"Top Scores", finstring, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf - "WHITE_E"Top Scores", finstring, "Close", "");
 	return 1;
 }
 CMD:toppubg(playerid)
@@ -23870,7 +24613,7 @@ CMD:toppubg(playerid)
 			strcat(finstring, tmp);
 		}
 	}
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME - "WHITE_E"Top PUBGs Wins", finstring, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf - "WHITE_E"Top PUBGs Wins", finstring, "Close", "");
 	return 1;
 }
 CMD:richlist(playerid) return cmd_topcash(playerid);
@@ -23914,7 +24657,7 @@ CMD:topcash(playerid)
 			strcat(finstring, tmp);
 		}
 	}
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME - "WHITE_E"Rich List", finstring, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf - "WHITE_E"Rich List", finstring, "Close", "");
 	return 1;
 }
 
@@ -23953,7 +24696,7 @@ CMD:topkills(playerid)
 			strcat(finstring, tmp);
 		}
 	}
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME - "WHITE_E"Top Kills", finstring, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf - "WHITE_E"Top Kills", finstring, "Close", "");
 	return 1;
 }
 
@@ -23991,7 +24734,7 @@ CMD:topdeaths(playerid)
 			strcat(finstring, tmp);
 		}
 	}
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME - "WHITE_E"Top Deaths", finstring, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf - "WHITE_E"Top Deaths", finstring, "Close", "");
 	return 1;
 }
 CMD:toptime(playerid)
@@ -24030,7 +24773,7 @@ CMD:toptime(playerid)
 			strcat(finstring, tmp);
 		}
 	}
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME - "WHITE_E"Top Online Time", finstring, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf - "WHITE_E"Top Online Time", finstring, "Close", "");
 	return 1;
 }
 CMD:topevent(playerid)
@@ -24067,7 +24810,7 @@ CMD:topevent(playerid)
 			strcat(finstring, tmp);
 		}
 	}
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME - "WHITE_E"Top Event Wins", finstring, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf - "WHITE_E"Top Event Wins", finstring, "Close", "");
 	return 1;
 }
 CMD:topracers(playerid)
@@ -24104,7 +24847,7 @@ CMD:topracers(playerid)
 			strcat(finstring, tmp);
 		}
 	}
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME - "WHITE_E"Top Racers", finstring, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf - "WHITE_E"Top Racers", finstring, "Close", "");
 	return 1;
 }
 CMD:topmbs(playerid)
@@ -24141,7 +24884,7 @@ CMD:topmbs(playerid)
 			strcat(finstring, tmp);
 		}
 	}
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME - "WHITE_E"Top Moneybags Found", finstring, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf - "WHITE_E"Top Moneybags Found", finstring, "Close", "");
 	return 1;
 }
 
@@ -24178,7 +24921,7 @@ CMD:topcjs(playerid) {
 			strcat(finstring, tmp);
 		}
 	}
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME - "WHITE_E"Top Cookie Jars Found", finstring, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf - "WHITE_E"Top Cookie Jars Found", finstring, "Close", "");
 	return 1;
 }
 
@@ -24216,7 +24959,7 @@ CMD:topduels(playerid)
 			strcat(finstring, tmp);
 		}
 	}
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME - "WHITE_E"Top Duels Won", finstring, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf - "WHITE_E"Top Duels Won", finstring, "Close", "");
 	return 1;
 }
 
@@ -24254,7 +24997,7 @@ CMD:topcookies(playerid)
 			strcat(finstring, tmp);
 		}
 	}
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME - "WHITE_E"Top Cookies", finstring, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf - "WHITE_E"Top Cookies", finstring, "Close", "");
 	return 1;
 }
 CMD:topkillstreaks(playerid) return cmd_topks(playerid);
@@ -24292,7 +25035,7 @@ CMD:topks(playerid)
 			strcat(finstring, tmp);
 		}
 	}
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME - "WHITE_E"Top Killstreaks", finstring, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf - "WHITE_E"Top Killstreaks", finstring, "Close", "");
 	return 1;
 }
 CMD:topreactions(playerid) return cmd_toprecs(playerid);
@@ -24330,7 +25073,7 @@ CMD:toprecs(playerid)
 			strcat(finstring, tmp);
 		}
 	}
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME - "WHITE_E"Top Reaction Wins", finstring, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf - "WHITE_E"Top Reaction Wins", finstring, "Close", "");
 	return 1;
 }
 CMD:topmaths(playerid)
@@ -24367,7 +25110,7 @@ CMD:topmaths(playerid)
 			strcat(finstring, tmp);
 		}
 	}
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME - "WHITE_E"Top Math Wins", finstring, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf - "WHITE_E"Top Math Wins", finstring, "Close", "");
 	return 1;
 }
 CMD:topar(playerid) return cmd_toparrests(playerid);
@@ -24405,7 +25148,7 @@ CMD:toparrests(playerid)
 			strcat(finstring, tmp);
 		}
 	}
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME - "WHITE_E"Top Arrests", finstring, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf - "WHITE_E"Top Arrests", finstring, "Close", "");
 	return 1;
 }
 CMD:vmenu(playerid) return cmd_vctrl(playerid);
@@ -24414,7 +25157,7 @@ CMD:vctrl(playerid)
 {
 	if(GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
 	{
-		ShowPlayerDialog(playerid, VEHICLE_CONTROL_DIALOG, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "LB_E"Vehicle Control", "Engine control\nLight control\nAlarm\nLock or Unlock\nBonnet\nBoot\nCustom Licence Plate", "Toggle", "Cancel");
+		ShowPlayerDialog(playerid, VEHICLE_CONTROL_DIALOG, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "LB_E"Vehicle Control", "Engine control\nLight control\nAlarm\nLock or Unlock\nBonnet\nBoot\nCustom Licence Plate", "Toggle", "Cancel");
 	}
 	else Error(playerid, "You must be the driver of a vehicle to use this command!");
 	return 1;
@@ -24949,8 +25692,8 @@ CMD:ar(playerid)
 					//SetTimerEx("ResetCnRHealth", 3500, false, "i", ii);
 					pJail[ii] = 33;
 					pJailTimer[ii] = SetTimerEx("JailPlayer", 3000, false, "i", ii);
-					SendClientMessage(ii, COLOR_BLUE, ""CHANGEME" "RED_E"You have been cuffed and arrested!");
-					SendClientMessage(ii, COLOR_BLUE, ""CHANGEME" "RED_E"You will serve 30 seconds in jail.");
+					SendClientMessage(ii, COLOR_BLUE, ""SERVER_INITIALS" "RED_E"You have been cuffed and arrested!");
+					SendClientMessage(ii, COLOR_BLUE, ""SERVER_INITIALS" "RED_E"You will serve 30 seconds in jail.");
 					GameTextForPlayer(ii, "~r~arrested~w~!~n~Type /breakcuffs (/bc)~n~to escape!", 4000, 5);
 					GameTextForPlayer(playerid, "~r~~h~~h~Suspect Arrested!", 4000, 5);
 					GivePlayerCash(playerid, 6500);
@@ -25332,7 +26075,7 @@ function StartRobbery(playerid)
 				//DCC_SendChannelMessage(Channel_Echo, str);
 
 				GameTextForPlayer(playerid, "~w~You have robbed ~g~$50000", 5000, 3);
-				SendClientMessage(playerid, COLOR_ORANGE, ""CHANGEME" "ORANGE_E"You have successfully completed the robbery and got away with "LG_E"$50,000");
+				SendClientMessage(playerid, COLOR_ORANGE, ""SERVER_INITIALS" "ORANGE_E"You have successfully completed the robbery and got away with "LG_E"$50,000");
 				GivePlayerCash(playerid, 50000);
 				if(pPremium[playerid] >= 2)
 				{
@@ -25372,7 +26115,7 @@ function StartRobbery(playerid)
 				format(str, sizeof(str), "**[CnR]** Suspect %s(%i) has robbed the %s and got away with $15,000!", pName[playerid], playerid, GetStoreName(playerid));
 				//DCC_SendChannelMessage(Channel_Echo, str);
 				GameTextForPlayer(playerid, "~w~You have robbed ~g~$15000", 5000, 3);
-				SendClientMessage(playerid, COLOR_ORANGE, ""CHANGEME" "ORANGE_E"You have successfully completed the robbery and got away with "LG_E"$15,000");
+				SendClientMessage(playerid, COLOR_ORANGE, ""SERVER_INITIALS" "ORANGE_E"You have successfully completed the robbery and got away with "LG_E"$15,000");
 				GivePlayerCash(playerid, 15000);
 				if(pPremium[playerid] >= 2)
 				{
@@ -25392,7 +26135,7 @@ function StartRobbery(playerid)
 				format(str, sizeof(str), "**[CnR]** Suspect %s(%i) has robbed the %s and got away with $10,000!", pName[playerid], playerid, GetStoreName(playerid));
 				//DCC_SendChannelMessage(Channel_Echo, str);
 				GameTextForPlayer(playerid, "~w~You have robbed ~g~$10000", 5000, 3);
-				SendClientMessage(playerid, COLOR_ORANGE, ""CHANGEME" "ORANGE_E"You have successfully completed the robbery and got away with "LG_E"$10,000");
+				SendClientMessage(playerid, COLOR_ORANGE, ""SERVER_INITIALS" "ORANGE_E"You have successfully completed the robbery and got away with "LG_E"$10,000");
 				GivePlayerCash(playerid, 10000);
 				if(pPremium[playerid] >= 2)
 				{
@@ -25412,7 +26155,7 @@ function StartRobbery(playerid)
 				format(str, sizeof(str), "**[CnR]** Suspect %s(%i) has robbed the %s and got away with $25,000!", pName[playerid], playerid, GetStoreName(playerid));
 				//DCC_SendChannelMessage(Channel_Echo, str);
 				GameTextForPlayer(playerid, "~w~You have robbed ~g~$25000", 5000, 3);
-				SendClientMessage(playerid, COLOR_ORANGE, ""CHANGEME" "ORANGE_E"You have successfully completed the robbery and got away with "LG_E"$25,000");
+				SendClientMessage(playerid, COLOR_ORANGE, ""SERVER_INITIALS" "ORANGE_E"You have successfully completed the robbery and got away with "LG_E"$25,000");
 				GivePlayerCash(playerid, 25000);
 				if(pPremium[playerid] >= 2)
 				{
@@ -25506,7 +26249,7 @@ CMD:vw(playerid)
 		Error(playerid, "You can't check your virtual world during a challenge!");
 		return true;
 	}
-	format(str, sizeof(str), ""CHANGEME" "YELLOW_E"Your virtual world is %d.", GetPlayerVirtualWorld(playerid));
+	format(str, sizeof(str), ""SERVER_INITIALS" "YELLOW_E"Your virtual world is %d.", GetPlayerVirtualWorld(playerid));
 	SendClientMessage(playerid, COLOR_YELLOW, str);
 	return true;
 }
@@ -25541,7 +26284,7 @@ CMD:gotoint(playerid, params[])
 	}
 	SetPlayerInterior(playerid, interiorID);
 
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"You have changed your interior to %d!", interiorID);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"You have changed your interior to %d!", interiorID);
 	SendClientMessage(playerid, COLOR_GREY, str);
 	return true;
 }
@@ -25639,7 +26382,7 @@ CMD:myworld(playerid, params[])
 
 		}
 	}
-	format(str, sizeof(str), ""CHANGEME" "YELLOW_E"You have changed your virtual world to %d!", otherid);
+	format(str, sizeof(str), ""SERVER_INITIALS" "YELLOW_E"You have changed your virtual world to %d!", otherid);
 	SendClientMessage(playerid, COLOR_YELLOW, str);
 	if(otherid != 0) SendClientMessage(playerid, COLOR_ORANGE, "Server: "GREY_E"Type /myworld 0 to return back to the normal world.");
 	return true;
@@ -25671,8 +26414,8 @@ CMD:changeworld(playerid)
 
 CMD:radio(playerid)
 {
-	ShowPlayerDialog(playerid, 501, DIALOG_STYLE_LIST, ""YELLOW_E"CHANGEME: "WHITE_E"Radio stations",
-	""dot""ORANGE_E"CHANGEME Radio "PINK_E"(Official Radio)\n"dot"Crazybob's Radio "PINK_E"(SA-MP Radio)\n"dot"Top 40\n"dot"Dance\n"dot"HipHop\n"dot"Pop Music\n"dot"Classic Rock\n"dot"Dubstep\n"dot"Anon Plus\n"dot"Your Own Stream\n"dot""RED_E"Stop Radio", "Play", "Cancel");
+	ShowPlayerDialog(playerid, 501, DIALOG_STYLE_LIST, ""YELLOW_E"mf: "WHITE_E"Radio stations",
+	""dot""ORANGE_E"mf Radio "PINK_E"(Official Radio)\n"dot"Crazybob's Radio "PINK_E"(SA-MP Radio)\n"dot"Top 40\n"dot"Dance\n"dot"HipHop\n"dot"Pop Music\n"dot"Classic Rock\n"dot"Dubstep\n"dot"Anon Plus\n"dot"Your Own Stream\n"dot""RED_E"Stop Radio", "Play", "Cancel");
 	return true;
 }
 
@@ -25793,7 +26536,7 @@ CMD:toys(playerid)
 	}
 	else strcat(string, ""dot"Slot 6 "RED_E"(Used)\n");
 
-	ShowPlayerDialog(playerid, TOY_DIALOG, DIALOG_STYLE_LIST, ""RED_E"CHANGEME: "WHITE_E"Player Toys", string, "Select", "Cancel");
+	ShowPlayerDialog(playerid, TOY_DIALOG, DIALOG_STYLE_LIST, ""RED_E"mf: "WHITE_E"Player Toys", string, "Select", "Cancel");
 	return 1;
 }
 
@@ -25825,13 +26568,13 @@ CMD:togtoys(playerid)
 	{
 		SetPVarInt(playerid, "toysDisabled", 2);
 		AttachPlayerToys(playerid);
-		SendClientMessage(playerid, COLOR_GREEN,""CHANGEME" "GREEN_E"You have enabled your toys!");
+		SendClientMessage(playerid, COLOR_GREEN,""SERVER_INITIALS" "GREEN_E"You have enabled your toys!");
 	}
 	else
 	{
 		SetPVarInt(playerid, "toysDisabled", 1);
 		RemoveItems(playerid);
-		SendClientMessage(playerid, COLOR_RED,""CHANGEME" "RED_E"You have disabled your toys!");
+		SendClientMessage(playerid, COLOR_RED,""SERVER_INITIALS" "RED_E"You have disabled your toys!");
 	}
 	return 1;
 }
@@ -26050,7 +26793,7 @@ CMD:settings(playerid)
 	format(line4, sizeof(line4), "\n"LB_E"14)\t"WHITE_E"GOD Mode:\t\t%s\n"LB_E"15)\t"WHITE_E"Private Messages:\t%s\n"LB_E"16)\t"WHITE_E"Weapon Set:\t\t%s\n"LB_E"17)\t"WHITE_E"Vehicle Plate:\t\t%s\n"LB_E"18)\t"WHITE_E"Auto Login:\t\t%s\n"LB_E"19)\t"GREY2_E"My Stats\n"LB_E"20)\t"GREY2_E"Change E-Mail\n"LB_E"21)\t"GREY2_E"Change Password", str8, str9, str10, str15, str17);
 	strcat(line5, line), strcat(line5, line3), strcat(line5, line4);
 
-	ShowPlayerDialog(playerid, SETTINGS_DIALOG, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Player Settings", line5, "Select", "Exit");
+	ShowPlayerDialog(playerid, SETTINGS_DIALOG, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Player Settings", line5, "Select", "Exit");
 	return true;
 }
 //"
@@ -26102,7 +26845,7 @@ CMD:removetune(playerid)
 		if(vID == PlayerVehicle[playerid][1]) id = 1;
 		if(vID == PlayerVehicle[playerid][0]) id = 0;
 
-		SendClientMessage(playerid, COLOR_WHITEP, ""CHANGEME" "WHITEP_E"You have removed all the tune components from your private vehicle.");
+		SendClientMessage(playerid, COLOR_WHITEP, ""SERVER_INITIALS" "WHITEP_E"You have removed all the tune components from your private vehicle.");
 		PlayerInfoVeh[playerid][id][Mod1] = 0;
 		PlayerInfoVeh[playerid][id][Mod2] = 0;
 		PlayerInfoVeh[playerid][id][Mod3] = 0;
@@ -26121,7 +26864,7 @@ CMD:removetune(playerid)
 		PlayerInfoVeh[playerid][id][Mod16] = 0;
 		PlayerInfoVeh[playerid][id][Mod17] = 0;
 	}
-	else SendClientMessage(playerid, COLOR_WHITEP, ""CHANGEME" "WHITEP_E"You have removed all the tuned components from your vehicle.");
+	else SendClientMessage(playerid, COLOR_WHITEP, ""SERVER_INITIALS" "WHITEP_E"You have removed all the tuned components from your vehicle.");
 	return true;
 }
 CMD:afk(playerid, params[])
@@ -26146,7 +26889,7 @@ CMD:afk(playerid, params[])
 	}
 
 
-	format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"is now Away from Keyboard. "WHITE_E"(AFK)", pColor[playerid], pName[playerid], playerid);
+	format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"is now Away from Keyboard. "WHITE_E"(AFK)", pColor[playerid], pName[playerid], playerid);
 	SendClientMessageToAll(COLOR_PINK, str);
 	format(str, sizeof(str), "4Server:2 %s(%i) is now AFK.", pName[playerid], playerid);
 	IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
@@ -26165,7 +26908,7 @@ CMD:afk(playerid, params[])
 			OnPlayerExitVehicle(ii, vID);
 			GetVehiclePos(vID, POS[0], POS[1], POS[2]);
 			SetPlayerPos(ii, POS[0], POS[1]+1, POS[2]+2);
-			format(str, sizeof(str), ""CHANGEME" "LB2_E"%s(%d) has went AFK, you have been removed from the vehicle.", pName[playerid], playerid);
+			format(str, sizeof(str), ""SERVER_INITIALS" "LB2_E"%s(%d) has went AFK, you have been removed from the vehicle.", pName[playerid], playerid);
 			SendClientMessage(ii, COLOR_LB, str);
 		}
 		SetPlayerVehiclePosition(playerid, 1729.4001,3195.2603 + random(7),10.4081,115.1725);
@@ -26211,7 +26954,7 @@ CMD:forceafk(playerid, params[])
 CMD:back(playerid)
 {
 	if(AFK[playerid] == 0)
-		return SendClientMessage(playerid, COLOR_RED, ""CHANGEME" "ORANGE_E"You are not currently AFK.");
+		return SendClientMessage(playerid, COLOR_RED, ""SERVER_INITIALS" "ORANGE_E"You are not currently AFK.");
 
 	AFK[playerid] = 0;
 	/*if(GetPVarInt(playerid, "nameChanged"))
@@ -26226,7 +26969,7 @@ CMD:back(playerid)
 	SetPlayerHealth(playerid, 98);
 	if(GOD[playerid] == 0) GiveSpawnWeapons(playerid);
 
-	format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "PINK_E"is now back from being AFK!", pColor[playerid], pName[playerid], playerid);
+	format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "PINK_E"is now back from being AFK!", pColor[playerid], pName[playerid], playerid);
 	SendClientMessageToAll(COLOR_RED, str);
 	format(str, sizeof(str), "4Server:2 %s(%i) is back from being AFK.", pName[playerid], playerid);
 	IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
@@ -26275,7 +27018,7 @@ CMD:playsong(playerid, params[])
 		return true;
 	}
 	GetPlayerPos(playerid, POS[0], POS[1], POS[2]);
-	format(tmp, sizeof(tmp), "http://CHANGEMEserver.com/music/%s.mp3", songname);
+	format(tmp, sizeof(tmp), "http://mfserver.com/music/%s.mp3", songname);
 	foreach(new ii : Player)
 	{
 		if(IsPlayerInRangeOfPoint(ii, 35.0, POS[0], POS[1], POS[2]))
@@ -26299,7 +27042,7 @@ CMD:playsongforall(playerid, params[])
 		Usage(playerid, "/playsong <songname>");
 		return true;
 	}
-	format(tmp, sizeof(tmp), "http://CHANGEMEserver.com/music/%s.mp3", songname);
+	format(tmp, sizeof(tmp), "http://mfserver.com/music/%s.mp3", songname);
 	foreach(new ii : Player)
 	{
 		if(GetPVarType(ii, "MusicDisabled") == 0)
@@ -26387,9 +27130,9 @@ CMD:rules(playerid)
 	14) "LB2_E"We do not refund stupidity");
 
 	strcat(line3, "\n"YELLOW_E"\nBe sure to follow these rules in order to avoid punishment, if you disagree with any of the above quit the server now."LG_E"\n\
-	For more information visit our forum at CHANGEMEserver.com");
+	For more information visit our forum at mfserver.com");
 
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "WHITE_E"Server Rules", line3, "OK", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Server Rules", line3, "OK", "");
 	return true;
 }
 
@@ -26398,12 +27141,12 @@ CMD:mb(playerid)
 {
 	if(!MoneyBagFound)
 	{
-		format(str, sizeof(str), ""CHANGEME" "GREEN_E"The moneybag is located at: %s.", MoneyBagLocation);
+		format(str, sizeof(str), ""SERVER_INITIALS" "GREEN_E"The moneybag is located at: %s.", MoneyBagLocation);
 		SendClientMessage(playerid, COLOR_GREEN, str);
 	}
 	else if(MoneyBagFound)
 	{
-		SendClientMessage(playerid, COLOR_LB, ""CHANGEME" "LB2_E"There is no moneybag hunt going on right now.");
+		SendClientMessage(playerid, COLOR_LB, ""SERVER_INITIALS" "LB2_E"There is no moneybag hunt going on right now.");
 	}
 	return 1;
 }
@@ -26417,7 +27160,7 @@ CMD:cj(playerid)
 	}
 	else if(CookieJarFound)
 	{
-		SendClientMessage(playerid, COLOR_LB, ""CHANGEME" "LB2_E"There is no cookie jar hunt going on right now.");
+		SendClientMessage(playerid, COLOR_LB, ""SERVER_INITIALS" "LB2_E"There is no cookie jar hunt going on right now.");
 	}
 	return 1;
 }
@@ -26499,7 +27242,7 @@ CMD:spawnhere(playerid)
 	}
 
 	SpawnPos[playerid][SpawnSavedPos] = 1;
-	SendClientMessage(playerid, COLOR_LB, ""CHANGEME" "LB2_E"Your spawn position is now saved, you will spawn here on your next spawn.");
+	SendClientMessage(playerid, COLOR_LB, ""SERVER_INITIALS" "LB2_E"Your spawn position is now saved, you will spawn here on your next spawn.");
 	return 1;
 }
 CMD:ramps(playerid) return cmd_ramp(playerid);
@@ -26515,14 +27258,14 @@ CMD:ramp(playerid)
 		if(GetPVarInt(playerid, "Ramped") == 0)
 		{
 			SetPVarInt(playerid, "Ramped", 1);
-			SendClientMessage(playerid, COLOR_GREEN, ""CHANGEME" "GREEN_E"You have turned ramp spawning on!");
+			SendClientMessage(playerid, COLOR_GREEN, ""SERVER_INITIALS" "GREEN_E"You have turned ramp spawning on!");
 			Info(playerid, "Press the 'Fire (CTRL by default)' key whilst in a vehicle to spawn a ramp.");
 			Info(playerid, "If you wish to disable ramp spawning, type /ramp again.");
 		}
 		else
 		{
 			DeletePVar(playerid, "Ramped");
-			SendClientMessage(playerid, COLOR_RED, ""CHANGEME" "RED_E"You have turned ramp spawning OFF!");
+			SendClientMessage(playerid, COLOR_RED, ""SERVER_INITIALS" "RED_E"You have turned ramp spawning OFF!");
 		}
 	}
 	else Error(playerid, "You must be the driver of a vehicle to enable ramp spawning!");
@@ -26531,8 +27274,16 @@ CMD:ramp(playerid)
 
 CMD:credits(playerid)
 {
-	
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"Ayy: "WHITE_E"Credits", "Gamemode is based of xSF - publicly released", "OK", "");
+	format(line, sizeof(line), ""LB_E"Founder/CEO: "YELLOW_E"Sam_hero\n\
+	"LB_E"Owner: "YELLOW_E"denNorske\n\
+	"LB_E"Current Developer: "YELLOW_E"FuNkY, denNorske\n\
+	"LB_E"Honorable Mentions: "YELLOW_E"ReV, Kevin, Private200, XeonTM, Fartman, KostasGR\n\
+	"GREEN_E"Other Credits: Y_Less, Incognito, Nerve and %s for playing here at mf!", pName[playerid]);
+	/*"LB_E"Current Mappers: "YELLOW_E"ADoKaN\n\
+	"LB_E"Former Mappers: "YELLOW_E"Jese, swredder, [gB]GeN, Luggi, Impulse, Micka, Marko, Joey_Falcon, Mixa, Impak, Zoey\n\
+	"LB_E"Website Developers: "YELLOW_E"Kevin, iLearner\n\
+	"LB_E"Honorable Mentions: "YELLOW_E"AndreT, ReV\n\*/
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Credits", line, "OK", "");
 	return true;
 }
 
@@ -26541,7 +27292,7 @@ CMD:savestats(playerid)
 	if(pLogged[playerid] == true)
 	{
 		SavePlayerStats(playerid);
-		SendClientMessage(playerid, COLOR_LB, ""CHANGEME" "LB2_E"You have successfully saved your stats.");
+		SendClientMessage(playerid, COLOR_LB, ""SERVER_INITIALS" "LB2_E"You have successfully saved your stats.");
 		format(str, sizeof(str), "4* 3%s(%i) has manually saved their stats.", pName[playerid], playerid);
 		IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
 	}
@@ -26588,7 +27339,7 @@ CMD:spawnplace(playerid)
 		"dot"Group spawn\t\t"GREY_E"(/gspawn)\n\
 		"dot"Custom Spawn\t\t"GREY_E"(Set your own)\n\
 		"dot"Default\t\t"GREY_E"(Random Spawnpoint)");
-	ShowPlayerDialog(playerid, 993, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Spawn Area", bigStr, "Select", "Cancel");
+	ShowPlayerDialog(playerid, 993, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Spawn Area", bigStr, "Select", "Cancel");
 	return true;
 }
 CMD:weaponset(playerid)
@@ -26621,8 +27372,8 @@ CMD:weaponset(playerid)
 	new wString[1028];
 	strcat(wString, ""dot"Weapon Set 1 "LG_E"($550,000)  "GREY_E"[Knife/M4/Deagle/MP5/Combat Shotgun]\n"dot"Weapon Set 2 "LG_E"($500,000)  "GREY_E"[Katana/AK/Deagle/TEC-9/Sawnoff Shotgun]");
 	strcat(wString, "\n"dot"Weapon Set 3 "LG_E"($600,000)  "GREY_E"[Chainsaw/M4/cRifle/Silenced 9mm/TEC-9/Shotgun]\n"dot"Weapon Set 4 "LG_E"($700,000)  "GREY_E"[Shovel/AK/Sniper/Deagle/Uzi/Sawnoff Shotgun]\n"dot"Default Weapons");
-	ShowPlayerDialog(playerid, WEAPON_DIALOG+7, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Weapon Sets (Permanent)", wString, "Select", "Cancel");
-	if(pPremium[playerid] == 3) SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"As a VIP player you can purchase weaponsets for free.");
+	ShowPlayerDialog(playerid, WEAPON_DIALOG+7, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Weapon Sets (Permanent)", wString, "Select", "Cancel");
+	if(pPremium[playerid] == 3) SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"As a VIP player you can purchase weaponsets for free.");
 	return true;
 }
 
@@ -26668,7 +27419,7 @@ CMD:dmplayers(playerid)
 		    count ++;
 		}
 	}
-	if(count != 0) ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_TABLIST_HEADERS, ""ORANGE_E"CHANGEME: "WHITE_E"Deathmatch Players", mainstring, "Okay", "");
+	if(count != 0) ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_TABLIST_HEADERS, ""ORANGE_E"mf: "WHITE_E"Deathmatch Players", mainstring, "Okay", "");
 	else Error(playerid,"No players were found in deathmatch");
 	return 1;
 }
@@ -26693,7 +27444,7 @@ CMD:cshop(playerid)
 		strcat(wString, ""dot"+50percent Health\t\t\t"LG_E"Price: 5 cookies\n"dot"Full Health\t\t\t"LG_E"Price: 10 cookies\n"dot"Buy Armour\t\t\t"LG_E"Price: 20 cookies\n"dot"Buy Jetpack\t\t\t"LG_E"Price: 20 cookies\n"dot"Buy Name Change\t\t"LG_E"Price: 650 cookies\n"dot"Reset KDR (Kills/Deaths)\t"LG_E"Price: 1500 cookies");
 		strcat(wString, "\n"dot"Temporary Premium (Level 1)\t"LG_E"Price: 300 cookies "GREY_E"(One Connect)\n"dot"Temporary Premium (Level 2)\t"LG_E"Price: 500 cookies "GREY_E"(One Connect)\n"dot"Temporary VIP\t\t\t"LG_E"Price: 1200 cookies "GREY_E"(One Connect)");
 		strcat(wString, "\n"dot"Premium (Level 2) "LB_E"(7 Days)\t"LG_E"Price: 4000 cookies\n"dot""RED_E"VIP "LB_E"(7 Days)\t\t\t"LG_E"Price: 12000 cookies");
-		ShowPlayerDialog(playerid, COOKIE_DIALOG, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Cookie Shop", wString, "Select", "Cancel");
+		ShowPlayerDialog(playerid, COOKIE_DIALOG, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Cookie Shop", wString, "Select", "Cancel");
 	}
 	else
 	{
@@ -26702,14 +27453,14 @@ CMD:cshop(playerid)
 	}
 	return true;
 }
-CMD:CHANGEME(playerid) return cmd_help(playerid);
+CMD:mf(playerid) return cmd_help(playerid);
 CMD:menu(playerid) return cmd_help(playerid);
 CMD:help(playerid)
 {
 	new wString[1300];
 	strcat(wString, ""dot"General Help\t\t\t"GREY2_E"[/ghelp]\n"dot"Server Commands\t\t"GREY2_E"[/cmds]\n"dot"Server Teleports\t\t"GREY2_E"[/teles]\n"dot"Vehicle Menu\t\t\t"GREY2_E"[/v]\n"dot"Premium Features\t\t"GREY2_E"[/premium]\n"dot"Server Credits\t\t"GREY2_E"[/credits]\n");
-	strcat(wString, ""dot""PINK_E"My Settings\n"dot""PINK_E"My Statistics\n"dot"How do I earn money/score/cookies?\n"dot"What can I do on this server?\n"dot""GREY2_E"Server IP: samp.CHANGEMEserver.com");
-	ShowPlayerDialog(playerid, 506, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Help", wString, "Select", "Close");
+	strcat(wString, ""dot""PINK_E"My Settings\n"dot""PINK_E"My Statistics\n"dot"How do I earn money/score/cookies?\n"dot"What can I do on this server?\n"dot""GREY2_E"Server IP: samp.mfserver.com");
+	ShowPlayerDialog(playerid, 506, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Help", wString, "Select", "Close");
 	return true;
 }
 CMD:ghelp(playerid)
@@ -26717,13 +27468,13 @@ CMD:ghelp(playerid)
 	new wString[1700];
 	strcat(wString, ""LRED_E"Commands and Teleports\n"WHITE_E"You can access commands using /cmds and teleports using /teles.\n\n"LRED_E"Vehicles\n"WHITE_E"You can spawn a vehicle at anytime using /v.\nYou can also purchase your own private vehicle at /pvshop.\nType /vcmds to access vehicle commands.\n\n");
 	strcat(wString, ""LRED_E"Minigames\n"WHITE_E"This server features many minigames such as:\n/CnR /Derby /Fallout /LMS /Race /TDM\n\n"LRED_E"Premium and VIP\n"WHITE_E"You can access premium features through donating\nCommands and features are listed on /premium, visit our website for more info.\n\n");
-	strcat(wString, ""LRED_E"Groups\n"WHITE_E"You can create your own groups/gangs on this server, type /gcmds for more info.\n\n"LRED_E"Houses\n"WHITE_E"You can check available houses using /houses\nType /housemenu to access your house features.\n\n"WHITEP_E"Need more help? Visit our forum at www.CHANGEMEserver.com!");
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "WHITE_E"General Help", wString, "OK", "");
+	strcat(wString, ""LRED_E"Groups\n"WHITE_E"You can create your own groups/gangs on this server, type /gcmds for more info.\n\n"LRED_E"Houses\n"WHITE_E"You can check available houses using /houses\nType /housemenu to access your house features.\n\n"WHITEP_E"Need more help? Visit our forum at www.mfserver.com!");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"General Help", wString, "OK", "");
 	return 1;
 }
 CMD:cookiehelp(playerid)
 {
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "WHITE_E"Cookie System", ""LB2_E"Cookies are similar to karma!\n\n"YELLOW_E"Commands:\n"WHITE_E"/givecookie <playerid> - "LB2_E"Give someone a cookie.\n"WHITE_E"/cookies <playerid> - "LB2_E"Check the smount of cookies a player has.\n\
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Cookie System", ""LB2_E"Cookies are similar to karma!\n\n"YELLOW_E"Commands:\n"WHITE_E"/givecookie <playerid> - "LB2_E"Give someone a cookie.\n"WHITE_E"/cookies <playerid> - "LB2_E"Check the smount of cookies a player has.\n\
 	"WHITE_E"/sellcookies <id> <cookies> <price> - "LB2_E"Sell cookies to another player.\n\n"WHITEP_E"You can purchase special items using your cookies in /cshop!\n", "OK", "");
 	return 1;
 }
@@ -26756,16 +27507,16 @@ CMD:givecookie(playerid, params[])
 	GivePlayerCookie(otherid, cookies);
 	if(cookies == 1)
 	{
-		format(str, 128, ""CHANGEME" "GREEN_E"You have sent %s(%d) 1 cookie. (Cookies Left: %d)", pName[otherid], otherid, pCookies[playerid]);
+		format(str, 128, ""SERVER_INITIALS" "GREEN_E"You have sent %s(%d) 1 cookie. (Cookies Left: %d)", pName[otherid], otherid, pCookies[playerid]);
 		SendClientMessage(playerid, COLOR_GREEN, str);
-		format(str, 128, ""CHANGEME" "GREEN_E"%s(%d) has sent you 1 cookie. (Total Cookies: %d)", pName[playerid], playerid, pCookies[otherid]);
+		format(str, 128, ""SERVER_INITIALS" "GREEN_E"%s(%d) has sent you 1 cookie. (Total Cookies: %d)", pName[playerid], playerid, pCookies[otherid]);
 		SendClientMessage(otherid, COLOR_GREEN, str);
 	}
 	else
 	{
-		format(str, 128, ""CHANGEME" "GREEN_E"You have sent %s(%d) %d cookies. (Cookies Left: %d)", pName[otherid], otherid, cookies, pCookies[playerid]);
+		format(str, 128, ""SERVER_INITIALS" "GREEN_E"You have sent %s(%d) %d cookies. (Cookies Left: %d)", pName[otherid], otherid, cookies, pCookies[playerid]);
 		SendClientMessage(playerid, COLOR_GREEN, str);
-		format(str, 128, ""CHANGEME" "GREEN_E"%s(%d) has sent you %d cookies (Total Cookies: %d).", pName[playerid], playerid, cookies, pCookies[otherid]);
+		format(str, 128, ""SERVER_INITIALS" "GREEN_E"%s(%d) has sent you %d cookies (Total Cookies: %d).", pName[playerid], playerid, cookies, pCookies[otherid]);
 		SendClientMessage(otherid, COLOR_GREEN, str);
 	}
 	format(str, sizeof(str), "4Server:3 %s(%i) has sent %s(%i) %d cookies.", pName[playerid], playerid, pName[otherid], otherid, cookies);
@@ -26802,20 +27553,43 @@ CMD:sellcookie(playerid, params[])
 		return Error(playerid, "You can't sell your cookies for less than $1.");
 	if(ignore[otherid][playerid] == 1)
 	    return Error(playerid, "Player has disabled cookie sale notifications from you.");
-	
-    if(cookies == 1)
+	/*if(cookies == 1)
 	{
-	
-		format(str, sizeof(str), ""CHANGEME" "WHITE_E"You have offered %s(%d) 1 cookie for $%s.", pName[otherid], otherid, ToCurrency(price));
-	
+		format(str, sizeof(str), ""SERVER_INITIALS" "WHITE_E"%s(%d) has offered you 1 cookie for "LG_E"$%s"WHITE_E"! ", pName[playerid], playerid, ToCurrency(price));
+		SendClientMessage(otherid, COLOR_WHITE, str);
+		SendClientMessage(otherid, COLOR_WHITE, ""SERVER_INITIALS" "WHITE_E"Type /buycookie to accept this offer or /deny to decline the offer.");
+		format(str, sizeof(str), ""SERVER_INITIALS" "WHITE_E"You have offered %s(%d) 1 cookie for $%s. wait for the player to accept your offer.", pName[otherid], otherid, ToCurrency(price));
+		SendClientMessage(playerid, COLOR_WHITE, str);
 	}
 	else
 	{
-	
-		format(str, sizeof(str), ""CHANGEME" "WHITE_E"You have offered %s(%d) %d cookies for $%s.", pName[otherid], otherid, cookies, ToCurrency(price));
-	
+		format(str, sizeof(str), ""SERVER_INITIALS" "WHITE_E"%s(%d) has offered you %d cookies for "LG_E"$%s"WHITE_E"! ", pName[playerid], playerid, cookies, ToCurrency(price));
+		SendClientMessage(otherid, COLOR_WHITE, str);
+		SendClientMessage(otherid, COLOR_WHITE, ""SERVER_INITIALS" "WHITE_E"Type /buycookies to accept this offer or /deny to decline the offer.");
+		format(str, sizeof(str), ""SERVER_INITIALS" "WHITE_E"You have offered %s(%d) %d cookies for $%s. wait for the player to accept your offer.", pName[otherid], otherid, cookies, ToCurrency(price));
+		SendClientMessage(playerid, COLOR_WHITE, str);
 	}
-
+	SetPVarInt(playerid, "sellingCookies", 1);
+	SetPVarInt(otherid, "cookieSeller", playerid);
+	SetPVarInt(otherid, "cookieAmount", cookies);
+	SetPVarInt(otherid, "cookiePrice", price);*/
+    if(cookies == 1)
+	{
+	//	format(str, sizeof(str), ""SERVER_INITIALS" "WHITE_E"%s(%d) has offered you 1 cookie for "LG_E"$%s"WHITE_E"! ", pName[playerid], playerid, ToCurrency(price));
+	//	SendClientMessage(otherid, COLOR_WHITE, str);
+	//	SendClientMessage(otherid, COLOR_WHITE, ""SERVER_INITIALS" "WHITE_E"Type /buycookie to accept this offer or /deny to decline the offer.");
+		format(str, sizeof(str), ""SERVER_INITIALS" "WHITE_E"You have offered %s(%d) 1 cookie for $%s.", pName[otherid], otherid, ToCurrency(price));
+	//	SendClientMessage(playerid, COLOR_WHITE, str);
+	}
+	else
+	{
+	//	format(str, sizeof(str), ""SERVER_INITIALS" "WHITE_E"%s(%d) has offered you %d cookies for "LG_E"$%s"WHITE_E"! ", pName[playerid], playerid, cookies, ToCurrency(price));
+	//	SendClientMessage(otherid, COLOR_WHITE, str);
+	//	SendClientMessage(otherid, COLOR_WHITE, ""SERVER_INITIALS" "WHITE_E"Type /buycookies to accept this offer or /deny to decline the offer.");
+		format(str, sizeof(str), ""SERVER_INITIALS" "WHITE_E"You have offered %s(%d) %d cookies for $%s.", pName[otherid], otherid, cookies, ToCurrency(price));
+	//	SendClientMessage(playerid, COLOR_WHITE, str);
+	}
+//	SetPVarInt(playerid, "sellingCookies", 1);
 	SetPVarInt(playerid, "cookieSellee", otherid);
 	SetPVarInt(playerid, "cookieAmountx", cookies);
 	SetPVarInt(playerid, "cookiePricex", price);
@@ -26853,10 +27627,10 @@ CMD:deny(playerid)
 	if(otherid == INVALID_PLAYER_ID)
 		return Error(playerid, "The player that offered you cookies is no longer connected!");
 
-	format(str, 128, ""CHANGEME" "RED_E"%s(%d) has denied your offer.", pName[playerid], playerid);
+	format(str, 128, ""SERVER_INITIALS" "RED_E"%s(%d) has denied your offer.", pName[playerid], playerid);
 	SendClientMessage(otherid, COLOR_WHITE, str);
 
-	format(str, 128, ""CHANGEME" "WHITE_E"You have denied %s's offer.", pName[otherid]);
+	format(str, 128, ""SERVER_INITIALS" "WHITE_E"You have denied %s's offer.", pName[otherid]);
 	SendClientMessage(playerid, COLOR_WHITE, str);
 
 	DeletePVar(otherid, "sellingCookies");
@@ -26875,8 +27649,8 @@ CMD:cookies(playerid, params[])
 	}
 	if(otherid == INVALID_PLAYER_ID) return Error(playerid, "Player not connected!");
 
-	if(!pHidden[otherid]) format(str, 128, ""CHANGEME" %s's cookies: %d", pName[otherid], pCookies[otherid]);
-	else format(str, 128, ""CHANGEME" %s's cookies: 0", pName[otherid]);
+	if(!pHidden[otherid]) format(str, 128, ""SERVER_INITIALS" %s's cookies: %d", pName[otherid], pCookies[otherid]);
+	else format(str, 128, ""SERVER_INITIALS" %s's cookies: 0", pName[otherid]);
 	SendClientMessage(playerid, COLOR_YELLOW, str);
 	return 1;
 }
@@ -26888,7 +27662,7 @@ CMD:rps(playerid, params[])
 		return 1;
 	}
 	if(otherid == INVALID_PLAYER_ID) return Error(playerid, "Player not connected!");
-	format(str, 128, ""CHANGEME" %s's reward points: %d", pName[otherid], pReportPoints[otherid]);
+	format(str, 128, ""SERVER_INITIALS" %s's reward points: %d", pName[otherid], pReportPoints[otherid]);
 	SendClientMessage(playerid, COLOR_YELLOW, str);
 	return 1;
 }
@@ -26902,9 +27676,9 @@ CMD:ks(playerid, params[])
 		return 1;
 	}
 	if(otherid == INVALID_PLAYER_ID) return Error(playerid, "Player not connected!");
-	format(str, 128, ""CHANGEME" %s's current killstreak: %d", pName[otherid], killStreak[otherid]);
+	format(str, 128, ""SERVER_INITIALS" %s's current killstreak: %d", pName[otherid], killStreak[otherid]);
 	SendClientMessage(playerid, COLOR_YELLOW, str);
-	format(str, 128, ""CHANGEME" %s's highest killstreak: %d", pName[otherid], TotalKillStreak[otherid]);
+	format(str, 128, ""SERVER_INITIALS" %s's highest killstreak: %d", pName[otherid], TotalKillStreak[otherid]);
 	SendClientMessage(playerid, COLOR_YELLOW, str);
 	return 1;
 }
@@ -26966,7 +27740,7 @@ CMD:tour(playerid)
 	TextDrawShowForPlayer(playerid, letterbox[0]);
 	TextDrawShowForPlayer(playerid, letterbox[1]);
 	new newline[450];
-	strcat(newline, "Welcome to CHANGEME :: xTreme Stunt Freeroam. A unique stunt server, with loads of fun stuff to do.\nThe main goal is to have fun, accomplish the best stunts and earn score.\nYou can earn it by killing people in DM zones, winning events/races and doing stunt challenges.");
+	strcat(newline, "Welcome to mf :: xTreme Stunt Freeroam. A unique stunt server, with loads of fun stuff to do.\nThe main goal is to have fun, accomplish the best stunts and earn score.\nYou can earn it by killing people in DM zones, winning events/races and doing stunt challenges.");
 	strcat(newline, "\nAll your statistics are saved upon registering, Type /help to see what you can do with your money and score.\n"LB2_E"Type "RED_E"/endtour "LB2_E"to end this tour at anytime.");
 	ShowPlayerDialog(playerid, 555, DIALOG_STYLE_MSGBOX, "Part 1: "LB2_E"Introduction", newline, "Next", "");
 	return 1;
@@ -26990,7 +27764,7 @@ CMD:premium(playerid)
 {
 	new longstr[3000];
 	strcat(longstr, ""YELLOW_E"Looking for bonus features and commands? Get premium status today!\n\n"RED_E"Premium features:\n\
-	"GREY2_E"Level 1 "PINK_E"(Permanent = ?5) "RED_E"|| "PINK_E"(Temporary = ?2 per month):\n\
+	"GREY2_E"Level 1 "PINK_E"(Permanent = €5) "RED_E"|| "PINK_E"(Temporary = €2 per month):\n\
 	"YELLOW_E"1) "WHITE_E"Special Rank on forums and ability to change your "LB_E"[ID] "WHITE_E"color in chat.\n");
 	strcat(longstr, ""YELLOW_E"2) "WHITE_E"Spectate players (/spec) and access to admin lounge (/alounge)\n");
 
@@ -27000,7 +27774,7 @@ CMD:premium(playerid)
 	strcat(longstr, ""YELLOW_E"6) "WHITE_E"No limit on player teleporting and ability to start global countdown (/cd).");
 
 
-	strcat(longstr, "\n\n"GREY2_E"Level 2 "PINK_E"(Permanent = ?7) "RED_E"|| "PINK_E"(Temporary = ?4 per month):\n\
+	strcat(longstr, "\n\n"GREY2_E"Level 2 "PINK_E"(Permanent = €7) "RED_E"|| "PINK_E"(Temporary = €4 per month):\n\
 	"YELLOW_E"1) "WHITE_E"Ability to play as "BLUE_E"swat"WHITE_E" \n");
 	strcat(longstr, ""YELLOW_E"3) "WHITE_E"Access to /vipisland and /vipclub and ability to purchase houses there.\n\
 	"YELLOW_E"4) "WHITE_E"Spawn with 50 percent armour on spawn and in DM zones.");
@@ -27011,7 +27785,7 @@ CMD:premium(playerid)
 	strcat(longstr, ""YELLOW_E"8) "WHITE_E"Purchase weapons for free at anytime (/weapons) and toggle armour (/armour)\n\
 	"YELLOW_E"9) "WHITE_E"All features of Premium Level 1 including "GREEN_E"$"WHITE_E"1,000,000 in your bank account.");
 
-	strcat(longstr, "\n\n"GREY2_E"VIP "RED_E"(Permanent = ?12) "WHITE_E"|| "RED_E"(Temporary = ?6 per month):\n\
+	strcat(longstr, "\n\n"GREY2_E"VIP "RED_E"(Permanent = €12) "WHITE_E"|| "RED_E"(Temporary = €6 per month):\n\
 	"YELLOW_E"1) "WHITE_E"Spawn with 100 percent armour on spawn and DMs including CnR.\n\
 	"YELLOW_E"2) "WHITE_E"Get 50 percent armour on all events and 100 percent armour on godmode.\n\
 	"YELLOW_E"3) "WHITE_E"Ability to spawn tank, hydra and hunter (/tank /hydra /hunter)");
@@ -27027,13 +27801,13 @@ CMD:premium(playerid)
 	"YELLOW_E"13) "WHITE_E"Ability to send a special message to all connected players (/vsay)\n\
 	"YELLOW_E"14) "WHITE_E"Ability to create 3D Text (Materials) anywhere around SA (/createmat)");
 	strcat(longstr, "\n\n"LB_E"All premium members will be able to access premium chat "LB2_E"(/p) "LB_E"and listed on "LB2_E"/premiums.\n\
-	"YELLOW_E"For information on how to buy premium/vip membership visit CHANGEMEserver.com!");
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "PINK_E"Premium", longstr, "Close", "");
+	"YELLOW_E"For information on how to buy premium/vip membership visit mfserver.com!");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "PINK_E"Premium", longstr, "Close", "");
 	return true;
 }
 CMD:website(playerid)
 {
-	InfoTD_MSG(playerid, 6000, "~g~~h~Visit our website at ~b~~h~www.CHANGEMEserver.com~w~!");
+	InfoTD_MSG(playerid, 6000, "~g~~h~Visit our website at ~b~~h~www.mfserver.com~w~!");
 	return 1;
 }
 
@@ -27049,7 +27823,81 @@ GetDMMembers(dm)
 	}
 	return count;
 }
+/*
+CMD:musicplayer(playerid, params[])
+{
+	new songs[MAX_YOUTUBE_SAVES], string[128], plist[256*5], fentry=0;
+	songs = GetPlaylistSongs(gEveryonesPlaylist);
 
+	strcat(plist, "Entry\tTitle\n");
+
+	for(new i = 0; i < MAX_YOUTUBE_SAVES; i++)
+	{
+		if(songs[i] == INVALID_YT_ID) continue;
+
+		if(fentry==0) {
+			format(string, sizeof(string), "{FF0000}[NOW PLAYING]\t{FFFFFF}%s\n", GetVideoTitle(songs[i]));
+			strcat(plist, string);
+			fentry=1;
+		}
+		else {
+			format(string, sizeof(string), "{FFFFFF}%i\t%s\n", i, GetVideoTitle(songs[i]));
+			strcat(plist, string);
+		}
+	}
+
+	ShowPlayerDialog(playerid, 19758, DIALOG_STYLE_TABLIST_HEADERS, "Music player", plist, "OK", "");
+	return 1;
+}
+
+public OnYoutubeVideoStart(youtubeid)
+{
+	return 1;
+}
+
+public OnYoutubeVideoFinished(youtubeid)
+{
+	return 1;
+}
+
+public OnPlaylistFinished(playlistid)
+{
+	return 1;
+}
+
+public OnPlaylistAddEntry(playerlistid, youtubeid)
+{
+	return 1;
+}
+
+public OnYoutubeDownloadError(youtubeid, message[])
+{
+	new strings[256], player = GetVideoTarget(youtubeid);
+
+	format(strings, sizeof(strings), "An error has occured while downloading video %s: %s", GetVideoLink(youtubeid), message);
+
+	if(player != INVALID_PLAYER_ID)
+		SendClientMessage(player, COLOR_RED, strings);
+	else
+		SendAdminMessage(COLOR_RED, strings);
+	return 1;
+}
+
+CMD:addsong(playerid,params[])
+{
+	if(pPremium[playerid] > 2)
+	{
+		new song[256];
+		if(sscanf(params, "s[256]", song)) return Usage(playerid, "/addsong [youtube url]");
+		if(!IsValidYoutubeURL(song)) return Error(playerid, "Invalid url.");
+
+		PlayYoutubeVideoFor(song, playerid, gEveryonesPlaylist);
+		SendClientMessage(playerid, -1, "{FF0000}[MUSIC PLAYER] {FFFFFF}Song has been added to the playlist!");
+	}
+	else Error(playerid, "You must be a VIP to use this command!");
+	return 1;
+}
+*/
 CMD:togmusic(playerid)
 {
 	if(GetPVarInt(playerid, "enMusic") == 0)
@@ -27089,7 +27937,7 @@ CMD:dm(playerid)
 	strcat(line7, ""YELLOW_E"BattleField\t\t"LB_E"[/bf]\n"YELLOW_E"Rocket DM\t\t"LB_E"[/rocket]\n"YELLOW_E"War Zone\t\t"LB_E"[/war]\n"YELLOW_E"Tank DM\t\t"LB_E"[/tankdm]\n"YELLOW_E"Minigun DM\t\t"LB_E"[/mini]\n"YELLOW_E"Ship DM\t\t"LB_E"[/shipdm]");
 	strcat(line7, "\n"YELLOW_E"UnderWater DM\t"LB_E"[/uwdm]\n"YELLOW_E"DM Island\t\t"LB_E"[/dmisland]\n"YELLOW_E"Minigun DM 2\t\t"LB_E"[/mini2]\n"YELLOW_E"Field DM\t\t"LB_E"[/fielddm]");
 	strcat(line7, "\n"ORANGE_E"Team Deathmatch\t"RED_E"[/tdm]\n"ORANGE_E"Team Deathmatch 2\t"RED_E"[/tdm2]\n"ORANGE_E"One-Shot DM\t\t"RED_E"[/odm] \n"ORANGE_E"One-Shot DM 2\t\t"RED_E"[/odm2]\n"ORANGE_E"Sniper DM\t\t"RED_E"[/sniper]\n"ORANGE_E"Sniper DM2\t\t"RED_E"[/sniper2]\n"ORANGE_E"Castle DM\t\t"RED_E"[/castle]\n"ORANGE_E"Cops and Robbers\t"RED_E"[/cnr]\n"ORANGE_E"DSS DM\t\t"RED_E"[/dss]\n"ORANGE_E"Deagle DM\t\t"RED_E"[/ddm]\n"ORANGE_E"Sawnoff DM\t\t"RED_E"[/sawndm]\n"RED_E"Back");
-	ShowPlayerDialog(playerid, 30, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"DM Zones", line7, "Select", "Back");
+	ShowPlayerDialog(playerid, 30, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"DM Zones", line7, "Select", "Back");
 	return true;
 }
 CMD:tdm(playerid)
@@ -27165,13 +28013,13 @@ CMD:textdraws(playerid)
 	{
 		TextDrawShowForPlayer(playerid, msgTD);
 
-		TextDrawShowForPlayer(playerid, CHANGEME_TD[0]);
-		TextDrawShowForPlayer(playerid, CHANGEME_TD[1]);
-		TextDrawShowForPlayer(playerid, CHANGEME_TD[2]);
-		TextDrawShowForPlayer(playerid, CHANGEME_TD[3]);
-		TextDrawShowForPlayer(playerid, CHANGEME_TD[4]);
-		TextDrawShowForPlayer(playerid, CHANGEME_TD[5]);
-		TextDrawShowForPlayer(playerid, CHANGEME_TD[6]);
+		TextDrawShowForPlayer(playerid, Server_TD[0]);
+		TextDrawShowForPlayer(playerid, Server_TD[1]);
+		TextDrawShowForPlayer(playerid, Server_TD[2]);
+		TextDrawShowForPlayer(playerid, Server_TD[3]);
+		TextDrawShowForPlayer(playerid, Server_TD[4]);
+		TextDrawShowForPlayer(playerid, Server_TD[5]);
+		TextDrawShowForPlayer(playerid, Server_TD[6]);
 		//TextDrawShowForPlayer(playerid, SEv2TD4);
 		//TextDrawShowForPlayer(playerid, TeleTD);
 		TextDrawShowForPlayer(playerid, SEv2Box);
@@ -27179,19 +28027,19 @@ CMD:textdraws(playerid)
 		ShowPlayerMSGBox(playerid);
 		if(GOD[playerid] == 1)TextDrawShowForPlayer(playerid, godTD);
 		SetPVarInt(playerid, "TDDisabled", 0);
-		SendClientMessage(playerid, COLOR_GREEN,""CHANGEME" "GREEN_E"You have enabled server textdraws.");
+		SendClientMessage(playerid, COLOR_GREEN,""SERVER_INITIALS" "GREEN_E"You have enabled server textdraws.");
 	}
 	else
 	{
 		TextDrawHideForPlayer(playerid, msgTD);
 		TextDrawHideForPlayer(playerid, helpTD);
-		TextDrawHideForPlayer(playerid, CHANGEME_TD[0]);
-		TextDrawHideForPlayer(playerid, CHANGEME_TD[1]);
-		TextDrawHideForPlayer(playerid, CHANGEME_TD[2]);
-		TextDrawHideForPlayer(playerid, CHANGEME_TD[3]);
-		TextDrawHideForPlayer(playerid, CHANGEME_TD[4]);
-		TextDrawHideForPlayer(playerid, CHANGEME_TD[5]);
-		TextDrawHideForPlayer(playerid, CHANGEME_TD[6]);
+		TextDrawHideForPlayer(playerid, Server_TD[0]);
+		TextDrawHideForPlayer(playerid, Server_TD[1]);
+		TextDrawHideForPlayer(playerid, Server_TD[2]);
+		TextDrawHideForPlayer(playerid, Server_TD[3]);
+		TextDrawHideForPlayer(playerid, Server_TD[4]);
+		TextDrawHideForPlayer(playerid, Server_TD[5]);
+		TextDrawHideForPlayer(playerid, Server_TD[6]);
 		//TextDrawHideForPlayer(playerid, SEv2TD4);
 		//TextDrawHideForPlayer(playerid, TeleTD);
 		TextDrawHideForPlayer(playerid, SEv2Box);
@@ -27199,7 +28047,7 @@ CMD:textdraws(playerid)
 		if(GOD[playerid] == 1) TextDrawHideForPlayer(playerid, godTD);
 		HidePlayerMSGBox(playerid);
 		SetPVarInt(playerid, "TDDisabled", 1);
-		SendClientMessage(playerid, COLOR_RED,""CHANGEME" "RED_E"You have disabled server textdraws.");
+		SendClientMessage(playerid, COLOR_RED,""SERVER_INITIALS" "RED_E"You have disabled server textdraws.");
 	}
 	return true;
 }
@@ -27209,12 +28057,12 @@ CMD:togann(playerid, params[])
 	if(TogAnn[playerid])
 	{
 		TogAnn[playerid] = false;
-		SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "RED_E"You have disabled the Admin-Announce");
+		SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "RED_E"You have disabled the Admin-Announce");
 	}
 	else
 	{
 		TogAnn[playerid] = true;
-		SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREEN_E"You have enabled the Admin-Announce");
+		SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREEN_E"You have enabled the Admin-Announce");
 	}
 	return 1;
 }
@@ -27223,12 +28071,12 @@ CMD:pmsound(playerid, params[])
 	if(PMSound[playerid])
 	{
 		PMSound[playerid] = false;
-		SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "RED_E"You have disabled the PM Sound");
+		SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "RED_E"You have disabled the PM Sound");
 	}
 	else
 	{
 		PMSound[playerid] = true;
-		SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREEN_E"You have enabled the PM Sound");
+		SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREEN_E"You have enabled the PM Sound");
 	}
 	return 1;
 }
@@ -27295,7 +28143,7 @@ ShowVehicleMenu(playerid)
 	line = "";
 	strcat(line, ""YELLOW_E""dot" "GREEN_E"Special Vehicles\n"dot"Airplanes\n"dot"Helicopters\n"dot"Bikes\n"dot"Convertibles\n"dot"Industrial\n"dot"Lowriders\n"dot"Off Road\n"dot"Public Service Vehicles");
 	strcat(line, "\n"dot"Saloons\n"dot"Sport Vehicles\n"dot"Station Wagons\n"dot"Boats\n"dot"RC Vehicles\n"dot"Unique Vehicles");
-	ShowPlayerDialog(playerid, 3434, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "LB_E"Vehicle List", line, "Select", "Exit");
+	ShowPlayerDialog(playerid, 3434, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "LB_E"Vehicle List", line, "Select", "Exit");
 }
 ShowVehicleMenu2(playerid)
 {
@@ -27686,7 +28534,7 @@ ShowUniqueVehicles(playerid)
 
 ShowWeaponMenu(playerid)
 {
-	ShowPlayerDialog(playerid, WEAPON_DIALOG, DIALOG_STYLE_LIST, ""YELLOW_E"CHANGEME: "RED_E"Weapons", ""dot"Rifles\t\t\t"LG_E"$8000\n"dot"Submachine Guns\t"LG_E"$5000\n"dot"Shot Guns\t\t"LG_E"$6000\n"dot"Hand Guns\t\t"LG_E"$4000\n"dot"Melee Weapons\t"LG_E"$1000\n"dot"Special Weapons\t"LG_E"$10000\n"dot""GREY_E"Custom Weapon Set\n"dot"VIP Weapons", "Select", "Cancel");
+	ShowPlayerDialog(playerid, WEAPON_DIALOG, DIALOG_STYLE_LIST, ""YELLOW_E"mf: "RED_E"Weapons", ""dot"Rifles\t\t\t"LG_E"$8000\n"dot"Submachine Guns\t"LG_E"$5000\n"dot"Shot Guns\t\t"LG_E"$6000\n"dot"Hand Guns\t\t"LG_E"$4000\n"dot"Melee Weapons\t"LG_E"$1000\n"dot"Special Weapons\t"LG_E"$10000\n"dot""GREY_E"Custom Weapon Set\n"dot"VIP Weapons", "Select", "Cancel");
 }
 
 ShowTeleportMenu(playerid)
@@ -27694,25 +28542,25 @@ ShowTeleportMenu(playerid)
 	new tStr[450];
 	strcat(tStr, ""ORANGE_E"Stunt Zones\t\t"GREY_E"[/stunt]\n"LG_E"Jumps\t\t\t"GREY_E"[/jumps]\n"YELLOW_E"Fun Maps\t\t"GREY_E"[/funmaps]\n"PINK_E"Challenges\t\t"GREY_E"[/challenge]\n"WHITEP_E"Tune Shops\t\t"GREY_E"[/tunes]");
 	strcat(tStr, "\n"YELLOW_E"Drifts\t\t\t"GREY_E"[/drift]\n"DARK_E"Miscellaneous\t\t"GREY_E"[/misc]\n"LG_E"Races\t\t\t"GREY_E"[/races]\n"RED_E"DM Zones\t\t"GREY_E"[/dm]\n"LB_E"New Maps\t\t"GREY_E"[/newmaps]\n"LIME_E"Minigames\t\t"GREY_E"[/minigames]");
-	ShowPlayerDialog(playerid, TELE_DIALOG, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Teleports", tStr, "Select", "Exit");
+	ShowPlayerDialog(playerid, TELE_DIALOG, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Teleports", tStr, "Select", "Exit");
 	return 1;
 }
 
 ShowCarBuyMenu(playerid)
 {
-	ShowPlayerDialog(playerid, CARBUY_DIALOG, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Private Vehicle Shop", ""dot"Sport Vehicles\n"dot"Bikes\n"dot"Convertibles\n"dot"Lowriders\n"dot"Casual Vehicles\n"dot"Off Road\n"dot"Unique Vehicles\n"dot""WHITEP_E"VIP Vehicles", "Select", "Cancel");
+	ShowPlayerDialog(playerid, CARBUY_DIALOG, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Private Vehicle Shop", ""dot"Sport Vehicles\n"dot"Bikes\n"dot"Convertibles\n"dot"Lowriders\n"dot"Casual Vehicles\n"dot"Off Road\n"dot"Unique Vehicles\n"dot""WHITEP_E"VIP Vehicles", "Select", "Cancel");
 	return 1;
 }
 
 ShowDerbyVotingDialog(playerid)
 {
-	ShowPlayerDialog(playerid, DERBY_VOTING_DIALOG, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Derby Map Voting", ""dot""GREY_E"None\n"dot"Sport Car Madness\n"dot"Skyscraper\n"dot"Rocky Roads\n"dot"Tropical Roads\n"dot"Mine Madness\n"dot"Egypt\n"dot"Ramp Tower\n"dot"Waterfall\n"dot"Sports Car Madness 2\n"dot"Flatline Park\n\
+	ShowPlayerDialog(playerid, DERBY_VOTING_DIALOG, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Derby Map Voting", ""dot""GREY_E"None\n"dot"Sport Car Madness\n"dot"Skyscraper\n"dot"Rocky Roads\n"dot"Tropical Roads\n"dot"Mine Madness\n"dot"Egypt\n"dot"Ramp Tower\n"dot"Waterfall\n"dot"Sports Car Madness 2\n"dot"Flatline Park\n\
 	"dot""RED_E"(New) "WHITE_E"WaterFall 2", "Vote", "");
 }
 
 ShowTuneMenu(playerid)
 {
-	ShowPlayerDialog(playerid, TUNE_DIALOG, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Car Tuning Menu", ""dot"Car Colors\n"dot"Paint Jobs\n"dot"Wheels\n"dot"Hydraulics\n"dot"Add Nitro\n"dot"Repair Car\n"dot"Neon\n"WHITE_E"-> "PINK_E"Extra Modifications", "Select", "Close");
+	ShowPlayerDialog(playerid, TUNE_DIALOG, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Car Tuning Menu", ""dot"Car Colors\n"dot"Paint Jobs\n"dot"Wheels\n"dot"Hydraulics\n"dot"Add Nitro\n"dot"Repair Car\n"dot"Neon\n"WHITE_E"-> "PINK_E"Extra Modifications", "Select", "Close");
 }
 
 public OnPlayerModelSelection(playerid, response, listid, modelid)
@@ -27742,7 +28590,7 @@ public OnPlayerModelSelection(playerid, response, listid, modelid)
 			SendClientMessage(playerid,-1,"debug #4");
 			pInfo[playerid][pSaveSkin] = modelid;
 			SendClientMessage(playerid,-1,"debug #5");
-			format(str, sizeof(str), ""CHANGEME" "GREY_E"You have changed your skin to %d (skin before: %d)", modelid, oldskin);
+			format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"You have changed your skin to %d (skin before: %d)", modelid, oldskin);
 			SendClientMessage(playerid, COLOR_GREY, str);
 			SendClientMessage(playerid,-1,"debug #6");
 			SendClientMessage(playerid, COLOR_GREY, ""RED_E"Server: "GREY_E"Use /saveskin to save your selected skin!");
@@ -27761,7 +28609,7 @@ public OnPlayerModelSelection(playerid, response, listid, modelid)
 			GivePlayerCash(playerid, -20000);
 			if(!PurchasedToy[playerid]) MySQL_CreatePlayerToy(playerid);
 
-			SendClientMessage(playerid, COLOR_GREEN, ""CHANGEME" "GREEN_E"Purchased toy for $20,000!");
+			SendClientMessage(playerid, COLOR_GREEN, ""SERVER_INITIALS" "GREEN_E"Purchased toy for $20,000!");
 			pToys[playerid][toySelected[playerid]][toy_model] = modelid;
 			HideModelSelectionMenu(playerid);
 			new finstring[750];
@@ -27794,7 +28642,7 @@ public OnPlayerModelSelectionEx(playerid, response, extraid, modelid)
 					}
 				}
 			}
-			format(str, sizeof(str), ""CHANGEME" "YELLOW_E"You have spawned a "LB2_E"%s.", vehName[modelid - 400]);
+			format(str, sizeof(str), ""SERVER_INITIALS" "YELLOW_E"You have spawned a "LB2_E"%s.", vehName[modelid - 400]);
 			SendClientMessage(playerid, COLOR_YELLOW, str);
 			SpawnPlayerVehicle(playerid, modelid);
 			HideModelSelectionMenu(playerid);
@@ -27866,12 +28714,12 @@ CMD:togeventann(playerid)
 {
 	if(pEventDialog[playerid])
 	{
-		SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"You have disabled event pop-ups.");
+		SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"You have disabled event pop-ups.");
 		pEventDialog[playerid] = false;
 	}
 	else
 	{
-		SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"You have enabled event pop-ups.");
+		SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"You have enabled event pop-ups.");
 		pEventDialog[playerid] = true;
 	}
 	return 1;
@@ -27898,7 +28746,7 @@ CMD:je(playerid)
 		{
 			if(PlayersJoined >= 30)
 			{
-				SendClientMessage(playerid, COLOR_YELLOW, ""CHANGEME" "GREY_E"Sorry you can no longer join the derby, it has reached its max players!");
+				SendClientMessage(playerid, COLOR_YELLOW, ""SERVER_INITIALS" "GREY_E"Sorry you can no longer join the derby, it has reached its max players!");
 				return 1;
 			}
 			if(GOD[playerid] == 1) SetPVarInt(playerid, "HadGod", 1); else SetPVarInt(playerid, "HadGod", 0);
@@ -27960,7 +28808,7 @@ CMD:je(playerid)
 			SetPVarInt(playerid, "DerbyVeh", 1);
 			GivePlayerWeapon(playerid, 29, 6000); //MP5
 			SendClientMessage(playerid, COLOR_GREY, "{F42626}[DERBY]"GREY_E" You have joined the Derby event, you must eliminate all players till your in the last vehicle standing.");
-			SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"You will be frozen until the event starts.");
+			SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"You will be frozen until the event starts.");
 			format(tmp, sizeof(tmp), "2,9EVENT3 %s(%i) has entered the event, type /je ingame to join.", pName[playerid], playerid);
 			IRC_GroupSay(ircGroup, IRC_CHANNEL, tmp);
 			if(pAdmin[playerid] == 0 && pPremium[playerid] == 0) TogglePlayerControllable(playerid, false);
@@ -27979,7 +28827,7 @@ CMD:je(playerid)
 	{
 			if(NumEventPlayers >= 20)
 			{
-				SendClientMessage(playerid, COLOR_YELLOW, ""CHANGEME" "GREY_E"Sorry you can no longer join the event, it has reached its max players (20)!");
+				SendClientMessage(playerid, COLOR_YELLOW, ""SERVER_INITIALS" "GREY_E"Sorry you can no longer join the event, it has reached its max players (20)!");
 				return 1;
 			}
 			if(GOD[playerid] == 1) SetPVarInt(playerid, "HadGod", 1); else SetPVarInt(playerid, "HadGod", 0);
@@ -28008,7 +28856,7 @@ CMD:je(playerid)
 			SetCameraBehindPlayer(playerid);
 			InEvent[playerid] = 1;
 			SendClientMessage(playerid, COLOR_GREY2, ""EVENT""GREY_E" You have joined the cage fight event, you must eliminate all players till your the last man standing.");
-			SendClientMessage(playerid, COLOR_GREY2, ""CHANGEME" "GREY_E"You will be frozen until the event starts.");
+			SendClientMessage(playerid, COLOR_GREY2, ""SERVER_INITIALS" "GREY_E"You will be frozen until the event starts.");
 			format(tmp, sizeof(tmp), "2,9EVENT3 %s(%i) has entered the event, type /je ingame to join.", pName[playerid], playerid);
 			IRC_GroupSay(ircGroup, IRC_CHANNEL, tmp);
 			format(str, sizeof(str), "**[Event]** %s(%i) has entered the event, type /je ingame to join.", pName[playerid], playerid);
@@ -28030,7 +28878,7 @@ CMD:je(playerid)
 	{
 		if(NumEventPlayers >= 30)
 		{
-			SendClientMessage(playerid, COLOR_YELLOW, ""CHANGEME" "GREY_E"Sorry you can no longer join the event, it has reached its max players! Watch the event using /watchevent.");
+			SendClientMessage(playerid, COLOR_YELLOW, ""SERVER_INITIALS" "GREY_E"Sorry you can no longer join the event, it has reached its max players! Watch the event using /watchevent.");
 			return 1;
 		}
 		NumEventPlayers++;
@@ -28070,7 +28918,7 @@ CMD:je(playerid)
 		SetPlayerCameraLookAt(playerid, 1393.114746, 2100.938476, 22.829599);
 		InEvent[playerid] = 2;
 		SendClientMessage(playerid, COLOR_GREY, ""EVENT""GREY_E" You have joined the field fight event, you must eliminate all players till your the last man standing.");
-		SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"You will be frozen until the event starts.");
+		SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"You will be frozen until the event starts.");
 		format(tmp, sizeof(tmp), "2,9EVENT3 %s(%i) has entered the field fight, type /je ingame to join.", pName[playerid], playerid);
 		IRC_GroupSay(ircGroup, IRC_CHANNEL, tmp);
 		format(str, sizeof(str), "**[Event]** %s(%i) has entered the field fight, type /je ingame to join.", pName[playerid], playerid);
@@ -28091,7 +28939,7 @@ CMD:je(playerid)
 		for(new i = 0; i < 3; i++) if(playerid == Guards[i]) return Error(playerid, "You are already signed to the KTP event! 'Guard'");
 		if(NumEventPlayers >= 30)
 		{
-			SendClientMessage(playerid, COLOR_YELLOW, ""CHANGEME" "GREY_E"Sorry you can no longer join the event, it has reached its max players! Watch the event using /watchevent.");
+			SendClientMessage(playerid, COLOR_YELLOW, ""SERVER_INITIALS" "GREY_E"Sorry you can no longer join the event, it has reached its max players! Watch the event using /watchevent.");
 			return 1;
 		}
 		NumEventPlayers++;
@@ -28113,7 +28961,7 @@ CMD:je(playerid)
 		if(!Signingup) return Error(playerid, "The sigingup is closed for this event.");
 		if(NumEventPlayers >= 60)
 		{
-			SendClientMessage(playerid, COLOR_YELLOW, ""CHANGEME" "GREY_E"Sorry you can no longer join the event, it has reached its max players! Watch the event using /watchevent.");
+			SendClientMessage(playerid, COLOR_YELLOW, ""SERVER_INITIALS" "GREY_E"Sorry you can no longer join the event, it has reached its max players! Watch the event using /watchevent.");
 			return 1;
 		}
 		NumEventPlayers++;
@@ -28158,7 +29006,7 @@ CMD:je(playerid)
 			Streamer_ToggleItemUpdate(playerid, STREAMER_TYPE_OBJECT, 1);
 		}
 	}
-	else SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"There are no events at the moment.");
+	else SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"There are no events at the moment.");
 
 	return 1;
 }
@@ -28191,7 +29039,7 @@ CMD:derbyplayers(playerid)
 		dParticipants = dParticipants + 1;
 	}
 
-	format(str, sizeof(str), ""CHANGEME" Showing a list of total %d participant(s) in the DERBY:", dParticipants);
+	format(str, sizeof(str), ""SERVER_INITIALS" Showing a list of total %d participant(s) in the DERBY:", dParticipants);
 	SendClientMessage(playerid, COLOR_WHITE, str);
 
 	dParticipants = 0;
@@ -28422,7 +29270,7 @@ CMD:whisper(playerid, params[])
 	}
 	if(dotCount >= 2 && numCount >= 7)
 	{
-		if(strfind(params, "samp.CHANGEMEserver.com") == -1)
+		if(strfind(params, "samp.mfserver.com") == -1)
 		{
 			format(str, sizeof(str), "* ADMIN-MSG: "GREY_E"%s(%i) has attempted to advertise! (msg: %s)", pName[playerid], playerid, params);
 			SendAdminMessage(COLOR_RED, str);
@@ -28530,7 +29378,7 @@ CMD:jetpack(playerid)
 		}
 	}
 	SetPlayerSpecialAction(playerid, SPECIAL_ACTION_USEJETPACK);
-	SendClientMessage(playerid, COLOR_YELLOW, ""CHANGEME" "LG_E"Jetpack created!");
+	SendClientMessage(playerid, COLOR_YELLOW, ""SERVER_INITIALS" "LG_E"Jetpack created!");
 	return true;
 }
 
@@ -28575,14 +29423,14 @@ CMD:rainbow(playerid)
 	{
 		RainbowTimer[playerid] = SetTimerEx("ChangeColors", 400, true, "i", playerid);
 		pInfo[playerid][pRainbow] = 1;
-		SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" The Rainbow Effect has been turned on.");
+		SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" The Rainbow Effect has been turned on.");
 		InfoTD_MSG(playerid, 3000, "~r~T~y~h~b~e ~g~R~r~A~y~I~y~N~b~B~r~~h~O~b~~h~W ~y~~h~E~g~~h~F~r~~h~F~b~~h~E~y~~h~C~r~~h~~h~T ~w~has been turned ~g~~h~on~w~.");
 	}
 	else
 	{
 		KillTimer(RainbowTimer[playerid]);
 		pInfo[playerid][pRainbow] = 0;
-		SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" The Rainbow Effect has been turned off.");
+		SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" The Rainbow Effect has been turned off.");
 		InfoTD_MSG(playerid, 3000, "~r~T~y~h~b~e ~g~R~r~A~y~I~y~N~b~B~r~~h~O~b~~h~W ~y~~h~E~g~~h~F~r~~h~F~b~~h~E~y~~h~C~r~~h~~h~T ~w~has been turned ~r~~h~off~w~.");
 	}
 	return true;
@@ -28613,7 +29461,7 @@ CMD:reclass(playerid)
 
 	SetPlayerHealth(playerid, 0.0);
 	ForceClassSelection(playerid);
-	SendClientMessage(playerid, COLOR_LB, ""CHANGEME" "LB2_E"You have reclassed yourself!");
+	SendClientMessage(playerid, COLOR_LB, ""SERVER_INITIALS" "LB2_E"You have reclassed yourself!");
 	return true;
 }
 CMD:respawn(playerid)
@@ -28659,7 +29507,7 @@ CMD:respawn(playerid)
 
 	killStreak[playerid] = 0;
 	SpawnPlayer(playerid);
-	SendClientMessage(playerid, COLOR_LB, ""CHANGEME" "LB2_E"You have respawned yourself!");
+	SendClientMessage(playerid, COLOR_LB, ""SERVER_INITIALS" "LB2_E"You have respawned yourself!");
 	return true;
 }
 CMD:sp(playerid) return cmd_spos(playerid);
@@ -28675,7 +29523,7 @@ CMD:spos(playerid)
 
 	SavePlayerPositionEx(playerid);
 	InfoTD_MSG(playerid, 3500, "~y~~h~~h~Your position has been saved.~n~~w~Write /lpos now to restore.");
-	SendClientMessage(playerid, COLOR_LB, ""CHANGEME" "LB2_E"You have saved your position. Type /lpos to restore back to this position.");
+	SendClientMessage(playerid, COLOR_LB, ""SERVER_INITIALS" "LB2_E"You have saved your position. Type /lpos to restore back to this position.");
 	return true;
 }
 CMD:l(playerid) return cmd_lpos(playerid);
@@ -28710,7 +29558,7 @@ CMD:lpos(playerid)
 	if(isCbug[playerid]== 1) return Error(playerid, "You can't load your position right now.");
 	LoadPlayerPositionEx(playerid);
 	InfoTD_MSG(playerid, 3000, "~g~~h~~h~Your position has been restored!");
-	SendClientMessage(playerid, COLOR_LB, ""CHANGEME" "LB2_E"You have teleported back to your saved position.");
+	SendClientMessage(playerid, COLOR_LB, ""SERVER_INITIALS" "LB2_E"You have teleported back to your saved position.");
 	return true;
 }
 
@@ -28855,7 +29703,7 @@ CMD:wheels(playerid, params[])
 		Error(playerid, "You can't add wheels to this vehicle!");
 		return true;
 	}
-	ShowPlayerDialog(playerid, 504, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Wheels", ""RED_E"Random\nOffroad\nMega\nWires\nTwist\nGrove\nImport\nAtomic\nEmpty slot\nVirtual\nAccess\nTrance\nShadow\nEmpty Slot\nClassic\nCutter\nSwitch\nDollar\n"RED_E"Remove Wheels", "Apply", "Back");
+	ShowPlayerDialog(playerid, 504, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Wheels", ""RED_E"Random\nOffroad\nMega\nWires\nTwist\nGrove\nImport\nAtomic\nEmpty slot\nVirtual\nAccess\nTrance\nShadow\nEmpty Slot\nClassic\nCutter\nSwitch\nDollar\n"RED_E"Remove Wheels", "Apply", "Back");
 	return true;
 }
 
@@ -28981,7 +29829,7 @@ CMD:mytime(playerid, params[])
 	}
 	SetPlayerTime(playerid, hourz, 0);
 	pTime[playerid] = hourz;
-	format(str, sizeof(str), ""CHANGEME" Your time has been set to %d:00", hourz);
+	format(str, sizeof(str), ""SERVER_INITIALS" Your time has been set to %d:00", hourz);
 	SendClientMessage(playerid, COLOR_YELLOW, str);
 	format(str, sizeof(str), "4Server:3 %s(%i)2 has changed their time to %d:00", pName[playerid], playerid, hourz);
 	IRC_GroupSay(ircGroup, IRC_CHANNEL, str);
@@ -29012,7 +29860,7 @@ CMD:myweather(playerid, params[])
 	}
 	SetPlayerWeather(playerid, weatherz);
 	pWeather[playerid] = weatherz;
-	format(str, sizeof(str), ""CHANGEME" Your weather has been set to %d", weatherz);
+	format(str, sizeof(str), ""SERVER_INITIALS" Your weather has been set to %d", weatherz);
 	SendClientMessage(playerid, COLOR_YELLOW, str);
 	format(str, sizeof(str), "4Server:3 %s(%i)2 has changed their weather to %d", pName[playerid], playerid, weatherz);
 	IRC_GroupSay(ircGroup, IRC_CHANNEL, str);
@@ -29040,7 +29888,7 @@ CMD:color(playerid, params[])
 	{
 		SendClientMessage(playerid, COLOR_YELLOW, ""RED_E"Server: "YELLOW_E"You can also set your own player color using RGB values. /color <0-255> <0-255> <0-255>");
 		SendClientMessage(playerid, COLOR_YELLOW, ""RED_E"Server: "YELLOW_E"Use /cc to change your vehicle color.");
-		ShowPlayerDialog(playerid, 6, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "LB_E"Colors", ""RED_E"Red\n"BLUE_E"Blue\n"WHITE_E"White\n{FFFF82}Ivory\n"PINK_E"Pink\n"YELLOW_E"Yellow\n"GREEN_E"Green\n"LB_E"Lightblue\n"GREY_E"Grey\n"ORANGE_E"Orange\n{800080}Purple\n"LG_E"Light Green\n{B0C4DE}Steelblue", "Select", "Exit");
+		ShowPlayerDialog(playerid, 6, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "LB_E"Colors", ""RED_E"Red\n"BLUE_E"Blue\n"WHITE_E"White\n{FFFF82}Ivory\n"PINK_E"Pink\n"YELLOW_E"Yellow\n"GREEN_E"Green\n"LB_E"Lightblue\n"GREY_E"Grey\n"ORANGE_E"Orange\n{800080}Purple\n"LG_E"Light Green\n{B0C4DE}Steelblue", "Select", "Exit");
 	}
 	else
 	{
@@ -29067,7 +29915,7 @@ CMD:rgb(playerid) return cmd_mycolor(playerid);
 CMD:mycolor(playerid)
 {
 	HexToRGBA(GetPlayerColor(playerid), hour, minute, second);
-	format(str, sizeof(str), ""CHANGEME" "WHITEP_E"Your nick color RGB is %d %d %d", hour, minute, second);
+	format(str, sizeof(str), ""SERVER_INITIALS" "WHITEP_E"Your nick color RGB is %d %d %d", hour, minute, second);
 	SendClientMessage(playerid, COLOR_WHITEP, str);
 	return true;
 }
@@ -29077,7 +29925,7 @@ CMD:mychatcolor(playerid)
 		return Error(playerid, "You must be a VIP Member to use this command! (/vip)");
 	if(pIDColor[playerid] == 0) return Error(playerid, "You have no Chat Color saved, use /Chatcolor first.");
  	HexToRGBA(pChatColor[playerid], hour, minute, second);
-	format(str, sizeof(str), ""CHANGEME" "WHITEP_E"Your chat color RGB is %d %d %d", hour, minute, second);
+	format(str, sizeof(str), ""SERVER_INITIALS" "WHITEP_E"Your chat color RGB is %d %d %d", hour, minute, second);
 	SendClientMessage(playerid, COLOR_WHITEP, str);
 	return true;
 }
@@ -29087,7 +29935,7 @@ CMD:myidcolor(playerid)
 		return Error(playerid, "You must be a Premium Member to use this command! (/vip)");
 	if(pIDColor[playerid] == 0) return Error(playerid, "You have no ID Color saved, use /IDcolor first.");
  	HexToRGBA(pIDColor[playerid], hour , minute, second);
-	format(str, sizeof(str), ""CHANGEME" "WHITEP_E"Your id color RGB is %d %d %d", hour, minute, second);
+	format(str, sizeof(str), ""SERVER_INITIALS" "WHITEP_E"Your id color RGB is %d %d %d", hour, minute, second);
 	SendClientMessage(playerid, COLOR_WHITEP, str);
 	return true;
 }
@@ -29159,7 +30007,7 @@ CMD:removechatcolor(playerid, params[])
 	pChatColor[playerid] = 0;
 	format(query, sizeof(query), "UPDATE players SET chat_color=0 WHERE reg_id=%d", pRegID[playerid]);
 	MySQL_updateQuery(query);
-	SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"You have removed your custom chat color.");
+	SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"You have removed your custom chat color.");
 	return true;
 }
 CMD:removeidcolor(playerid, params[])
@@ -29168,7 +30016,7 @@ CMD:removeidcolor(playerid, params[])
 	pIDColor[playerid] = 0;
 	format(query, sizeof(query), "UPDATE players SET id_color=0 WHERE reg_id=%d", pRegID[playerid]);
 	MySQL_updateQuery(query);
-	SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"You have removed your custom ID color.");
+	SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"You have removed your custom ID color.");
 	return true;
 }
 CMD:v2(playerid)
@@ -29251,7 +30099,7 @@ CMD:v(playerid, params[])
 	{
 		if(RaceParticipant[playerid] != 0)
 		{
-			ShowPlayerDialog(playerid, 3131, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "LB_E"Vehicle List", ""PINK_E"Special Vehicles\n"LG_E"Bikes\n"WHITE_E"Convertibles\nIndustrial\nLowriders\nOff Road\nPublic Service Vehicles\nSaloons\n"LG_E"Sport Vehicles\n"WHITE_E"Station Wagons\nUnique Vehicles", "Next", "Exit");
+			ShowPlayerDialog(playerid, 3131, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "LB_E"Vehicle List", ""PINK_E"Special Vehicles\n"LG_E"Bikes\n"WHITE_E"Convertibles\nIndustrial\nLowriders\nOff Road\nPublic Service Vehicles\nSaloons\n"LG_E"Sport Vehicles\n"WHITE_E"Station Wagons\nUnique Vehicles", "Next", "Exit");
 		}
 		else
 		{
@@ -29352,6 +30200,268 @@ CMD:createvehicle(playerid, params[])
 	return true;
 }
 
+/*CMD:v70(playerid)
+{
+	if(RaceParticipant[playerid] == 4)
+	{
+		Error(playerid, "You cannot switch vehicles during a race!");
+		return true;
+	}
+	SpawnPlayerVehicle(playerid, 415);
+	SetPVarInt(playerid, "CustomCar", 1);
+	vID = GetPlayerVehicleID(playerid);
+	// Cheetah
+	sObjects[0][playerid] = CreateDynamicObject(2985,0,0,-1000,0,0,0,100);
+	AttachDynamicObjectToVehicle(sObjects[0][playerid], vID, -0.450000,0.824999,-0.599999,-27.000003,-0.000000,-269.999877);
+	sObjects[1][playerid] = CreateDynamicObject(2985,0,0,-1000,0,0,0,100);
+	AttachDynamicObjectToVehicle(sObjects[1][playerid], vID, 0.524999,0.824999,-0.674999,21.599998,-0.000000,-269.999877);
+	sObjects[2][playerid] =  CreateDynamicObject(18647,0,0,-1000,0,0,0,100);
+	AttachDynamicObjectToVehicle(sObjects[2][playerid], vID, -1.049999,-0.150000,-0.524999,0.000000,0.000000,0.000000);
+	sObjects[3][playerid] = CreateDynamicObject(18647,0,0,-1000,0,0,0,100);
+	AttachDynamicObjectToVehicle(sObjects[3][playerid], vID, 1.049999,-0.150000,-0.524999,0.000000,0.000000,0.000000);
+	sObjects[4][playerid] = CreateDynamicObject(1254,0,0,-1000,0,0,0,100);
+	AttachDynamicObjectToVehicle(sObjects[4][playerid], vID, -0.000000,2.100000,0.000000,67.500007,0.000000,0.000000);
+	sObjects[5][playerid] = CreateDynamicObject(19314,0,0,-1000,0,0,0,100);
+	AttachDynamicObjectToVehicle(sObjects[5][playerid], vID, -0.000000,0.000000,0.599999,70.200004,89.099983,0.000000);
+	ChangeVehicleColor(vID, 0, 0);
+	SendClientMessage(playerid, COLOR_LB, ""SERVER_INITIALS" "LB2_E"You have spawned a custom Cheetah!");
+	return true;
+}
+CMD:v71(playerid)
+{
+	if(RaceParticipant[playerid] == 4)
+	{
+		Error(playerid, "You cannot switch vehicles during a race!");
+		return true;
+	}
+	if(!IsPlayerInAnyVehicle(playerid)) SpawnPlayerVehicle(playerid, 411);
+	SetPVarInt(playerid, "CustomCar", 1);
+	vID = GetPlayerVehicleID(playerid);
+	// Infernus
+	sObjects[0][playerid] = CreateDynamicObject(19419,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[0][playerid], vID, 0.000000,-2.100000,0.300000,0.000000,0.000000,0.000000);
+	sObjects[1][playerid] = CreateDynamicObject(19419,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[1][playerid], vID, 0.000000,-1.725000,0.300000,0.000000,0.000000,0.000000);
+	sObjects[2][playerid] =  CreateDynamicObject(18647,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[2][playerid], vID, -1.049999,-0.150000,-0.524999,0.000000,0.000000,0.000000);
+	sObjects[3][playerid] = CreateDynamicObject(18647,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[3][playerid], vID, 1.049999,-0.150000,-0.524999,0.000000,0.000000,0.000000);
+	sObjects[4][playerid] = CreateDynamicObject(18646,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[4][playerid], vID, -0.449999,0.000000,0.749999,0.000000,0.000000,0.000000);
+	sObjects[5][playerid] = CreateDynamicObject(1247,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[5][playerid], vID, -0.000000,2.175000,0.075000,70.200004,-0.000001,-0.000001);
+	ChangeVehicleColor(vID, 0, 0);
+	SendClientMessage(playerid, COLOR_LB, ""SERVER_INITIALS" "LB2_E"You have spawned a Police Infernus!");
+	return true;
+}
+
+CMD:v75(playerid)
+{
+	if(RaceParticipant[playerid] == 4)
+	{
+		Error(playerid, "You cannot switch vehicles during a race!");
+		return true;
+	}
+	if(!IsPlayerInAnyVehicle(playerid)) SpawnPlayerVehicle(playerid, 411);
+	SetPVarInt(playerid, "CustomCar", 1);
+	vID = GetPlayerVehicleID(playerid);
+
+	sObjects[0][playerid] = CreateDynamicObject(19314,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[0][playerid], vID, -0.000000,2.625000,0.000000,89.099983,0.000000,-89.099983);
+
+	sObjects[1][playerid] = CreateDynamicObject(359,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[1][playerid], vID, -0.525000,0.150000,0.599999,0.000000,0.000000,89.099983);
+
+	sObjects[2][playerid] = CreateDynamicObject(359,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[2][playerid], vID, 0.524999,0.150000,0.599999,0.000000,0.000000,89.099983);
+
+	sObjects[3][playerid] = CreateDynamicObject(18749,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[3][playerid], vID, -0.000000,-2.550000,0.075000,0.000000,0.000000,0.000000);
+
+	sObjects[4][playerid] = CreateDynamicObject(19280,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[4][playerid], vID, -0.000000,2.850001,-0.375000,0.000000,0.000000,0.000000);
+
+	sObjects[5][playerid] = CreateDynamicObject(1003,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[5][playerid], vID, -0.000000,-2.325000,0.225000,0.000000,0.000000,0.000000);
+
+	SendClientMessage(playerid, COLOR_LB, ""SERVER_INITIALS" "LB2_E"You have spawned a Custom Infernus!");
+	return true;
+}
+CMD:v72(playerid)
+{
+	if(RaceParticipant[playerid] == 4)
+	{
+		Error(playerid, "You cannot switch vehicles during a race!");
+		return true;
+	}
+	if(!IsPlayerInAnyVehicle(playerid)) SpawnPlayerVehicle(playerid, 579);
+	SetPVarInt(playerid, "CustomCar", 1);
+	vID = GetPlayerVehicleID(playerid);
+	// Huntley
+	sObjects[0][playerid] = CreateDynamicObject(2985,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[0][playerid], vID, -0.000000,1.725000,-0.225000,0.000001,0.000000,91.799980);
+	sObjects[1][playerid] = CreateDynamicObject(19314,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[1][playerid], vID, 0.000000,0.225000,1.200000,91.799980,-89.099983,0.000000);
+	sObjects[2][playerid] = CreateDynamicObject(359,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[2][playerid], vID, -0.600000,-1.049999,1.200000,-0.000001,-0.000001,89.099983);
+	sObjects[3][playerid] = CreateDynamicObject(359,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[3][playerid], vID, 0.674999,-1.049999,1.200000,-0.000001,-0.000001,89.099983);
+	sObjects[4][playerid] = CreateDynamicObject(18652,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[4][playerid], vID, -1.049999,0.000000,-0.524999,0.000000,0.000000,0.000000);
+	sObjects[5][playerid] = CreateDynamicObject(18652,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[5][playerid], vID, 1.049999,0.000000,-0.524999,0.000000,0.000000,0.000000);
+	sObjects[6][playerid] = CreateDynamicObject(1247,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[6][playerid], vID, -1.125000,0.899999,0.150000,-5.399999,0.000000,89.099983);
+	sObjects[7][playerid] = CreateDynamicObject(1247,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[7][playerid], vID, 1.124999,0.899999,0.150000,-5.399999,0.000000,89.099983);
+	sObjects[8][playerid] = CreateDynamicObject(1318,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[8][playerid], vID, 0.000000,-0.899999,1.350000,-264.599853,-359.100280,-359.100280);
+	sObjects[9][playerid] = CreateDynamicObject(954,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[9][playerid], vID, -0.000000,-2.700001,0.749999,-21.600002,-0.000000,-0.000000);
+	sObjects[10][playerid] = CreateDynamicObject(1254,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[10][playerid], vID, 0.000000,2.400000,0.225000,0.000000,0.000000,0.000000);
+	sObjects[11][playerid] = CreateDynamicObject(19419,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[11][playerid], vID, -0.000000,-2.250000,1.125000,0.000000,0.000000,0.000000);
+	sObjects[12][playerid] = CreateDynamicObject(1248,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[12][playerid], vID, -0.000000,-2.775001,0.000000,0.000000,0.000000,0.000000);
+	ChangeVehicleColor(vID, 0, 0);
+	SendClientMessage(playerid, COLOR_LB, ""SERVER_INITIALS" "LB2_E"You have spawned a custom Huntley!");
+	return true;
+}
+CMD:v73(playerid)
+{
+	if(RaceParticipant[playerid] == 4)
+	{
+		Error(playerid, "You cannot switch vehicles during a race!");
+		return true;
+	}
+	if(!IsPlayerInAnyVehicle(playerid)) SpawnPlayerVehicle(playerid, 541);
+	SetPVarInt(playerid, "CustomCar", 1);
+	vID = GetPlayerVehicleID(playerid);
+	// Bullet
+	sObjects[0][playerid] = CreateDynamicObject(1254,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[0][playerid], vID, -0.000000,1.950000,0.075000,72.900001,0.000000,0.000000);
+	sObjects[1][playerid] = CreateDynamicObject(18647,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[1][playerid], vID, -0.974999,0.000000,-0.375000,0.000000,0.000000,0.000000);
+	sObjects[2][playerid] = CreateDynamicObject(18647,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[2][playerid], vID, 0.974999,0.000000,-0.375000,0.000000,0.000000,0.000000);
+	sObjects[3][playerid] = CreateDynamicObject(18749,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[3][playerid], vID, -0.000000,-1.800000,0.375000,-78.299995,-0.000001,0.000000);
+	sObjects[4][playerid] = CreateDynamicObject(359,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[4][playerid], vID, -0.300000,0.000000,0.599999,-0.000002,0.000000,89.099960);
+	sObjects[5][playerid] = CreateDynamicObject(359,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[5][playerid], vID, 0.374999,0.000000,0.599999,-0.000002,0.000000,89.099960);
+	sObjects[6][playerid] = CreateDynamicObject(18646,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[6][playerid], vID, -0.000000,0.000000,0.674999,0.000000,0.000000,0.000000);
+	sObjects[7][playerid] = CreateDynamicObject(355,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[7][playerid], vID, -0.149999,-2.324999,0.000000,5.399998,-16.200000,5.400000);
+
+	ChangeVehicleColor(vID, 0, 3);
+	SendClientMessage(playerid, COLOR_LB, ""SERVER_INITIALS" "LB2_E"You have spawned a custom Bullet!");
+	return true;
+}
+CMD:v74(playerid)
+{
+	if(RaceParticipant[playerid] == 4)
+	{
+		Error(playerid, "You cannot switch vehicles during a race!");
+		return true;
+	}
+	if(!IsPlayerInAnyVehicle(playerid)) SpawnPlayerVehicle(playerid, 522);
+	SetPVarInt(playerid, "CustomCar", 1);
+	vID = GetPlayerVehicleID(playerid);
+	// NRG
+	sObjects[0][playerid] = CreateDynamicObject(18650,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[0][playerid], vID, 0.000000,0.000000,-0.674999,0.000000,0.000000,0.000000);
+	sObjects[1][playerid] = CreateDynamicObject(362,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[1][playerid], vID, 0.075000,0.600000,0.675000,5.399998,24.300001,99.899971);
+	sObjects[2][playerid] = CreateDynamicObject(1254,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[2][playerid], vID, -0.150000,1.800000,0.524999,0.000000,0.000000,0.000000);
+	sObjects[3][playerid] = CreateDynamicObject(18646,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[3][playerid], vID, 0.000000,-0.899999,0.599999,0.000000,0.000000,0.000000);
+	sObjects[4][playerid] = CreateDynamicObject(19130,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[4][playerid], vID, -0.675000,0.000000,0.824999,40.500003,0.000002,-80.999992);
+	sObjects[5][playerid] = CreateDynamicObject(19130,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[5][playerid], vID, 0.824999,0.000000,0.824999,40.500003,0.000002,-269.999877);
+	sObjects[6][playerid] = CreateDynamicObject(18749,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[6][playerid], vID, 0.000000,-1.125000,0.300000,0.000000,0.000000,0.000000);
+	sObjects[7][playerid] = CreateDynamicObject(359,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[7][playerid], vID, -0.375000,0.000000,0.000000,0.000000,0.000000,89.099983);
+	sObjects[8][playerid] = CreateDynamicObject(359,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[8][playerid], vID, 0.449999,0.000000,0.000000,0.000000,0.000000,89.099983);
+
+	ChangeVehicleColor(vID, 0, 6);
+	SendClientMessage(playerid, COLOR_LB, ""SERVER_INITIALS" "LB2_E"You have spawned a custom NRG!");
+	return true;
+}
+
+
+CMD:santasled(playerid)
+{
+	if(pAdmin[playerid] < 1)
+		return Error(playerid, "You are not authorized to use this command!");
+
+	if(!IsPlayerInAnyVehicle(playerid)) SpawnPlayerVehicle(playerid, 495);
+	SetPVarInt(playerid, "CustomCar", 1);
+	vID = GetPlayerVehicleID(playerid);
+	// NRG
+	sObjects[0][playerid]  =  CreateDynamicObject(14716,0,0,-1000,0,0,0);
+	sObjects[1][playerid]  =  CreateDynamicObject(5153,0,0,-1000,0,0,0);
+	sObjects[2][playerid]  =  CreateDynamicObject(2803,0,0,-1000,0,0,0);
+	sObjects[3][playerid]  =  CreateDynamicObject(5153,0,0,-1000,0,0,0);
+	sObjects[4][playerid]  =  CreateDynamicObject(5153,0,0,-1000,0,0,0);
+	sObjects[5][playerid]  =  CreateDynamicObject(5153,0,0,-1000,0,0,0);
+	sObjects[6][playerid]  =  CreateDynamicObject(5153,0,0,-1000,0,0,0);
+	sObjects[7][playerid]  =  CreateDynamicObject(2639,0,0,-1000,0,0,0);
+	sObjects[8][playerid]  =  CreateDynamicObject(2639,0,0,-1000,0,0,0);
+	sObjects[9][playerid]  =  CreateDynamicObject(5153,0,0,-1000,0,0,0);
+	sObjects[10][playerid]  = CreateDynamicObject(5153,0,0,-1000,0,0,0);
+	sObjects[11][playerid]  = CreateDynamicObject(5153,0,0,-1000,0,0,0);
+	sObjects[12][playerid]  = CreateDynamicObject(1251,0,0,-1000,0,0,0);
+	sObjects[13][playerid]  = CreateDynamicObject(996 ,0,0,-1000,0,0,0);
+	sObjects[14][playerid]  = CreateDynamicObject(16442,0,0,-1000,0,0,0);
+	sObjects[15][playerid]  = CreateDynamicObject(1251,0,0,-1000,0,0,0);
+	sObjects[16][playerid]  = CreateDynamicObject(996,0,0,-1000,0,0,0);
+	sObjects[17][playerid]  = CreateDynamicObject(1251,0,0,-1000,0,0,0);
+	sObjects[18][playerid]  = CreateDynamicObject(1251,0,0,-1000,0,0,0);
+	sObjects[19][playerid]  = CreateDynamicObject(1570,0,0,-1000,0,0,0);
+	sObjects[20][playerid]  = CreateDynamicObject(16779,0,0,-1000,0,0,0);
+	sObjects[21][playerid]  = CreateDynamicObject(16779,0,0,-1000,0,0,0);
+	sObjects[22][playerid]  = CreateDynamicObject(1550,0,0,-1000,0,0,0);
+	sObjects[23][playerid]  = CreateDynamicObject(14716,0,0,-1000,0,0,0);
+	sObjects[24][playerid]  = CreateDynamicObject(14716,0,0,-1000,0,0,0);
+	AttachDynamicObjectToVehicle(sObjects[0][playerid], vID, 0.100590000000011	,	-1.70080000000007	,	0.600000000000001,324.0140000,1.8540000,181.0900000);
+	AttachDynamicObjectToVehicle(sObjects[1][playerid], vID, 0.000610000000052	,	-0.000729999999976	,	-0.100000000000001,0.0000000,22.7500000,92.0000000);
+	AttachDynamicObjectToVehicle(sObjects[2][playerid], vID, 0.300539999999955	,	-4.80078000000003	,	0.399999999999999,0.0000000,0.0000000,0.0000000);
+	AttachDynamicObjectToVehicle(sObjects[3][playerid], vID, 0.000610000000052	,	1.69921999999997	,	-0.399999999999999,0.0000000,344.7470000,92.0000000);
+	AttachDynamicObjectToVehicle(sObjects[4][playerid], vID, 0.000610000000052	,	-3.10083000000009	,	-0.100000000000001,0.0000000,22.7470000,270.0000000);
+	AttachDynamicObjectToVehicle(sObjects[5][playerid], vID, 0.000610000000052	,	-5.30078000000003	,	-0.100000000000001,0.0000000,322.7420000,269.9950000);
+	AttachDynamicObjectToVehicle(sObjects[6][playerid], vID, -0.999389999999948	,	-3.00072999999998	,	-1.1,87.9380000,14.0370000,279.4710000);
+	AttachDynamicObjectToVehicle(sObjects[7][playerid], vID, 0.000610000000052	,	-2.30078000000003	,	0.799999999999997,0.0000000,0.0000000,359.5000000);
+	AttachDynamicObjectToVehicle(sObjects[8][playerid], vID, 0.000610000000052	,	-3.90075999999999	,	-51.2,0.0000000,0.0000000,359.9950000);
+	AttachDynamicObjectToVehicle(sObjects[9][playerid], vID, -0.999389999999948	,	-0.000729999999976	,	-1.1,87.4980000,36.7710000,257.5010000);
+	AttachDynamicObjectToVehicle(sObjects[10][playerid], vID, 1.10059000000001	,	-0.000729999999976	,	-1.1,87.6390000,31.9030000,82.3650000);
+	AttachDynamicObjectToVehicle(sObjects[11][playerid], vID, 1.10059000000001	,	-3.20080000000007	,	-1.1,87.9300000,13.8440000,99.4100000);
+	AttachDynamicObjectToVehicle(sObjects[12][playerid], vID, 1.10059000000001	,	-1.90075999999999	,	0,0.0000000,0.0000000,0.0000000);
+	AttachDynamicObjectToVehicle(sObjects[13][playerid], vID, 1.50061000000005	,	-5.00072999999998	,	-0.899999999999999,56.0000000,180.0000000,270.0000000);
+	AttachDynamicObjectToVehicle(sObjects[14][playerid], vID, 0.000610000000052	,	7.69921999999997	,	0.799999999999997,0.0000000,0.0000000,93.0000000);
+	AttachDynamicObjectToVehicle(sObjects[15][playerid], vID, -1.09935999999993	,	-1.80078000000003	,	0,0.0000000,0.0000000,0.0000000);
+	AttachDynamicObjectToVehicle(sObjects[16][playerid], vID, -1.59935999999993	,	-5.10083000000009	,	-0.899999999999999,306.0000000,180.0000000,269.9950000);
+	AttachDynamicObjectToVehicle(sObjects[17][playerid], vID, 0.800539999999955	,	6.39916999999991	,	0.600000000000001,0.0000000,0.0000000,0.0000000);
+	AttachDynamicObjectToVehicle(sObjects[18][playerid], vID, -0.999389999999948	,	6.39916999999991	,	0.600000000000001,0.0000000,0.0000000,0.0000000);
+	AttachDynamicObjectToVehicle(sObjects[19][playerid], vID, -0.499389999999948	,	-5.30078000000003	,	1.2,328.0000000,0.0000000,180.0000000);
+	AttachDynamicObjectToVehicle(sObjects[20][playerid], vID, 0.000610000000052	,	8.69921999999997	,	1.8,359.7500000,180.7500000,180.0030000);
+	AttachDynamicObjectToVehicle(sObjects[21][playerid], vID, -0.099359999999933	,	6.39916999999991	,	1.7,360.0000000,179.9950000,179.9940000);
+	AttachDynamicObjectToVehicle(sObjects[22][playerid], vID, -0.499389999999948	,	-5.10083000000009	,	0.399999999999999,38.0000000,0.0000000,0.0000000);
+	AttachDynamicObjectToVehicle(sObjects[23][playerid], vID, -1.99938999999995	,	-1.90075999999999	,	0.399999999999999,324.0140000,1.8510000,181.0880000);
+	AttachDynamicObjectToVehicle(sObjects[24][playerid], vID, -1.99938999999995	,	-1.90075999999999	,	0.399999999999999,324.0140000,1.8510000,181.0880000);
+
+	ChangeVehicleColor(vID, 0, 6);
+	SendClientMessage(playerid, COLOR_LB, ""SERVER_INITIALS" "LB2_E"You have spawned santas sled!");
+	return true;
+}
+
+*/
 
 CMD:nrg(playerid, params[])
 {
@@ -29498,7 +30608,7 @@ CMD:autotune(playerid, params[])
 	if(pAutoTune[playerid] == 0)
 	{
 		pAutoTune[playerid] = 1;
-		SendClientMessage(playerid, COLOR_YELLOW, ""CHANGEME" "YELLOW_E"Automatic tuning has been enabled");
+		SendClientMessage(playerid, COLOR_YELLOW, ""SERVER_INITIALS" "YELLOW_E"Automatic tuning has been enabled");
 
 		InfoTD_MSG(playerid, 3500, "~g~~h~You have turned automatic tuning ~g~on~g~~h~.");
 		format(str, sizeof(str), "4Server:3 %s(%i)2 has turned automatic tuning on.", pName[playerid], playerid);
@@ -29506,7 +30616,7 @@ CMD:autotune(playerid, params[])
 	else
 	{
 		pAutoTune[playerid] = 0;
-		SendClientMessage(playerid, COLOR_YELLOW, ""CHANGEME" "YELLOW_E"Automatic tuning has been disabled");
+		SendClientMessage(playerid, COLOR_YELLOW, ""SERVER_INITIALS" "YELLOW_E"Automatic tuning has been disabled");
 		InfoTD_MSG(playerid, 3500, "~p~~h~You have turned automatic tuning ~p~off~p~~h~.");
 		format(str, sizeof(str), "4Server:3 %s(%i)2 has turned automatic tuning off.", pName[playerid], playerid);
 	}
@@ -29552,7 +30662,7 @@ CMD:myv(playerid)
 		SendClientMessage(playerid, COLOR_GREY, ""RED_E"Server: "YELLOW_E"You currently don't have your saved vehicle enabled, check /settings for more info.");
 		return true;
 	}
-	SendClientMessage(playerid, COLOR_RED, ""CHANGEME" "YELLOW_E"You have spawned your saved vehicle!");
+	SendClientMessage(playerid, COLOR_RED, ""SERVER_INITIALS" "YELLOW_E"You have spawned your saved vehicle!");
 	SpawnPlayerVehicle(playerid, SavedVehicle[playerid]);
 	return true;
 }
@@ -29594,12 +30704,12 @@ CMD:saveskin(playerid, params[])
 
 	if(pInfo[playerid][pSaveSkin] != 999)
 	{
-		format(str, sizeof(str), ""CHANGEME" "GREY2_E"Your saved skin has been changed from %d to %d.", pInfo[playerid][pSaveSkin], skin);
+		format(str, sizeof(str), ""SERVER_INITIALS" "GREY2_E"Your saved skin has been changed from %d to %d.", pInfo[playerid][pSaveSkin], skin);
 		format(tmp, sizeof(tmp), "4Server:3 %s(%i)2 has changed their saved skin from %d to %d.", pName[playerid], playerid, pInfo[playerid][pSaveSkin], skin);
 	}
 	else
 	{
-		format(str, sizeof(str), ""CHANGEME" "GREY2_E"Your saved skin has been set to %d.", skin);
+		format(str, sizeof(str), ""SERVER_INITIALS" "GREY2_E"Your saved skin has been set to %d.", skin);
 		format(tmp, sizeof(tmp), "4Server:3 %s(%i)2 has set their saved skin to %d.", pName[playerid], playerid, skin);
 	}
 	SendClientMessage(playerid, COLOR_YELLOW, str);
@@ -29624,7 +30734,7 @@ CMD:unsaveskin(playerid, params[])
 	if(pInfo[playerid][pSaveSkin] == 999)
 		return Error(playerid, "Your saveSkin function isn't enabled!");
 
-	format(str, sizeof(str), ""CHANGEME" Your saveSkin function has been disabled. %d is no longer your skin on spawn.", pInfo[playerid][pSaveSkin]);
+	format(str, sizeof(str), ""SERVER_INITIALS" Your saveSkin function has been disabled. %d is no longer your skin on spawn.", pInfo[playerid][pSaveSkin]);
 	SendClientMessage(playerid, COLOR_YELLOW, str);
 
 	format(str, sizeof(str), "4Server:3 %s(%i)2 has disabled their saveSkin function.", pName[playerid], playerid);
@@ -29654,7 +30764,7 @@ CMD:paintjob(playerid, params[])
 	vID = GetPlayerVehicleID(playerid);
 	vv = GetVehicleModel(vID);
 
-	format(str, sizeof(str), ""CHANGEME" Your %s's paintjob has been changed to %d.", vehName[vv - 400], pj);
+	format(str, sizeof(str), ""SERVER_INITIALS" Your %s's paintjob has been changed to %d.", vehName[vv - 400], pj);
 	SendClientMessage(playerid, COLOR_YELLOW, str);
 
 	format(tmp, sizeof(tmp), "~y~~h~Your ~y~%s~y~~h~'s paintjob has been changed to ~r~%d~y~~h~.", vehName[vv - 400], pj);
@@ -29685,7 +30795,7 @@ CMD:carcolor(playerid, params[])
 
 	ChangeVehicleColor(vID, color[0], color[1]);
 
-	format(str, sizeof(str), ""CHANGEME" Your %s's colors have been changed to %d and %d.", vehName[vv - 400], color[0], color[1]);
+	format(str, sizeof(str), ""SERVER_INITIALS" Your %s's colors have been changed to %d and %d.", vehName[vv - 400], color[0], color[1]);
 	SendClientMessage(playerid, COLOR_YELLOW, str);
 
 	format(tmp, sizeof(tmp), "~y~~h~Your ~y~%s~y~~h~'s colors have been changed to ~r~%d ~y~~h~and ~r~%d~y~~h~.", vehName[vv - 400], color[0], color[1]);
@@ -29711,7 +30821,7 @@ CMD:park(playerid)
 	if(vID != PlayerVehicle[playerid][0] && vID != PlayerVehicle[playerid][1]) return Error(playerid, "You must be in your private vehicle to park it!");
 
 	vv = GetVehicleModel(vID);
-	format(str, sizeof(str), ""CHANGEME" "WHITEP_E"You have parked your %s.", vehName[vv - 400]);
+	format(str, sizeof(str), ""SERVER_INITIALS" "WHITEP_E"You have parked your %s.", vehName[vv - 400]);
 	SendClientMessage(playerid, COLOR_WHITEP, str);
 	return true;
 }
@@ -29771,9 +30881,9 @@ CMD:eject(playerid, params[])
 	if(!IsPlayerInVehicle(otherid, vID)) return Error(playerid, "This player is not in your vehicle!");
 
 	vv = GetVehicleModel(vID);
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"You have successfully ejected %s(%i) from your %s.", pName[otherid], otherid, vehName[vv - 400]);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"You have successfully ejected %s(%i) from your %s.", pName[otherid], otherid, vehName[vv - 400]);
 	SendClientMessage(playerid, COLOR_GREY, str);
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) has ejected you from their %s.", pName[playerid], playerid, vehName[vv - 400]);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"%s(%i) has ejected you from their %s.", pName[playerid], playerid, vehName[vv - 400]);
 	SendClientMessage(otherid, COLOR_GREY, str);
 
 	format(str, sizeof(str), "4Server:3 %s(%i) has ejected %s(%i) from their %s", pName[playerid], playerid, pName[otherid], otherid,  vehName[vv - 400]);
@@ -29843,20 +30953,20 @@ CMD:eject(playerid, params[])
 	if(BoughtVehicle[playerid] == true && Bought2Vehicle[playerid] == false)
 	{
 		format(line, sizeof(line), ""dot"Vehicle 1\n");
-		ShowPlayerDialog(playerid, CARBUY_DIALOG+13, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Private Vehicle Menu", line, "Select", "Cancel");
+		ShowPlayerDialog(playerid, CARBUY_DIALOG+13, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Private Vehicle Menu", line, "Select", "Cancel");
 	}
 	else if(Bought2Vehicle[playerid] == true && BoughtVehicle[playerid] == true)
 	{
 		format(line, sizeof(line), ""dot"Vehicle 2 (VIP)\n");
-		ShowPlayerDialog(playerid, CARBUY_DIALOG+13, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Private Vehicle Menu", line, "Select", "Cancel");
+		ShowPlayerDialog(playerid, CARBUY_DIALOG+13, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Private Vehicle Menu", line, "Select", "Cancel");
 	}
 	else if(BoughtVehicle[playerid] == true && BoughtVehicle[playerid] == true)
 	{
 		format(line, sizeof(line), ""dot"Vehicle 1\n"dot"Vehicle 2 (VIP)\n");
-		ShowPlayerDialog(playerid, CARBUY_DIALOG+14, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Private Vehicle Menu", line, "Select", "Cancel");
+		ShowPlayerDialog(playerid, CARBUY_DIALOG+14, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Private Vehicle Menu", line, "Select", "Cancel");
 	}
 	//format(line, sizeof(line), ""dot"Spawn Vehicle\n"dot"Attach Neon\n"dot"Vehicle Locked: %s\n"dot"Change Number Plate\n"dot"Change Vehicle Color\n"dot""GREY_E"Sell vehicle", tmp);
-	ShowPlayerDialog(playerid, CARBUY_DIALOG+9, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Private Vehicle Menu", line, "Select", "Cancel");
+	ShowPlayerDialog(playerid, CARBUY_DIALOG+9, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Private Vehicle Menu", line, "Select", "Cancel");
 	return 1;
 }
 //"
@@ -29907,7 +31017,7 @@ CMD:pv(playerid, params[])
 		if(sscanf(params, "i", id) && (BoughtVehicle[playerid][0] == true && BoughtVehicle[playerid][1] == true))
 		{
 			format(str, sizeof(str), ""WHITE_E"Private "RED_E"%s\n"WHITE_E"Private "RED_E"%s", vehName[PlayerInfoVeh[playerid][0][Model] - 400], vehName[PlayerInfoVeh[playerid][1][Model] - 400]);
-			ShowPlayerDialog(playerid, 10345, DIALOG_STYLE_LIST, ""RED_E"CHANGEME: "WHITE_E"Private Vehicles", str, "Select", "Exit");
+			ShowPlayerDialog(playerid, 10345, DIALOG_STYLE_LIST, ""RED_E"mf: "WHITE_E"Private Vehicles", str, "Select", "Exit");
 			return 1;
 		}
 		if(BoughtVehicle[playerid][1]) id = 1;
@@ -29925,7 +31035,7 @@ CMD:pv(playerid, params[])
 
 	SetPVarInt(playerid, "VehicleP", id);
 	format(line, sizeof(line), ""dot"Spawn Vehicle\n"dot"Attach Neon\n"dot"Vehicle Locked: %s\n"dot"Change Number Plate\n"dot"Change Vehicle Color\n"dot""GREY_E"Sell vehicle", tmp);
-	ShowPlayerDialog(playerid, CARBUY_DIALOG+9, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Private Vehicle Menu", line, "Select", "Cancel");
+	ShowPlayerDialog(playerid, CARBUY_DIALOG+9, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Private Vehicle Menu", line, "Select", "Cancel");
 	return 1;
 }
 CMD:neon(playerid)
@@ -29940,7 +31050,7 @@ CMD:neon(playerid)
 		Error(playerid, "You must be the driver in a vehicle to use neon!");
 		return true;
 	}
-	ShowPlayerDialog(playerid, 2679, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "LB_E"Neon Colors","Red\nBlue\nGreen\nYellow\nWhite\nPink\nRemove Neon", "Add", "Exit");
+	ShowPlayerDialog(playerid, 2679, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "LB_E"Neon Colors","Red\nBlue\nGreen\nYellow\nWhite\nPink\nRemove Neon", "Add", "Exit");
 	return 1;
 }
 CMD:plate(playerid, params[])
@@ -29989,7 +31099,7 @@ CMD:plate(playerid, params[])
 	PutPlayerInVehicle(playerid, vID, 0);
 	SetVehicleZAngle(vID, A);
 
-	format(str, sizeof(str), ""CHANGEME" "YELLOW_E"You have changed your cars plate to '%s'", plateTXT);
+	format(str, sizeof(str), ""SERVER_INITIALS" "YELLOW_E"You have changed your cars plate to '%s'", plateTXT);
 	SendClientMessage(playerid, COLOR_GOLD, str);
 	format(str, sizeof(str), "~g~Your car license plate changed to ~r~~h~~h~%s~g~.", plateTXT);
 	InfoTD_MSG(playerid, 4000, str);
@@ -30027,7 +31137,7 @@ CMD:hyd(playerid)
 	}
 	AddVehicleComponent(vID, 1087);
 
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"Your %s now has hydraulics.", vehName[vv - 400]);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"Your %s now has hydraulics.", vehName[vv - 400]);
 	SendClientMessage(playerid, COLOR_YELLOW, str);
 
 	format(str, sizeof(str), "4Server:3 %s(%i)2 has added hydraulics to their %s.", pName[playerid], playerid, vehName[vv - 400]);
@@ -30095,7 +31205,7 @@ CMD:speedboost(playerid, params[])
 	{
 		if(speedBoost[playerid] == 0.0)
 		{
-			SendClientMessage(playerid, COLOR_RED, ""CHANGEME" "GREY_E"You have "GREEN_E"enabled "GREY_E"speedboosting.");
+			SendClientMessage(playerid, COLOR_RED, ""SERVER_INITIALS" "GREY_E"You have "GREEN_E"enabled "GREY_E"speedboosting.");
 			Info(playerid, "Press the FIRE KEY while in a vehicle to activate it");
 			Info(playerid, "You can also use /sb <1.0 - 1.4> to set your custom speedBoost.");
 			speedBoost[playerid] = 1.3;
@@ -30108,7 +31218,7 @@ CMD:speedboost(playerid, params[])
 		{
 			format(str, sizeof(str), "~y~~h~You ~r~disabled ~y~~h~speedboosting on your %s", vehName[vv - 400]);
 			InfoTD_MSG(playerid, 3500, str);
-			format(str, sizeof(str), ""CHANGEME" "GREY_E"You have disabled speedboost on your %s", vehName[vv - 400]);
+			format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"You have disabled speedboost on your %s", vehName[vv - 400]);
 			SendClientMessage(playerid, COLOR_RED, str);
 			speedBoost[playerid] = 0.0;
 			format(str, sizeof(str), "4Server:3 %s(%i)2 has disabled speedboosting on their %s.", pName[playerid], playerid, vehName[vv - 400]);
@@ -30130,7 +31240,7 @@ CMD:speedboost(playerid, params[])
 			return true;
 		}
 		speedBoost[playerid] = A;
-		format(str, sizeof(str), ""CHANGEME" "GREY2_E"You have set your speedboost multiplier to "LB2_E"%f", A);
+		format(str, sizeof(str), ""SERVER_INITIALS" "GREY2_E"You have set your speedboost multiplier to "LB2_E"%f", A);
 		SendClientMessage(playerid, COLOR_GREY2, str);
 	}
 	format(query, sizeof(query), "UPDATE players SET speedboost=%f WHERE reg_id=%d", speedBoost[playerid], pRegID[playerid]);
@@ -30152,7 +31262,7 @@ CMD:speedo(playerid)
 	{
 		format(str, sizeof(str), "4Server:3 %s(%i)2 has enabled the speedometer on their %s.", pName[playerid], playerid, vehName[vv - 400]);
 		IRC_GroupSay(ircGroup, IRC_CHANNEL, str);
-		SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREEN_E"You have enabled the speedometer.");
+		SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREEN_E"You have enabled the speedometer.");
 		SendClientMessage(playerid, COLOR_GREY, "* Type /speedo again to disable it.");
 		Speedo[playerid] = 1;
 		PlayerTextDrawShow(playerid, vSpeed[playerid]);
@@ -30160,7 +31270,7 @@ CMD:speedo(playerid)
 	}
 	else
 	{
-		SendClientMessage(playerid, COLOR_RED, ""CHANGEME" "RED_E"You have disabled the speedometer.");
+		SendClientMessage(playerid, COLOR_RED, ""SERVER_INITIALS" "RED_E"You have disabled the speedometer.");
 		Speedo[playerid] = 0;
 		format(str, sizeof(str), "4Server:3 %s(%i)2 has disabled the speedometer.", pName[playerid], playerid);
 		IRC_GroupSay(ircGroup, IRC_CHANNEL, str);
@@ -30180,7 +31290,7 @@ CMD:tpmsgs(playerid)
 {
 	if(hideMSG[playerid] == 1)
 	{
-		SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREEN_E"You have enabled teleport messages.");
+		SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREEN_E"You have enabled teleport messages.");
 		Info(playerid, "The teleport box above the speedometer is now permanently enabled, type /tpmsgs to disable it!");
 		format(str, sizeof(str), "4Server:3 %s(%i)2 has enabled teleport messages.", pName[playerid], playerid);
 		IRC_GroupSay(ircGroup, IRC_CHANNEL, str);
@@ -30189,7 +31299,7 @@ CMD:tpmsgs(playerid)
 	}
 	else
 	{
-		SendClientMessage(playerid, COLOR_RED, ""CHANGEME" "RED_E"You have disabled teleport messages.");
+		SendClientMessage(playerid, COLOR_RED, ""SERVER_INITIALS" "RED_E"You have disabled teleport messages.");
 		Info(playerid, "The teleport box above the speedometer is now permanently disabled, type /tpmsgs to enable it!");
 		format(str, sizeof(str), "4Server:3 %s(%i)2 has disabled teleport messages.", pName[playerid], playerid);
 		IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
@@ -30208,17 +31318,17 @@ CMD:togflip(playerid)
 {
 	if(canFlip[playerid] == 0) {
 	    canFlip[playerid] = 1;
-	    SendClientMessage(playerid, COLOR_WHITEP, ""CHANGEME" "WHITEP_E"Flipping the vehicle has now been {ff0000}enabled{FFFFFF}.");
+	    SendClientMessage(playerid, COLOR_WHITEP, ""SERVER_INITIALS" "WHITEP_E"Flipping the vehicle has now been {ff0000}enabled{FFFFFF}.");
 	}
 	else if(canFlip[playerid] == 1) {
 	    canFlip[playerid] = 0;
-	    SendClientMessage(playerid, COLOR_WHITEP, ""CHANGEME" "WHITEP_E"Flipping the vehicle has now been {ff0000}disabled{FFFFFF}.");
+	    SendClientMessage(playerid, COLOR_WHITEP, ""SERVER_INITIALS" "WHITEP_E"Flipping the vehicle has now been {ff0000}disabled{FFFFFF}.");
  	}
 	return 1;
 }
 CMD:keyflip(playerid)
 {
-	SendClientMessage(playerid, COLOR_WHITEP, ""CHANGEME" "WHITEP_E"Press NUM 2 on your keyboard to flip your vehicle.");
+	SendClientMessage(playerid, COLOR_WHITEP, ""SERVER_INITIALS" "WHITEP_E"Press NUM 2 on your keyboard to flip your vehicle.");
 	return true;
 }
 
@@ -30231,14 +31341,14 @@ CMD:speedbreak(playerid)
 	}
 	if(speedBreak[playerid] == 0)
 	{
-		SendClientMessage(playerid, COLOR_GREEN, ""CHANGEME""GREEN_E" You have enabled speedbreak, press NUM 4 on your keypad to hault your vehicle.");
+		SendClientMessage(playerid, COLOR_GREEN, ""SERVER_INITIALS""GREEN_E" You have enabled speedbreak, press NUM 4 on your keypad to hault your vehicle.");
 		speedBreak[playerid] = 1;
 		format(str, sizeof(str), "4Server:3 %s(%i)2 has enabled speedbreak.", pName[playerid], playerid);
 		IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
 	}
 	else
 	{
-		SendClientMessage(playerid, COLOR_RED, ""CHANGEME""RED_E" You have disabled speedbreak.");
+		SendClientMessage(playerid, COLOR_RED, ""SERVER_INITIALS""RED_E" You have disabled speedbreak.");
 		speedBreak[playerid] = 0;
 		format(str, sizeof(str), "4Server:3 %s(%i)2 has disabled speedbreak.", pName[playerid], playerid);
 		IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
@@ -30273,14 +31383,14 @@ CMD:bounce(playerid)
 {
 	if(pBounce[playerid] == 0)
 	{
-		SendClientMessage(playerid, COLOR_LIGHTGREEN, ""CHANGEME" "GREY2_E"You have "GREEN_E"enabled "GREY2_E"the bounce feature!");
+		SendClientMessage(playerid, COLOR_LIGHTGREEN, ""SERVER_INITIALS" "GREY2_E"You have "GREEN_E"enabled "GREY2_E"the bounce feature!");
 		pBounce[playerid] = 1;
 		format(str, sizeof(str), "4Server:3 %s(%i)2 has enabled the 'Bounce' feature.", pName[playerid], playerid);
 		IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
 	}
 	else
 	{
-		SendClientMessage(playerid, COLOR_LIGHTGREEN, ""CHANGEME" "GREY2_E"You have "RED_E"disabled "GREY2_E"the bounce feature!");
+		SendClientMessage(playerid, COLOR_LIGHTGREEN, ""SERVER_INITIALS" "GREY2_E"You have "RED_E"disabled "GREY2_E"the bounce feature!");
 		pBounce[playerid] = 0;
 		format(str, sizeof(str), "4Server:3 %s(%i)2 has disabled the 'Bounce' feature", pName[playerid], playerid);
 		IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
@@ -30298,12 +31408,12 @@ CMD:killcam(playerid)
 {
 	if(killCam[playerid] == 0)
 	{
-		SendClientMessage(playerid, COLOR_LIGHTGREEN, ""CHANGEME" "GREY2_E"You have "GREEN_E"enabled "GREY2_E"the killCam!");
+		SendClientMessage(playerid, COLOR_LIGHTGREEN, ""SERVER_INITIALS" "GREY2_E"You have "GREEN_E"enabled "GREY2_E"the killCam!");
 		killCam[playerid] = 1;
 	}
 	else
 	{
-		SendClientMessage(playerid, COLOR_LIGHTGREEN, ""CHANGEME" "GREY2_E"You have "RED_E"disabled "GREY2_E"the killCam!");
+		SendClientMessage(playerid, COLOR_LIGHTGREEN, ""SERVER_INITIALS" "GREY2_E"You have "RED_E"disabled "GREY2_E"the killCam!");
 		killCam[playerid] = 0;
 	}
 	PlayerPlaySound(playerid, 1058, 0.0, 0.0, 0.0);
@@ -30315,14 +31425,14 @@ CMD:autologin(playerid)
     if(pLogged[playerid] == false) return Error(playerid, "You must be logged in to use this command!");
 	if(autoLogin[playerid] == 0)
 	{
-		SendClientMessage(playerid, COLOR_LIGHTGREEN, ""CHANGEME" "GREY2_E"You have enabled auto login, you will now be autologged on your next connect!");
+		SendClientMessage(playerid, COLOR_LIGHTGREEN, ""SERVER_INITIALS" "GREY2_E"You have enabled auto login, you will now be autologged on your next connect!");
 		autoLogin[playerid] = 1;
 		format(str, sizeof(str), "4Server:3 %s(%i)2 has enabled auto login.", pName[playerid], playerid);
 		IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
 	}
 	else
 	{
-		SendClientMessage(playerid, COLOR_LIGHTGREEN, ""CHANGEME" "GREY2_E"You have "RED_E"disabled "GREY2_E"auto login!");
+		SendClientMessage(playerid, COLOR_LIGHTGREEN, ""SERVER_INITIALS" "GREY2_E"You have "RED_E"disabled "GREY2_E"auto login!");
 		autoLogin[playerid] = 0;
 		format(str, sizeof(str), "4Server:3 %s(%i)2 has disabled auto login", pName[playerid], playerid);
 		IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
@@ -30344,7 +31454,7 @@ CMD:superman(playerid)
 
 	if(pSuperJump[playerid] == 0)
 	{
-		SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"You have "GREEN_E"enabled "GREY2_E"the superman effect!");
+		SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"You have "GREEN_E"enabled "GREY2_E"the superman effect!");
 		Info(playerid, "Press the JUMP KEY while on foot to activate it");
 		pSuperJump[playerid] = 1;
 		format(str, sizeof(str), "4Server:3 %s(%i) has enabled the superman effect.", pName[playerid], playerid);
@@ -30352,7 +31462,7 @@ CMD:superman(playerid)
 	}
 	else
 	{
-		SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"You have "RED_E"disabled "GREY2_E"the superman effect.");
+		SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"You have "RED_E"disabled "GREY2_E"the superman effect.");
 		pSuperJump[playerid] = 0;
 		format(str, sizeof(str), "4Server:3 %s(%i) has disabled the superman effect.", pName[playerid], playerid);
 		IRC_GroupSay(ircGroup, IRC_CHANNEL, str);
@@ -30460,7 +31570,7 @@ CMD:chstats(playerid, params[])
 		Error(playerid, "You must be logged in to check challenge statistics!");
 		return true;
 	}
-	ShowPlayerDialog(playerid, CHALLENGE_DIALOG_1, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Challenge Statistics","Hayclimb\nParkour\nMonster Challenge\nQuad Challenge\nSkydive Challenge\nBMX Challenge\nMulti Parkour\nBike Parkour\nBike Challenge\nSanchez Parkour", "Okay", "Close");
+	ShowPlayerDialog(playerid, CHALLENGE_DIALOG_1, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Challenge Statistics","Hayclimb\nParkour\nMonster Challenge\nQuad Challenge\nSkydive Challenge\nBMX Challenge\nMulti Parkour\nBike Parkour\nBike Challenge\nSanchez Parkour", "Okay", "Close");
 	return true;
 }
 
@@ -30585,9 +31695,9 @@ CMD:ignore(playerid, params[])
 
 	ignore[playerid][otherid] = 1;
 
-	format(str, sizeof(str), ""CHANGEME" "DARK_E"%s(%i) is now ignored by you. They wont be able to teleport to you or PM you.", giveplayer, otherid);
+	format(str, sizeof(str), ""SERVER_INITIALS" "DARK_E"%s(%i) is now ignored by you. They wont be able to teleport to you or PM you.", giveplayer, otherid);
 	SendClientMessage(playerid, COLOR_DARK, str);
-	SendClientMessage(playerid, COLOR_DARK, ""CHANGEME" "GREY_E"Type /unignore to un-ignore this player.");
+	SendClientMessage(playerid, COLOR_DARK, ""SERVER_INITIALS" "GREY_E"Type /unignore to un-ignore this player.");
 	return true;
 }
 
@@ -30614,7 +31724,7 @@ CMD:unignore(playerid, params[])
 
 	ignore[playerid][otherid] = 0;
 
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) is no longer blocked by you. They will now be able to tele to you and pm you..", giveplayer, otherid);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"%s(%i) is no longer blocked by you. They will now be able to tele to you and pm you..", giveplayer, otherid);
 	SendClientMessage(playerid, COLOR_GREY, str);
 	return true;
 }
@@ -30776,7 +31886,7 @@ CMD:afklist(playerid)
 
 	if(afks == 0)
 	{
-		return SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"There are no AFK players on the server.");
+		return SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"There are no AFK players on the server.");
 	}
 	else if(inserted == 1)
 	{
@@ -30804,7 +31914,7 @@ CMD:cnrlist(playerid)
 		if(InDM[ii] == 13) cnrs++;
 	}
 
-	if(cnrs == 0) return SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"There are no players playing CnR.");
+	if(cnrs == 0) return SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"There are no players playing CnR.");
 
 	if(cnrs == 1)
 	{
@@ -31064,7 +32174,7 @@ CMD:pm(playerid, params[])
 {
 	if(pMute[playerid] > 0)
 	{
-		format(str, sizeof(str), ""CHANGEME" "GREY_E"You are muted and can't PM! Mute will be lifted in %d seconds.", pMute[playerid]);
+		format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"You are muted and can't PM! Mute will be lifted in %d seconds.", pMute[playerid]);
 		SendClientMessage(playerid, COLOR_GREY, str);
 		return true;
 	}
@@ -31184,7 +32294,7 @@ CMD:tpm(playerid, params[])
 	}
 	if(pMute[playerid] > 0)
 	{
-		format(str, sizeof(str), ""CHANGEME" "GREY_E"You are muted and can't TPM! Mute will be lifted in %d seconds.", pMute[playerid]);
+		format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"You are muted and can't TPM! Mute will be lifted in %d seconds.", pMute[playerid]);
 		SendClientMessage(playerid, COLOR_GREY, str);
 		return true;
 	}
@@ -31244,12 +32354,12 @@ CMD:r(playerid, params[])
 	{
 		case -1:
 		{
-			SendClientMessage(playerid, COLOR_YELLOW, ""CHANGEME" The person who last PMed you is not online anymore!");
+			SendClientMessage(playerid, COLOR_YELLOW, ""SERVER_INITIALS" The person who last PMed you is not online anymore!");
 			return true;
 		}
 		case -2:
 		{
-			SendClientMessage(playerid, COLOR_YELLOW, ""CHANGEME" You haven't received any PMs during your online time!");
+			SendClientMessage(playerid, COLOR_YELLOW, ""SERVER_INITIALS" You haven't received any PMs during your online time!");
 			return true;
 		}
 		default:
@@ -31341,18 +32451,18 @@ CMD:lock(playerid)
 	if(vID == PlayerVehicle[playerid][0])
 	{
 		PlayerInfoVeh[playerid][0][Locked] = 1;
-		format(str, sizeof(str), ""CHANGEME" Your %s has been locked. Use /unlock to unlock your private vehicle.", vehName[vv - 400]);
+		format(str, sizeof(str), ""SERVER_INITIALS" Your %s has been locked. Use /unlock to unlock your private vehicle.", vehName[vv - 400]);
 		SendClientMessage(playerid, COLOR_YELLOW, str);
 	}
 	if(vID == PlayerVehicle[playerid][1])
 	{
 		PlayerInfoVeh[playerid][1][Locked] = 1;
-		format(str, sizeof(str), ""CHANGEME" Your %s has been locked. Use /unlock to unlock your private vehicle.", vehName[vv - 400]);
+		format(str, sizeof(str), ""SERVER_INITIALS" Your %s has been locked. Use /unlock to unlock your private vehicle.", vehName[vv - 400]);
 		SendClientMessage(playerid, COLOR_YELLOW, str);
 	}
 	else
 	{
-		format(str, sizeof(str), ""CHANGEME" Your %s has been locked. It will be automatically be unlocked once you exit it.", vehName[vv - 400]);
+		format(str, sizeof(str), ""SERVER_INITIALS" Your %s has been locked. It will be automatically be unlocked once you exit it.", vehName[vv - 400]);
 		SendClientMessage(playerid, COLOR_YELLOW, str);
 	}
 	format(str, sizeof(str), "~y~Your ~y~~h~%s ~y~has been locked. Unlock using /unlock.", vehName[vv - 400]);
@@ -31411,7 +32521,7 @@ CMD:unlock(playerid)
 	{
 		SetVehicleParamsForPlayer(GetPlayerVehicleID(playerid), ii, 0, 0);
 	}
-	format(str, sizeof(str), ""CHANGEME" Your %s has been unlocked.", vehName[vv - 400]);
+	format(str, sizeof(str), ""SERVER_INITIALS" Your %s has been unlocked.", vehName[vv - 400]);
 	SendClientMessage(playerid, COLOR_YELLOW, str);
 	format(str, sizeof(str), "~y~Your ~y~~h~%s ~y~has been unlocked.", vehName[vv - 400]);
 	InfoTD_MSG(playerid, 3000, str);
@@ -31599,7 +32709,7 @@ CMD:me(playerid, params[])
 {
 	if(pMute[playerid] > 0)
 	{
-		format(str, sizeof(str), ""CHANGEME" "GREY_E"You are muted and can't use /me! Mute will be lifted in %d seconds.", pMute[playerid]);
+		format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"You are muted and can't use /me! Mute will be lifted in %d seconds.", pMute[playerid]);
 		SendClientMessage(playerid, COLOR_GREY, str);
 		return false;
 	}
@@ -31633,7 +32743,7 @@ CMD:me(playerid, params[])
 	}
 	if(dotCount > 2 && numCount > 7)
 	{
-		if(strfind(params, "samp.CHANGEMEserver.com") == -1)
+		if(strfind(params, "samp.mfserver.com") == -1)
 		{
 			format(str, sizeof(str), "* ADMIN-MSG: "GREY_E"%s(%i) has attempted to advertise! (Text: %s)", pName[playerid], playerid, params);
 			SendAdminMessage(COLOR_RED, str);
@@ -31684,7 +32794,7 @@ CMD:animlist(playerid)
 	{BB0000}/dab /blowjob /sex /animkiss {FF0000}(NEW)\n\n\
 	"WHITE_E"- Type /stopanim to stop your current animation.");
 
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: {0FF5CF}Animations", line3, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: {0FF5CF}Animations", line3, "Close", "");
 	return true;
 }
 CMD:handstand(playerid)
@@ -32996,6 +34106,36 @@ CMD:description(playerid)
 	return true;
 }
 
+/*CMD:mycountry(playerid, params[]) return cmd_country(playerid, params);
+CMD:country(playerid, params[])
+{
+	if(pPremium[playerid] < 2)
+		return Error(playerid, "You must be Premium Level 2 to use this command!");
+
+	if(sscanf(params, "s[30]", tmp))
+	{
+		Usage(playerid, "/country <your country>");
+		return true;
+	}
+	if(GetPVarInt(playerid, "tempPremium") == 1)
+		return Error(playerid, "You can't change your country with temporary premium!");
+	if(!(2 < strlen(tmp) < 30))
+		return Error(playerid, "Please insert a valid country! Must be between 3-30 characters.");
+	if(strfind(tmp, "%", true) != -1) return Error(playerid, "Invalid characters in country!");
+
+	new escaped_count[30];
+	mysql_real_escape_string(tmp, escaped_count);
+	format(query, sizeof(query), "UPDATE players SET country='%s' WHERE reg_id=%d", escaped_count, pRegID[playerid]);
+	MySQL_updateQuery(query);
+	pCountry[playerid] = escaped_count;
+	format(str, sizeof(str), ""SERVER_INITIALS" "YELLOW_E"Your country has been set to '"LB2_E"%s"YELLOW_E"'!", escaped_count);
+	SendClientMessage(playerid, COLOR_YELLOW, str);
+	format(str, sizeof(str), "~w~Country changed to ~b~~h~%s", escaped_count);
+	InfoTD_MSG(playerid, 4000, str);
+	format(str, sizeof(str), "4Server:3 %s(%i) has changed his country to %s.", pName[playerid], playerid, escaped_count);
+	IRC_GroupSay(ircGroup, IRC_CHANNEL, str);
+	return true;
+}*/
 
 
 CMD:changepassword(playerid) return cmd_changepass(playerid);
@@ -33014,7 +34154,18 @@ CMD:changepass(playerid)
 }
 
 
+/*CMD:changepass(playerid)
+{
+	if(pLogged[playerid] == false)
+	{
+		Error(playerid, "You must be logged in to change your password!");
+		return true;
+	}
 
+	ShowPlayerDialog(playerid, 198, DIALOG_STYLE_INPUT, ""WHITE_E"Change your password", "Enter your preferred password.\n\n"dot"All passwords are hashed.\n"dot"All passwords are case-sensitive.\n"dot"Remember your password, you will need it for your next login.\n", "Enter", "Exit");
+	InfoTD_MSG(playerid, 3000, "~w~Insert your preferred password!");
+	return true;
+}*/
 
 CMD:label(playerid, params[]) return cmd_tag(playerid, params);
 CMD:tag(playerid, params[])
@@ -33036,13 +34187,13 @@ CMD:tag(playerid, params[])
 		clan3D[playerid] = CreateDynamic3DTextLabel(tmp, 0xFFE4C488, 0, 0, 0.65, 25.0, playerid, _, 1);
 		SetPVarInt(playerid, "tagCreated", 1);
 
-		format(str, sizeof(str), ""CHANGEME" You have set your label to %s "RED_E"|| "YELLOW_E"It will be displayed as a 3D Text label above your name.", tmp);
+		format(str, sizeof(str), ""SERVER_INITIALS" You have set your label to %s "RED_E"|| "YELLOW_E"It will be displayed as a 3D Text label above your name.", tmp);
 		SendClientMessage(playerid, COLOR_YELLOW, str);
 		SendClientMessage(playerid, COLOR_GREY, ""RED_E"Server: "GREY_E"Type /remove to remove your label at anytime.");
 	}
 	else
 	{
-		format(str, sizeof(str), ""CHANGEME" "ORANGE_E"You have updated your tag to %s", tmp);
+		format(str, sizeof(str), ""SERVER_INITIALS" "ORANGE_E"You have updated your tag to %s", tmp);
 		SendClientMessage(playerid, COLOR_ORANGE, str);
 		format(str, sizeof(str), "%s", tmp);
 		UpdateDynamic3DTextLabelText(clan3D[playerid], 0xFFE4C488, str);
@@ -33055,7 +34206,7 @@ CMD:remove(playerid)
 	{
 		DestroyDynamic3DTextLabel(clan3D[playerid]);
 		DeletePVar(playerid, "tagCreated");
-		SendClientMessage(playerid, COLOR_RED, ""CHANGEME" "ORANGE_E"You have removed your tag.");
+		SendClientMessage(playerid, COLOR_RED, ""SERVER_INITIALS" "ORANGE_E"You have removed your tag.");
 	}
 	else Error(playerid, "You do not have a label attached to you! (/label)");
 	return true;
@@ -33097,7 +34248,7 @@ CMD:festival(playerid)
 	{
 	    SetPlayerPosition(playerid, 1493.2147,717.7756,10.8279,359.9996);
 	}
-	TeleMSG(playerid, "CHANGEME's Vehicle Festival (/festival)");
+	TeleMSG(playerid, "mf's Vehicle Festival (/festival)");
 	return true;
 }
 CMD:teleports(playerid) return cmd_teles(playerid);
@@ -33116,8 +34267,8 @@ CMD:stunt(playerid)
 	if(!CanPlayerTeleport(playerid)) return true;
 	new line6[900];
 	strcat(line6, ""YELLOW_E"San Fierro\t\t"LB_E"[/SF]\n"YELLOW_E"Abandoned Airport\t"LB_E"[/aa]\n"YELLOW_E"Las Venturas\t\t"LB_E"[/lv]\n"YELLOW_E"Los Santos\t\t"LB_E"[/ls]\n"YELLOW_E"Chilliad \t\t"LB_E"[/chilliad]\n"YELLOW_E"SF Airport\t\t"LB_E"[/sfair]\n"YELLOW_E"LS Airport\t\t"LB_E"[/lsair]\n"YELLOW_E"LV Airport\t\t"LB_E"[/lvair]\n"YELLOW_E"Abandoned Farm\t"LB_E"[/af]\n"YELLOW_E"Sherman Dam\t\t"LB_E"[/dam]");
-	strcat(line6, "\n"YELLOW_E"Beach Stunt\t\t"LB_E"[/beach]\n"YELLOW_E"Monster Arena\t\t"LB_E"[/monster]\n"YELLOW_E"Boats\t\t\t"LB_E"[/boats]\n"YELLOW_E"Bumper Cars\t\t"LB_E"[/bumpercars]\n"YELLOW_E"Bike Fun\t\t"LB_E"[/bikefun]\n"YELLOW_E"Wallride\t\t"LB_E"[/wallride]\n"YELLOW_E"Skate Park\t\t"LB_E"[/skatepark]\n"YELLOW_E"Water Park\t\t"LB_E"[/waterpark]\n"YELLOW_E"CHANGEME Island\t\t"LB_E"[/CHANGEMEisland]\n"YELLOW_E"Regular lounge\t\t"LB_E"[/rlounge]\n"RED_E"Back");
-	ShowPlayerDialog(playerid, 23, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Stunt Zones", line6, "Select", "Back");
+	strcat(line6, "\n"YELLOW_E"Beach Stunt\t\t"LB_E"[/beach]\n"YELLOW_E"Monster Arena\t\t"LB_E"[/monster]\n"YELLOW_E"Boats\t\t\t"LB_E"[/boats]\n"YELLOW_E"Bumper Cars\t\t"LB_E"[/bumpercars]\n"YELLOW_E"Bike Fun\t\t"LB_E"[/bikefun]\n"YELLOW_E"Wallride\t\t"LB_E"[/wallride]\n"YELLOW_E"Skate Park\t\t"LB_E"[/skatepark]\n"YELLOW_E"Water Park\t\t"LB_E"[/waterpark]\n"YELLOW_E"mf Island\t\t"LB_E"[/mfisland]\n"YELLOW_E"Regular lounge\t\t"LB_E"[/rlounge]\n"RED_E"Back");
+	ShowPlayerDialog(playerid, 23, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Stunt Zones", line6, "Select", "Back");
 	return true;
 }
 CMD:jumps(playerid)
@@ -33126,7 +34277,7 @@ CMD:jumps(playerid)
 	new line3[600];
 	strcat(line3, ""YELLOW_E"AA Jump\t\t"LB_E"[/aajump]\n"YELLOW_E"Huge Jump\t\t"LB_E"[/hugejump]\n"YELLOW_E"Glass Jump\t\t"LB_E"[/glassjump]\n"YELLOW_E"Bike Jump\t\t"LB_E"[/bikejump]\n"YELLOW_E"Water Jump\t\t"LB_E"[/waterjump]\n"YELLOW_E"Tunnel Jump\t\t"LB_E"[/tunneljump]");
 	strcat(line3, "\n"YELLOW_E"Pipe Jump\t\t"LB_E"[/pipejump]\n"YELLOW_E"Quarry Jump\t\t"LB_E"[/qjump]\n"YELLOW_E"Big Jump\t\t"LB_E"[/bigjump]\n"YELLOW_E"Ski Ramp\t\t"LB_E"[/skiramp]\n"YELLOW_E"Loop Jump\t\t"LB_E"[/loopjump]\n"YELLOW_E"Death Jump\t\t"LB_E"[/dj]\n"YELLOW_E"City Jump\t\t"LB_E"[/cityjump]\n"YELLOW_E"Spiral\t\t"LB_E"[/spiral]\n"RED_E"Back");
-	ShowPlayerDialog(playerid, 24, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Jumps", line3, "Select", "Back");
+	ShowPlayerDialog(playerid, 24, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Jumps", line3, "Select", "Back");
 	return true;
 }
 CMD:funmaps(playerid)
@@ -33135,7 +34286,7 @@ CMD:funmaps(playerid)
 	new line4[700];
 	strcat(line4, ""YELLOW_E"Loop\t\t\t"LB_E"[/loop]\n"YELLOW_E"Drop!\t\t\t"LB_E"[/drop]\n"YELLOW_E"GoingDown\t\t"LB_E"[/gd]\n"YELLOW_E"Loop Fun\t\t"LB_E"[/lf]\n"YELLOW_E"Tug Fun\t\t"LB_E"[/tugfun]");
 	strcat(line4, "\n"YELLOW_E"Pipe\t\t\t"LB_E"[/pipe]\n"YELLOW_E"Car Sumo\t\t"LB_E"[/carsumo]\n"YELLOW_E"Slide\t\t\t"LB_E"[/slide]\n"YELLOW_E"NRG Coaster\t\t"LB_E"[/nrgcoaster]\n"YELLOW_E"Fun Road\t\t"LB_E"[/funroad]\n"YELLOW_E"NRG Paradise\t\t"LB_E"[/np]\n"YELLOW_E"NRG Paradise 2\t\t"LB_E"[/np2]\n"YELLOW_E"SkyCoaster\t\t"LB_E"[/SKC]\n"RED_E"Back");
-	ShowPlayerDialog(playerid, 25, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Fun Maps", line4, "Select", "Back");
+	ShowPlayerDialog(playerid, 25, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Fun Maps", line4, "Select", "Back");
 	return true;
 }
 CMD:challenge(playerid)
@@ -33147,23 +34298,23 @@ CMD:challenge(playerid)
 	strcat(line9, "\n"YELLOW_E""YELLOW_E"SkyDive 7\t\t"LB_E"[/skydive7]\n"YELLOW_E"Multi Parkour\t\t"LB_E"[/mp]\n"YELLOW_E"Bike Parkour 1\t\t"LB_E"[/bp1]\n"YELLOW_E"Bike Parkour 2\t\t"LB_E"[/bp2]\n"YELLOW_E"Bike Parkour 3\t\t"LB_E"[/bp3]\n"YELLOW_E"Bike Parkour 4\t\t"LB_E"[/bp4]\n"YELLOW_E"Bike Parkour 5\t\t"LB_E"[/bp5]\n"YELLOW_E"Hay Climb 2\t\t"LB_E"[/hayclimb2]\n"YELLOW_E"Hay Climb 3\t\t"LB_E"[/hayclimb3]");
 	strcat(line9, "\n"YELLOW_E"Hay Climb 4\t\t"LB_E"[/hayclimb4]\n"YELLOW_E"Bike Parkour 6\t\t"LB_E"[/bp6]\n"YELLOW_E"Bike Parkour 7\t\t"LB_E"[/bp7]\n"YELLOW_E"Bike Parkour 8\t\t"LB_E"[/bp8]\n"YELLOW_E"Quad Parkour 2\t\t"LB_E"[/quadparkour2]\n"YELLOW_E"Hay Climb 5\t\t"LB_E"[/hayclimb5]\n"YELLOW_E"Hay Climb 6\t\t"LB_E"[/hayclimb6]");
 	strcat(line9, "\n"YELLOW_E"Hay Climb 7\t\t"LB_E"[/hayclimb7]\n"YELLOW_E"Hay Climb 8\t\t"LB_E"[/hayclimb8]\n"YELLOW_E"Sanchez Parkour\t"LB_E"[/sparkour]\n"YELLOW_E"Sanchez Parkour 3\t"LB_E"[/sparkour3]\n"YELLOW_E"Bike Challenge 3\t"LB_E"[/bc3]\n"YELLOW_E"Quad Parkour 3\t\t"LB_E"[/quad3]\n"YELLOW_E"Parkour4\t\t"LB_E"[/parkour4]\n"YELLOW_E"Parkour5\t\t"LB_E"[/parkour5]\n"YELLOW_E"SkyDive 5\t\t"LB_E"[/skydive5]\n"YELLOW_E"SkyDive 6\t\t"LB_E"[/skydive6]\n"YELLOW_E"Parkour 6\t\t"LB_E"[/parkour6]\n\n"YELLOW_E"Parkour 7\t\t"LB_E"[/parkour7]\n"YELLOW_E"Monster Challenge 2\t"LB_E"[/mc2]\n"RED_E"Back");
-	ShowPlayerDialog(playerid, 32, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Challenges", line9, "Select", "Back");
+	ShowPlayerDialog(playerid, 32, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Challenges", line9, "Select", "Back");
 	return true;
 }
 CMD:tunes(playerid)
 {
 	if(!CanPlayerTeleport(playerid)) return true;
 	ShowPlayerDialog(playerid, 26, DIALOG_STYLE_LIST,
-		""ORANGE_E"CHANGEME: "WHITE_E"Tune Shops", ""YELLOW_E"Loco\t\t\t"LB_E"[/loco]\n"YELLOW_E"Arch Angels\t\t"LB_E"[/arch]\n"YELLOW_E"Transfender\t\t"LB_E"[/trans]\n"YELLOW_E"Pay'n'Spray\t\t"LB_E"[/ps]\n"RED_E"Back", "Select", "Back");
+		""ORANGE_E"mf: "WHITE_E"Tune Shops", ""YELLOW_E"Loco\t\t\t"LB_E"[/loco]\n"YELLOW_E"Arch Angels\t\t"LB_E"[/arch]\n"YELLOW_E"Transfender\t\t"LB_E"[/trans]\n"YELLOW_E"Pay'n'Spray\t\t"LB_E"[/ps]\n"RED_E"Back", "Select", "Back");
 	return true;
 }
 CMD:misc(playerid)
 {
 	if(!CanPlayerTeleport(playerid)) return true;
 	new line5[800];
-	strcat(line5, ""RED_E"Interiors\t\t"LB_E"[/interiors]\n"YELLOW_E"CHANGEME Club\t\t"LB_E"[/club]\n"YELLOW_E"CHANGEME Bar\t\t"LB_E"[/bar]\n"YELLOW_E"Wangs\t\t\t"LB_E"[/wang]\n"YELLOW_E"Ottos\t\t\t"LB_E"[/otto]\n"YELLOW_E"Hippy\t\t\t"LB_E"[/hippy]\n"YELLOW_E"Truck Stop\t\t"LB_E"[/truckstop]\n"YELLOW_E"LS Dive\t\t"LB_E"[/LSdive]\n"YELLOW_E"Grotto\t\t\t"LB_E"[/grotto]\n"YELLOW_E"Andromeda\t\t"LB_E"[/andro]");
+	strcat(line5, ""RED_E"Interiors\t\t"LB_E"[/interiors]\n"YELLOW_E"mf Club\t\t"LB_E"[/club]\n"YELLOW_E"mf Bar\t\t"LB_E"[/bar]\n"YELLOW_E"Wangs\t\t\t"LB_E"[/wang]\n"YELLOW_E"Ottos\t\t\t"LB_E"[/otto]\n"YELLOW_E"Hippy\t\t\t"LB_E"[/hippy]\n"YELLOW_E"Truck Stop\t\t"LB_E"[/truckstop]\n"YELLOW_E"LS Dive\t\t"LB_E"[/LSdive]\n"YELLOW_E"Grotto\t\t\t"LB_E"[/grotto]\n"YELLOW_E"Andromeda\t\t"LB_E"[/andro]");
 	strcat(line5, "\n"YELLOW_E"Stadium\t\t"LB_E"[/stadium]\n"YELLOW_E"Underwater\t\t"LB_E"[/under]\n"YELLOW_E"ReV's Palace\t\t"LB_E"[/palace]\n"YELLOW_E"Tree House\t\t"LB_E"[/treehouse]\n"YELLOW_E"Underground Club\t"LB_E"[/uclub]\n"GREEN_E"Bank\t\t\t"LB_E"[/bank]\n"GREEN_E"LS Bank\t\t"LB_E"[/lsbank]\n"YELLOW_E"Hover\t\t\t"LB_E"[/hover]\n"YELLOW_E"Party\t\t\t"LB_E"[/party]\n"YELLOW_E"Niagara Falls\t\t"LB_E"[/niagara]\n"RED_E"Back");
-	ShowPlayerDialog(playerid, 28, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Misc", line5, "Select", "Back");
+	ShowPlayerDialog(playerid, 28, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Misc", line5, "Select", "Back");
 	return true;
 }
 
@@ -33180,7 +34331,7 @@ CMD:interiors(playerid)
 		Error(playerid, "You can't use this command in this area, type /leave.");
 		return true;
 	}
-	ShowPlayerDialog(playerid, INTERIORMENU, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Interiors","24/7's\nAirports\nAmmunations\nHouses\nHouses 2\nMissions\nStadiums\nCasinos\nShops\nGarages\nGirlfriends\nClothing/Barber Store\nResturants/Clubs\nNo Category\nBurglary\nBurglary 2\nGym\nDepartment\nWorld Locations", "Select", "Back");
+	ShowPlayerDialog(playerid, INTERIORMENU, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Interiors","24/7's\nAirports\nAmmunations\nHouses\nHouses 2\nMissions\nStadiums\nCasinos\nShops\nGarages\nGirlfriends\nClothing/Barber Store\nResturants/Clubs\nNo Category\nBurglary\nBurglary 2\nGym\nDepartment\nWorld Locations", "Select", "Back");
 	return true;
 }
 
@@ -33190,15 +34341,15 @@ CMD:races(playerid)
 	new line5[600];
 	strcat(line5, ""YELLOW_E"Race Map\t\t"LB_E"[/racemap]\n"YELLOW_E"RaceMap 2\t\t"LB_E"[/racemap2]\n"YELLOW_E"Kart Track\t\t"LB_E"[/karttrack]\n"YELLOW_E"LS Drag\t\t"LB_E"[/drag]\n"YELLOW_E"Race Track\t\t"LB_E"[/racetrack]\n"YELLOW_E"Race Track 2\t\t"LB_E"[/racetrack2]\n"YELLOW_E"Quad Race\t\t"LB_E"[/quadrace]\n"YELLOW_E"RC Track\t\t"LB_E"[/rctrack]\n");
 	strcat(line5, ""YELLOW_E"RC Track 2\t\t"LB_E"[/rctrack2]\n"RED_E"Back");
-	ShowPlayerDialog(playerid, 29, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Races", line5, "Select", "Back");
+	ShowPlayerDialog(playerid, 29, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Races", line5, "Select", "Back");
 	return true;
 }
 CMD:newmaps(playerid)
 {
 	if(!CanPlayerTeleport(playerid)) return true;
 	new line8[800];
-	strcat(line8, ""YELLOW_E"Party Map\t\t"LB_E"[/party]\n"YELLOW_E"CHANGEME Island\t\t"LB_E"[/CHANGEMEisland]\n"YELLOW_E"Monster Challenge 2\t\t"LB_E"[/mc2]\n"YELLOW_E"Regular Lounge\t\t"LB_E"[/rlounge]\n"RED_E"Back");
-	ShowPlayerDialog(playerid, 31, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"New Maps", line8, "Select", "Back");
+	strcat(line8, ""YELLOW_E"Party Map\t\t"LB_E"[/party]\n"YELLOW_E"mf Island\t\t"LB_E"[/mfisland]\n"YELLOW_E"Monster Challenge 2\t\t"LB_E"[/mc2]\n"YELLOW_E"Regular Lounge\t\t"LB_E"[/rlounge]\n"RED_E"Back");
+	ShowPlayerDialog(playerid, 31, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"New Maps", line8, "Select", "Back");
 	return true;
 }
 CMD:minigame(playerid) return cmd_minigames(playerid);
@@ -33223,7 +34374,7 @@ CMD:minigames(playerid)
 	strcat(line3, line7);
 
 
-	ShowPlayerDialog(playerid, 33, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Minigames", line3, "Select", "Back");
+	ShowPlayerDialog(playerid, 33, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Minigames", line3, "Select", "Back");
 	return true;
 }
 
@@ -33303,7 +34454,7 @@ CMD:lounge(playerid)
 	if(!CanPlayerTeleport(playerid)) return true;
 
 	TelePlayer(playerid, -2211.8704,63.7226,-76.7872,275.9536);
-	TeleMSG(playerid, "CHANGEME Lounge (/lounge)");
+	TeleMSG(playerid, "mf Lounge (/lounge)");
 	return true;
 }
 
@@ -33354,8 +34505,23 @@ CMD:planes(playerid)
 	TeleMSG(playerid, "Planes Lot (/planes)");
 	return true;
 }
-
-CMD:CHANGEMEisland(playerid)
+/*
+CMD:skr(playerid) return cmd_skyroad(playerid);
+CMD:skyroad(playerid)
+{
+	if(!CanPlayerTeleport(playerid)) return true;
+	if(GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
+	{
+		SetPlayerVehiclePosition(playerid, 2954.5017, -1441.2960, 1245.5, 100.9987);
+	}
+	else
+	{
+		SetPlayerPosition(playerid, 2999.2258, -1433.3010, 1244.1365, 101.9770);
+	}
+	TeleMSG(playerid, "SkyRoad (/skyroad)");
+	return true;
+}*/
+CMD:mfisland(playerid)
 {
 	if(!CanPlayerTeleport(playerid)) return true;
 	if(GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
@@ -33366,7 +34532,7 @@ CMD:CHANGEMEisland(playerid)
 	{
 		SetPlayerPosition(playerid, 855.2933, 5008.4556, 32.1002, 0.0);
 	}
-	TeleMSG(playerid, "CHANGEME Island (/CHANGEMEisland)");
+	TeleMSG(playerid, "mf Island (/mfisland)");
 	return true;
 }
 CMD:lc(playerid) return cmd_liberty(playerid);
@@ -33540,7 +34706,31 @@ CMD:nrgparadise2(playerid)
 	SetPVarInt(playerid, "TimeChanged", 1);
 	return true;
 }
-
+/*CMD:epicroad(playerid)
+{
+	if(!CanPlayerTeleport(playerid)) return true;
+	SpawnPlayerVehicle(playerid, 411, false);
+	SetPlayerVehiclePosition(playerid, 5745.2002000,-984.5996100,21.0000000,358.1143);
+	TeleMSG(playerid, "Epic Road! (/epicroad)");
+	SetPlayerWeather(playerid, 10);
+	SetPlayerTime(playerid, 22, 0);
+	SetPVarInt(playerid, "TimeChanged", 1);
+	return true;
+}*/
+/*CMD:disney(playerid)
+{
+	if(!CanPlayerTeleport(playerid)) return true;
+	if(GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
+	{
+		SetPlayerVehiclePosition(playerid, 400.2232,636.9904,16.8194,136.9245);
+	}
+	else
+	{
+		SetPlayerPosition(playerid, 400.2232,636.9904,16.8194,136.9245);
+	}
+	TeleMSG(playerid, "Disney StuntPark (/disney)");
+	return true;
+}*/
 CMD:cityjump(playerid)
 {
 	if(!CanPlayerTeleport(playerid)) return true;
@@ -34606,7 +35796,7 @@ CMD:drifts(playerid)
 {
 	if(!CanPlayerTeleport(playerid)) return true;
 	ShowPlayerDialog(playerid, 27, DIALOG_STYLE_LIST,
-		""ORANGE_E"CHANGEME: "WHITE_E"Drifts", ""YELLOW_E"LV Drift\t\t\t"LB_E"[/lvdrift]\n"YELLOW_E"San Fierro Drift\t\t"LB_E"[/sfdrift]\n"YELLOW_E"Drift Island\t\t"LB_E"[/driftisland)\n"YELLOW_E"Drift City\t\t"LB_E"[/dc]\n"RED_E"Back", "Select", "Back");
+		""ORANGE_E"mf: "WHITE_E"Drifts", ""YELLOW_E"LV Drift\t\t\t"LB_E"[/lvdrift]\n"YELLOW_E"San Fierro Drift\t\t"LB_E"[/sfdrift]\n"YELLOW_E"Drift Island\t\t"LB_E"[/driftisland)\n"YELLOW_E"Drift City\t\t"LB_E"[/dc]\n"RED_E"Back", "Select", "Back");
 	return true;
 }
 
@@ -34829,7 +36019,15 @@ CMD:bikeskills(playerid)
 	TeleMSG(playerid, "/bikeskills");
 	return true;
 }
-
+/*
+CMD:tr(playerid)
+{
+	if(!CanPlayerTeleport(playerid)) return true;
+	if(!IsPlayerInAnyVehicle(playerid)) SpawnPlayerVehicle(playerid, 573, false);
+	SetPlayerPosition(playerid, -11.701, 1637.869, 300.097, 178.0);
+	TeleMSG(playerid, "Trampoline (/tr)");
+	return true;
+}*/
 CMD:hj(playerid) return cmd_hugejump(playerid);
 CMD:hugejump(playerid)
 {
@@ -35230,7 +36428,29 @@ CMD:tugfun(playerid)
 	SetPlayerPosition(playerid, 2774.316, -1309.180, 4316.250, 0.0);
 	return true;
 }
+/*
+CMD:nrgbowl(playerid)
+{
+	if(!CanPlayerTeleport(playerid)) return true;
+	TeleMSG(playerid, "/nrgbowl");
+	SetPlayerPosition(playerid, 1086.436, 1070.662, 67.528, 218.0);
+	return true;
+}
 
+CMD:bowl(playerid)
+{
+	if(!CanPlayerTeleport(playerid)) return true;
+	if(GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
+	{
+		SetPlayerVehiclePosition(playerid, -434.4713,-2630.8640,153.7345,171.7475);
+	}
+	else
+	{
+		SetPlayerPosition(playerid, -434.4713,-2630.8640,153.7345,171.7475);
+	}
+	TeleMSG(playerid, "Server Bowl (/bowl)");
+	return true;
+}*/
 
 CMD:bmx(playerid)
 {
@@ -35448,7 +36668,21 @@ CMD:pipejump(playerid)
 	TeleMSG(playerid, "Pipe Jump (/pipejump)");
 	return true;
 }
-
+/*CMD:halfpipe(playerid) return cmd_hp(playerid);
+CMD:hp(playerid)
+{
+	if(GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
+	{
+		SetPlayerVehiclePosition(playerid, 2848.1548,-1977.4320,10.6646,271.6942);
+	}
+	else
+	{
+		SpawnPlayerVehicle(playerid, 411, false);
+		SetPlayerVehiclePosition(playerid, 2848.1548,-1977.4320,10.6646,271.6942);
+	}
+	TeleMSG(playerid, "HalfPipe (/hp)");
+	return true;
+}*/
 CMD:dunefun(playerid) return cmd_carsumo(playerid);
 CMD:carsumo(playerid)
 {
@@ -35692,7 +36926,61 @@ CMD:minigun2(playerid)
 	}
 	return true;
 }
+/*CMD:mini3(playerid) return cmd_minigun3(playerid);
+CMD:minigun3(playerid)
+{
+	if(!CanPlayerTeleport(playerid)) return true;
+	if(InDM[playerid] == 13) return Error(playerid, "Leave the CnR minigame before joining a DM! "RED_E"/leave.");
+	if(doingStunt[playerid] != 0) return Error(playerid, "Teleport out of this stunt area before joining a DM!");
+	if(InDM[playerid] == 11)
+	{
+		Error(playerid, "You already are in this DM!");
+		return true;
+	}
+	if(InDM[playerid] == 4)
+	{
+		Error(playerid, "Please leave the Rocket DM using /leave before joining the minigun DM!");
+		return true;
+	}
+	if(gettime() < lastDM[playerid]+10) return Error(playerid, "You must wait before joining another DM lobby");
+	lastDM[playerid] = gettime();
+    if(GOD[playerid] == 1) SetPVarInt(playerid, "HadGod", 1); else SetPVarInt(playerid, "HadGod", 0);
+	CheckDM(playerid);
+	SavePlayerPosition(playerid);
+	ResetPlayerWeapons(playerid);
+	switch(random(7))
+	{
+		case 0: SetPlayerPositionEx(playerid, -3087.7554,3079.1292,11.2749,287.2781);
+		case 1: SetPlayerPositionEx(playerid, -3017.5295,3053.7922,7.6258,86.3177);
+		case 2: SetPlayerPositionEx(playerid, -2989.9478,3163.2749,4.9426,317.8708);
+		case 3: SetPlayerPositionEx(playerid, -2998.7949,3186.6499,2.0598,55.7835);
+		case 4: SetPlayerPositionEx(playerid, -3045.4407,3193.2966,11.9308,166.7983);
+		case 5: SetPlayerPositionEx(playerid, -3058.8586,3184.8613,9.5224,273.6935);
+		case 6: SetPlayerPositionEx(playerid, -3059.7729,3148.5239,17.7458,329.1971);
+	}
 
+
+	SendClientMessage(playerid, COLOR_FIREBRICK, "* Welcome to Minigun DM 3!");
+	InDM[playerid] = 11;
+	GivePlayerWeapon(playerid, 38, 145000);
+	TeleMSGDM(playerid, "Minigun DM 3 (/mini3)");
+	UpdateMinigameBox(playerid, 1, "/Mini3");
+
+	if(GetDMMembers(11) == 1)
+	{
+	    new stri[128];
+	    GetPlayerName(playerid, PlayerName, sizeof(PlayerName));
+	    format(stri, sizeof stri, "{FF0000}[DM Advertisement] {FFFFFF}%s has joined Minigun3 DM and feels lonely! Join them, /Minigun3", PlayerName);
+	    foreach(new i : Player)
+	    {
+	        if(dmMessages[i] == 1)
+	        {
+	            SendClientMessage(i, -1, stri);
+			}
+		}
+	}
+	return true;
+}*/
 CMD:war(playerid)
 {
 	if(!CanPlayerTeleport(playerid)) return true;
@@ -36387,7 +37675,7 @@ CMD:acmds(playerid)
 		/airbreak /createvehicle /givepremium /killall /muteall /setgroupscore /getfps");
 
 	strcat(line3, "\n\n"PINK_E"Click on any player on the tab menu to open up the admin panel.");
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "YELLOW_E"Staff Commands", line3, "OK","");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "YELLOW_E"Staff Commands", line3, "OK","");
 	return true;
 }
 CMD:getfps(playerid, params[])
@@ -36466,7 +37754,7 @@ CMD:hcmds(playerid)
 	str = "";
 	strcat(str, ""WHITE_E"Helper commands:"LB2_E"\n\
 	/event /eventkick /forcerespawn /forcerules /h /hsay /(un)jail /loadrace /(un)mute /questions /reply /slap /warn /checkweeklytime");
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "YELLOW_E"Helper Commands", str, "OK","");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "YELLOW_E"Helper Commands", str, "OK","");
 	return true;
 }
 
@@ -36476,7 +37764,7 @@ CMD:devcmds(playerid)
 	str = "";
 	strcat(str, ""WHITE_E"Helper commands:"LB2_E"\n\
 	/devkickplayers /devann /devgmx /devlock");
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "YELLOW_E"Helper Commands", str, "OK","");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "YELLOW_E"Helper Commands", str, "OK","");
 	return true;
 }
 
@@ -36538,7 +37826,7 @@ CMD:resetchatcolor(playerid, params[])
 	pChatColor[otherid] = 0;
 	format(query, sizeof(query), "UPDATE players SET chat_color=0 WHERE reg_id=%d", pRegID[otherid]);
 	MySQL_updateQuery(query);
-	format(str, sizeof(str), ""CHANGEME" "RED_E"%s(%i) has removed your custom chat color.", pName[playerid], playerid);
+	format(str, sizeof(str), ""SERVER_INITIALS" "RED_E"%s(%i) has removed your custom chat color.", pName[playerid], playerid);
 	SendClientMessage(otherid, COLOR_RED, str);
 	return true;
 }
@@ -36556,7 +37844,7 @@ CMD:resetidcolor(playerid, params[])
 	pIDColor[otherid] = 0;
 	format(query, sizeof(query), "UPDATE players SET id_color=0 WHERE reg_id=%d", pRegID[otherid]);
 	MySQL_updateQuery(query);
-	format(str, sizeof(str), ""CHANGEME" "RED_E"%s(%i) has removed your custom ID color.", pName[playerid], playerid);
+	format(str, sizeof(str), ""SERVER_INITIALS" "RED_E"%s(%i) has removed your custom ID color.", pName[playerid], playerid);
 	SendClientMessage(otherid, COLOR_RED, str);
 	return true;
 }
@@ -37036,13 +38324,13 @@ CMD:crash(playerid, params[]) {
 		return Error(playerid, "Player is not connected!");
 
 	SetPlayerPos(target, -9999.0, -9999.0, 10010);
-	GameTextForPlayer(target, "????!$$%&'()*+,-./01~!@#$^&*()_-+={[}]:;'<,>.?/", 1000, 0);
-	GameTextForPlayer(target, "????!$$%&'()*+,-./01~!@#$^&*()_-+={[}]:;'<,>.?/", 2000, 1);
-	GameTextForPlayer(target, "????!$$%&'()*+,-./01~!@#$^&*()_-+={[}]:;'<,>.?/", 3000, 2);
-	GameTextForPlayer(target, "????!$$%&'()*+,-./01~!@#$^&*()_-+={[}]:;'<,>.?/", 4000, 3);
-	GameTextForPlayer(target, "????!$$%&'()*+,-./01~!@#$^&*()_-+={[}]:;'<,>.?/", 5000, 4);
-	GameTextForPlayer(target, "????!$$%&'()*+,-./01~!@#$^&*()_-+={[}]:;'<,>.?/", 6000, 5);
-	GameTextForPlayer(target, "????!$$%&'()*+,-./01~!@#$^&*()_-+={[}]:;'<,>.?/", 7000, 6);
+	GameTextForPlayer(target, "•¤¶§!$$%&'()*+,-./01~!@#$^&*()_-+={[}]:;'<,>.?/", 1000, 0);
+	GameTextForPlayer(target, "•¤¶§!$$%&'()*+,-./01~!@#$^&*()_-+={[}]:;'<,>.?/", 2000, 1);
+	GameTextForPlayer(target, "•¤¶§!$$%&'()*+,-./01~!@#$^&*()_-+={[}]:;'<,>.?/", 3000, 2);
+	GameTextForPlayer(target, "•¤¶§!$$%&'()*+,-./01~!@#$^&*()_-+={[}]:;'<,>.?/", 4000, 3);
+	GameTextForPlayer(target, "•¤¶§!$$%&'()*+,-./01~!@#$^&*()_-+={[}]:;'<,>.?/", 5000, 4);
+	GameTextForPlayer(target, "•¤¶§!$$%&'()*+,-./01~!@#$^&*()_-+={[}]:;'<,>.?/", 6000, 5);
+	GameTextForPlayer(target, "•¤¶§!$$%&'()*+,-./01~!@#$^&*()_-+={[}]:;'<,>.?/", 7000, 6);
 	SetPlayerAttachedObject(target,0,target,0);
 	format(str, sizeof(str), ""YELLOW_E" - AS - "GREEN_E"You have crashed %s(%i).", pName[target], target);
 	SendClientMessage(playerid, COLOR_GREY2, str);
@@ -37088,14 +38376,14 @@ CMD:airbreak(playerid)
 	{
 		TogglePlayerControllable(playerid, true);
 		pAirbreak[playerid] = false;
-		SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"You have "RED_E"disabled "GREY2_E"the airbreak effect.");
+		SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"You have "RED_E"disabled "GREY2_E"the airbreak effect.");
 	}
 	else
 	{
 		TogglePlayerControllable(playerid, false);
 		pAirbreak[playerid] = true;
-		SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"You have "GREEN_E"enabled "GREY2_E"the airbreak effect!");
-		SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"Use UP, DOWN, LEFT and RIGHT keys to fly.");
+		SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"You have "GREEN_E"enabled "GREY2_E"the airbreak effect!");
+		SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"Use UP, DOWN, LEFT and RIGHT keys to fly.");
 	}
 	Error(playerid, "This feature is currently disabled.");
 	return true;
@@ -37122,14 +38410,14 @@ CMD:invincible(playerid)
 	{
 		DisableRemoteVehicleCollisions(playerid, 0);
 		pInvincible[playerid] = false;
-		SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"You have "RED_E"disabled "GREY2_E"the invincible effect.");
+		SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"You have "RED_E"disabled "GREY2_E"the invincible effect.");
 	}
 	else
 	{
 		DisableRemoteVehicleCollisions(playerid, 1);
 		pInvincible[playerid] = true;
-		SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"You have "GREEN_E"enabled "GREY2_E"the invincible effect!");
-		SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY2_E"You can now go through cars without them ramming you!");
+		SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"You have "GREEN_E"enabled "GREY2_E"the invincible effect!");
+		SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY2_E"You can now go through cars without them ramming you!");
 	}
 	return true;
 }
@@ -37161,7 +38449,21 @@ CMD:banip(playerid, params[])
 	return 1;
 }
 
+/*CMD:getisp(playerid, params[])
+{
+	if(pAdmin[playerid] < 2)
+		return Error(playerid, "You are not authorized to use this command!");
 
+	if(sscanf(params, "k<player_name>", otherid))
+	{
+		Usage(playerid, "/getisp <ID>");
+		return true;
+	}
+	GetPlayerISP(otherid, tmp, sizeof(tmp));
+	format(str, sizeof(str), ""YELLOW_E"- AS - "GREY2_E"%s(%d)'s ISP: "GREY_E"%s.", pName[otherid], otherid, tmp);
+	SendClientMessage(playerid, COLOR_GREY, str);
+	return 1;
+}*/
 CMD:unbanip(playerid, params[])
 {
 	if(pAdmin[playerid] < 2)
@@ -37275,7 +38577,7 @@ CMD:saveallstats(playerid)
 	{
 		SavePlayerStats(ii);
 	}
-	format(tmp, sizeof(tmp), ""CHANGEME" %s(%d) has manually saved your stats.", pName[playerid], playerid);
+	format(tmp, sizeof(tmp), ""SERVER_INITIALS" %s(%d) has manually saved your stats.", pName[playerid], playerid);
 	SendClientMessageToAll(COLOR_YELLOW, tmp);
 	IRC_GroupSay(ircGroup, IRC_CHANNEL,  "4* 3All server player stats have been saved!");
 	GameTextForAll("~b~~h~Server Restarting~w~!", 8000, 3);
@@ -37284,7 +38586,100 @@ CMD:saveallstats(playerid)
 	SendClientMessageToAll(COLOR_LB, ""RED_E"*** "LB2_E"Please re-join the server if you get a ban message upon connection!");
 	return true;
 }
+/*CMD:check(playerid)
+{
+	if(pAdmin[playerid] < 1)
+		return Error(playerid, "You are not authorized to use this command!");
+	new count = 0;
+	SendClientMessage(playerid, COLOR_WHITE, ""ORANGE_E"Possible Hacker ID's");
+	foreach(new ii : Player)
+	{
+		if(pAdmin[ii] == 0 && pPremium[ii] == 0 && InDM[ii] == 0 && InEvent[ii] == 0 && pSpawned[ii] == 1 && GetPVarInt(ii, "PurchasedWeapons") == 0)
+		{
+			new w = GetPlayerWeapon(ii);
+			new Float:armour;
+			GetPlayerArmour(ii, armour);
+			if (armour > 98 || w==16 || w==18 || w==35 || w==36 || w==37 || w==38 || w==39 || w==44 || w==45)
+			{
+				format(str, sizeof(str), "Name: "WHITE_E"%s"RED_E", ID: "WHITE_E"%d", pName[ii], ii);
+				SendClientMessage(playerid, COLOR_RED, str);
+				count++;
+			}
+		}
+	}
+	if (count == 0) SendClientMessage(playerid, COLOR_ORANGE, ""RED_E"HCv4 "ORANGE_E"has found no armour or weapon hackers on the server.");
+	return 1;
+}*/
 
+/*CMD:report(playerid, params[])
+{
+	if(pAdmin[playerid] > 0)
+		return Error(playerid, "This command is not designed for admins to use!");
+
+	if(sscanf(params, "U(-1)s[75]", otherid, tmp))
+	{
+		if(otherid != -1)
+		{
+			Usage(playerid, "/report <ID> <REASON>");
+			return true;
+		}
+	}
+
+	if(otherid == INVALID_PLAYER_ID && otherid != -1)
+		return Error(playerid, "Player not connected!");
+	if(otherid == playerid)
+		return Error(playerid, "You can't report yourself!");
+	if(pAdmin[otherid] > 0 && pHidden[otherid] == 0)
+		return Error(playerid, "You can't report an administrator!");
+	if(strlen(tmp) > 70)
+	{
+		Error(playerid, "Reason can't be longer than 70 characters!");
+		return true;
+	}
+	if(GetPVarInt(playerid, "ReportedPlayer") == otherid)
+	{
+		Error(playerid, "You have already reported that player, please wait for the admins to handle it!");
+		return true;
+	}
+	if(GetPVarInt(playerid, "ReportedPlayer")) SetTimerEx("ResetReport", 30000, false, "i", playerid);
+	if(otherid != -1) GetPlayerName(otherid, giveplayer, sizeof(giveplayer));
+	new count = 0;
+	if(otherid != -1)
+	{
+		format(str, sizeof(str), ""GREY2_E"REPORT: "RED_E"%s(%i) reported %s(%i) for: "GREY_E"%s", pName[playerid], playerid, giveplayer, otherid, tmp);
+	}
+	else format(str, sizeof(str), ""GREY2_E"REPORT: "RED_E"%s(%i) reported: "GREY_E"%s", pName[playerid], playerid, tmp);
+	foreach(new ii : Player)
+	{
+		if(pAdmin[ii] == 0) continue;
+
+		SendClientMessage(ii, COLOR_RED, str);
+		InfoTD_MSG(ii, 3000, "~r~~h~New Report~w~!~n~Type /reports to view previous reports.");
+		count++;
+		PlayerPlaySound(ii, 1057, 0.0, 0.0, 0.0);
+	}
+	SetPVarInt(playerid, "ReportedPlayer", otherid);
+	format(str, sizeof(str), "5,9REPORT:3,0 %s(%i) reported %s(%i) for: 4%s", pName[playerid], playerid, giveplayer, otherid, tmp);
+	IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
+	if(otherid != -1)
+	{
+		format(str, sizeof(str), "%s(%i) reported %s(%i) - Reason: %s", pName[playerid], playerid, giveplayer, otherid, tmp);
+	}
+	else format(str, sizeof(str), "%s(%i) reported: %s", pName[playerid], playerid, tmp);
+	for(new ir = 1; ir < MAX_REPORTS - 1; ir++)
+	{
+		Reports[ir] = Reports[ir + 1];
+	}
+	Reports[MAX_REPORTS - 1] = str;
+
+	if(otherid != -1)
+	{
+		format(str, sizeof(str), ""SERVER_INITIALS" "YELLOW_E"Your report on %s(%i) has been saved and sent to administrators online.", giveplayer, otherid);
+		SendClientMessage(playerid, COLOR_YELLOW, str);
+	}
+	else SendClientMessage(playerid, COLOR_YELLOW, ""SERVER_INITIALS" "YELLOW_E"Your report has been saved and sent to administrators online.");
+	return true;
+}*/
 
 CMD:report(playerid, params[])
 {
@@ -37341,7 +38736,7 @@ CMD:report(playerid, params[])
 	}
 	Reports[MAX_REPORTS - 1] = str;
 
-	format(str, sizeof(str), ""CHANGEME" "YELLOW_E"Your report on %s(%i) has been saved and sent to administrators online.", giveplayer, otherid);
+	format(str, sizeof(str), ""SERVER_INITIALS" "YELLOW_E"Your report on %s(%i) has been saved and sent to administrators online.", giveplayer, otherid);
 	SendClientMessage(playerid, COLOR_YELLOW, str);
 
 	format(str, sizeof(str), "**[Report]** %s(%i) reported %s(%i) - Reason: %s", pName[playerid], playerid, giveplayer, otherid, tmp);
@@ -37385,7 +38780,7 @@ CMD:connectbots(playerid)
 	IRC_QuitBots(); // Disconnect Old bots
 
 	ConnectIRCBots();
-	SendClientMessage(playerid, COLOR_RED, ""CHANGEME" "GREY2_E"You have re-connected all IRC bots!");
+	SendClientMessage(playerid, COLOR_RED, ""SERVER_INITIALS" "GREY2_E"You have re-connected all IRC bots!");
 	return 1;
 }
 
@@ -37406,7 +38801,7 @@ stock ConnectIRCBots()
 
 	// Create the IRC groups
 	ircGroup = IRC_CreateGroup();
-	//SendClientMessage(playerid, COLOR_RED, ""CHANGEME" "GREY2_E"You have re-connected all IRC bots!");
+	//SendClientMessage(playerid, COLOR_RED, ""SERVER_INITIALS" "GREY2_E"You have re-connected all IRC bots!");
 	return 1;
 }
 
@@ -37621,8 +39016,8 @@ CMD:agod(playerid, params[])
 	{
 		SetPVarInt(playerid, "aGod", 1);
 		SetPlayerHealth(playerid, 9999);
-		SendClientMessage(playerid, COLOR_GREEN,""CHANGEME" "GREY_E"You have enabled admin godmode.");
-		SendClientMessage(playerid, COLOR_GREEN,""CHANGEME" "YELLOW_E"Type /agod off to disable it.");
+		SendClientMessage(playerid, COLOR_GREEN,""SERVER_INITIALS" "GREY_E"You have enabled admin godmode.");
+		SendClientMessage(playerid, COLOR_GREEN,""SERVER_INITIALS" "YELLOW_E"Type /agod off to disable it.");
 	}
 	else
 	{
@@ -37630,14 +39025,14 @@ CMD:agod(playerid, params[])
 		{
 			DeletePVar(playerid, "aGod");
 			SetPlayerHealth(playerid, 98);
-			SendClientMessage(playerid, COLOR_GREEN,""CHANGEME" "GREY_E"You have disabled godmode.");
+			SendClientMessage(playerid, COLOR_GREEN,""SERVER_INITIALS" "GREY_E"You have disabled godmode.");
 		}
 		else
 		{
 			SetPVarInt(playerid, "aGod", 1);
 			SetPlayerHealth(playerid, 9999);
-			SendClientMessage(playerid, COLOR_GREEN,""CHANGEME" "GREY_E"You have enabled godmode.");
-			SendClientMessage(playerid, COLOR_GREEN,""CHANGEME" "YELLOW_E"Type /agod off to disable it.");
+			SendClientMessage(playerid, COLOR_GREEN,""SERVER_INITIALS" "GREY_E"You have enabled godmode.");
+			SendClientMessage(playerid, COLOR_GREEN,""SERVER_INITIALS" "YELLOW_E"Type /agod off to disable it.");
 		}
 	}
 	return true;
@@ -37725,7 +39120,7 @@ CMD:heal(playerid, params[])
 	if(sscanf(params, "k<player_name>", otherid))
 	{
 		SetPlayerHealth(playerid, 97);
-		SendClientMessage(playerid, COLOR_GREEN,""CHANGEME" "GREEN_E"You have healed yourself!");
+		SendClientMessage(playerid, COLOR_GREEN,""SERVER_INITIALS" "GREEN_E"You have healed yourself!");
 	}
 	else
 	{
@@ -37736,7 +39131,7 @@ CMD:heal(playerid, params[])
 		if(GOD[otherid] != 0)
 			return Error(playerid, "Player has godmode and doesn't need to be healed!");
 		SetPlayerHealth(otherid, 97);
-		format(str, 90, ""CHANGEME" "GREEN_E"%s(%i) has healed you!", pName[playerid], playerid);
+		format(str, 90, ""SERVER_INITIALS" "GREEN_E"%s(%i) has healed you!", pName[playerid], playerid);
 		SendClientMessage(otherid, COLOR_GREEN, str);
 	}
 	return 1;
@@ -37763,7 +39158,7 @@ CMD:togarmour(playerid)
 		SetPlayerArmour(playerid, 50.0);
 		if(pPremium[playerid] == 3) SetPlayerArmour(playerid, 97.0);
 
-		SendClientMessage(playerid, COLOR_GREEN,""CHANGEME" "GREEN_E"You have enabled your armour!");
+		SendClientMessage(playerid, COLOR_GREEN,""SERVER_INITIALS" "GREEN_E"You have enabled your armour!");
 		SetPVarInt(playerid, "togArmour", 1);
 
 		format(query, sizeof(query), "UPDATE players SET TogArmour = 1 WHERE reg_id = %i", pRegID[playerid]);
@@ -37773,7 +39168,7 @@ CMD:togarmour(playerid)
 	{
 		SetPlayerArmour(playerid, 0.0);
 		SetPVarInt(playerid, "togArmour", 0);
-		SendClientMessage(playerid, COLOR_RED,""CHANGEME" "RED_E"You have disabled your armour!");
+		SendClientMessage(playerid, COLOR_RED,""SERVER_INITIALS" "RED_E"You have disabled your armour!");
 
 		format(query, sizeof(query), "UPDATE players SET TogArmour = 0 WHERE reg_id = %i", pRegID[playerid]);
 		MySQL_updateQuery(query);
@@ -37805,7 +39200,7 @@ CMD:god(playerid)
 		if(PlayerHit[playerid] == true)
 			return Error(playerid, "You can't enable godmode while being shot at!");
 
-		SendClientMessage(playerid, COLOR_GREEN, ""CHANGEME" "GREY_E"You have enabled god-mode. You will now have infinite health in stunt zones.");
+		SendClientMessage(playerid, COLOR_GREEN, ""SERVER_INITIALS" "GREY_E"You have enabled god-mode. You will now have infinite health in stunt zones.");
 		SendClientMessage(playerid, COLOR_RED, "> "YELLOW_E"You will not be able to use weapons with godmode enabled, type /god again to disable.");
 		ResetPlayerWeapons(playerid);
 		GOD[playerid] = 1;
@@ -37821,7 +39216,7 @@ CMD:god(playerid)
 	else
 	{
 		InfoTD_MSG(playerid, 4000, "~y~~h~You have ~r~disabled ~y~~h~godmode!");
-		SendClientMessage(playerid, COLOR_RED, ""CHANGEME" "GREY_E"You have disabled god-mode. You can now lose health in stunt zones.");
+		SendClientMessage(playerid, COLOR_RED, ""SERVER_INITIALS" "GREY_E"You have disabled god-mode. You can now lose health in stunt zones.");
 		SendClientMessage(playerid, COLOR_RED, "> "YELLOW_E"You can now freely use weapons.");
 		GOD[playerid] = 0;
 		SetPlayerHealth(playerid, 98);
@@ -37945,7 +39340,7 @@ CMD:spec(playerid, params[])
 	{
 		if(pAdmin[otherid] > pAdmin[playerid])
 		{
-			format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) has spectating disabled.", pName[otherid], otherid);
+			format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"%s(%i) has spectating disabled.", pName[otherid], otherid);
 			SendClientMessage(playerid, COLOR_GREY, str);
 			format(str, sizeof(str), ""RED_E"Server: "GREY_E"%s(%i) has tried to spectate you!", pName[playerid], playerid);
 			SendClientMessage(otherid, COLOR_GREY, str);
@@ -37961,7 +39356,7 @@ CMD:spec(playerid, params[])
 	GetPlayerName(otherid, giveplayer, sizeof(giveplayer));
 	if(pSpectating[otherid] != -1)
 	{
-		format(str, sizeof(str), ""CHANGEME" "GREY2_E"%s(%i) is currently in spectate mode!", giveplayer, otherid);
+		format(str, sizeof(str), ""SERVER_INITIALS" "GREY2_E"%s(%i) is currently in spectate mode!", giveplayer, otherid);
 		SendClientMessage(playerid, COLOR_GREY2, str);
 		return true;
 	}
@@ -38164,12 +39559,12 @@ CMD:togspec(playerid)
 	if(specOFF[playerid]== 1)
 	{
 		specOFF[playerid] = 0;
-		SendClientMessage(playerid, COLOR_GREEN,""CHANGEME" "GREY_E"Players will now be able to spectate you!");
+		SendClientMessage(playerid, COLOR_GREEN,""SERVER_INITIALS" "GREY_E"Players will now be able to spectate you!");
 	}
 	else
 	{
 		specOFF[playerid] = 1;
-		SendClientMessage(playerid, COLOR_RED,""CHANGEME" "GREY_E"Players will no longer be able to spectate you!");
+		SendClientMessage(playerid, COLOR_RED,""SERVER_INITIALS" "GREY_E"Players will no longer be able to spectate you!");
 	}
 	format(query, sizeof(query), "UPDATE players SET specoff=%d WHERE reg_id=%d", specOFF[playerid], pRegID[playerid]);
 	MySQL_updateQuery(query);
@@ -38191,15 +39586,15 @@ CMD:spectators(playerid, params[])
 	}
 
 	if(speccers == 0)
-		return SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"There isn't anyone spectating!");
+		return SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"There isn't anyone spectating!");
 
 	if(speccers == 1)
 	{
-		SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"Displaying a list of 1 player spectating:");
+		SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"Displaying a list of 1 player spectating:");
 	}
 	else
 	{
-		format(str, sizeof(str), ""CHANGEME" "GREY_E"Displaying a list of %d players spectating:", speccers);
+		format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"Displaying a list of %d players spectating:", speccers);
 		SendClientMessage(playerid, COLOR_GREY, str);
 	}
 
@@ -38374,9 +39769,9 @@ CMD:getin(playerid, params[])
 	PutPlayerInVehicle(playerid, vID, seat);
 	doingStunt[playerid] = 0;
 
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) teleported into your %s(%d) to seat %d.", pName[playerid], playerid, vehName[vv - 400], vID, seat);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"%s(%i) teleported into your %s(%d) to seat %d.", pName[playerid], playerid, vehName[vv - 400], vID, seat);
 	SendClientMessage(otherid, COLOR_GREY, str);
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"You teleported into %s(%i)'s %s(%d) to seat %d.", giveplayer, otherid, vehName[vv - 400], vID, seat);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"You teleported into %s(%i)'s %s(%d) to seat %d.", giveplayer, otherid, vehName[vv - 400], vID, seat);
 	SendClientMessage(playerid, COLOR_GREY, str);
 
 	format(str, sizeof(str), "4Server:3 %s(%i) teleported into %s(%i)'s %s(%d) to seat %d.", pName[playerid], playerid, giveplayer, otherid, vehName[vv - 400], vID, seat);
@@ -38403,7 +39798,7 @@ CMD:gotoxyz(playerid, params[])
 	else SetPlayerVehiclePosition(playerid, POS[0], POS[1], POS[2], 0);
 	doingStunt[playerid] = 0;
 
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"You have teleported yourself to %f %f %f!", POS[0], POS[1], POS[2]);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"You have teleported yourself to %f %f %f!", POS[0], POS[1], POS[2]);
 	SendClientMessage(playerid, COLOR_GREY, str);
 	return true;
 }
@@ -38453,11 +39848,11 @@ CMD:telep(playerid, params[])
 	doingStunt[p1] = 0;
 	doingStunt[p2] = 0;
 
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"You have teleported %s(%i) to %s(%i).", p1name, p1, p2name, p2);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"You have teleported %s(%i) to %s(%i).", p1name, p1, p2name, p2);
 	SendClientMessage(playerid, COLOR_GREY, str);
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) has teleported %s(%i) to you.", pName[playerid], playerid, p1name, p1);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"%s(%i) has teleported %s(%i) to you.", pName[playerid], playerid, p1name, p1);
 	SendClientMessage(p2, COLOR_GREY, str);
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) has teleported you to %s(%i).", pName[playerid], playerid, p2name, p2);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"%s(%i) has teleported you to %s(%i).", pName[playerid], playerid, p2name, p2);
 	SendClientMessage(p1, COLOR_GREY, str);
 
 	format(str, sizeof(str), "4Server:3 %s(%i) has teleported %s(%i) to %s(%i)", pName[playerid], playerid, p1name, p1, p2name, p2);
@@ -38507,12 +39902,12 @@ CMD:getrekt(playerid, params[])
 		SetPlayerDrunkLevel(otherid, 0);
 
 		rektPlayers[otherid] = 0;
-		format(str, sizeof(str), ""CHANGEME" "GREY_E" %s is not getting rekt anymore.", giveplayer, otherid);
+		format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E" %s is not getting rekt anymore.", giveplayer, otherid);
 
 	}
 	else{
 		rektPlayers[otherid] = 1;
-		format(str, sizeof(str), ""CHANGEME" "GREY_E" %s is now getting rekt.", giveplayer, otherid);
+		format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E" %s is now getting rekt.", giveplayer, otherid);
 	}
 
 	SendClientMessage(playerid, COLOR_GREY, str);
@@ -38551,7 +39946,7 @@ CMD:explode(playerid, params[])
 
 	GetPlayerName(otherid, giveplayer, sizeof(giveplayer));
 
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"You have exploded %s(%i).", giveplayer, otherid);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"You have exploded %s(%i).", giveplayer, otherid);
 	SendClientMessage(playerid, COLOR_GREY, str);
 	GetPlayerPos(otherid, POS[0], POS[1], POS[2]);
 	CreateExplosion(POS[0], POS[1], POS[2], 7, 5.0);
@@ -38851,12 +40246,12 @@ CMD:autofix(playerid)
 	if(pAutoFix[playerid] == 1)
 	{
 		pAutoFix[playerid] = 0;
-		SendClientMessage(playerid, COLOR_LB, ""CHANGEME" "LB2_E"You have "RED_E"disabled "LB2_E"autofix");
+		SendClientMessage(playerid, COLOR_LB, ""SERVER_INITIALS" "LB2_E"You have "RED_E"disabled "LB2_E"autofix");
 	}
 	else
 	{
 		pAutoFix[playerid] = 1;
-		SendClientMessage(playerid, COLOR_LB, ""CHANGEME" "LB2_E"You have "LG_E"enabled "LB2_E"autofix.");
+		SendClientMessage(playerid, COLOR_LB, ""SERVER_INITIALS" "LB2_E"You have "LG_E"enabled "LB2_E"autofix.");
 	}
 	if(pLogged[playerid] == true)
 	{
@@ -38871,12 +40266,12 @@ CMD:toggoto(playerid)
 	if(pGoTo[playerid] == 1)
 	{
 		pGoTo[playerid] = 0;
-		SendClientMessage(playerid, COLOR_LB, ""CHANGEME" "LB2_E"You have "LG_E"allowed "LB2_E"players to teleport to you.");
+		SendClientMessage(playerid, COLOR_LB, ""SERVER_INITIALS" "LB2_E"You have "LG_E"allowed "LB2_E"players to teleport to you.");
 	}
 	else
 	{
 		pGoTo[playerid] = 1;
-		SendClientMessage(playerid, COLOR_LB, ""CHANGEME" "LB2_E"You have "RED_E"disabled "LB2_E"players from teleporting to you.");
+		SendClientMessage(playerid, COLOR_LB, ""SERVER_INITIALS" "LB2_E"You have "RED_E"disabled "LB2_E"players from teleporting to you.");
 	}
 	if(pLogged[playerid] == true)
 	{
@@ -38893,12 +40288,12 @@ CMD:togpms(playerid)
 	if(GetPVarInt(playerid, "PMsDisabled") == 1)
 	{
 		DeletePVar(playerid, "PMsDisabled");
-		SendClientMessage(playerid, COLOR_LB, ""CHANGEME" "LB2_E"You have "LG_E"enabled "LB2_E"private messages.");
+		SendClientMessage(playerid, COLOR_LB, ""SERVER_INITIALS" "LB2_E"You have "LG_E"enabled "LB2_E"private messages.");
 	}
 	else
 	{
 		SetPVarInt(playerid, "PMsDisabled", 1);
-		SendClientMessage(playerid, COLOR_LB, ""CHANGEME" "LB2_E"You have "RED_E"disabled "LB2_E"private messages.");
+		SendClientMessage(playerid, COLOR_LB, ""SERVER_INITIALS" "LB2_E"You have "RED_E"disabled "LB2_E"private messages.");
 	}
 	format(query, sizeof(query), "UPDATE players SET togpms = %i WHERE reg_id = %i", GetPVarInt(playerid, "PMsDisabled"), pRegID[playerid]);
 	MySQL_updateQuery(query);
@@ -38910,12 +40305,12 @@ CMD:toghit(playerid)
 	if(GetPVarInt(playerid, "HitSound") == 0)
 	{
 		SetPVarInt(playerid, "HitSound", 1);
-		SendClientMessage(playerid, COLOR_LB, ""CHANGEME" "LB2_E"You have "LG_E"enabled "LB2_E"hitsounds.");
+		SendClientMessage(playerid, COLOR_LB, ""SERVER_INITIALS" "LB2_E"You have "LG_E"enabled "LB2_E"hitsounds.");
 	}
 	else
 	{
 		DeletePVar(playerid, "HitSound");
-		SendClientMessage(playerid, COLOR_LB, ""CHANGEME" "LB2_E"You have "RED_E"disabled "LB2_E"hitsounds.");
+		SendClientMessage(playerid, COLOR_LB, ""SERVER_INITIALS" "LB2_E"You have "RED_E"disabled "LB2_E"hitsounds.");
 	}
 	format(query, sizeof(query), "UPDATE players SET hitsound = %i WHERE reg_id = %i", GetPVarInt(playerid, "HitSound"), pRegID[playerid]);
 	MySQL_updateQuery(query);
@@ -38949,18 +40344,18 @@ CMD:goto(playerid, params[])
 
 	if(pSpectating[otherid] != -1)
 	{
-		format(str, sizeof(str), ""CHANGEME" "GREY2_E"%s(%i) is currently in spectate mode and can't be teleported to!", pName[otherid], otherid);
+		format(str, sizeof(str), ""SERVER_INITIALS" "GREY2_E"%s(%i) is currently in spectate mode and can't be teleported to!", pName[otherid], otherid);
 		SendClientMessage(playerid, COLOR_GREY2, str);
 		return true;
 	}
 	if(pSpawned[otherid] == 0)
 	{
-		format(str, sizeof(str), ""CHANGEME" "GREY2_E"%s(%i) is not spawned yet!", pName[otherid], otherid);
+		format(str, sizeof(str), ""SERVER_INITIALS" "GREY2_E"%s(%i) is not spawned yet!", pName[otherid], otherid);
 		SendClientMessage(playerid, COLOR_GREY2, str);
 		return true;
 	}
 	if(GetPlayerVirtualWorld(otherid) == 139) {
-		format(str, sizeof(str), ""CHANGEME" "GREY2_E"%s(%i) is in hungergames!", pName[otherid], otherid);
+		format(str, sizeof(str), ""SERVER_INITIALS" "GREY2_E"%s(%i) is in hungergames!", pName[otherid], otherid);
 		SendClientMessage(playerid, COLOR_GREY2, str);
 		return true;
 	}
@@ -39007,13 +40402,13 @@ CMD:goto(playerid, params[])
 		}
 		if(doingStunt[otherid] != 0)
 		{
-			format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) is currently in an area where you can't teleport to!", giveplayer, otherid);
+			format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"%s(%i) is currently in an area where you can't teleport to!", giveplayer, otherid);
 			SendClientMessage(playerid, COLOR_GREY, str);
 			return true;
 		}
 		if(InDM[otherid] != 0 || InEvent[otherid] != 0 || RaceParticipant[otherid] != 0 || isCbug[otherid])
 		{
-			format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) is currently in a Race/DM or Event and can't be teleported to!", giveplayer, otherid);
+			format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"%s(%i) is currently in a Race/DM or Event and can't be teleported to!", giveplayer, otherid);
 			SendClientMessage(playerid, COLOR_GREY, str);
 			return true;
 		}
@@ -39099,9 +40494,9 @@ CMD:goto(playerid, params[])
 	doingStunt[playerid] = 0;
 
 	// Send Message
-	format(str, sizeof(str), ""CHANGEME" "DARK_E"You teleported to {%06x}%s(%i).", pColor[otherid], giveplayer, otherid);
+	format(str, sizeof(str), ""SERVER_INITIALS" "DARK_E"You teleported to {%06x}%s(%i).", pColor[otherid], giveplayer, otherid);
 	SendClientMessage(playerid, COLOR_DARK, str);
-	format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "DARK_E"has teleported to you.", pColor[playerid], pName[playerid], playerid);
+	format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "DARK_E"has teleported to you.", pColor[playerid], pName[playerid], playerid);
 	SendClientMessage(otherid, COLOR_DARK, str);
 	if(pAdmin[playerid] == 0)
 	{
@@ -39130,13 +40525,13 @@ CMD:goto2(playerid, params[])
 
 	if(pSpectating[otherid] != -1)
 	{
-		format(str, sizeof(str), ""CHANGEME" "GREY2_E"%s(%i) is currently in spectate mode and can't be teleported to!", pName[otherid], otherid);
+		format(str, sizeof(str), ""SERVER_INITIALS" "GREY2_E"%s(%i) is currently in spectate mode and can't be teleported to!", pName[otherid], otherid);
 		SendClientMessage(playerid, COLOR_GREY2, str);
 		return true;
 	}
 	if(pSpawned[otherid] == 0)
 	{
-		format(str, sizeof(str), ""CHANGEME" "GREY2_E"%s(%i) is not spawned yet!", pName[otherid], otherid);
+		format(str, sizeof(str), ""SERVER_INITIALS" "GREY2_E"%s(%i) is not spawned yet!", pName[otherid], otherid);
 		SendClientMessage(playerid, COLOR_GREY2, str);
 		return true;
 	}
@@ -39181,13 +40576,13 @@ CMD:goto2(playerid, params[])
 		}
 		if(doingStunt[otherid] != 0)
 		{
-			format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) is currently in an area where you can't teleport to!", giveplayer, otherid);
+			format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"%s(%i) is currently in an area where you can't teleport to!", giveplayer, otherid);
 			SendClientMessage(playerid, COLOR_GREY, str);
 			return true;
 		}
 		if(InDM[otherid] != 0 || InEvent[otherid] != 0 || RaceParticipant[otherid] != 0)
 		{
-			format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) is currently in a Race/DM or Event and can't be teleported to!", giveplayer, otherid);
+			format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"%s(%i) is currently in a Race/DM or Event and can't be teleported to!", giveplayer, otherid);
 			SendClientMessage(playerid, COLOR_GREY, str);
 			return true;
 		}
@@ -39236,9 +40631,9 @@ CMD:goto2(playerid, params[])
 	doingStunt[playerid] = 0;
 
 	// Send Message
-	format(str, sizeof(str), ""CHANGEME" "DARK_E"You teleported to {%06x}%s(%i).", pColor[otherid], giveplayer, otherid);
+	format(str, sizeof(str), ""SERVER_INITIALS" "DARK_E"You teleported to {%06x}%s(%i).", pColor[otherid], giveplayer, otherid);
 	SendClientMessage(playerid, COLOR_DARK, str);
-	format(str, sizeof(str), ""CHANGEME" {%06x}%s(%i) "DARK_E"has teleported to you.", pColor[playerid], pName[playerid], playerid);
+	format(str, sizeof(str), ""SERVER_INITIALS" {%06x}%s(%i) "DARK_E"has teleported to you.", pColor[playerid], pName[playerid], playerid);
 	SendClientMessage(otherid, COLOR_DARK, str);
 	if(pAdmin[playerid] == 0)
 	{
@@ -39279,13 +40674,13 @@ CMD:gethere(playerid, params[])
 	}
 	if(pSpectating[otherid] != -1)
 	{
-		format(str, sizeof(str), ""CHANGEME" "GREY2_E"%s(%i) is currently in spectate mode!", pName[otherid], otherid);
+		format(str, sizeof(str), ""SERVER_INITIALS" "GREY2_E"%s(%i) is currently in spectate mode!", pName[otherid], otherid);
 		SendClientMessage(playerid, COLOR_GREY2, str);
 		return true;
 	}
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) has teleported you to themself.", pName[playerid], playerid);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"%s(%i) has teleported you to themself.", pName[playerid], playerid);
 	SendClientMessage(otherid, COLOR_GREY, str);
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"You have teleported %s(%i) to yourself.", giveplayer, otherid);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"You have teleported %s(%i) to yourself.", giveplayer, otherid);
 	SendClientMessage(playerid, COLOR_GREY, str);
 	format(str, sizeof(str), "4Server:3 %s(%i) has teleported %s(%i) to themselves", pName[playerid], playerid, giveplayer, otherid);
 	IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
@@ -39304,7 +40699,17 @@ CMD:gethere(playerid, params[])
 		SetPlayerPosition(otherid, POS[0], POS[1] +2, POS[2] +1, A);
 		SetPlayerInterior(otherid, GetPlayerInterior(playerid));
 	}
-	
+	/*if(InDM[otherid] != 0)
+	{
+		format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"You have been removed from deathmatch %s.", GetDMName(otherid));
+		SendClientMessage(otherid, COLOR_GREY, str);
+		format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"%s(%i) has been removed from deathmatch %s.", giveplayer, otherid, GetDMName(otherid));
+		SendClientMessage(playerid, COLOR_GREY, str);
+
+		RemovePlayerFromDM(otherid);
+		ResetPlayerWeapons(otherid);
+		SetPlayerWorldBounds(otherid, 20000.0, -20000.0, 20000.0, -20000.0);
+	}*/
 	if(IsInHouse{playerid} != 0)
 	{
 		IsInHouse{otherid} = 1;
@@ -39340,13 +40745,13 @@ CMD:bring(playerid, params[])
 		}
 		if(pGoTo[otherid] == 1)
 		{
-			format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) has player teleports disabled.", pName[otherid], otherid);
+			format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"%s(%i) has player teleports disabled.", pName[otherid], otherid);
 			SendClientMessage(playerid, COLOR_GREY, str);
 			return true;
 		}
 		if(doingStunt[otherid] != 0)
 		{
-			format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) is currently doing a challenge and can't be requested!", pName[otherid], otherid);
+			format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"%s(%i) is currently doing a challenge and can't be requested!", pName[otherid], otherid);
 			SendClientMessage(playerid, COLOR_GREY, str);
 			return true;
 		}
@@ -39357,7 +40762,7 @@ CMD:bring(playerid, params[])
 		}
 		if(InDM[otherid] != 0 || InEvent[otherid] != 0 || RaceParticipant[otherid] != 0)
 		{
-			format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) is currently in a Race/DM or Event and can't be teleported to you!", pName[otherid], otherid);
+			format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"%s(%i) is currently in a Race/DM or Event and can't be teleported to you!", pName[otherid], otherid);
 			SendClientMessage(playerid, COLOR_GREY, str);
 			return true;
 		}
@@ -39550,9 +40955,9 @@ CMD:givejetpack(playerid, params[])
 	if(doingStunt[otherid]!= 0)
 		return Error(playerid, "You can't give the player a jetpack in their location!");
 
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"You have given %s(%i) a jetpack!", pName[otherid], otherid);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"You have given %s(%i) a jetpack!", pName[otherid], otherid);
 	SendClientMessage(playerid, COLOR_GREY, str);
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) has given you a jetpack!", pName[playerid], playerid);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"%s(%i) has given you a jetpack!", pName[playerid], playerid);
 	SendClientMessage(otherid, COLOR_GREY, str);
 
 	SetPlayerSpecialAction(otherid, SPECIAL_ACTION_USEJETPACK);
@@ -39584,7 +40989,7 @@ CMD:slap(playerid, params[])
 	SetPlayerPos(otherid, POS[0], POS[1], POS[2] + height);
 	if(IsPlayerInAnyVehicle(otherid)) OnPlayerExitVehicle(otherid, GetPlayerVehicleID(otherid));
 
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"You have slapped %s(%i).", giveplayer, otherid);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"You have slapped %s(%i).", giveplayer, otherid);
 	SendClientMessage(playerid, COLOR_GREY, str);
 	AdminCommandLog("SLAP", playerid, otherid, "");
 	PlayerPlaySound(otherid, 1130, 0.0, 0.0, 0.0);
@@ -39626,8 +41031,8 @@ CMD:reward(playerid, params[])
 	format(str, sizeof(str), "4Server: 2Administrator %s(%d) has rewarded %s(%i) with $%d and %d score.",  pName[playerid], playerid, pName[otherid], otherid, money, score);
 	IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
 
-	SendClientMessage(otherid, COLOR_GREEN, ""CHANGEME" "GREEN_E"You have also received 1 report point!");
-	SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"Player has also received 1 report point.");
+	SendClientMessage(otherid, COLOR_GREEN, ""SERVER_INITIALS" "GREEN_E"You have also received 1 report point!");
+	SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"Player has also received 1 report point.");
 	pReportPoints[otherid]++;
 	format(query, sizeof(query), "UPDATE players SET report_points=report_points+1 WHERE reg_id=%d", pRegID[otherid]);
 	MySQL_updateQuery(query);
@@ -39669,9 +41074,9 @@ CMD:givecar(playerid, params[])
 		return Error(playerid, "You've entered an invalid vehicle ID/Name!");
 	}
 	GetPlayerName(otherid, giveplayer, sizeof(giveplayer));
-	format(str, sizeof(str), ""CHANGEME" "YELLOW_E"You have gave %s(%i) a %s.", giveplayer, otherid, vehName[spawnModel - 400]);
+	format(str, sizeof(str), ""SERVER_INITIALS" "YELLOW_E"You have gave %s(%i) a %s.", giveplayer, otherid, vehName[spawnModel - 400]);
 	SendClientMessage(playerid, COLOR_YELLOW, str);
-	format(str, sizeof(str), ""CHANGEME" "YELLOW_E"%s(%i) has given you a %s.", pName[playerid], playerid, vehName[spawnModel - 400]);
+	format(str, sizeof(str), ""SERVER_INITIALS" "YELLOW_E"%s(%i) has given you a %s.", pName[playerid], playerid, vehName[spawnModel - 400]);
 	SendClientMessage(otherid, COLOR_YELLOW, str);
 
 	if(!IsPlayerInAnyVehicle(playerid)) SpawnPlayerVehicle(otherid, spawnModel, false);
@@ -39708,12 +41113,12 @@ CMD:caps(playerid, params[])
 		if(pHidden[playerid] == 0)
 		{
 			format(str, sizeof(str), ""YELLOW_E"- AS - "RED_E"%s(%i) has disabled %s(%i) caps in chat.", pName[playerid], playerid, pName[otherid], otherid);
-			format(tmp, sizeof(tmp), ""CHANGEME" "RED_E"%s(%i) has disabled your caps in chat.", pName[playerid], playerid);
+			format(tmp, sizeof(tmp), ""SERVER_INITIALS" "RED_E"%s(%i) has disabled your caps in chat.", pName[playerid], playerid);
 		}
 		else
 		{
 			format(str, sizeof(str), ""YELLOW_E"- AS - "RED_E"%s(%d) caps have been disabled by an Administrator.", pName[otherid], otherid);
-			format(tmp, sizeof(tmp), ""CHANGEME" "RED_E"Your caps has been disabled by an admin.");
+			format(tmp, sizeof(tmp), ""SERVER_INITIALS" "RED_E"Your caps has been disabled by an admin.");
 		}
 		SendClientMessageToAll(COLOR_RED, str);
 
@@ -39731,12 +41136,12 @@ CMD:caps(playerid, params[])
 		if(pHidden[playerid] == 0)
 		{
 			format(str, sizeof(str), ""YELLOW_E"- AS - "GREEN_E"%s(%i) has enabled %s(%i) caps in chat.", pName[playerid], playerid, pName[otherid], otherid);
-			format(tmp, sizeof(tmp), ""CHANGEME" "GREEN_E"%s(%i) has enabled your caps in chat.", pName[playerid], playerid);
+			format(tmp, sizeof(tmp), ""SERVER_INITIALS" "GREEN_E"%s(%i) has enabled your caps in chat.", pName[playerid], playerid);
 		}
 		else
 		{
 			format(str, sizeof(str), ""YELLOW_E"- AS - "GREEN_E"%s(%d) caps have been enabled by an Administrator.", pName[otherid], otherid);
-			format(tmp, sizeof(tmp), ""CHANGEME" "GREEN_E"Your caps have been enabled by an admin.");
+			format(tmp, sizeof(tmp), ""SERVER_INITIALS" "GREEN_E"Your caps have been enabled by an admin.");
 		}
 		SendClientMessageToAll(COLOR_GREEN, str);
 
@@ -39769,10 +41174,10 @@ CMD:cuff(playerid, params[])
 
 	GetPlayerName(otherid, giveplayer, sizeof(giveplayer));
 	SetPlayerSpecialAction(otherid, SPECIAL_ACTION_CUFFED);
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"You have cuffed %s(%i).", giveplayer, otherid);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"You have cuffed %s(%i).", giveplayer, otherid);
 	SendClientMessage(playerid, COLOR_GREY, str);
 	SendClientMessage(playerid, COLOR_GREY, "Server: "GREY2_E"Type /uncuff to uncuff the player.");
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) has cuffed you for %i seconds.", pName[playerid], playerid, seconds);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"%s(%i) has cuffed you for %i seconds.", pName[playerid], playerid, seconds);
 	SendClientMessage(otherid, COLOR_GREY, str);
 	SetPVarInt(otherid, "cuffedTime", gettime()+seconds);
 	return true;
@@ -39792,9 +41197,9 @@ CMD:uncuff(playerid, params[])
 		return Error(playerid, "Player not connected!");
 	GetPlayerName(otherid, giveplayer, sizeof(giveplayer));
 	SetPlayerSpecialAction(otherid, SPECIAL_ACTION_NONE);
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"You have uncuffed %s(%i).", giveplayer, otherid);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"You have uncuffed %s(%i).", giveplayer, otherid);
 	SendClientMessage(playerid, COLOR_GREY, str);
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) has uncuffed you.", pName[playerid], playerid);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"%s(%i) has uncuffed you.", pName[playerid], playerid);
 	SendClientMessage(otherid, COLOR_GREY, str);
 	DeletePVar(otherid, "cuffedTime");
 	return true;
@@ -39819,7 +41224,7 @@ CMD:throw(playerid, params[])
 	SetPlayerPos(otherid, POS[0], POS[1], POS[2] + 20.0);
 	if(IsPlayerInAnyVehicle(otherid)) OnPlayerExitVehicle(otherid, GetPlayerVehicleID(otherid));
 
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"You have thrown %s(%i).", giveplayer, otherid);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"You have thrown %s(%i).", giveplayer, otherid);
 	SendClientMessage(playerid, COLOR_GREY, str);
 
 	PlayerPlaySound(otherid, 1130, 0.0, 0.0, 0.0);
@@ -39872,9 +41277,9 @@ CMD:giveweapon(playerid, params[])
 	GivePlayerWeapon(otherid, weaponID, ammo_a);
 
 
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) gave you a %s(%d) with %d ammo.", pName[playerid], playerid, weaponName, weaponID, ammo_a);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"%s(%i) gave you a %s(%d) with %d ammo.", pName[playerid], playerid, weaponName, weaponID, ammo_a);
 	SendClientMessage(otherid, COLOR_GREY, str);
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"You gave %s(%i) a %s(%d) with %d ammo.", giveplayer, otherid, weaponName, weaponID, ammo_a);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"You gave %s(%i) a %s(%d) with %d ammo.", giveplayer, otherid, weaponName, weaponID, ammo_a);
 	SendClientMessage(playerid, COLOR_GREY, str);
 
 	format(str, sizeof(str), "4Server:3 %s(%i) gave %s(%i) a %s(%d) with %d ammo.", pName[playerid], playerid, giveplayer, otherid, weaponName, weaponID, ammo_a);
@@ -39980,9 +41385,9 @@ CMD:peject(playerid, params[])
 	}
 
 	vv = GetVehicleModel(GetPlayerVehicleID(otherid));
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"You have successfully ejected %s(%i) from their %s.", giveplayer, otherid, vehName[vv - 400]);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"You have successfully ejected %s(%i) from their %s.", giveplayer, otherid, vehName[vv - 400]);
 	SendClientMessage(playerid, COLOR_GREY, str);
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) has ejected you from your %s.", pName[playerid], playerid, vehName[vv - 400]);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"%s(%i) has ejected you from your %s.", pName[playerid], playerid, vehName[vv - 400]);
 	SendClientMessage(otherid, COLOR_GREY, str);
 
 	format(str, sizeof(str), "4Server:3 %s(%i) has ejected %s(%i) from %s's %s", pName[playerid], playerid, giveplayer, otherid, giveplayer, vehName[vv - 400]);
@@ -40031,9 +41436,9 @@ CMD:setskin(playerid, params[])
 
 	SetPlayerSkin(otherid, skin);
 
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) has set your skin to %d (skin before: %d)", pName[playerid], playerid, skin, oldskin);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"%s(%i) has set your skin to %d (skin before: %d)", pName[playerid], playerid, skin, oldskin);
 	SendClientMessage(otherid, COLOR_GREY, str);
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"You have set %s(%i)'s skin to %d (skin before: %d)", giveplayer, otherid, skin, oldskin);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"You have set %s(%i)'s skin to %d (skin before: %d)", giveplayer, otherid, skin, oldskin);
 	SendClientMessage(playerid, COLOR_GREY, str);
 
 	format(str, sizeof(str), "4Server:3 %s(%i) has set %s(%i)'s skin to %d (skin before: %d)", pName[playerid], playerid, giveplayer, otherid, skin, oldskin);
@@ -40071,7 +41476,7 @@ CMD:sethealth(playerid, params[])
 	}
 
 	SetPlayerHealth(otherid, health);
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"You have set %s(%i)'s health to %d", giveplayer, otherid, health);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"You have set %s(%i)'s health to %d", giveplayer, otherid, health);
 	SendClientMessage(playerid, COLOR_GREY, str);
 	format(str, sizeof(str), "4Server:3 %s(%i) has set %s(%i)'s health to %d", pName[playerid], playerid, giveplayer, otherid, health);
 	IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
@@ -40101,7 +41506,7 @@ CMD:setarmour(playerid, params[]) {
 		armour = 98;
 
 	SetPlayerArmour(otherid, armour);
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"You have set %s(%i)'s armour to %d", pName[otherid], otherid, armour);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"You have set %s(%i)'s armour to %d", pName[otherid], otherid, armour);
 	SendClientMessage(playerid, COLOR_GREY, str);
 	format(str, sizeof(str), "4Server:3 %s(%i) has set %s(%i)'s armour to %d", pName[playerid], playerid, pName[otherid], otherid, armour);
 	IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
@@ -40597,9 +42002,9 @@ CMD:takemoney(playerid, params[])
 	GetPlayerName(otherid, giveplayer, sizeof(giveplayer));
 	GivePlayerCash(otherid, -money);
 
-	format(str, sizeof(str), ""CHANGEME" "RED_E"You have removed "GREEN_E"$%s "RED_E"from %s(%i)", ToCurrency(money), giveplayer, otherid);
+	format(str, sizeof(str), ""SERVER_INITIALS" "RED_E"You have removed "GREEN_E"$%s "RED_E"from %s(%i)", ToCurrency(money), giveplayer, otherid);
 	SendClientMessage(playerid, COLOR_RED, str);
-	format(str, sizeof(str), ""CHANGEME" "RED_E"%s(%i) has taken away "GREEN_E"$%s "RED_E"from you.", pName[playerid], playerid, ToCurrency(money));
+	format(str, sizeof(str), ""SERVER_INITIALS" "RED_E"%s(%i) has taken away "GREEN_E"$%s "RED_E"from you.", pName[playerid], playerid, ToCurrency(money));
 	SendClientMessage(otherid, COLOR_RED, str);
 	format(str, sizeof(str), "4Server:3%s(%i) has taken $%s from %s(%i)", pName[playerid], playerid, ToCurrency(money), giveplayer, otherid);
 	IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
@@ -40626,9 +42031,9 @@ CMD:setscore(playerid, params[])
 	pScore[otherid] = score;
 	SetPlayerScore(otherid, pScore[otherid]);
 
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"You have set %s(%i)'s score to %d", giveplayer, otherid, score);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"You have set %s(%i)'s score to %d", giveplayer, otherid, score);
 	SendClientMessage(playerid, COLOR_GREY, str);
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) set your score to %d", pName[playerid], playerid, score);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"%s(%i) set your score to %d", pName[playerid], playerid, score);
 	SendClientMessage(otherid, COLOR_GREY, str);
 	format(str, sizeof(str), "4Server:3 %s(%i) set %s(%i)'s score to %d", pName[playerid], playerid, giveplayer, otherid, score);
 	IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
@@ -40652,9 +42057,9 @@ CMD:setkills(playerid, params[])
 	GetPlayerName(otherid, giveplayer, sizeof(giveplayer));
 
 	pInfo[otherid][pKills] = kills;
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"You have set %s(%i)'s kills to %d", giveplayer, otherid, kills);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"You have set %s(%i)'s kills to %d", giveplayer, otherid, kills);
 	SendClientMessage(playerid, COLOR_GREY, str);
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) set your kills to %d", pName[playerid], playerid, kills);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"%s(%i) set your kills to %d", pName[playerid], playerid, kills);
 	SendClientMessage(otherid, COLOR_GREY, str);
 	format(str, sizeof(str), "4Server:3 %s(%i) set %s(%i)'s kills to %d", pName[playerid], playerid, giveplayer, otherid, kills);
 	IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
@@ -40679,9 +42084,9 @@ CMD:setdeaths(playerid, params[])
 	GetPlayerName(otherid, giveplayer, sizeof(giveplayer));
 
 	pInfo[otherid][pDeaths] = kills;
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"You have set %s(%i)'s deaths to %d", giveplayer, otherid, kills);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"You have set %s(%i)'s deaths to %d", giveplayer, otherid, kills);
 	SendClientMessage(playerid, COLOR_GREY, str);
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) set your deaths to %d", pName[playerid], playerid, kills);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"%s(%i) set your deaths to %d", pName[playerid], playerid, kills);
 	SendClientMessage(otherid, COLOR_GREY, str);
 	format(str, sizeof(str), "4Server:3 %s(%i) set %s(%i)'s deaths to %d", pName[playerid], playerid, giveplayer, otherid, kills);
 	IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
@@ -40706,9 +42111,9 @@ CMD:sethours(playerid, params[])
 	GetPlayerName(otherid, giveplayer, sizeof(giveplayer));
 
 	pTotalHours[otherid] = kills;
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"You have set %s(%i)'s hours to %d", giveplayer, otherid, kills);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"You have set %s(%i)'s hours to %d", giveplayer, otherid, kills);
 	SendClientMessage(playerid, COLOR_GREY, str);
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) set your hours to %d", pName[playerid], playerid, kills);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"%s(%i) set your hours to %d", pName[playerid], playerid, kills);
 	SendClientMessage(otherid, COLOR_GREY, str);
 	format(str, sizeof(str), "4Server:3 %s(%i) set %s(%i)'s hours to %d", pName[playerid], playerid, giveplayer, otherid, kills);
 	IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
@@ -40740,9 +42145,9 @@ CMD:setmoney(playerid, params[])
 	ResetPlayerCash(otherid);
 	GivePlayerCash(otherid, money);
 
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"You have set %s(%i)'s money to $%s", giveplayer, otherid, ToCurrency(money));
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"You have set %s(%i)'s money to $%s", giveplayer, otherid, ToCurrency(money));
 	SendClientMessage(playerid, COLOR_GREY, str);
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) set your money to $%s", pName[playerid], playerid, ToCurrency(money));
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"%s(%i) set your money to $%s", pName[playerid], playerid, ToCurrency(money));
 	SendClientMessage(otherid, COLOR_GREY, str);
 
 	format(str, sizeof(str), "4Server:3 %s(%i) set %s(%i)'s money to $%s", pName[playerid], playerid, giveplayer, otherid, ToCurrency(money));
@@ -40774,9 +42179,9 @@ CMD:setcookies(playerid, params[])
 	pCookies[otherid] = 0;
 	GivePlayerCookie(otherid, cookies);
 
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"You have set %s(%i)'s cookies to %s", giveplayer, otherid, ToCurrency(cookies));
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"You have set %s(%i)'s cookies to %s", giveplayer, otherid, ToCurrency(cookies));
 	SendClientMessage(playerid, COLOR_GREY, str);
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) set your cookies to %s", pName[playerid], playerid, ToCurrency(cookies));
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"%s(%i) set your cookies to %s", pName[playerid], playerid, ToCurrency(cookies));
 	SendClientMessage(otherid, COLOR_GREY, str);
 
 	format(str, sizeof(str), "4Server:3 %s(%i) set %s(%i)'s cookies to %s", pName[playerid], playerid, giveplayer, otherid, ToCurrency(cookies));
@@ -40817,7 +42222,7 @@ function UpdateGScore(playerid, gName[], gScore)
 		mysql_format(g_SQL_handle, query, sizeof(query), "UPDATE groups SET gScore=%d WHERE gName='%e'", gScore, gName);
 		MySQL_updateQuery(query);
 
-		format(str, sizeof(str), ""CHANGEME" "GREY_E"You have set %s's group score to %d.", gName, gScore);
+		format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"You have set %s's group score to %d.", gName, gScore);
 		SendClientMessage(playerid, COLOR_GREY, str);
 
 
@@ -40827,7 +42232,82 @@ function UpdateGScore(playerid, gName[], gScore)
 	}
 	return 1;
 }
+/*CMD:osetcash(playerid, params[])
+{
+	if(pAdmin[playerid] < 5)
+		if(!IsPlayerAdmin(playerid))
+			return Error(playerid, "You are not authorized to use this command!");
 
+	new player[24], money;
+	if(sscanf(params, "s[24]d", player, money))
+	{
+		Usage(playerid, "/setmoney <name> <money>");
+		return true;
+	}
+
+
+	foreach(new ii : Player)
+	{
+		GetPlayerName(ii, PlayerName, MAX_PLAYER_NAME);
+
+		if(strfind(PlayerName, player, true) != -1)
+		{
+			Error(playerid, "Player is online, you can use /setcash on them.");
+			return true;
+		}
+	}
+
+	new escaped_player[24];
+	mysql_real_escape_string(player, escaped_player);
+
+	format(query, sizeof(query), "SELECT ip FROM players WHERE name='%s'", escaped_player);
+	MySQL_query(query, true, "OnOBanQueryData", "issi", playerid, escaped_player, tmp, datez);
+	return true;
+}
+
+forward OnOBanQueryData(adminid, NameToBan[], banReason[], banTime);
+public OnOBanQueryData(adminid, NameToBan[], banReason[], banTime)
+{
+	if(!MySQL_rowCount())
+	{
+		format(str, sizeof(str), "[ERROR] "GREY_E"Account '%s' does not exist.", NameToBan);
+		SendClientMessage(adminid, COLOR_WHITE, str);
+	}
+	else
+	{
+		MySQL_getString(0, 0, PlayerIP);
+		if(banTime != 0)
+		{
+			banTime = gettime() + (datez * 86400);
+			format(str, sizeof(str), "- AS - "RED_E"You have temp-banned %s (IP: %s) from the server.", NameToBan, PlayerIP);
+			SendClientMessage(adminid, COLOR_YELLOW, str);
+			format(str, sizeof(str), "4Server:3 %s(%i) has temp-banned %s from the server.", pName[adminid], adminid, NameToBan);
+			IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
+			if(pHidden[adminid] == 0)
+				format(str, sizeof(str), "- AS - "RED_E"%s(%i) has temp-banned %s from the server.", pName[adminid], adminid, NameToBan);
+			else
+				format(str, sizeof(str), "- AS - "RED_E"%s has been temp-banned by an Administrator.", pName[adminid], adminid, NameToBan);
+			SendClientMessageToAll(COLOR_YELLOW, str);
+		}
+		else
+		{
+			format(str, sizeof(str), "- AS - "RED_E"You have banned %s (IP: %s) from the server.", NameToBan, PlayerIP);
+			SendClientMessage(adminid, COLOR_YELLOW, str);
+			format(str, sizeof(str), "4Server:3 %s(%i) has banned %s from the server.", pName[adminid], adminid, NameToBan);
+			IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
+			if(pHidden[adminid] == 0)
+				format(str, sizeof(str), "- AS - "RED_E"%s(%i) has banned %s from the server.", pName[adminid], adminid, NameToBan);
+			else
+				format(str, sizeof(str), "- AS - "RED_E"%s has been banned by an Administrator.", pName[adminid], adminid, NameToBan);
+			SendClientMessageToAll(COLOR_YELLOW, str);
+		}
+
+		format(query, sizeof(query), "INSERT INTO bans(user_banned, bIP, user_banner, ban_reason, ban_timestamp, ban_time) VALUES ('%s', '%s', '%s', '%s', UNIX_TIMESTAMP(), %d)", NameToBan, PlayerIP, pName[adminid], banReason, banTime);
+		MySQL_updateQuery(query);
+	}
+	return true;
+}
+*/
 CMD:setbcash(playerid, params[])
 {
 	if(pAdmin[playerid] < 5)
@@ -40851,9 +42331,9 @@ CMD:setbcash(playerid, params[])
 	format(query, sizeof(query), "UPDATE players SET bmoney=%d WHERE reg_id=%d", money, pRegID[otherid]);
 	MySQL_updateQuery(query);
 
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"You have set %s(%i)'s bank money to $%s", giveplayer, otherid, ToCurrency(money));
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"You have set %s(%i)'s bank money to $%s", giveplayer, otherid, ToCurrency(money));
 	SendClientMessage(playerid, COLOR_GREY, str);
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) set your bank money to $%s", pName[playerid], playerid, ToCurrency(money));
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"%s(%i) set your bank money to $%s", pName[playerid], playerid, ToCurrency(money));
 	SendClientMessage(otherid, COLOR_GREY, str);
 
 	format(str, sizeof(str), "4Server:3 %s(%i) set %s(%i)'s bank money to $%s", pName[playerid], playerid, giveplayer, otherid, ToCurrency(money));
@@ -40886,7 +42366,7 @@ CMD:racekick(playerid, params[])
 
 	if(RaceParticipant[otherid] < 1)
 	{
-		format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) isn't in a race!", giveplayer, otherid);
+		format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"%s(%i) isn't in a race!", giveplayer, otherid);
 		SendClientMessage(playerid, COLOR_GREY, str);
 		return true;
 	}
@@ -40966,7 +42446,7 @@ CMD:eventkick(playerid, params[])
 		DeletePVar(otherid, "DerbyVeh");
 		SetTimer("EndEventCheck", 1000, 0);
 		SetTimer("EndDerbyCheck", 2000, 0);
-		SendClientMessage(otherid, COLOR_RED, ""CHANGEME" "GREY_E"You have been kicked from the event by an admin!");
+		SendClientMessage(otherid, COLOR_RED, ""SERVER_INITIALS" "GREY_E"You have been kicked from the event by an admin!");
 	}
 	return true;
 }
@@ -41660,12 +43140,12 @@ CMD:seepms(playerid)
 	if(pInfo[playerid][pSeePMs] == 0)
 	{
 		pInfo[playerid][pSeePMs] = 1;
-		SendClientMessage(playerid, COLOR_GREEN, ""CHANGEME" "LG_E"You have enabled 'See PMs' feature.");
+		SendClientMessage(playerid, COLOR_GREEN, ""SERVER_INITIALS" "LG_E"You have enabled 'See PMs' feature.");
 	}
 	else
 	{
 		pInfo[playerid][pSeePMs] = 0;
-		SendClientMessage(playerid, COLOR_RED, ""CHANGEME" "RED_E"You have disabled 'See PMs' feature.");
+		SendClientMessage(playerid, COLOR_RED, ""SERVER_INITIALS" "RED_E"You have disabled 'See PMs' feature.");
 	}
 	format(query, sizeof(query), "UPDATE players SET seepms=%d WHERE reg_id=%d", pInfo[playerid][pSeePMs], pRegID[playerid]);
 	MySQL_updateQuery(query);
@@ -41954,7 +43434,250 @@ public ProcessOfflineHelper(playerid, playername[],leveltomake)
 	}
 	return true;
 }
+/*CMD:makemapper(playerid, params[])
+{
+	if(pAdmin[playerid] < 5) return Error(playerid, "You are not authorized to use this command!");
 
+	new alevel;
+	if(sscanf(params, "k<player_name>d", otherid, alevel))
+	{
+		Usage(playerid, "/makemapper <ID/Name> <0, 1>");
+		return true;
+	}
+
+	if(otherid == INVALID_PLAYER_ID)
+		return Error(playerid, "Player not connected!");
+	if(alevel > 1)
+		return Error(playerid, "Level can't be higher than 1!");
+	if(alevel < 0)
+		return Error(playerid, "Level can't be lower than 0!");
+
+	GetPlayerName(otherid, giveplayer, sizeof(giveplayer));
+	if(pLogged[otherid] == false)
+	{
+		format(str, sizeof(str), "ERROR: "GREY2_E"Player %s(%i) isn't logged in!", giveplayer, otherid);
+		SendClientMessage(playerid, COLOR_RED, str);
+		return true;
+	}
+	if(pMapper[otherid] == alevel)
+	{
+		format(str, sizeof(str), "ERROR: "GREY2_E"Player %s(%i) is already level %d!", giveplayer, otherid, alevel);
+		SendClientMessage(playerid, COLOR_RED, str);
+		return true;
+	}
+
+	switch(alevel)
+	{
+		case 0:
+		{
+			format(str, sizeof(str), ""YELLOW_E"- AS - "SBLUE_E"%s(%i) has removed %s(%d)'s Mapper status.", pName[playerid], playerid, giveplayer, otherid);
+			SendClientMessageToAll(COLOR_SBLUE, str);
+			format(str, sizeof(str), "4Server: 2%s(%i) has removed %s(%d)'s Mapper status.", pName[playerid], playerid, giveplayer, otherid);
+			IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
+			DestroyDynamic3DTextLabel(admin3D[playerid]);
+			admin3D[playerid] = Text3D:-1;
+		}
+		case 1:
+		{
+			format(str, sizeof(str), ""YELLOW_E"- AS - "SBLUE_E"%s(%i) has given %s(%d) Mapper status.", pName[playerid], playerid, giveplayer, otherid);
+			SendClientMessageToAll(COLOR_SBLUE, str);
+			format(str, sizeof(str), "4Server: 2%s(%i) has given %s(%d) Mapper status.", pName[playerid], playerid, giveplayer, otherid);
+			IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
+		}
+	}
+
+	format(query, sizeof(query), "UPDATE players SET mapper=%d WHERE reg_id=%d", alevel, pRegID[otherid]);
+	MySQL_updateQuery(query);
+
+	pMapper[otherid] = alevel;
+	return true;
+}
+CMD:omakemapper(playerid, params[])
+{
+	if(pAdmin[playerid] < 5) return Error(playerid, "You are not authorized to use this command!");
+
+	new playername[25],leveltomake;
+	if(sscanf(params, "si", playername,leveltomake))
+	{
+		Usage(playerid, "/omakemapper <Full Name> <0, 1>");
+		return true;
+	}
+
+	foreach(new i: Player)
+	{
+		if(strcmp(playername, pName[i], false) == 0)
+		{
+			return Error(playerid, "That player is currently online. Please use /makemapper.");
+		}
+	}
+
+
+	mysql_format(g_SQL_handle, query, sizeof(query), "SELECT reg_id, mapper FROM players WHERE Name = '%e'", playername);
+	mysql_tquery(g_SQL_handle, query, "ProcessOfflineMapper", "isi", playerid, playername,leveltomake);
+	return true;
+}
+forward ProcessOfflineMapper(playerid, playername[],leveltomake);
+public ProcessOfflineMapper(playerid, playername[],leveltomake)
+{
+	if(!cache_num_rows()) return Error(playerid, "That account does not exist.");
+
+	new premium = cache_get_field_content_int(0, "mapper");
+	new id = cache_get_field_content_int(0, "reg_id");
+	if(leveltomake == 1)
+	{
+		if(premium == 1) return Error(playerid, "This user is already a mapper.");
+
+		mysql_format(g_SQL_handle, query, sizeof(query), "UPDATE players SET mapper = 1 WHERE reg_id = %i", id);
+		mysql_tquery(g_SQL_handle, query);
+
+
+
+		format(str, sizeof(str), ""RED_E"[OFFLINE]** "LG_E"%s(%i) "LB_E"has given "YELLOW_E"mapper"LB_E" to "LG_E"%s", pName[playerid], playerid, playername);
+		SendClientMessageToAll(COLOR_LB, str);
+
+		format(str, sizeof(str), "4Server: 2[OFFLINE] %s(%i) has given mapper to %s(%i)", pName[playerid], playerid, playername);
+		IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
+	}
+	else if(leveltomake == 0)
+	{
+		if(premium == 0) return Error(playerid, "This user is a regular player already.");
+
+		mysql_format(g_SQL_handle, query, sizeof(query), "UPDATE players SET mapper = 0 WHERE reg_id = %i", id);
+		mysql_tquery(g_SQL_handle, query);
+
+
+
+		format(str, sizeof(str), ""RED_E"[OFFLINE]** "LG_E"%s(%i) "LB_E"has removed "YELLOW_E"mapper"LB_E" from "LG_E"%s", pName[playerid], playerid, playername);
+		SendClientMessageToAll(COLOR_LB, str);
+
+		format(str, sizeof(str), "4Server: 2[OFFLINE] %s(%i) has removed mapper from %s(%i)", pName[playerid], playerid, playername);
+		IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
+
+	}
+	return true;
+}
+CMD:makedev(playerid, params[])
+{
+	if(pAdmin[playerid] < 5) return Error(playerid, "You are not authorized to use this command!");
+
+	new alevel;
+	if(sscanf(params, "k<player_name>d", otherid, alevel))
+	{
+		Usage(playerid, "/makedev <ID/Name> <0, 1>");
+		return true;
+	}
+
+	if(otherid == INVALID_PLAYER_ID)
+		return Error(playerid, "Player not connected!");
+	if(alevel > 1)
+		return Error(playerid, "Level can't be higher than 1!");
+	if(alevel < 0)
+		return Error(playerid, "Level can't be lower than 0!");
+
+	GetPlayerName(otherid, giveplayer, sizeof(giveplayer));
+	if(pLogged[otherid] == false)
+	{
+		format(str, sizeof(str), "ERROR: "GREY2_E"Player %s(%i) isn't logged in!", giveplayer, otherid);
+		SendClientMessage(playerid, COLOR_RED, str);
+		return true;
+	}
+	if(pDeveloper[otherid] == alevel)
+	{
+		format(str, sizeof(str), "ERROR: "GREY2_E"Player %s(%i) is already level %d!", giveplayer, otherid, alevel);
+		SendClientMessage(playerid, COLOR_RED, str);
+		return true;
+	}
+
+	switch(alevel)
+	{
+		case 0:
+		{
+			format(str, sizeof(str), ""YELLOW_E"- AS - "SBLUE_E"%s(%i) has removed %s(%d)'s Developer status.", pName[playerid], playerid, giveplayer, otherid);
+			SendClientMessageToAll(COLOR_SBLUE, str);
+			format(str, sizeof(str), "4Server: 2%s(%i) has removed %s(%d)'s Developer status.", pName[playerid], playerid, giveplayer, otherid);
+			IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
+			DestroyDynamic3DTextLabel(admin3D[playerid]);
+			admin3D[playerid] = Text3D:-1;
+		}
+		case 1:
+		{
+			format(str, sizeof(str), ""YELLOW_E"- AS - "SBLUE_E"%s(%i) has given %s(%d) Developer status.", pName[playerid], playerid, giveplayer, otherid);
+			SendClientMessageToAll(COLOR_SBLUE, str);
+			format(str, sizeof(str), "4Server: 2%s(%i) has given %s(%d) Developer status.", pName[playerid], playerid, giveplayer, otherid);
+			IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
+		}
+	}
+
+	format(query, sizeof(query), "UPDATE players SET helper=%d WHERE reg_id=%d", alevel, pRegID[otherid]);
+	MySQL_updateQuery(query);
+
+	pDeveloper[otherid] = alevel;
+	return true;
+}
+CMD:omakedev(playerid, params[])
+{
+	if(pAdmin[playerid] < 5) return Error(playerid, "You are not authorized to use this command!");
+
+	new playername[25],leveltomake;
+	if(sscanf(params, "si", playername,leveltomake))
+	{
+		Usage(playerid, "/pmakedev <Full Name> <0, 1>");
+		return true;
+	}
+
+	foreach(new i: Player)
+	{
+		if(strcmp(playername, pName[i], false) == 0)
+		{
+			return Error(playerid, "That player is currently online. Please use /makedev.");
+		}
+	}
+
+
+	mysql_format(g_SQL_handle, query, sizeof(query), "SELECT reg_id, developer FROM players WHERE Name = '%e'", playername);
+	mysql_tquery(g_SQL_handle, query, "ProcessOfflineDeveloper", "isi", playerid, playername,leveltomake);
+	return true;
+}
+forward ProcessOfflineDeveloper(playerid, playername[],leveltomake);
+public ProcessOfflineDeveloper(playerid, playername[],leveltomake)
+{
+	if(!cache_num_rows()) return Error(playerid, "That account does not exist.");
+
+	new premium = cache_get_field_content_int(0, "developer");
+	new id = cache_get_field_content_int(0, "reg_id");
+	if(leveltomake == 1)
+	{
+		if(premium == 1) return Error(playerid, "This user is already a developer.");
+
+		mysql_format(g_SQL_handle, query, sizeof(query), "UPDATE players SET developer = 1 WHERE reg_id = %i", id);
+		mysql_tquery(g_SQL_handle, query);
+
+
+
+		format(str, sizeof(str), ""RED_E"[OFFLINE]** "LG_E"%s(%i) "LB_E"has given "YELLOW_E"developer"LB_E" to "LG_E"%s", pName[playerid], playerid, playername);
+		SendClientMessageToAll(COLOR_LB, str);
+
+		format(str, sizeof(str), "4Server: 2[OFFLINE] %s(%i) has given developer to %s(%i)", pName[playerid], playerid, playername);
+		IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
+	}
+	else if(leveltomake == 0)
+	{
+		if(premium == 0) return Error(playerid, "This user is a regular player already.");
+
+		mysql_format(g_SQL_handle, query, sizeof(query), "UPDATE players SET developer = 0 WHERE reg_id = %i", id);
+		mysql_tquery(g_SQL_handle, query);
+
+
+
+		format(str, sizeof(str), ""RED_E"[OFFLINE]** "LG_E"%s(%i) "LB_E"has removed "YELLOW_E"developer"LB_E" from "LG_E"%s", pName[playerid], playerid, playername);
+		SendClientMessageToAll(COLOR_LB, str);
+
+		format(str, sizeof(str), "4Server: 2[OFFLINE] %s(%i) has removed developer from %s(%i)", pName[playerid], playerid, playername);
+		IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
+
+	}
+	return true;
+}*/
 CMD:omakeadmin(playerid, params[])
 {
 	if(pAdmin[playerid] < 5) return Error(playerid, "You are not authorized to use this command!");
@@ -42099,7 +43822,7 @@ CMD:givepremium(playerid, params[])
 
 	if(alevel == 3)
 	{
-		format(str, sizeof(str), ""CHANGEME" "LB_E"%s(%i) set you as a "YELLOW_E"VIP Player", pName[playerid], playerid);
+		format(str, sizeof(str), ""SERVER_INITIALS" "LB_E"%s(%i) set you as a "YELLOW_E"VIP Player", pName[playerid], playerid);
 		SendClientMessage(otherid, COLOR_LB, str);
 		format(str, sizeof(str), ""RED_E"** "LG_E"%s(%i) "LB_E"has given "YELLOW_E"VIP "LB_E"membership to "LG_E"%s(%i)", pName[playerid], playerid, giveplayer, otherid);
 		SendClientMessageToAll(COLOR_LB, str);
@@ -42116,7 +43839,7 @@ CMD:givepremium(playerid, params[])
 	}
 	else if(alevel > 0)
 	{
-		format(str, sizeof(str), ""CHANGEME" "LB_E"%s(%i) set you to a premium member (Level: %d)", pName[playerid], playerid, alevel);
+		format(str, sizeof(str), ""SERVER_INITIALS" "LB_E"%s(%i) set you to a premium member (Level: %d)", pName[playerid], playerid, alevel);
 		SendClientMessage(otherid, COLOR_LB, str);
 		format(str, sizeof(str), ""RED_E"** "LG_E"%s(%i) "LB_E"has given premium membership to "LG_E"%s(%i) "GREY_E"(Level %d)", pName[playerid], playerid, giveplayer, otherid, alevel);
 		SendClientMessageToAll(COLOR_LB, str);
@@ -42132,7 +43855,7 @@ CMD:givepremium(playerid, params[])
 	}
 	else
 	{
-		format(str, sizeof(str), ""CHANGEME" "LB_E"%s(%i) has removed your premium membership.", pName[playerid], playerid);
+		format(str, sizeof(str), ""SERVER_INITIALS" "LB_E"%s(%i) has removed your premium membership.", pName[playerid], playerid);
 		SendClientMessage(otherid, COLOR_LB, str);
 		format(str, sizeof(str), ""RED_E"** "LG_E"%s(%i) "LB_E"has removed "LG_E"%s(%i) "LB_E"premium membership.", pName[playerid], playerid, giveplayer, otherid);
 		SendClientMessageToAll(COLOR_LB, str);
@@ -42191,7 +43914,7 @@ CMD:givetemppremium(playerid, params[])
 	iTemp = gettime() + 86400 * dayz;
 	if(alevel == 3)
 	{
-		format(str, sizeof(str), ""CHANGEME" "LB_E"%s(%i) set you as a "YELLOW_E"VIP Player "LB_E"for %d days.", pName[playerid], playerid, dayz);
+		format(str, sizeof(str), ""SERVER_INITIALS" "LB_E"%s(%i) set you as a "YELLOW_E"VIP Player "LB_E"for %d days.", pName[playerid], playerid, dayz);
 		SendClientMessage(otherid, COLOR_LB, str);
 		format(str, sizeof(str), ""RED_E"** "LG_E"%s(%i) "LB_E"has given "YELLOW_E"VIP "LB_E"membership to "LG_E"%s(%i) "LB_E"for %d days.", pName[playerid], playerid, giveplayer, otherid, dayz);
 		SendClientMessageToAll(COLOR_LB, str);
@@ -42202,7 +43925,7 @@ CMD:givetemppremium(playerid, params[])
 	}
 	else if(alevel > 0)
 	{
-		format(str, sizeof(str), ""CHANGEME" "LB_E"%s(%i) set you to a premium member (Level: %d) for %d days.", pName[playerid], playerid, alevel, dayz);
+		format(str, sizeof(str), ""SERVER_INITIALS" "LB_E"%s(%i) set you to a premium member (Level: %d) for %d days.", pName[playerid], playerid, alevel, dayz);
 		SendClientMessage(otherid, COLOR_LB, str);
 		format(str, sizeof(str), ""RED_E"** "LG_E"%s(%i) "LB_E"has given premium membership to "LG_E"%s(%i) "GREY_E"(Level %d) "LB_E"for %d days.", pName[playerid], playerid, giveplayer, otherid, alevel, dayz);
 		SendClientMessageToAll(COLOR_LB, str);
@@ -42213,7 +43936,7 @@ CMD:givetemppremium(playerid, params[])
 	}
 	else
 	{
-		format(str, sizeof(str), ""CHANGEME" "LB_E"%s(%i) has removed your premium membership.", pName[playerid], playerid);
+		format(str, sizeof(str), ""SERVER_INITIALS" "LB_E"%s(%i) has removed your premium membership.", pName[playerid], playerid);
 		SendClientMessage(otherid, COLOR_LB, str);
 		format(str, sizeof(str), ""RED_E"** "LG_E"%s(%i) "LB_E"has removed "LG_E"%s(%i) "LB_E"premium membership.", pName[playerid], playerid, giveplayer, otherid);
 		SendClientMessageToAll(COLOR_LB, str);
@@ -42339,7 +44062,7 @@ function a_ChangePlayerName(otherplayer, playerid, nname[])
 		MySQL_updateQuery(query);
 		format(str, sizeof(str), "4Server:3 %s(%d) has changed %s's name to '%s'", pName[playerid], playerid, oldname, nname);
 		IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
-		format(str, sizeof(str), ""CHANGEME" "LB2_E"%s(%d) has changed your name to \"%s\".", pName[playerid], playerid, nname);
+		format(str, sizeof(str), ""SERVER_INITIALS" "LB2_E"%s(%d) has changed your name to \"%s\".", pName[playerid], playerid, nname);
 		SendClientMessage(otherplayer, COLOR_LB, str);
 		Info(otherplayer, "Make sure you log in with this new name on your next connect!");
 		format(str, sizeof(str), "- AS - "LB2_E"You have changed %s(%d) name to \"%s\".", oldname, otherplayer, nname);
@@ -42483,7 +44206,7 @@ function ChangePlayerName2(playerid, nname[])
 			format(str, sizeof(str), ""LB_E"Server: "LIME_E"%s(%d) has changed their name to '%s'.", pName[playerid], playerid, nname);
 			SendClientMessageToAll(COLOR_WHITEP, str);
 
-			format(str, sizeof(str), ""CHANGEME" "LB2_E"You have changed your name to '%s'", nname);
+			format(str, sizeof(str), ""SERVER_INITIALS" "LB2_E"You have changed your name to '%s'", nname);
 			SendClientMessage(playerid, COLOR_LB, str);
 			Info(playerid, "Make sure you log in with this new name on your next connect!");
 
@@ -42580,7 +44303,7 @@ function ChangePlayerName_cShop(playerid, nname[])
 	{
 			new oldname[24], newname[24];
 			GetPlayerName(playerid, oldname, sizeof(oldname));
-			format(str, sizeof(str), ""CHANGEME" "WHITEP_E"%s(%d) has purchased a name change for 650 cookies!", pName[playerid], playerid);
+			format(str, sizeof(str), ""SERVER_INITIALS" "WHITEP_E"%s(%d) has purchased a name change for 650 cookies!", pName[playerid], playerid);
 			SendClientMessageToAll(COLOR_WHITEP, str);
 			format(str, sizeof(str), "4Server:3 %s(%d) has changed their name to %s.", pName[playerid], playerid, nname);
 			IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
@@ -42589,7 +44312,7 @@ function ChangePlayerName_cShop(playerid, nname[])
 
 			mysql_format(g_SQL_handle, query, sizeof(query), "UPDATE players SET name='%e' WHERE reg_id=%d", nname, pRegID[playerid]);
 			MySQL_updateQuery(query);
-			format(str, sizeof(str), ""CHANGEME" "LB2_E"You have changed your name to '%s'", nname);
+			format(str, sizeof(str), ""SERVER_INITIALS" "LB2_E"You have changed your name to '%s'", nname);
 			SendClientMessage(playerid, COLOR_LB, str);
 			Info(playerid, "Make sure you log in with this new name on every connect!");
 
@@ -43359,7 +45082,25 @@ CMD:cnrann(playerid, params[])
 	return true;
 }
 
+/*CMD:ann2(playerid, params[])
+{
+	if(pAdmin[playerid] < 3)
+		return Error(playerid, "You are not authorized to use this command!");
 
+	if(sscanf(params, "s[128]", tmp))
+	{
+		Usage(playerid, "/ann2 <msg>");
+		return true;
+	}
+	format(str, sizeof(str), ""ORANGE_E"Server Announcement:\n\n"LB2_E"%s", tmp);
+	foreach(new ii : Player)
+	{
+		ShowPlayerDialog(ii, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""LB2_E"Server: "RED_E"Announcement", str, "Close", "");
+	}
+	format(str, sizeof(str), "4Announcement:3 %s(%i) announced2 '%s'", pName[playerid], playerid, tmp);
+	IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
+	return true;
+}*/
 CMD:invite(playerid)
 {
 	if(pAdmin[playerid] < 4)
@@ -43369,7 +45110,25 @@ CMD:invite(playerid)
 		""WHITE_E"Invite Players", ""dot""ORANGE_E"CnR Minigame\n"dot""LB_E"Derby Minigame\n"dot""GREEN_E"Fallout Minigame\n"dot""WHITEP_E"LMS Minigame", "Select", "Back");
 	return true;
 }
+/*CMD:ann3(playerid, params[])
+{
+	if(pAdmin[playerid] < 3)
+		return Error(playerid, "You are not authorized to use this command!");
 
+	if(sscanf(params, "s[128]", tmp))
+	{
+		Usage(playerid, "/ann3 <msg>");
+		return true;
+	}
+	format(str, sizeof(str), ""ORANGE_E"Question of the day!:\n\n"LB2_E"%s", tmp);
+	foreach(new ii : Player)
+	{
+		ShowPlayerDialog(ii, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""LB2_E"mf: "RED_E"Announcement", str, "Yes", "Yes");
+	}
+	format(str, sizeof(str), "4>> 3 %s(%i) announced3 '%s'", pName[playerid], playerid, tmp);
+	IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
+	return true;
+}*/
 CMD:ann4(playerid, params[])
 {
 	if(pAdmin[playerid] < 3)
@@ -43380,7 +45139,7 @@ CMD:ann4(playerid, params[])
 		Usage(playerid, "/ann4 <msg>");
 		return true;
 	}
-	format(str, sizeof(str), ""RED_E":: "WHITEP_E"CHANGEME "RED_E":: "LB2_E"%s", tmp);
+	format(str, sizeof(str), ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"%s", tmp);
 	SendClientMessageToAll(COLOR_LB, str);
 	return true;
 }
@@ -43489,8 +45248,8 @@ CMD:admins(playerid)
 	{
 		if(count2 == 0 || pAdmin[playerid] < 2)
 		{
-			SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"There are no administrators online.");
-			SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"Use /report if you suspect a player of cheating.");
+			SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"There are no administrators online.");
+			SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"Use /report if you suspect a player of cheating.");
 			return true;
 		}
 	}
@@ -43554,7 +45313,89 @@ CMD:admins(playerid)
 	return 1;
 }
 CMD:admin(playerid) return cmd_admins(playerid);
+/*CMD:admins(playerid)
+{
+	if(pLogged[playerid] == false)
+		return Error(playerid, "You must be registered to use this command! (/register)");
 
+	new count = 0, count2 = 0;
+
+	foreach(new ii : Player)
+	{
+		if(pAdmin[ii] > 0 && pHidden[ii] == 0 && pmhidden[ii] == 0) count++;
+		if(pHidden[ii] != 0 || pmhidden[ii] != 0) count2++;
+	}
+
+	if(count == 0)
+	{
+		if(count2 == 0 || pAdmin[playerid] < 2)
+		{
+			SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"There are no administrators online.");
+			SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"Use /report if you suspect a player of cheating.");
+			return true;
+		}
+	}
+
+	new line3[900];
+	if(count != 0 || count2 != 0)
+	{
+		format(str, sizeof(str), ""WHITEP_E"Admins Online: "WHITE_E"%d", count);
+		format(line3, sizeof(line3), ""WHITE_E"There are %d staff members online:\n", count);
+	}
+
+	foreach(new ii : Player)
+	{
+	    if(pAdmin[ii] > 0)
+	    {
+			if(pAdmin[playerid] > 0)
+			{
+				switch(pAdmin[ii])
+				{
+					case 1: tmp = "{8A2BE2}(Admin Level 1)";
+					case 2: tmp = "{8A2BE2}(Admin Level 2)";
+					case 3: tmp = "{8A2BE2}(Admin Level 3)";
+					case 4: tmp = "{FF4500}(Lead Admin)";
+					case 5: tmp = "{2633E0}(Management)";
+					case 6: tmp = "{FF0000}(Owner)";
+				}
+			}
+			else
+			{
+				switch(pAdmin[ii])
+				{
+					case 1..3: tmp = "{8A2BE2}(Admin)";
+					case 4: tmp = "{FF4500}(Lead Admin)";
+					case 5: tmp = "{2633E0}(Management)";
+					case 6: tmp = "{FF0000}(Owner)";
+				}
+			}
+
+			if(pAdmin[ii] > 0 && cAFK[ii] > 20) format(line3, sizeof(line3), "%s\n{%06x}%s (ID: %i) %s "WHITE_E"(AFK)", line3, pColor[ii], pName[ii], ii, tmp);
+			if(pAdmin[ii] > 0 && pHidden[ii] == 0 && pmhidden[ii] == 0 && cAFK[ii] == 0) format(line3, sizeof(line3), "%s\n{%06x}%s (ID: %i) %s", line3, pColor[ii], pName[ii], ii, tmp);
+			if(pAdmin[playerid] > 1 && cAFK[ii] == 0)
+			{
+				if(GetPVarInt(ii, "FullHidden") == 0)
+				{
+					if(pHidden[ii] && cAFK[ii] < 20) format(line3, sizeof(line3), "%s\n{%06x}%s (ID: %i) %s "WHITE_E"(Hidden Administrator)", line3, pColor[ii], pName[ii], ii, tmp);
+					else if(pHidden[ii] && cAFK[ii] > 20) format(line3, sizeof(line3), "%s\n{%06x}%s (ID: %i) %s "WHITE_E"(Hidden Administrator) (AFK)", line3, pColor[ii], pName[ii], ii, tmp);
+					else if(pmhidden[ii] && pAdmin[playerid] > 4 && cAFK[ii] < 20) format(line3, sizeof(line3), "%s\n{%06x}%s (ID: %i) %s "WHITE_E"(Hidden Management)", line3, pColor[ii], pName[ii], ii, tmp);
+					else if(pmhidden[ii] && pAdmin[playerid] > 4 && cAFK[ii] > 20) format(line3, sizeof(line3), "%s\n{%06x}%s (ID: %i) %s "WHITE_E"(Hidden Management) (AFK)", line3, pColor[ii], pName[ii], ii, tmp);
+				}
+				else
+				{
+					new name[24];
+					GetPVarString(ii, "OldNick", name, sizeof(name));
+					if(cAFK[ii] > 20) format(line3, sizeof(line3), "%s\n{%06x}%s (ID: %i) %s "WHITE_E"(%s Full-Hidden) (AFK)", line3, pColor[ii], pName[ii], ii, tmp, name);
+					else format(line3, sizeof(line3), "%s\n{%06x}%s (ID: %i) %s "WHITE_E"(%s Full-Hidden)", line3, pColor[ii], pName[ii], ii, tmp, name);
+				}
+			}
+		}
+	}
+
+	format(line3, sizeof(line3), "%s\n\n\n"WHITE_E"To report a hacker, use "YELLOW_E"/report!\n\n"GREY2_E"Do not PM any admins for no reason.\nThe server is also being watched from IRC.", line3);
+	ShowPlayerDialog(playerid, 16, DIALOG_STYLE_MSGBOX, str, line3, "Close", "");
+	return true;
+}*/
 
 CMD:helpers(playerid)
 {
@@ -43575,7 +45416,7 @@ CMD:helpers(playerid)
 
 	if(count == 0)
 	{
-		SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"There are no helpers online!");
+		SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"There are no helpers online!");
 		return true;
 	}
 
@@ -43633,7 +45474,7 @@ CMD:developers(playerid, params[])
 
 	if(count == 0)
 	{
-		SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"There are no developers online!");
+		SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"There are no developers online!");
 		return true;
 	}
 
@@ -43673,7 +45514,7 @@ CMD:developers(playerid, params[])
 			displayed = displayed + 1;
 		}
 	}
-	format(line3, sizeof(line3), "%s\n\n\n"WHITE_E"You can suggest new features and report bugs at CHANGEMEserver.com/forums!", line3);
+	format(line3, sizeof(line3), "%s\n\n\n"WHITE_E"You can suggest new features and report bugs at mfserver.com/forums!", line3);
 
 	ShowPlayerDialog(playerid, 16, DIALOG_STYLE_MSGBOX, str, line3, "Close", "");
 
@@ -43693,7 +45534,7 @@ CMD:mappers(playerid, params[])
 
 	if(count == 0)
 	{
-		SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"There are no mappers online!");
+		SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"There are no mappers online!");
 		return true;
 	}
 
@@ -43733,7 +45574,7 @@ CMD:mappers(playerid, params[])
 			displayed = displayed + 1;
 		}
 	}
-	format(line3, sizeof(line3), "%s\n\n\n"WHITE_E"You can suggest new features and report bugs at CHANGEMEserver.com/forums!", line3);
+	format(line3, sizeof(line3), "%s\n\n\n"WHITE_E"You can suggest new features and report bugs at mfserver.com/forums!", line3);
 
 	ShowPlayerDialog(playerid, 16, DIALOG_STYLE_MSGBOX, str, line3, "Close", "");
 
@@ -43753,7 +45594,7 @@ CMD:premiums(playerid)
 		}
 	}
 	if(count == 0)
-		return SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"There are no premium members online.");
+		return SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"There are no premium members online.");
 
 	new displayed;
 
@@ -43844,7 +45685,7 @@ CMD:settempname(playerid, params[])
 	SavePlayerStats(otherid);
 	if(SetPlayerName(otherid, tmp) != 1)
 	{
-		format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i)'s name has not been changed to \"%s\". Please double check the name!", giveplayer, otherid, tmp);
+		format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"%s(%i)'s name has not been changed to \"%s\". Please double check the name!", giveplayer, otherid, tmp);
 		SendClientMessage(playerid, COLOR_GREY, str);
 		return true;
 	}
@@ -43895,7 +45736,7 @@ CMD:a(playerid, params[])
 	}
 
 	if(strcmp("XeonTM", pName[playerid]) && strcmp("Xeon[rK]", pName[playerid])) format(str, sizeof(str), ""RED_E"[Admin Chat] "LG_E"%s(%i): "LB_E"%s", pName[playerid], playerid, params);
-	else format(str, sizeof(str), ""RED_E"[Admin Chat] "LG_E"Xeon?(%i): "LB_E"%s", playerid, params);
+	else format(str, sizeof(str), ""RED_E"[Admin Chat] "LG_E"Xeon™(%i): "LB_E"%s", playerid, params);
 
 	SendAdminMessage(COLOR_LB, str);
 	if(i != -1) SendAdminMessage(COLOR_LB, line);
@@ -44005,7 +45846,7 @@ CMD:p(playerid, params[])
 	}
 
 	if(strcmp("XeonTM", pName[playerid]) && strcmp("Xeon[rK]", pName[playerid])) format(str, sizeof(str), ""YELLOW_E"[Premium Chat] "SBLUE_E"%s(%i): "WHITEP_E"%s", pName[playerid], playerid, params);
-	else format(str, sizeof(str), ""YELLOW_E"[Premium Chat] "SBLUE_E"Xeon?(%i): "WHITEP_E"%s", playerid, params);
+	else format(str, sizeof(str), ""YELLOW_E"[Premium Chat] "SBLUE_E"Xeon™(%i): "WHITEP_E"%s", playerid, params);
 	foreach(new ii : Player) if(pPremium[ii] > 0 || pAdmin[ii]) if(GetPVarInt(ii, "BadSports") == 0) SendClientMessage(ii, COLOR_WHITEP, str);
 	if(i != -1) foreach(new ii : Player) if(pPremium[ii] > 0 || pAdmin[ii]) if(GetPVarInt(ii, "BadSports") == 0) SendClientMessage(ii, COLOR_WHITEP, line);
 	format(str, sizeof(str), "4[Premium Chat]3 %s(%i): 2%s", pName[playerid], playerid, params);
@@ -44122,7 +45963,43 @@ CMD:mchat(playerid, params[])
 	if(i != -1) IRC_GroupSay(ircGroup, IRC_aCHANNEL, line);
 	return true;
 }
+/*CMD:question(playerid, params[])
+{
+	if(isnull(params))
+	{
+		Usage(playerid, "/question <your question>");
+		return true;
+	}
+	if(GetPVarInt(playerid, "UsedAsk") == 2) return Error(playerid, "You can only ask questions 2 times per minute!");
 
+	format(tmp, sizeof(tmp), ""RED_E"*** "SBLUE_E"%s(%d) has asked a question!", pName[playerid], playerid);
+	format(str, sizeof(str), ""RED_E"*** "SBLUE_E"Question: %s", params);
+	SetPVarInt(playerid, "askedQuestion", 1);
+	if(strlen(params) > 100)
+	{
+		Error(playerid, "Too long, keep your question below 100 characters.");
+		return true;
+	}
+	foreach(new i : Player)
+	{
+		if(Helper[i] > 0 || pAdmin[i] > 0)
+		{
+			SendClientMessage(i, COLOR_SBLUE, tmp);
+			SendClientMessage(i, COLOR_SBLUE, str);
+			PlayerPlaySound(i, 1057, 0.0, 0.0, 0.0);
+			if(GetPVarInt(i, "infoSent") == 0)
+			{
+				SetPVarInt(i, "infoSent", 1);
+				Info(i, "Type /reply <ID/Name> to answer this persons question!");
+			}
+		}
+	}
+	if(GetPVarInt(playerid, "UsedAsk") == 0) SetTimerEx("ResetAsk", 60000, false, "i", playerid);
+	new counts = GetPVarInt(playerid, "UsedAsk") + 1;
+	SetPVarInt(playerid, "UsedAsk", counts);
+	SendClientMessage(playerid, COLOR_WHITEP,""RED_E"Server: "WHITEP_E"Your question has been sent to the server helpers. Please wait for a response!");
+	return true;
+}*/
 CMD:ask(playerid,params[]) return cmd_question(playerid,params);
 CMD:question(playerid, params[])
 {
@@ -44792,10 +46669,10 @@ CMD:buildrace(playerid, params[])
 		if(RaceBuilt == 1)
 			return Error(playerid, "You can't build a race now! Someone else already is.");
 
-		SendClientMessage(playerid, COLOR_YELLOW, ""CHANGEME" You are now building a race");
-		SendClientMessage(playerid, COLOR_YELLOW, ""CHANGEME" /cp - Place a checkpoint | /dcp - Delete a checkpoint");
-		SendClientMessage(playerid, COLOR_YELLOW, ""CHANGEME" /scp - Select Checkpoint | /rcp - Replace checkpoint");
-		SendClientMessage(playerid, COLOR_YELLOW, ""CHANGEME" /clearrace - Start over again | /saverace - Save your build parkour.");
+		SendClientMessage(playerid, COLOR_YELLOW, ""SERVER_INITIALS" You are now building a race");
+		SendClientMessage(playerid, COLOR_YELLOW, ""SERVER_INITIALS" /cp - Place a checkpoint | /dcp - Delete a checkpoint");
+		SendClientMessage(playerid, COLOR_YELLOW, ""SERVER_INITIALS" /scp - Select Checkpoint | /rcp - Replace checkpoint");
+		SendClientMessage(playerid, COLOR_YELLOW, ""SERVER_INITIALS" /clearrace - Start over again | /saverace - Save your build parkour.");
 
 		RaceBuilders[playerid] = 1;
 		RaceBuilt = 1;
@@ -44826,10 +46703,10 @@ CMD:buildparkour(playerid, params[])
 		if(ParkourBuilt == 1)
 			return Error(playerid, "You can't build a parkour now! Someone else already is.");
 
-		SendClientMessage(playerid, COLOR_YELLOW, ""CHANGEME" You are now building a parkour!");
-		SendClientMessage(playerid, COLOR_YELLOW, ""CHANGEME" /pcp - Place a checkpoint | /pdcp - Delete a checkpoint");
-		SendClientMessage(playerid, COLOR_YELLOW, ""CHANGEME" /pscp - Select Checkpoint | /prcp - Replace checkpoint");
-		SendClientMessage(playerid, COLOR_YELLOW, ""CHANGEME" /clearparkour - Start over again | /saveparkour - Save your build parkour.");
+		SendClientMessage(playerid, COLOR_YELLOW, ""SERVER_INITIALS" You are now building a parkour!");
+		SendClientMessage(playerid, COLOR_YELLOW, ""SERVER_INITIALS" /pcp - Place a checkpoint | /pdcp - Delete a checkpoint");
+		SendClientMessage(playerid, COLOR_YELLOW, ""SERVER_INITIALS" /pscp - Select Checkpoint | /prcp - Replace checkpoint");
+		SendClientMessage(playerid, COLOR_YELLOW, ""SERVER_INITIALS" /clearparkour - Start over again | /saveparkour - Save your build parkour.");
 
 		ParkourBuilders[playerid] = 1;
 		ParkourBuilt = 1;
@@ -44924,7 +46801,7 @@ CMD:scp(playerid, params[])
 			Error(playerid, "Invalid checkpoint!");
 			return 1;
 		}
-		format(str,sizeof(str), ""CHANGEME" Selected checkpoint %d", sele);
+		format(str,sizeof(str), ""SERVER_INITIALS" Selected checkpoint %d", sele);
 		SendClientMessage(playerid, COLOR_GREEN, str);
 		BActiveCP(playerid, sele);
 		BSelectedCheckpoint = sele;
@@ -44954,7 +46831,7 @@ CMD:pscp(playerid, params[])
 			Error(playerid, "Invalid checkpoint!");
 			return 1;
 		}
-		format(str,sizeof(str), ""CHANGEME" Selected checkpoint %d", sele);
+		format(str,sizeof(str), ""SERVER_INITIALS" Selected checkpoint %d", sele);
 		SendClientMessage(playerid, COLOR_GREEN, str);
 		pBActiveCP(playerid, sele);
 		pBSelectedCheckpoint = sele;
@@ -44988,7 +46865,7 @@ CMD:rcp(playerid, params[])
 
 	BActiveCP(playerid, BSelectedCheckpoint);
 
-	format(tmp,sizeof(tmp), ""CHANGEME" Checkpoint %d replaced: %f, %f, %f.", BSelectedCheckpoint, POS[0], POS[1], POS[2]);
+	format(tmp,sizeof(tmp), ""SERVER_INITIALS" Checkpoint %d replaced: %f, %f, %f.", BSelectedCheckpoint, POS[0], POS[1], POS[2]);
 	SendClientMessage(playerid, COLOR_GREEN, tmp);
 	return 1;
 }
@@ -45019,7 +46896,7 @@ CMD:prcp(playerid, params[])
 
 	pBActiveCP(playerid, pBSelectedCheckpoint);
 
-	format(tmp,sizeof(tmp), ""CHANGEME" Checkpoint %d replaced: %f, %f, %f.", pBSelectedCheckpoint, POS[0], POS[1], POS[2]);
+	format(tmp,sizeof(tmp), ""SERVER_INITIALS" Checkpoint %d replaced: %f, %f, %f.", pBSelectedCheckpoint, POS[0], POS[1], POS[2]);
 	SendClientMessage(playerid, COLOR_GREEN, tmp);
 	return 1;
 }
@@ -45060,7 +46937,7 @@ CMD:dcp(playerid)
 		BSelectedCheckpoint= 0;
 	}
 	BActiveCP(playerid, BSelectedCheckpoint);
-	SendClientMessage(playerid, COLOR_GREEN, ""CHANGEME" Checkpoint deleted!");
+	SendClientMessage(playerid, COLOR_GREEN, ""SERVER_INITIALS" Checkpoint deleted!");
 	return 1;
 }
 
@@ -45100,7 +46977,7 @@ CMD:pdcp(playerid)
 		pBSelectedCheckpoint= 0;
 	}
 	pBActiveCP(playerid, pBSelectedCheckpoint);
-	SendClientMessage(playerid, COLOR_GREEN, ""CHANGEME" Checkpoint deleted!");
+	SendClientMessage(playerid, COLOR_GREEN, ""SERVER_INITIALS" Checkpoint deleted!");
 	return 1;
 }
 
@@ -45196,7 +47073,7 @@ CMD:saverace(playerid, params[])
 	}
 	fclose(raceFile);
 	DisablePlayerRaceCheckpoint(playerid);
-	format(str, sizeof(str), ""CHANGEME" Your race '%s' has been saved.", str);
+	format(str, sizeof(str), ""SERVER_INITIALS" Your race '%s' has been saved.", str);
 	SendClientMessage(playerid, COLOR_GREEN, str);
 	mysql_format(g_SQL_handle, query, sizeof(query), "INSERT INTO `racetimes`(race) VALUES('%e')", str);
 	MySQL_updateQuery(query);
@@ -45262,7 +47139,7 @@ CMD:saveparkour(playerid, params[])
 	}
 	fclose(ParkourFile);
 	DisablePlayerRaceCheckpoint(playerid);
-	format(tmp, sizeof(tmp), ""CHANGEME" Your parkour '%s' has been saved.", str);
+	format(tmp, sizeof(tmp), ""SERVER_INITIALS" Your parkour '%s' has been saved.", str);
 	SendClientMessage(playerid, COLOR_GREEN, tmp);
 	mysql_format(g_SQL_handle, query, sizeof(query), "INSERT INTO `parkourtimes`(parkour) VALUES('%e')", str);
 	MySQL_updateQuery(query);
@@ -45303,7 +47180,7 @@ CMD:loadrace(playerid, params[])
 		"LB2_E"Bigfoot\n"LB2_E"Bone\n"LB2_E"Tierra\n"LB2_E"Catalina\n"LB2_E"Quarry\n"LB2_E"Madness\n"LB2_E"LSmadness\n"LB2_E"Rock\n"LB2_E"Flint\n"LB2_E"Graveyard\n"LB2_E"UpDown\n"LB2_E"Chinarun\n"LB2_E"UpChilliad\n"LB2_E"Skyfall\n"LB2_E"GoingtoSF\n"LB2_E"Cesar");
 		strcat(line2, "\n"LB2_E"Badlands\n"LB2_E"NFS\n"LB2_E"Drag\n"LB2_E"Drag2\n"LB2_E"County\n"LB2_E"LsDrag\n"LB2_E"Boatrace\n"LB2_E"Smuggler\n"LB2_E"CountryRun\n"LB2_E"Mexico\n"LB2_E"8Track\n"LB2_E"DirtRace\n"LB2_E"Bandit\n"LB2_E"Liberty\n"LB2_E"LVDrag2\n"LB2_E"LsDrag2\n"LB2_E"Beach2\n"LB2_E"Circuit_LS\n"LB2_E"Canal\n"LB2_E"NP2");
 		strcat(line2, "\n"LB2_E"Roamer\n"LB2_E"VettelCircle\n"LB2_E"Fierro\n"LB2_E"ShortDrag\n"LB2_E"Detour\n"LB2_E"Ascension\n"LB2_E"VagosCircuit\n"LB2_E"CarparkShowdown\n"LB2_E"AlleyFreestyle\n"LB2_E"Meltdown\n"LB2_E"RaceInChina\n"LB2_E"Speedster\n"LB2_E"TrollBridge\n"LB2_E"MissionaryHillGP\n"LB2_E"Wallrider\n"LB2_E"GapTheBridge");
-		ShowPlayerDialog(playerid, 163, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Race List (76 Races)", line2, "Start", "Close");
+		ShowPlayerDialog(playerid, 163, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Race List (76 Races)", line2, "Start", "Close");
 		return true;
 	}
 
@@ -45351,7 +47228,7 @@ CMD:loadparkour(playerid, params[])
 		new line2[1500];
 		strcat(line2, ""LB2_E"Grove\n"LB2_E"Kinciad\n"LB2_E"Factory\n"LB2_E"Chinarun\n"LB2_E"Troll3\n"LB2_E"Niagara\n"LB2_E"SfSprint\n"LB2_E"BridgeSprint\n"LB2_E"Parkour5\n"LB2_E"Cicling\n"LB2_E"Stamina\n"LB2_E"KeyboardBreaker\n"LB2_E"Grove Street\n"LB2_E"Castle walls\n"LB2_E"KeyboardBreaker2\n"LB2_E"GoldClub\n"LB2_E"GetToPizza\n"LB2_E"BeFirst");
 		strcat(line2, "\n"LB2_E"Troll4\n"LB2_E"Troll5\n"LB2_E"Swim\n"LB2_E"Hayclimb\n"LB2_E"AroundTheBar\n"LB2_E"ChilliadExtra\n"LB2_E"1Million\n"LB2_E"AA_Race\n");
-		ShowPlayerDialog(playerid, 165, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Parkour list (24 Races)", line2, "Start", "Close");
+		ShowPlayerDialog(playerid, 165, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Parkour list (24 Races)", line2, "Start", "Close");
 		return true;
 	}
 
@@ -45449,10 +47326,10 @@ CMD:parkourlist(playerid) {
 	}
 
 	if(!count)
-		ShowPlayerDialog(playerid, 9999, DIALOG_STYLE_LIST, "CHANGEME - Parkour List", "There are currently no participants in the parkour!", "Ok", "");
+		ShowPlayerDialog(playerid, 9999, DIALOG_STYLE_LIST, "mf - Parkour List", "There are currently no participants in the parkour!", "Ok", "");
 
 	else
-		ShowPlayerDialog(playerid, 9999, DIALOG_STYLE_LIST, "CHANGEME - Parkour List", str, "Ok", "");
+		ShowPlayerDialog(playerid, 9999, DIALOG_STYLE_LIST, "mf - Parkour List", str, "Ok", "");
 
 	return 1;
 }
@@ -45480,7 +47357,7 @@ CMD:deleterace(playerid, params[])
 	}
 
 	fremove(raceName);
-	format(str, sizeof(str), ""CHANGEME" The race '%s' has been deleted.", tmp);
+	format(str, sizeof(str), ""SERVER_INITIALS" The race '%s' has been deleted.", tmp);
 	SendClientMessage(playerid, COLOR_GREEN, str);
 	return 1;
 }
@@ -45508,7 +47385,7 @@ CMD:deleteparkour(playerid, params[])
 	}
 
 	fremove(ParkourName);
-	format(str, sizeof(str), ""CHANGEME" The parkour '%s' has been deleted.", tmp);
+	format(str, sizeof(str), ""SERVER_INITIALS" The parkour '%s' has been deleted.", tmp);
 	SendClientMessage(playerid, COLOR_GREEN, str);
 	return 1;
 }
@@ -45525,7 +47402,7 @@ CMD:racers(playerid)
 		Participants = Participants + 1;
 	}
 
-	format(str, sizeof(str), ""CHANGEME" Showing a list of total %d racer(s) in '%s':", Participants, CRaceName);
+	format(str, sizeof(str), ""SERVER_INITIALS" Showing a list of total %d racer(s) in '%s':", Participants, CRaceName);
 	SendClientMessage(playerid, COLOR_WHITE, str);
 
 	Participants = 0;
@@ -45622,7 +47499,7 @@ CMD:join(playerid)
 				OnPlayerExitVehicle(ii, vID);
 				GetVehiclePos(vID, POS[0], POS[1], POS[2]);
 	   			SetPlayerPos(ii, POS[0], POS[1]+1, POS[2]+2);
-				format(str, sizeof(str), ""CHANGEME" "LB2_E"%s(%d) has joined a race, you have been removed from the vehicle.", pName[playerid], playerid);
+				format(str, sizeof(str), ""SERVER_INITIALS" "LB2_E"%s(%d) has joined a race, you have been removed from the vehicle.", pName[playerid], playerid);
 				SendClientMessage(ii, COLOR_LB, str);
 			}
 		}
@@ -45644,7 +47521,7 @@ CMD:join(playerid)
 			{
 				SetPlayerPos(playerid, RaceCheckpoints[0][0], RaceCheckpoints[0][1] + random(7), RaceCheckpoints[0][2] + 1);
 				SetPlayerFacingAngle(playerid, Angle2D(RaceCheckpoints[0][0], RaceCheckpoints[0][1], RaceCheckpoints[1][0], RaceCheckpoints[1][1]));
-				ShowPlayerDialog(playerid, 3131, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "LB_E"Vehicle List", ""PINK_E"Special Vehicles\n"LG_E"Bikes\n"WHITE_E"Convertibles\nIndustrial\nLowriders\nOff Road\nPublic Service Vehicles\nSaloons\n"LG_E"Sport Vehicles\n"WHITE_E"Station Wagons\nUnique Vehicles", "Next", "Exit");
+				ShowPlayerDialog(playerid, 3131, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "LB_E"Vehicle List", ""PINK_E"Special Vehicles\n"LG_E"Bikes\n"WHITE_E"Convertibles\nIndustrial\nLowriders\nOff Road\nPublic Service Vehicles\nSaloons\n"LG_E"Sport Vehicles\n"WHITE_E"Station Wagons\nUnique Vehicles", "Next", "Exit");
 				SendClientMessage(playerid, COLOR_RED, "{FFFFFF}["LB_E"RACE{FFFFFF}] "ORANGE_E"Spawn a vehicle to race with. You must have a vehicle during the race.");
 			}
 		}
@@ -45678,7 +47555,7 @@ CMD:join(playerid)
 		{
 			SetPlayerPos(playerid, RaceCheckpoints[0][0], RaceCheckpoints[0][1] + random(7), RaceCheckpoints[0][2] + 1);
 			SetPlayerFacingAngle(playerid, Angle2D(RaceCheckpoints[0][0], RaceCheckpoints[0][1], RaceCheckpoints[1][0], RaceCheckpoints[1][1]));
-			ShowPlayerDialog(playerid, 3131, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "LB_E"Vehicle List", ""PINK_E"Special Vehicles\n"LG_E"Bikes\n"WHITE_E"Convertibles\nIndustrial\nLowriders\nOff Road\nPublic Service Vehicles\nSaloons\n"LG_E"Sport Vehicles\n"WHITE_E"Station Wagons\nUnique Vehicles", "Next", "Exit");
+			ShowPlayerDialog(playerid, 3131, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "LB_E"Vehicle List", ""PINK_E"Special Vehicles\n"LG_E"Bikes\n"WHITE_E"Convertibles\nIndustrial\nLowriders\nOff Road\nPublic Service Vehicles\nSaloons\n"LG_E"Sport Vehicles\n"WHITE_E"Station Wagons\nUnique Vehicles", "Next", "Exit");
 			SendClientMessage(playerid, COLOR_RED, "{FFFFFF}["LB_E"RACE{FFFFFF}] "ORANGE_E"Spawn a vehicle to race with. You must have a vehicle during the race.");
 		}
 	}
@@ -45871,12 +47748,37 @@ CMD:parkour(playerid)
 	return true;
 }
 
-
+/*CMD:lcp(playerid)
+{
+	if(RaceParticipant[playerid] == 0)
+	{
+		Error(playerid, "You are not in a race!");
+		return true;
+	}
+	SetRaceCheckpoint(playerid, CurrentCheckpoint[playerid], -1);
+	SetVehiclePos(GetPlayerVehicleID(playerid),  RaceCheckpoints[CurrentCheckpoint[playerid]][0], RaceCheckpoints[CurrentCheckpoint[playerid]][1], RaceCheckpoints[CurrentCheckpoint[playerid]][2]);
+	SetVehicleZAngle(GetPlayerVehicleID(playerid), Angle2D(RaceCheckpoints[0][0], RaceCheckpoints[0][1], RaceCheckpoints[1][0], RaceCheckpoints[1][1]));
+	SendClientMessage(playerid, COLOR_LB, ""RACE" "LB2_E"You have been teleported to your last checkpoint.");
+	return 1;
+}*/
 
 CMD:exit(playerid) return cmd_leave(playerid);
 CMD:leave(playerid)
 {
-	
+	/*if(RaceParticipant[playerid] == 0)
+	{
+		if(InDM[playerid] == 0)
+		{
+			if(doingStunt[playerid] == 0)
+			{
+				if(InEvent[playerid] == 0)
+				{
+					Error(playerid, "You aren't in a Race, DM or Event!");
+					return true;
+				}
+			}
+		}
+	}*/
 	if(GetPVarInt(playerid, "ParticipatingHG") == 1)
 	{
 	    SetPVarInt(playerid, "ParticipatingHG", 0);
@@ -45906,7 +47808,7 @@ CMD:leave(playerid)
 	{
 		RemovePlayerFromEvent(playerid);
 
-		SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"You have left the event.");
+		SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"You have left the event.");
 		format(str,sizeof(str),""EVENT" "GREY2_E"%s(%i) has left the event.", pName[playerid], playerid);
 		SendClientMessageToAll(COLOR_GREY2, str);
 		return 1;
@@ -46176,7 +48078,7 @@ CMD:leavedm(playerid)
 			}
 			RemoveItems(playerid);
 			RemovePlayerFromDM(playerid);
-			SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"You have left the Cops and Robbers minigame.");
+			SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"You have left the Cops and Robbers minigame.");
 			LoadPlayerPosition(playerid);
 			UnBlockPayNSpray(playerid);
 		}
@@ -46195,7 +48097,7 @@ CMD:leavedm(playerid)
 			else
 			{
 				RemovePlayerFromDM(playerid);
-				SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"You have left the deathmatch.");
+				SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"You have left the deathmatch.");
 				LoadPlayerPosition(playerid);
 			}
 		}
@@ -46211,7 +48113,7 @@ CMD:leavedm(playerid)
 		if(isCbug[playerid])
 		{
 
-			SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"You have left the Cbug challenge");
+			SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"You have left the Cbug challenge");
 			LoadPlayerPosition(playerid);
 			isCbug[playerid] = false;
 		}
@@ -48133,7 +50035,7 @@ clearrace(playerid)
 	}
 	BCurrentCheckpoints = 0;
 	DisablePlayerRaceCheckpoint(playerid);
-	SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"Your race has been cleared! Use /buildrace to start a new one.");
+	SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"Your race has been cleared! Use /buildrace to start a new one.");
 
 	RaceBuilders[playerid] = 0;
 	RaceBuilt = 0;
@@ -48149,7 +50051,7 @@ clearparkour(playerid)
 	}
 	pBCurrentCheckpoints = 0;
 	DisablePlayerRaceCheckpoint(playerid);
-	SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"Your parkour has been cleared! Use /buildparkour to start a new one.");
+	SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"Your parkour has been cleared! Use /buildparkour to start a new one.");
 
 	ParkourBuilders[playerid] = 0;
 	ParkourBuilt = 0;
@@ -48682,7 +50584,7 @@ function CheckBan(playerid)
 			InfoTD_MSG(playerid, 5000, "~r~~h~You are banned from this server!");
 			for(new l; l < 20; l++) SendClientMessage(playerid, COLOR_DARK, "\n");
 			SendClientMessage(playerid, COLOR_RED, "You are banned from this server!");
-			format(line, sizeof(line), ""RED_E"You are banned from this server!\n\n"LB2_E"Ban Info:\n"RED_E"Name: "GREY2_E"%s\n"RED_E"IP: "GREY2_E"%s\n"RED_E"Admin: "GREY2_E"%s\n"RED_E"Ban Date: "GREY2_E"%s\n"RED_E"Ban Reason: "GREY2_E"%s\n"RED_E"Ban Time: "GREY2_E"%s\n\n"WHITE_E"Feel that you were wrongfully banned? Appeal at CHANGEMEserver.com/forums", pName[playerid], PlayerIP, PlayerName, tmp, Reason, banTime);
+			format(line, sizeof(line), ""RED_E"You are banned from this server!\n\n"LB2_E"Ban Info:\n"RED_E"Name: "GREY2_E"%s\n"RED_E"IP: "GREY2_E"%s\n"RED_E"Admin: "GREY2_E"%s\n"RED_E"Ban Date: "GREY2_E"%s\n"RED_E"Ban Reason: "GREY2_E"%s\n"RED_E"Ban Time: "GREY2_E"%s\n\n"WHITE_E"Feel that you were wrongfully banned? Appeal at mfserver.com/forums", pName[playerid], PlayerIP, PlayerName, tmp, Reason, banTime);
 			ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""RED_E"BANNED", line, "Exit", "");
 			KickEx(playerid);
 			return 1;
@@ -48798,7 +50700,7 @@ public CheckManualBan(playerid)
 		InfoTD_MSG(playerid, 5000, "~r~~h~You are banned from this server!");
 		for(new l; l < 20; l++) SendClientMessage(playerid, COLOR_DARK, "\n");
 		SendClientMessage(playerid, COLOR_RED, "You are banned from this server!");
-		format(line, sizeof(line), ""RED_E"You are banned from this server!\n\n"LB2_E"Ban Info:\n"RED_E"Name: "GREY2_E"%s\n"RED_E"IP: "GREY2_E"%s\n"RED_E"Admin: "GREY2_E"%s\n"RED_E"Ban Date: "GREY2_E"%s\n"RED_E"Ban Reason: "GREY2_E"%s\n"RED_E"Ban Time: "GREY2_E"%s\n\n"WHITE_E"Feel that you were wrongfully banned? Appeal at CHANGEMEserver.com/forums", pName[playerid], PlayerIP, giveplayer, tmp, Reason, banTime);
+		format(line, sizeof(line), ""RED_E"You are banned from this server!\n\n"LB2_E"Ban Info:\n"RED_E"Name: "GREY2_E"%s\n"RED_E"IP: "GREY2_E"%s\n"RED_E"Admin: "GREY2_E"%s\n"RED_E"Ban Date: "GREY2_E"%s\n"RED_E"Ban Reason: "GREY2_E"%s\n"RED_E"Ban Time: "GREY2_E"%s\n\n"WHITE_E"Feel that you were wrongfully banned? Appeal at mfserver.com/forums", pName[playerid], PlayerIP, giveplayer, tmp, Reason, banTime);
 		ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""RED_E"BANNED", line, "Exit", "");
 
 		// Update Banned IP
@@ -48914,12 +50816,12 @@ public OnUnbanQueryData(adminid, BannedName[])
 		format(str, sizeof(str), "4Server:3 %s(%i) has unbanned %s from the server.", pName[adminid], adminid, BannedName);
 		IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
 		if(pHidden[adminid] == 0)
-			format(str, sizeof(str), ""CHANGEME" "GREY2_E"%s(%i) has unbanned %s from the server.", pName[adminid], adminid, BannedName);
+			format(str, sizeof(str), ""SERVER_INITIALS" "GREY2_E"%s(%i) has unbanned %s from the server.", pName[adminid], adminid, BannedName);
 		else
-			format(str, sizeof(str), ""CHANGEME" "GREY2_E"%s has been unbanned by an Administrator", BannedName);
+			format(str, sizeof(str), ""SERVER_INITIALS" "GREY2_E"%s has been unbanned by an Administrator", BannedName);
 		SendClientMessageToAll(COLOR_GREY, str);
 
-		format(str, sizeof(str), ""CHANGEME" "GREY2_E"You have unbanned %s (IP: %s) from the server.", BannedName, banIP);
+		format(str, sizeof(str), ""SERVER_INITIALS" "GREY2_E"You have unbanned %s (IP: %s) from the server.", BannedName, banIP);
 		SendClientMessage(adminid, COLOR_WHITE, str);
 	}
 	return true;
@@ -48981,11 +50883,11 @@ public IRC_ConnectDelay(tempid)
 
 IRC_QuitBots()
 {
-	IRC_Quit(ircBot[0], "CHANGEMEserver.com (server restarting)");
-	IRC_Quit(ircBot[1], "CHANGEMEserver.com (server restarting)");
-	IRC_Quit(ircBot[2], "CHANGEMEserver.com (server restarting)");
-	IRC_Quit(ircBot[3], "CHANGEMEserver.com (server restarting)");
-	IRC_Quit(ircBot[4], "CHANGEMEserver.com (server restarting)");
+	IRC_Quit(ircBot[0], "mfserver.com (server restarting)");
+	IRC_Quit(ircBot[1], "mfserver.com (server restarting)");
+	IRC_Quit(ircBot[2], "mfserver.com (server restarting)");
+	IRC_Quit(ircBot[3], "mfserver.com (server restarting)");
+	IRC_Quit(ircBot[4], "mfserver.com (server restarting)");
 }
 
 public IRC_OnConnect(botid)
@@ -49011,10 +50913,10 @@ public IRC_OnJoinChannel(botid, channel[])
 
 	if(botid == ircBot[0] && !strcmp(channel, IRC_CHANNEL, true))
 	{
-		IRC_GroupSay(ircGroup, IRC_CHANNEL, "2Visit our site at 3CHANGEMEserver.com!");
-		IRC_GroupSay(ircGroup, IRC_CHANNEL, "3CHANGEME2,0 is running at samp.CHANGEMEserver.com");
+		IRC_GroupSay(ircGroup, IRC_CHANNEL, "2Visit our site at 3mfserver.com!");
+		IRC_GroupSay(ircGroup, IRC_CHANNEL, "3mf2,0 is running at samp.mfserver.com");
 		IRC_GroupSay(ircGroup, IRC_aCHANNEL, "2This is the staff only IRC channel.");
-		IRC_GroupSay(ircGroup, IRC_aCHANNEL, "3CHANGEME2,0 is running at samp.CHANGEMEserver.com");
+		IRC_GroupSay(ircGroup, IRC_aCHANNEL, "3mf2,0 is running at samp.mfserver.com");
 	}
 }
 
@@ -49138,17 +51040,32 @@ public IRC_OnUserNotice(botid, recipient[], user[], host[], message[])
 
 public IRC_OnUserJoinChannel(botid, channel[], user[], host[])
 {
-	
+	/*if(botid == ircBot[0])
+	{
+		format(str, sizeof(str), ""BLUE_E"[IRC]"WHITE_E" %s has joined %s. ("IRC_SERVER")", user, channel);
+		SendClientMessageToAll(COLOR_WHITE, str);
+	}
+	return true;*/
 }
 
 public IRC_OnUserLeaveChannel(botid, channel[], user[], host[])
 {
-	
+	/*if(botid == ircBot[0])
+	{
+		format(str, sizeof(str), ""BLUE_E"[IRC]"WHITE_E" %s has left %s. ("IRC_SERVER")", user, channel);
+		SendClientMessageToAll(COLOR_WHITE, str);
+	}
+	return true;*/
 }
 
 public IRC_OnUserDisconnect(botid, user[], host[], message[])
 {
-	
+	/*if(botid == ircBot[0])
+	{
+		format(str, sizeof(str), ""BLUE_E"[IRC]"WHITE_E" %s has disconnected from IRC.", user);
+		SendClientMessageToAll(COLOR_WHITE, str);
+	}
+	return true;*/
 }
 
 public IRC_OnUserNickChange(botid, oldnick[], newnick[], host[])
@@ -49449,7 +51366,7 @@ IRCCMD:saveallstats(botid, channel[], user[], host[], params[])
 	{
 		SavePlayerStats(ii);
 	}
-	format(tmp, sizeof(tmp), ""CHANGEME" %s(IRC) has manually saved your stats.", user);
+	format(tmp, sizeof(tmp), ""SERVER_INITIALS" %s(IRC) has manually saved your stats.", user);
 	SendClientMessageToAll(COLOR_YELLOW, tmp);
 	IRC_GroupSay(ircGroup, channel,  "4* 3All server player stats have been saved!");
 	GameTextForAll("~b~~h~Server Restarting~w~!", 6500, 3);
@@ -49464,7 +51381,7 @@ IRCCMD:gmx(botid, channel[], user[], host[], params[])
 	SetTimer("RestartServer", 1000, true);
 	format(str, sizeof(str), "4Server:3 %s(IRC) is restarting the server in 10 seconds!", user);
 	IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
-	format(str, sizeof(str), ""CHANGEME" "GREY2_E"Server restarting in 10 seconds, /savestats to save your data!", user);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY2_E"Server restarting in 10 seconds, /savestats to save your data!", user);
 	SendClientMessageToAll(COLOR_RED, str);
 	return true;
 }
@@ -49483,7 +51400,7 @@ IRCCMD:spectators(botid, channel[], user[], host[], params[])
 	}
 
 	if(speccers == 0)
-		return IRC_GroupSay(ircGroup, channel, "4"CHANGEME"3 There aren't any spectators!");
+		return IRC_GroupSay(ircGroup, channel, "4"SERVER_INITIALS"3 There aren't any spectators!");
 
 	format(str, sizeof(str), "2Displaying a list of %d admin(s)/VIP(s) spectating:", speccers);
 	IRC_GroupSay(ircGroup, channel, str);
@@ -49520,7 +51437,7 @@ IRCCMD:caps(botid, channel[], user[], host[], params[])
 	{
 		//Disable Caps
 		SetPVarInt(otherid, "Caps", 1);
-		format(str, sizeof(str), ""CHANGEME" "RED_E"Administrator %s(IRC) has disabled your caps in chat.", user);
+		format(str, sizeof(str), ""SERVER_INITIALS" "RED_E"Administrator %s(IRC) has disabled your caps in chat.", user);
 		SendClientMessage(otherid, COLOR_GREY, str);
 		format(str, sizeof(str), "* "GREY2_E"Administrator %s(IRC) has disabled %s(%i) caps in chat.", user, pName[otherid], otherid);
 		SendClientMessageToAll(COLOR_RED, str);
@@ -49531,7 +51448,7 @@ IRCCMD:caps(botid, channel[], user[], host[], params[])
 	{
 		//Enable Caps
 		DeletePVar(otherid, "Caps");
-		format(str, sizeof(str), ""CHANGEME" "GREY2_E"Administrator %s(IRC) has enabled your caps in chat. Do not constantly use it.", user);
+		format(str, sizeof(str), ""SERVER_INITIALS" "GREY2_E"Administrator %s(IRC) has enabled your caps in chat. Do not constantly use it.", user);
 		SendClientMessage(otherid, COLOR_GREY, str);
 		format(str, sizeof(str), "4Server: 2%s(%i) has enabled %s(%i) caps in chat.", user, pName[otherid], otherid);
 		IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
@@ -49976,7 +51893,7 @@ public ChangePlayerName_IRC(otherplayer, ircAdmin[], nname[])
 		GetPlayerName(otherplayer, oldname, sizeof(oldname));
 		mysql_format(g_SQL_handle, query, sizeof(query), "UPDATE players SET name='%e' WHERE reg_id=%d", nname, pRegID[otherplayer]);
 		MySQL_updateQuery(query);
-		format(str, sizeof(str), ""CHANGEME" "LB2_E"%s(IRC) has changed your name to '%s'", ircAdmin, nname);
+		format(str, sizeof(str), ""SERVER_INITIALS" "LB2_E"%s(IRC) has changed your name to '%s'", ircAdmin, nname);
 		SendClientMessage(otherplayer, COLOR_LB, str);
 		Info(otherplayer, "Make sure you log in with this new name on every connect!");
 		format(str, sizeof(str), "4Server:3 %s(IRC) has changed %s's name to '%s'", ircAdmin, oldname, nname);
@@ -50102,7 +52019,7 @@ IRCCMD:takemoney(botid, channel[], user[], host[], params[])
 
 	GetPlayerName(otherid, giveplayer, sizeof(giveplayer));
 	GivePlayerCash(otherid, -money);
-	format(str, sizeof(str), ""CHANGEME" "RED_E"Administrator %s(IRC) has taken "GREEN_E"$%d "RED_E"from you.", user, money);
+	format(str, sizeof(str), ""SERVER_INITIALS" "RED_E"Administrator %s(IRC) has taken "GREEN_E"$%d "RED_E"from you.", user, money);
 	SendClientMessage(otherid, COLOR_RED, str);
 	format(str, sizeof(str), "4Server:3Administrator %s(IRC) has taken $%d from %s(%i) ", user, money, giveplayer, otherid);
 	IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
@@ -50129,7 +52046,7 @@ IRCCMD:throw(botid, channel[], user[], host[], params[])
 	GetPlayerPos(otherid, POS[0], POS[1], POS[2]);
 	SetPlayerPos(otherid, POS[0], POS[1], POS[2] + 40);
 
-	format(str, sizeof(str), ""CHANGEME" %s(IRC) has thrown %s(%i).", user, giveplayer, otherid);
+	format(str, sizeof(str), ""SERVER_INITIALS" %s(IRC) has thrown %s(%i).", user, giveplayer, otherid);
 	SendClientMessageToAll(COLOR_GREY, str);
 	format(str, sizeof(str), "4Server:3 %s(IRC) has thrown %s(%i).", user, giveplayer, otherid);
 	IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
@@ -50185,7 +52102,7 @@ IRCCMD:rcon(botid, channel[], user[], host[], params[])
 	format(str, sizeof(str), "4Server:3 %s(IRC) sent RCON CMD: %s", user, params);
 	IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
 
-	format(str, sizeof(str), ""CHANGEME" %s(IRC) sent RCON CMD: %s", user, params);
+	format(str, sizeof(str), ""SERVER_INITIALS" %s(IRC) sent RCON CMD: %s", user, params);
 	SendClientMessageToAll(COLOR_GREY, str);
 
 	SendRconCommand(params);
@@ -50260,14 +52177,14 @@ IRCCMD:die(botid, channel[], user[], host[], params[])
 	format(str, sizeof(str), "4Server:3 %s(IRC) has disconnected the IRC echo bots.", user);
 	IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
 
-	format(str, sizeof(str), ""CHANGEME" %s(IRC) has disconnected the IRC echo bots.", user);
+	format(str, sizeof(str), ""SERVER_INITIALS" %s(IRC) has disconnected the IRC echo bots.", user);
 	SendClientMessageToAll(COLOR_GREY, str);
 
-	IRC_Quit(ircBot[0], "" "CHANGEMEserver.com (!die)");
-	IRC_Quit(ircBot[1], "" "CHANGEMEserver.com (!die)");
-	IRC_Quit(ircBot[2], "" "CHANGEMEserver.com (!die)");
-	IRC_Quit(ircBot[3], "" "CHANGEMEserver.com (!die)");
-	IRC_Quit(ircBot[4], "" "CHANGEMEserver.com (!die)");
+	IRC_Quit(ircBot[0], "" "mfserver.com (!die)");
+	IRC_Quit(ircBot[1], "" "mfserver.com (!die)");
+	IRC_Quit(ircBot[2], "" "mfserver.com (!die)");
+	IRC_Quit(ircBot[3], "" "mfserver.com (!die)");
+	IRC_Quit(ircBot[4], "" "mfserver.com (!die)");
 	return true;
 }
 
@@ -50327,7 +52244,7 @@ IRCCMD:asay(botid, channel[], user[], host[], params[])
 	format(str, sizeof(str), ""RED_E"* "YELLOW_E"Administrator %s on IRC: "WHITEP_E"%s", user, params);
 	SendClientMessageToAll(COLOR_RED, str);
 
-	format(str, sizeof(str), "2CHANGEME3 IRC Admin (%s): 4%s", user, params);
+	format(str, sizeof(str), "2mf3 IRC Admin (%s): 4%s", user, params);
 	IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
 
 	return true;
@@ -50386,7 +52303,7 @@ IRCCMD:ban(botid, channel[], user[], host[], params[])
 	SendClientMessage(otherid, COLOR_GREY2, str);
 	format(str, sizeof(str), "The time is %02d/%02d/%d %02d:%02d", day, month, year, hour, minute);
 	SendClientMessage(otherid, COLOR_GREY2, str);
-	format(str, sizeof(str), "Go to CHANGEMEserver.com/forums to appeal your ban. Include a screenshot of your ban.");
+	format(str, sizeof(str), "Go to mfserver.com/forums to appeal your ban. Include a screenshot of your ban.");
 	SendClientMessage(otherid, COLOR_GREY2, str);
 	SetPlayerPosition(otherid, 405.1100,2474.0784,35.7369,360.0000);
 	SetPVarInt(otherid, "pRemoved", 1);
@@ -50448,7 +52365,7 @@ IRCCMD:tempban(botid, channel[], user[], host[], params[])
 	SendClientMessage(otherid, COLOR_GREY2, str);
 	format(str, sizeof(str), "The time is %02d/%02d/%d %02d:%02d", day, month, year, hour, minute);
 	SendClientMessage(otherid, COLOR_GREY2, str);
-	format(str, sizeof(str), "Go to CHANGEMEserver.com/forums to appeal your ban. Include a screenshot of your ban.");
+	format(str, sizeof(str), "Go to mfserver.com/forums to appeal your ban. Include a screenshot of your ban.");
 	SendClientMessage(otherid, COLOR_GREY2, str);
 	if(datez != 0)
 	{
@@ -50513,7 +52430,7 @@ function OnIRCBanData(admin[], NameToBan[], banReason[], banTime)
 
 		format(str, sizeof(str), "4Server:3 %s(IRC) has banned %s from the server.", admin, NameToBan);
 		IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
-		format(str, sizeof(str), ""CHANGEME" "RED_E"%s(IRC) has banned %s from the server.", admin, NameToBan);
+		format(str, sizeof(str), ""SERVER_INITIALS" "RED_E"%s(IRC) has banned %s from the server.", admin, NameToBan);
 		SendClientMessageToAll(COLOR_GREY, str);
 	}
 	return true;
@@ -50579,7 +52496,7 @@ IRCCMD:warn(botid, channel[], user[], host[], params[])
 		format(str, sizeof(str), "4Server: %s(%i) has been kicked for excessive warnings.", giveplayer, otherid);
 		IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
 		SetPlayerPosition(otherid, 405.1100,2474.0784,35.7369,360.0000);
-		format(str, sizeof(str), ""RED_E""CHANGEME" "GREY_E"%s(%i) has been kicked for excessive warnings.", giveplayer, otherid);
+		format(str, sizeof(str), ""RED_E""SERVER_INITIALS" "GREY_E"%s(%i) has been kicked for excessive warnings.", giveplayer, otherid);
 		SendClientMessageToAll(COLOR_WHITE, str);
 		KickEx(otherid);
 		return true;
@@ -50610,7 +52527,7 @@ IRCCMD:botnick(botid, channel[], user[], host[], params[])
 IRCCMD:info(botid, channel[], user[], host[], params[])
 {
 	IRC_GroupSay(ircGroup, channel, "7- Server Information -");
-	IRC_GroupSay(ircGroup, channel, "4IP Address:17 samp.CHANGEMEserver.com");
+	IRC_GroupSay(ircGroup, channel, "4IP Address:17 samp.mfserver.com");
 	format(str, sizeof(str), "4Players:17 %d/%d", Iter_Count(Player), GetMaxPlayers());
 	IRC_GroupSay(ircGroup, channel, str);
 
@@ -50772,7 +52689,7 @@ IRCCMD:banip(botid, channel[], user[], host[], params[])
 	format(str, sizeof(str), "4Server:3 %s has IP banned address %s.", user, params);
 	IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
 
-	format(str, sizeof(str), ""CHANGEME" "GREY2_E"%s(IRC) IP banned address %s.", user, params);
+	format(str, sizeof(str), ""SERVER_INITIALS" "GREY2_E"%s(IRC) IP banned address %s.", user, params);
 	SendClientMessageToAll(COLOR_GREY2, str);
 
 	format(str, sizeof(str), "banip %s", params);
@@ -50831,7 +52748,7 @@ function OnIRCUnbanData(channel, admin[], BannedName[])
 
 		format(str, sizeof(str), "4Server:3 %s(IRC) has unbanned %s from the server.", admin, BannedName);
 		IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
-		format(str, sizeof(str), ""CHANGEME" "GREY2_E"%s(IRC) has unbanned %s from the server.", admin, BannedName);
+		format(str, sizeof(str), ""SERVER_INITIALS" "GREY2_E"%s(IRC) has unbanned %s from the server.", admin, BannedName);
 		SendClientMessageToAll(COLOR_GREY, str);
 	}
 	return true;
@@ -50959,7 +52876,7 @@ IRCCMD:unmute(botid, channel[], user[], host[], params[])
 	format(str, sizeof(str), "4Server:3 %s(IRC) has unmuted %s(%i).",user, giveplayer, otherid);
 	IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
 
-	format(str, sizeof(str), ""CHANGEME" %s(IRC) has unmuted %s(%i).", user, giveplayer, otherid);
+	format(str, sizeof(str), ""SERVER_INITIALS" %s(IRC) has unmuted %s(%i).", user, giveplayer, otherid);
 	SendClientMessageToAll(COLOR_GREY, str);
 	pMute[otherid] = 0;
 
@@ -51450,7 +53367,7 @@ IsVehicleOneSeater(playerid, vehicleid)
 
 HoldObjects(playerid)
 {
-	ShowPlayerDialog(playerid, DIALOG_HOLD+20, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "LB_E"Holding Objects",
+	ShowPlayerDialog(playerid, DIALOG_HOLD+20, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "LB_E"Holding Objects",
 	""dot"Animals\n"dot"Weapons and Tools\n"dot"Cop Gear\n"dot"HeadGear\n"dot"Glasses\n"dot"Bandanna\n"dot"Masks\n"dot"Watches\n"dot"Others "PINK_E"(New!)\n"dot""ORANGE_E"Toys "WHITE_E"(Permanent)\n"dot""RED_E"Remove Objects\n\
 	","Select", "Exit");
 }
@@ -52039,7 +53956,7 @@ public OnPlayerDeleteVehicle(playerid, id)
 	PlayerInfoVeh[playerid][id][PaintJob] = -1;
 	PlayerInfoVeh[playerid][id][Color1] = 0;
 	PlayerInfoVeh[playerid][id][Color2] = 0;
-	strmid(PlayerInfoVeh[playerid][id][Plate], "CHANGEME", 0, 7, 7);
+	strmid(PlayerInfoVeh[playerid][id][Plate], "SERVER_INITIALS", 0, 7, 7);
 	PlayerInfoVeh[playerid][id][Locked] = 0;
 	PlayerInfoVeh[playerid][id][Mod1] = 0;
 	PlayerInfoVeh[playerid][id][Mod2] = 0;
@@ -52118,7 +54035,52 @@ MySQL_SavePlayerVeh(playerid, id)
 	return true;
 }
 
+/*function PlayerBuyVehicle(playerid, vprice, vmodel)
+{
+	if(pCash[playerid] < vprice)
+	{
+		Error(playerid, "You can't afford this vehicle!");
+		ShowCarBuyMenu(playerid);
+		return 1;
+	}
+	if(pPremium[playerid] < 3)
+	{
+		if(BoughtVehicle[playerid] == true) return Error(playerid, "You have already purchased a private vehicle!");
+	}
+	else if(pPremium[playerid] == 3)
+	{
+		if(Bought2Vehicle[playerid] == true && BoughtVehicle[playerid] == true) return Error(playerid, "You have already purchased 2 private vehicles!");
+	}
+	if(pTotalHours[playerid] < 3) return ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""WHITE_E"Private Vehicle Shop", "{F6F6F6}You must have at least a total of 3 hours of online time to purchase a private vehicle! (/stats)", "OK", "");
+	//justSpawnedVehicle[playerid] = true;
+	if(PlayerVehicle[playerid] != -1)
+	{
+		DestroyDynamic3DTextLabel(PV_3DLabel[playerid]);
+		DestroyVehicle(PlayerVehicle[playerid]);
+		PlayerVehicle[playerid]= -1;
+	}
+	PlayerInfoVeh[playerid][id][Model] = vmodel;
+	PlayerInfoVeh[playerid][Price] = vprice;
 
+	if(GetPVarInt(playerid, "PVShop") == 1) // Wangs
+	{
+		PlayerVehicle[playerid] = CreateVehicle(vmodel, -1969.1082,273.3000,34.9787,4.9537, 1, 0, -1);
+		PutPlayerInVehicle(playerid, PlayerVehicle[playerid], 0);
+		SetPlayerCameraPos(playerid, -1975.342285, 280.272521, 36.069160);
+		SetPlayerCameraLookAt(playerid, -1971.656250, 276.896545, 36.196685);
+	}
+	else // Ottos
+	{
+		PlayerVehicle[playerid] = CreateVehicle(vmodel, -1657.6149,1214.6348,20.8833,340.1943, 1, 0, -1);
+		PutPlayerInVehicle(playerid, PlayerVehicle[playerid], 0);
+		SetPlayerCameraPos(playerid, -1651.590576, 1217.556518, 22.178741);
+		SetPlayerCameraLookAt(playerid, -1656.007812, 1215.320556, 21.479473);
+	}
+	SetTimerEx("ShowColorDialog", 800, false, "i", playerid);
+
+	return 1;
+}
+*/
 function PlayerBuyVehicle(playerid, vprice, vmodel, id)
 {
 	if(pLogged[playerid] == false)
@@ -52576,7 +54538,7 @@ KillStreak(playerid)
 					case 0: str = "OH MY GOD.";
 					case 1: str = "Rest in peace.";
 					case 2: str = "Just wow!";
-					case 3: str = "RIP CHANGEME.";
+					case 3: str = "RIP mf.";
 					case 4: str = "Amazing.";
 				}
 				format(str, sizeof(str), "**[Killstreak]** %s (%i) is on a kill streak with %s, %s", pName[playerid], playerid, killStreak[playerid], str);
@@ -52792,7 +54754,7 @@ SendPlayerPM(p1, p2, msg[])
 	}
 	if(dotCount >= 2 && numCount >= 7)
 	{
-		if(strfind(msg, "samp.CHANGEMEserver.com") == -1)
+		if(strfind(msg, "samp.mfserver.com") == -1)
 		{
 			format(str, sizeof(str), "* ADMIN-MSG: "GREY_E"%s(%i) has attempted to advertise! (msg: %s)", pName[p1], p1, msg);
 			SendAdminMessage(COLOR_RED, str);
@@ -52874,7 +54836,7 @@ SendPlayerPM(p1, p2, msg[])
 	SetPVarInt(p2, "lastPMer", p1);
 	if(GetPVarInt(p1, "PMsDisabled") == 1)
 	{
-		SendClientMessage(p1, COLOR_LRED, ""CHANGEME" "LRED_E"Your private messages are disabled, type /togpm to enable them.");
+		SendClientMessage(p1, COLOR_LRED, ""SERVER_INITIALS" "LRED_E"Your private messages are disabled, type /togpm to enable them.");
 	}
 	if(cAFK[p2] >= 10)
 	{
@@ -53039,7 +55001,16 @@ function Parkour_CalculatePosition()
 	return 1;
 }
 
-
+/*JoinMSG(playerid, const minigame[], const cmd[])
+{
+	format(str, sizeof(str), ""LB_E"[MG] "WHITEP_E"%s(%i) has joined %s. "GREY_E"[/%s]", pName[playerid], playerid, minigame, cmd);
+	foreach(new i : Player)
+	{
+		if(hideMSG[i] == false) SendClientMessage(i, COLOR_WHITEP, str);
+	}
+	format(str, sizeof(str), "4[MG]3 %s(%i) has joined %s. [/%s]", pName[playerid], playerid, minigame, cmd);
+	IRC_GroupSay(ircGroup, IRC_CHANNEL, str);
+}*/
 
 CheckBPCompleted(playerid)
 {
@@ -53486,7 +55457,7 @@ CMD:delabel(playerid, params[])
 		MySQL_updateQuery(query);
 	}
 	if(found == 0) return Error(playerid, "There's no label near you, please go near one and try again.");
-	format(str, sizeof(str), ""CHANGEME""RED_E" %d labels were deleted.", found);
+	format(str, sizeof(str), ""SERVER_INITIALS""RED_E" %d labels were deleted.", found);
 	SendClientMessage(playerid, -1, str);
 	return true;
 }
@@ -53506,7 +55477,7 @@ CMD:mylabels(playerid)
 	}
 	if(found == 0) return Error(playerid, "You don't own any labels yet. use /vlabel to create some of them!");
 	format(string, sizeof(string), ""RED_E"Id\t "RED_E"Text\n%s", string);
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_TABLIST_HEADERS, ""RED_E"CHANGEME: "WHITEP_E"Labels", string, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_TABLIST_HEADERS, ""RED_E"mf: "WHITEP_E"Labels", string, "Close", "");
 	return true;
 }
 
@@ -53525,7 +55496,7 @@ CMD:vlabels(playerid)
 	}
 	if(found == 0) return Error(playerid, "There's no labels created yet.");
 	format(string, sizeof(string), ""RED_E"Id\t "RED_E"Owner\t "RED_E"RegId\t "RED_E"Text\n%s", string);
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_TABLIST_HEADERS, ""RED_E"CHANGEME: "WHITEP_E"Labels", string, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_TABLIST_HEADERS, ""RED_E"mf: "WHITEP_E"Labels", string, "Close", "");
 	return true;
 }
 
@@ -53761,23 +55732,23 @@ GivePlayerLevelRewards(playerid, level)
 
 CMD:ranks(playerid)
 {
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_TABLIST_HEADERS, ""RED_E"CHANGEME: "WHITEP_E"Ranks", ""RED_E"Name\t "RED_E"Requirement\t "RED_E"Rewards\n\
-	"LB_E"Little Clucker\t"RED_E"? "WHITE_E"0 Score.\t"RED_E"? "WHITE_E"None\n\
-	"LB_E"Newbie\t"RED_E"? "WHITE_E"500 Score.\t"RED_E"? "WHITE_E"25 Cookies\n\
-	"LB_E"Hobo\t"RED_E"? "WHITE_E"1,000 Score.\t"RED_E"? "WHITE_E"Bet Max: $25K, 50 Cookies\n\
-	"LB_E"Casual\t"RED_E"? "WHITE_E"2,500 Score.\t"RED_E"? "WHITE_E"Fightstyle access, 75 Cookies\n\
-	"LB_E"Regular\t"RED_E"? "WHITE_E"5,000 Score.\t"RED_E"? "WHITE_E"ChangeWorlds in races, 150 Cookies\n\
-	"LB_E"Senior\t"RED_E"? "WHITE_E"7,500 Score.\t"RED_E"? "WHITE_E"Bet Max: $50K, 250 Cookies\n\
-	"LB_E"Veteran\t"RED_E"? "WHITE_E"10,000 Score.\t"RED_E"? "WHITE_E"Bet Max: $75K, 500 Cookies\n\
-	"LB_E"Guru\t"RED_E"? "WHITE_E"20,000 Score.\t"RED_E"? "WHITE_E"Premium level 1 (One Connect), 1000 Cookies\n\
-	"LB_E"Hitman\t"RED_E"? "WHITE_E"30,000 Score.\t"RED_E"? "WHITE_E"1250 Cookies\n\
-	"LB_E"Ninja\t"RED_E"? "WHITE_E"40,000 Score.\t"RED_E"? "WHITE_E"1500 Cookies, Premium level 1 for seven days\n\
-	"LB_E"Baron\t"RED_E"? "WHITE_E"50,000 Score.\t"RED_E"? "WHITE_E"2000 Cookies\n\
-	"LB_E"Legend\t"RED_E"? "WHITE_E"75,000 Score.\t"RED_E"? "WHITE_E"2500 Cookies, Premium level 2 for seven days\n\
-	"LB_E"World Class\t"RED_E"? "WHITE_E"100,000 Score.\t"RED_E"? "WHITE_E"3000 Cookies\n\
-	"LB_E"Supreme\t"RED_E"? "WHITE_E"150,000 Score.\t"RED_E"? "WHITE_E"4000 Cookies, VIP (One Connect)\n\
-	"LB_E"No Lifer\t"RED_E"? "WHITE_E"200,000 Score.\t"RED_E"? "WHITE_E"5000 Cookies, VIP for seven days\n\
-	"LB_E"God\t"RED_E"? "WHITE_E"250,000 Score.\t"RED_E"? "WHITE_E"6000 Cookies, Special Forum Membership", "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_TABLIST_HEADERS, ""RED_E"mf: "WHITEP_E"Ranks", ""RED_E"Name\t "RED_E"Requirement\t "RED_E"Rewards\n\
+	"LB_E"Little Clucker\t"RED_E"» "WHITE_E"0 Score.\t"RED_E"» "WHITE_E"None\n\
+	"LB_E"Newbie\t"RED_E"» "WHITE_E"500 Score.\t"RED_E"» "WHITE_E"25 Cookies\n\
+	"LB_E"Hobo\t"RED_E"» "WHITE_E"1,000 Score.\t"RED_E"» "WHITE_E"Bet Max: $25K, 50 Cookies\n\
+	"LB_E"Casual\t"RED_E"» "WHITE_E"2,500 Score.\t"RED_E"» "WHITE_E"Fightstyle access, 75 Cookies\n\
+	"LB_E"Regular\t"RED_E"» "WHITE_E"5,000 Score.\t"RED_E"» "WHITE_E"ChangeWorlds in races, 150 Cookies\n\
+	"LB_E"Senior\t"RED_E"» "WHITE_E"7,500 Score.\t"RED_E"» "WHITE_E"Bet Max: $50K, 250 Cookies\n\
+	"LB_E"Veteran\t"RED_E"» "WHITE_E"10,000 Score.\t"RED_E"» "WHITE_E"Bet Max: $75K, 500 Cookies\n\
+	"LB_E"Guru\t"RED_E"» "WHITE_E"20,000 Score.\t"RED_E"» "WHITE_E"Premium level 1 (One Connect), 1000 Cookies\n\
+	"LB_E"Hitman\t"RED_E"» "WHITE_E"30,000 Score.\t"RED_E"» "WHITE_E"1250 Cookies\n\
+	"LB_E"Ninja\t"RED_E"» "WHITE_E"40,000 Score.\t"RED_E"» "WHITE_E"1500 Cookies, Premium level 1 for seven days\n\
+	"LB_E"Baron\t"RED_E"» "WHITE_E"50,000 Score.\t"RED_E"» "WHITE_E"2000 Cookies\n\
+	"LB_E"Legend\t"RED_E"» "WHITE_E"75,000 Score.\t"RED_E"» "WHITE_E"2500 Cookies, Premium level 2 for seven days\n\
+	"LB_E"World Class\t"RED_E"» "WHITE_E"100,000 Score.\t"RED_E"» "WHITE_E"3000 Cookies\n\
+	"LB_E"Supreme\t"RED_E"» "WHITE_E"150,000 Score.\t"RED_E"» "WHITE_E"4000 Cookies, VIP (One Connect)\n\
+	"LB_E"No Lifer\t"RED_E"» "WHITE_E"200,000 Score.\t"RED_E"» "WHITE_E"5000 Cookies, VIP for seven days\n\
+	"LB_E"God\t"RED_E"» "WHITE_E"250,000 Score.\t"RED_E"» "WHITE_E"6000 Cookies, Special Forum Membership", "Close", "");
 	return true;
 }
 
@@ -53788,7 +55759,7 @@ public OnRaceDataQuery(playerid)
 {
 	if(!MySQL_rowCount())
 	{
-		SendClientMessage(playerid, -1, ""CHANGEME" "RED_E"There is no records declared at the moment.");
+		SendClientMessage(playerid, -1, ""SERVER_INITIALS" "RED_E"There is no records declared at the moment.");
 		return true;
 	}
 
@@ -53821,7 +55792,7 @@ public OnRaceDataQuery(playerid)
 		format(string, sizeof(string), "%s%s\t%s\t%01d:%01d\t%02d-%02d-%02d %02d:%02d:%02d\n", string, tmp, race, time, times, y, m, d, h, time_min, s);
 	}
 	format(string, sizeof(string), "Name\tRace\tTime\tDate\n%s", string);
-	ShowPlayerDialog(playerid, 9999, DIALOG_STYLE_TABLIST_HEADERS, ""RED_E"CHANGEME: "WHITE_E"Race Records", string, "OK", "");
+	ShowPlayerDialog(playerid, 9999, DIALOG_STYLE_TABLIST_HEADERS, ""RED_E"mf: "WHITE_E"Race Records", string, "OK", "");
 	return true;
 }
 
@@ -53895,7 +55866,91 @@ TimestampToDate(Timestamp, &time_year, &time_month, &time_day, &time_hour, &time
     return 1;
 }
 
+/*
+#define DIALOG_SPECIAL_SKINS 3456
+CMD:specialskins(playerid)
+{
+	//if(!pLogged[playerid]) return Error(playerid, "You should be logged in to use this command.");
+	//if(pPremium[playerid] < 2) return Error(playerid, "You can't use this command since you are not premium 2+");
+	ShowPlayerDialog(playerid, DIALOG_SPECIAL_SKINS, DIALOG_STYLE_LIST, ""RED_E"mf: "WHITE_E"Special Skins",
+	"Donald Trump\n\
+	Dutch Police\n\
+	Alan Walker\n\
+	RadioActive\n\
+	Ryder Ver2\n\
+	"
+	, "Choose", "Exit");
+	return 1;
+}
 
+CMD:staffskins(playerid)
+{
+	//if(!pLogged[playerid]) return Error(playerid, "You should be logged in to use this command.");
+	//if(pAdmin[playerid] == 0) return Error(playerid, "You can't use this command since you are not admin");
+	ShowPlayerDialog(playerid, DIALOG_SPECIAL_SKINS+2, DIALOG_STYLE_TABLIST_HEADERS, ""RED_E"mf: "WHITE_E"Staff Skins",
+	"Owner\t Skin Name\n\
+	euno\t BFORI\n\
+	Anicetus\t Doctor Strange\n\
+	Nerf\t Jhon Cena\n\
+	Vlad\t Deadpool\n\
+	Gabie\t Harley Queen Suicide\n\
+	Zoey\t Meg\n\
+	"
+	, "Choose", "Exit");
+	return 1;
+}
+
+CMD:gtaskins(playerid)
+{
+	//if(!pLogged[playerid]) return Error(playerid, "You should be logged in to use this command.");
+	ShowPlayerDialog(playerid, DIALOG_SPECIAL_SKINS+1, DIALOG_STYLE_LIST, ""RED_E"mf: "WHITE_E"GTA Skins",
+	"\n\
+	Trevor Philips\n\
+	Michael De Santa\n\
+	Franklin Clinton\n\
+	Niko Bellic\n\
+	Tommy Vercetti\n\
+	Claude\n\
+	"
+	, "Choose", "Exit");
+	return 1;
+}
+
+hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
+{
+	switch(dialogid)
+	{
+		case DIALOG_SPECIAL_SKINS:
+		{
+			if(!response) return 1;
+			SendClientMessage(playerid, -1, ""SERVER_INITIALS" "WHITE_E"Enjoy your new skin!");
+			SetPlayerSkin(playerid, 25007+listitem);
+		}
+		case DIALOG_SPECIAL_SKINS+1:
+		{
+		    if(!response) return 1;
+			SendClientMessage(playerid, -1, ""SERVER_INITIALS" "WHITE_E"Have fun! remember that you could access more skins using /specialskins");
+			SetPlayerSkin(playerid, 25001+listitem);
+		}
+		case DIALOG_SPECIAL_SKINS+2:
+		{
+			if(!response) return 1;
+			SendClientMessage(playerid, -1, ""SERVER_INITIALS" "WHITE_E"Enjoy your new skin!");
+			SetPlayerSkin(playerid, 27001+listitem);
+		}
+	}
+	return 1;
+}
+
+forward OnPlayerFinishedDownloading(playerid, virtualworld);
+public OnPlayerFinishedDownloading(playerid, virtualworld)
+{
+	if(!pSpawned[playerid]) SendClientMessage(playerid, -1, ""SERVER_INITIALS" "YELLOW_E"Download has been finished, Welcome!");
+	return 1;
+}
+*/
+
+// Require: CREATE TABLE `CommandsBlock` (`Name` VARCHAR(24), `Admin` VARCHAR(24), `Reason` VARCHAR(60), `Time` INT, `Date` INT)
 CMD:oblockcmds(playerid, params[])
 {
 	if(pAdmin[playerid] < 1) return Error(playerid, "You are not authorized to use this command!");
@@ -53987,7 +56042,7 @@ public OnPlayerCMDBlockCheck(playerid)
 	cache_get_field_content(0, "Reason", tmp);
 	new z_time = cache_get_field_content_int(0, "Time");
 	format(query, sizeof(query), "Name: %s\nAdmin: %s\nReason: %s\nTime: %d", str, giveplayer, tmp, z_time);
-	ShowPlayerDialog(playerid, 9999, DIALOG_STYLE_LIST, ""RED_E"CHANGEME: "WHITE_E"Command Blocked List", query, "OK", "");
+	ShowPlayerDialog(playerid, 9999, DIALOG_STYLE_LIST, ""RED_E"mf: "WHITE_E"Command Blocked List", query, "OK", "");
 	return 1;
 }
 
@@ -54005,10 +56060,10 @@ CMD:chase(playerid, params[])
 		SpawnPlayer(ChasePlayer);
 		GodModeLabel(ChasePlayer, true);
 		ChaseBonus = true;
-		SendClientMessage(ChasePlayer, -1, ""CHANGEME" "RED_E"You are being chased by the whole server, HURRY UP RUN!!!");
-		format(str, sizeof(str), ""RED_E"["CHANGEME" "RED_E"Chase]: %s (%d) was detected as Terrorist, Malicious Unity, WE MUST KILL them NOW!!", pName[ChasePlayer], ChasePlayer);
+		SendClientMessage(ChasePlayer, -1, ""SERVER_INITIALS" "RED_E"You are being chased by the whole server, HURRY UP RUN!!!");
+		format(str, sizeof(str), ""RED_E"["SERVER_INITIALS" "RED_E"Chase]: %s (%d) was detected as Terrorist, Malicious Unity, WE MUST KILL them NOW!!", pName[ChasePlayer], ChasePlayer);
 		SendClientMessageToAll(-1, str);
-		format(str, sizeof(str), ""RED_E"["CHANGEME" "RED_E"Chase]: The first one who manages to kill them, will win $%s, Good luck everyone!", ToCurrency(ChasePrice));
+		format(str, sizeof(str), ""RED_E"["SERVER_INITIALS" "RED_E"Chase]: The first one who manages to kill them, will win $%s, Good luck everyone!", ToCurrency(ChasePrice));
 		SendClientMessageToAll(-1, str);
 		SetPlayerWantedLevel(ChasePlayer, 6);
 
@@ -54034,9 +56089,9 @@ CMD:chase(playerid, params[])
 forward OnChasedPlayerEscape();
 public OnChasedPlayerEscape()
 {
-	SendClientMessage(ChasePlayer, -1, ""CHANGEME" Good job! You escaped from the whole server, just wow.");
+	SendClientMessage(ChasePlayer, -1, ""SERVER_INITIALS" Good job! You escaped from the whole server, just wow.");
 
-	format(str, sizeof(str), ""RED_E"["CHANGEME" "RED_E"Chase]: %s (%d) has managed to escape from ya'all, Good luck next time.", pName[ChasePlayer], ChasePlayer);
+	format(str, sizeof(str), ""RED_E"["SERVER_INITIALS" "RED_E"Chase]: %s (%d) has managed to escape from ya'all, Good luck next time.", pName[ChasePlayer], ChasePlayer);
 	SendClientMessageToAll(-1, str);
 
 	format(str, sizeof(str), "~r~Chase is over! ~g~%s(%d) managed to escape.", pName[ChasePlayer], ChasePlayer);
@@ -54056,7 +56111,170 @@ public OnChasedPlayerEscape()
 	return 1;
 }
 
+/*
+stock SpawnGifts(count)
+{
+	for(new i = 0; count > i; i++)
+	{
+		if(i > MAX_GIFTS) return print("[mf::Gifts]: Cannot spawn more gifts (Error: max excceded).");
+		if(GiftsPickup[i] == -1)
+		{
+			new brk = 0, Float:x, Float:y, Float:z;
+			while(!brk)
+			{
+				x = random(MAX_COORD_MB - MIN_COORD_MB) + MIN_COORD_MB;
+				y = random(MAX_COORD_MB - MIN_COORD_MB) + MIN_COORD_MB;
+				MapAndreas_FindZ_For2DCoord(x, y, z);
+				if(z >= 5.0)
+				{
+					brk = 1;
+					break;
+				}
+			}
+			new p = random(4);
+			switch(p)
+			{
+				case 0: p = 19054;
+				case 1: p = 19055;
+				case 2: p = 19056;
+				case 3: p = 19057;
+				case 4: p = 19058;
+			}
+			GiftsPickup[i] = CreatePickup(p, 19, x, y, z+1);
+		}
+	}
+	return true;
+}
 
+function OnPlayerPickUpGift(playerid, giftid)
+{
+	new rand;
+	new giftx = random(6);
+	switch(giftx)
+	{
+	
+
+		case 0:
+		{
+			rand = RandomEx(1000, 10000);
+			GivePlayerCash(playerid, rand);
+			SendClientMessage(playerid, -1, ""GREEN_E"[xMasGift]: "RED_E"Congratulations! Your gift is a randomized cash that starts from $1K to $10K");
+		}
+		case 1:
+		{
+			rand = RandomEx(1, 100);
+			SetPlayerScore(playerid, GetPlayerScore(playerid)+rand);
+			SendClientMessage(playerid, -1, ""GREEN_E"[xMasGift]: "RED_E"Congratulations! Your gift is a randomized score that starts from 1 to 10");
+		}
+		case 2:
+		{
+			rand = RandomEx(10, 100);
+			pCookies[playerid] += rand;
+			SendClientMessage(playerid, -1, ""GREEN_E"[xMasGift]: "RED_E"Congratulations! Your gift is a randomized cookies that starts from 10 to 100");
+		}
+		case 3:
+		{
+			rand = random(5);
+			if(rand == 1)
+			{
+				rand = random(2);
+				if(rand == 0) rand++;
+				if(pPremium[playerid] < rand)
+				{
+					pPremium[playerid] = rand;
+					iTemp = gettime() + 86400 * 30;
+					format(query, sizeof(query), "UPDATE players SET premium=%d,v_expired=%d WHERE reg_id=%d", rand, iTemp, pRegID[playerid]);
+					MySQL_updateQuery(query);
+					premiumExpired[playerid] = iTemp;
+
+					SendClientMessage(playerid, -1, ""GREEN_E"[xMasGift]: "RED_E"Congratulations! Your gift is a randomized permantly premium level (1 or 2) check /stats for your gift!");
+					format(str,sizeof(str),""RED_E"[xMasGift]: "GREEN_E"%s(%d) just got a Premium Level from the gift, Congratulations!" , GetName(playerid) , playerid);
+					SendClientMessageToAll(-1,str);
+				}
+				else SendClientMessage(playerid, -1, ""GREEN_E"[xMasGift]: "RED_E"Sad your gift was a premium level but since you already have it, you will be refunded with some random cash.");
+			}
+			else return OnPlayerPickUpGift(playerid, 0);
+		}
+		case 4:
+		{
+			rand = random(8);
+			if(rand == 1)
+			{
+				if(pPremium[playerid] != 3)
+				{
+					iTemp = gettime() + 86400 * 30;
+					format(query, sizeof(query), "UPDATE players SET premium=3,v_expired=%d WHERE reg_id=%d", iTemp, pRegID[playerid]);
+					MySQL_updateQuery(query);
+					premiumExpired[playerid] = iTemp;
+
+					pPremium[playerid] = 3;
+					SendClientMessage(playerid, -1, ""GREEN_E"[xMasGift]: "RED_E"Congratulations! Your gift is a a VIP LEVEL!!!!!!! GRATZ");
+					format(str,sizeof(str),""GREEN_E"[xMasGift]: "RED_E"%s(%d) just got a VIP from the gift, Congratulations!" , GetName(playerid) , playerid);
+					SendClientMessageToAll(-1,str);
+				}
+				else SendClientMessage(playerid, -1, ""RED_E"[xMasGift]: "GREEN_E"Sad your gift was a vip level but since you already have it, you will be refunded with some random cash.");
+			}
+			else return OnPlayerPickUpGift(playerid, 0);
+		}
+		case 5:
+		{
+			rand = RandomEx(1000, 10000);
+			GivePlayerCash(playerid, rand);
+			rand = RandomEx(10, 100);
+			pCookies[playerid] += rand;
+			SendClientMessage(playerid, -1, ""GREEN_E"[xMasGift]: "RED_E"Congratulations! Your gift is a randomized cash & cookies.");
+
+		}
+		case 6:
+		{
+			rand = RandomEx(1000, 10000);
+			GivePlayerCash(playerid, rand);
+			rand = RandomEx(1, 10);
+			SetPlayerScore(playerid, GetPlayerScore(playerid)+rand);
+			SendClientMessage(playerid, -1, ""GREEN_E"[xMasGift]: "RED_E"Congratulations! Your gift is a randomized cash & score");
+		}
+	}
+	DestroyPickup(GiftsPickup[giftid]);
+	GiftsPickup[giftid] = -1;
+
+	giftx = 0;
+	for(new i = 0; sizeof(GiftsPickup) > i; i++)
+	{
+		if(GiftsPickup[i] == -1) continue;
+		giftx++;
+	}
+	format(str, sizeof(str), ""GREEN_E"[xMasGift]: "RED_E"%s (Id: %d) has found another gift! HURRY UP there's only %d gifts left.", pName[playerid], playerid, giftx);
+	SendClientMessageToAll(-1, str);
+	SendClientMessage(playerid, -1, ""GREEN_E"[xMasGift]: "RED_E"Gratz you've found a gift!");
+	return 1;
+}
+
+CMD:gifts(playerid)
+{
+	new giftx;
+	for(new i = 0; sizeof(GiftsPickup) > i; i++)
+	{
+		if(GiftsPickup[i] == -1) continue;
+		giftx++;
+	}
+
+	SendClientMessage(playerid, -1, ""GREEN_E"[xMasGift]: "RED_E"There's up to 80+ gifts spawned around San Andreas, containing some amazing prizes, check below");
+	format(str, sizeof(str), ""GREEN_E"[xMasGift]: "RED_E"there's only %d gifts left.", giftx);
+	SendClientMessage(playerid, -1, str);
+	SendClientMessage(playerid, -1, ""GREEN_E"[xMasGift]: "RED_E"This offer is limited, and will end very soon, so be fast!");
+
+	ShowPlayerDialog(playerid, 9999, DIALOG_STYLE_LIST, ""RED_E"mf: "WHITEP_E"Gifts", "\
+	"RED_E"» "WHITE_E"Random Cash   (range: 1K - 10K)\n\
+	"RED_E"» "WHITE_E"Random Score  (range: 1 - 10)\n\
+	"RED_E"» "WHITE_E"Random Cookie (range: 10 - 100)\n\
+	"RED_E"» "WHITE_E"Premium Level 1/2 (30 days)\n\
+	"RED_E"» "WHITE_E"VIP Level (30 days)\n\
+	"RED_E"» "WHITE_E"Random Cash (range: 1K - 10K) & Random Cookie (range: 10 - 100)\n\
+	"RED_E"» "WHITE_E"Random Cash (range: 1K - 10K) & Random Score  (range: 1 - 10)\n\
+	", "OK", "");
+	return 1;
+}
+*/
 function OnProxyDetect(playerid, response_code, data[])
 {
 	new name[MAX_PLAYERS];
@@ -54122,7 +56340,20 @@ function OnProxyDetect(playerid, response_code, data[])
 	return 1;
 }
 
+/*CMD:spawngifts(playerid, params[])
+{
+	if(pAdmin[playerid] < 4) return Error(playerid, "You are not authorized to use this command!");
+	if(isnull(params) || !IsNumeric(params)) return Usage(playerid, "/spawngifts <amount>");
+	if(strval(params) <= 0) return Error(playerid, "Value must be higher than 0.");
+	if(strval(params) >= 15 && pAdmin[playerid] < 5) return Error(playerid, "You cannot spawn more than 15 gifts!");
 
+	new amount = strval(params);
+	format(str, 128, "* %s(%i) has spawned %i gifts!", pName[playerid], playerid, amount);
+	SendClientMessageToAll(COLOR_GREEN, str);
+	SpawnGifts(amount);
+	GameTextForAll("~r~H~b~a~g~p~p~p~w~y ~r~H~b~o~g~l~p~i~w~d~r~a~b~y~p~s", 3200, 3);
+	return 0;
+}*/
 
 function CheckAdminTime()
 {
@@ -54207,7 +56438,7 @@ function CheckActivity(playerid)
 		format(string, sizeof(string), "%s\n%s\t%d\t%d\t%d", string, name, level, hours, time);
 	}
 	format(string, sizeof(string), "Name\tLevel\tHours\tMinutes%s", string);
-	ShowPlayerDialog(playerid, 9999, DIALOG_STYLE_TABLIST_HEADERS, ""RED_E"CHANGEME: "WHITE_E"Activity", string, "OK", "");
+	ShowPlayerDialog(playerid, 9999, DIALOG_STYLE_TABLIST_HEADERS, ""RED_E"mf: "WHITE_E"Activity", string, "OK", "");
 	return 1;
 }
 
@@ -54978,7 +57209,7 @@ CMD:new(playerid)
 	"WHITE_E"- Thanks to Altair, Naranja, Akira, Nerve, Chris, Lilkapaa, and d00m for existing. Oh sec - someone named altair too? hmm\n\
 	"RED_E"NOTE: Check forum to view the full list of updates");
 
-	ShowPlayerDialog(playerid, 369, DIALOG_STYLE_MSGBOX, ""ORANGE_E"CHANGEME: "WHITE_E"Build "BUILD"",dialogstring ,"Exit", "");
+	ShowPlayerDialog(playerid, 369, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Build "BUILD"",dialogstring ,"Exit", "");
 
 	return true;
 }
@@ -55042,14 +57273,79 @@ function HappyHour()
 {
 	if(IsHappyHour)
 	{
-		SendClientMessageToAll(-1, ""CHANGEME" "GREY_E"Happy Hour mode is on! Have fun with +50% of what you earn of score & cash.");
+		SendClientMessageToAll(-1, ""SERVER_INITIALS" "GREY_E"Happy Hour mode is on! Have fun with +50% of what you earn of score & cash.");
 		return 1;
 	}
 	return 1;
 }
 
 
+/*CMD:nickban(playerid, params[])
+{
+	if(pAdmin[playerid] < 2  && Helper[playerid] != 3)
+		return Error(playerid, "You are not authorized to use this command!");
 
+	if(sscanf(params, "k<player_name>s[80]", otherid, tmp))
+	{
+		Usage(playerid, "/nickban <ID/Name> <reason>");
+		return true;
+	}
+	if(otherid == INVALID_PLAYER_ID)
+		return Error(playerid, "Player not connected!");
+
+	if(otherid == playerid)
+		return Error(playerid, "You are not able to ban yourself!");
+	if(GetPVarInt(otherid, "pRemoved")) return Error(playerid, "Player has already been banned from the server.");
+	if(pAdmin[otherid] > pAdmin[playerid])
+	{
+		format(str, sizeof(str), "** "RED_E"%s(%i) has just tried to ban you!", pName[playerid], playerid);
+		SendClientMessage(otherid, COLOR_GREY2, str);
+		Error(playerid, "You are not able to ban an admin with a higher level than you!");
+		return true;
+	}
+	
+	if(strlen(tmp) > 80)
+	{
+		Error(playerid, "Reason can't be longer than 80 characters!");
+		return true;
+	}
+	if(!strcmp(tmp, "ab", true)) tmp = "Airbreak";
+	else if(!strcmp(tmp, "ad", true)) tmp = "Advertising";
+	else if(!strcmp(tmp, "ads", true)) tmp = "Advertising";
+	else if(!strcmp(tmp, "hh", true)) tmp = "Health Hacks";
+	else if(!strcmp(tmp, "wh", true)) tmp = "Weapon Hacks";
+	else if(!strcmp(tmp, "sh", true)) tmp = "Speed Hacks";
+	else if(!strcmp(tmp, "mh", true)) tmp = "Money Hacks";
+	else if(!strcmp(tmp, "rh", true)) tmp = "Ram Hacks";
+	else if(!strcmp(tmp, "ah", true)) tmp = "Ammo Hacks";
+	else if(!strcmp(tmp, "rf", true)) tmp = "Rapid Fire";
+	else if(!strcmp(tmp, "bf", true)) tmp = "BulletProof";
+	else if(!strcmp(tmp, "tp", true)) tmp = "Teleport Hack";
+	else if(!strcmp(tmp, "vh", true)) tmp = "Vehicle Hacks";
+	
+	SetPlayerPosition(otherid, 405.1100,2474.0784,35.7369,360.0000);
+	GetPlayerName(otherid, giveplayer, sizeof(giveplayer));
+	SetPVarInt(otherid, "pRemoved", 1);
+	
+	if(pHidden[playerid] || pmhidden[playerid]) format(str, sizeof(str), ""YELLOW_E"- AS - "RED_E"%s(%i) has been banned by an Administrator. "GREY2_E"[Reason: %s]", giveplayer, otherid, tmp);
+	else format(str, sizeof(str), ""YELLOW_E"- AS - "RED_E"%s(%i) has been banned by %s(%i). "GREY2_E"[Reason: %s]", giveplayer, otherid, pName[playerid], playerid, tmp);
+
+	SendClientMessageToAll(COLOR_RED, str);
+
+	new name[24];
+	if(GetPVarInt(playerid, "FullHidden")) GetPVarString(playerid, "OldNick", name, sizeof(name));
+	else name = pName[playerid];
+
+	format(str, sizeof(str), "4Server: 2%s(%i) has banned %s(%i) 1[Reason: %s]", name, playerid, giveplayer, otherid, tmp);
+	IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
+
+	BanPlayerMSG(otherid, playerid, tmp);
+
+	mysql_format(g_SQL_handle, query, sizeof(query), "INSERT INTO bans(user_banned, bIP, user_banner, ban_reason, ban_timestamp, ban_time) VALUES ('%e', 'xxx.xxx.xxx.xxx', '%e', '%e', UNIX_TIMESTAMP(), 0)", giveplayer, name, tmp);
+	MySQL_updateQuery(query);
+	KickEx(otherid);
+	return true;
+}*/
 
 CMD:oreward(playerid, params[])
 {
@@ -55110,7 +57406,7 @@ function OfflineReward(playerid, rewarded_account[], score, money)
 		format(str, sizeof(str), "4Server: 2Administrator %s(%d) has offline-rewarded %s with $%d and %d score.",  pName[playerid], playerid, rewarded_account, money, score);
 		IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
 
-		SendClientMessage(playerid, COLOR_GREY, ""CHANGEME" "GREY_E"Player has also received 1 report point.");
+		SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"Player has also received 1 report point.");
 		mysql_format(g_SQL_handle, query, sizeof(query), "UPDATE players SET report_points=report_points+1, score=score+%d, money=money+%d WHERE name='%e'", score, money, rewarded_account);
 		MySQL_updateQuery(query);
 	}

@@ -38321,7 +38321,7 @@ public OnFilterScriptInit()
     CreateDynamicObject(2405,3086.4655800,2690.2553700,65.2948100,0.0000000,90.0000000,-90.0000000, .drawdistance=70.0, .streamdistance=100.0); //
     CreateDynamicObject(2405,3086.5007300,2680.1401400,65.2948100,0.0000000,90.0000000,-90.0000000, .drawdistance=70.0, .streamdistance=100.0); //
 
-	// CHANGEME Island
+	// Server Island
 	CreateDynamicObject(18754, 734.09064, 5126.92285, 14.73548,   0.00000, 0.00000, 0.00000);
     CreateDynamicObject(18751, 859.35852, 5009.36084, 22.35600,   0.00000, 0.00000, 0.00000);
     CreateDynamicObject(18820, 852.72949, 5189.55078, 19.94130,   90.00000, 0.00000, 0.00000);

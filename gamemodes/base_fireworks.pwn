@@ -1,4 +1,4 @@
-// CHANGEME Fireworks Script
+// Server Fireworks Script
 // Created by NoTime.
 
 #define MAX_LIGHTS 100

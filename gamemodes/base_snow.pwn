@@ -1,4 +1,4 @@
-// CHANGEME Snow Filterscript
+// Server Snow Filterscript
 #define MAX_SNOW_OBJECTS    5
 #define UPDATE_INTERVAL     800
 

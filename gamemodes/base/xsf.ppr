@@ -23,7 +23,7 @@
     <DiskObject>\server\server_vars.pwn</DiskObject>
   </FileList>
   <Settings>
-    <Setting name="name">CHANGEME</Setting>
+    <Setting name="name">Server</Setting>
     <Setting name="unique_id">183e9f53-eb96-42b6-b456-4d65fb02c8a3</Setting>
     <Setting name="copyright_start">2017</Setting>
     <Setting name="copyright_end">2018</Setting>

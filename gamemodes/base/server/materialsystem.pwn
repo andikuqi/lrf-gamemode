@@ -166,7 +166,7 @@ CMD:createmat(playerid,params[])
 			if(CountMaterials(playerid) >= TOTAL_MAT) return Error(playerid,"You've reached the total amount of  Materials, Max Materials per player: "#TOTAL_MAT"");
 		}
 		new id = Iter_Free(MatsItr);
-		format(string, sizeof(string), ""RED_E":: "WHITEP_E"CHANGEME "RED_E":: "LB2_E"Material created succesfully, The Material id is %d, (/mymats to view your materials)", id);
+		format(string, sizeof(string), ""RED_E":: "WHITEP_E"Server "RED_E":: "LB2_E"Material created succesfully, The Material id is %d, (/mymats to view your materials)", id);
 		SendClientMessage(playerid, COLOR_RED, string);
 		SetPVarInt(playerid,"matID",id);
 		format(matInfo[id][MatText],30,"%s" , GetName(playerid));
@@ -206,7 +206,7 @@ CMD:nearmat(playerid, params[])
 			}
 		}
 		if(count == 0) return Error(playerid,"You are not near any Material");
-		ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Near Materials", string , "OK", "");
+		ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_LIST, ""ORANGE_E"Server: "WHITE_E"Near Materials", string , "OK", "");
 
 	}
 	else return Error(playerid, "You are not authorized to use this command!");
@@ -241,7 +241,7 @@ CMD:materialban(playerid, params[])
 				GetPlayerName(ii, PlayerName, MAX_PLAYER_NAME);
 				if(strfind(PlayerName, name, true) != -1)
 				{
-					SendClientMessage(ii,-1,""RED_E":: "WHITEP_E"CHANGEME "RED_E":: "LB2_E"You've been material-banned, Now you cannot create 3D Text Label.");
+					SendClientMessage(ii,-1,""RED_E":: "WHITEP_E"Server "RED_E":: "LB2_E"You've been material-banned, Now you cannot create 3D Text Label.");
 					return true;
 				}
 			}
@@ -285,7 +285,7 @@ CMD:materialunban(playerid, params[])
 				GetPlayerName(ii, PlayerName, MAX_PLAYER_NAME);
 				if(strfind(PlayerName, name, true) != -1)
 				{
-					SendClientMessage(ii,-1,""RED_E":: "WHITEP_E"CHANGEME "RED_E":: "LB2_E"You've been material-unbanned, Now you can create materials.");
+					SendClientMessage(ii,-1,""RED_E":: "WHITEP_E"Server "RED_E":: "LB2_E"You've been material-unbanned, Now you can create materials.");
 					return true;
 				}
 			}
@@ -380,11 +380,11 @@ ShowMatDialog(playerid)
 {
 	if(pAdmin[playerid] == 6 || pDeveloper[playerid] == 1)
 	{
-    	ShowPlayerDialog(playerid, DIALOG_MATS , DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Material Text", "Change Text\nChange Font\nChange Color\nChange Font Size\nChange Background Color\nChange Allignment\nBold Text\nChange Resolution\nEdit Material Pos\nDuplicate Material\nDelete Material\nGoto Material\nChange Object ID\nChange Material Index", "Select", "Close");
+    	ShowPlayerDialog(playerid, DIALOG_MATS , DIALOG_STYLE_LIST, ""ORANGE_E"Server: "WHITE_E"Material Text", "Change Text\nChange Font\nChange Color\nChange Font Size\nChange Background Color\nChange Allignment\nBold Text\nChange Resolution\nEdit Material Pos\nDuplicate Material\nDelete Material\nGoto Material\nChange Object ID\nChange Material Index", "Select", "Close");
 	}
 	else
 	{
-		ShowPlayerDialog(playerid, DIALOG_MATS , DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Material Text", "Change Text\nChange Font\nChange Color\nChange Font Size\nChange Background Color\nChange Allignment\nBold Text\nChange Resolution\nEdit Material Pos\nDuplicate Material\nDelete Material\nGoto Material", "Select", "Close");
+		ShowPlayerDialog(playerid, DIALOG_MATS , DIALOG_STYLE_LIST, ""ORANGE_E"Server: "WHITE_E"Material Text", "Change Text\nChange Font\nChange Color\nChange Font Size\nChange Background Color\nChange Allignment\nBold Text\nChange Resolution\nEdit Material Pos\nDuplicate Material\nDelete Material\nGoto Material", "Select", "Close");
 	}
 	return 1;
 }
@@ -448,7 +448,7 @@ public MATERIAL_OnDialogResponse(playerid, dialogid, response, listitem, inputte
 				case 1: matInfo[ID][MatALG] = 1;
 				case 2: matInfo[ID][MatALG] = 2;
 			}
-			ShowPlayerDialog(playerid, DIALOG_ALLIGNMENT , DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Material Text - Choose Allignment", "Left Allignment\nCenter Allignment\nRight Allignment", "Select", "Back");
+			ShowPlayerDialog(playerid, DIALOG_ALLIGNMENT , DIALOG_STYLE_LIST, ""ORANGE_E"Server: "WHITE_E"Material Text - Choose Allignment", "Left Allignment\nCenter Allignment\nRight Allignment", "Select", "Back");
 			CreateMat(3,ID,matInfo[ID][MatX],matInfo[ID][MatY],matInfo[ID][MatZ],matInfo[ID][MatRX],matInfo[ID][MatRY],matInfo[ID][MatRZ]);
 		}
 		case DIALOG_RESOLUTION:
@@ -471,7 +471,7 @@ public MATERIAL_OnDialogResponse(playerid, dialogid, response, listitem, inputte
 				case 12: matInfo[ID][MatRes] = 130;
 				case 13: matInfo[ID][MatRes] = 140;
 			}
-			ShowPlayerDialog(playerid, DIALOG_RESOLUTION , DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Material Text - Choose Resolution", "32x32\n64x32\n64x64\n128x32\n128x64\n128x128\n256x32\n256x64\n256x128\n256x256\n512x64\n512x128\n512x256\n512x512", "Select", "Back");
+			ShowPlayerDialog(playerid, DIALOG_RESOLUTION , DIALOG_STYLE_LIST, ""ORANGE_E"Server: "WHITE_E"Material Text - Choose Resolution", "32x32\n64x32\n64x64\n128x32\n128x64\n128x128\n256x32\n256x64\n256x128\n256x256\n512x64\n512x128\n512x256\n512x512", "Select", "Back");
 			CreateMat(3,ID,matInfo[ID][MatX],matInfo[ID][MatY],matInfo[ID][MatZ],matInfo[ID][MatRX],matInfo[ID][MatRY],matInfo[ID][MatRZ]);
 		}
 		case DIALOG_FONTSIZE:
@@ -495,7 +495,7 @@ public MATERIAL_OnDialogResponse(playerid, dialogid, response, listitem, inputte
 			{
 				format(string, sizeof(string), "%s%s\n", string, FontInfo[a][FontName]);
 			}
-			ShowPlayerDialog(playerid, DIALOG_FONT , DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Material Text - Choose Font", string, "Select", "Back");
+			ShowPlayerDialog(playerid, DIALOG_FONT , DIALOG_STYLE_LIST, ""ORANGE_E"Server: "WHITE_E"Material Text - Choose Font", string, "Select", "Back");
 		}
 		case DIALOG_FONTCOLOR:
 		{
@@ -519,7 +519,7 @@ public MATERIAL_OnDialogResponse(playerid, dialogid, response, listitem, inputte
 				case 14: matInfo[ID][MatColor] = MGRAY;
 			}
 			CreateMat(3,ID,matInfo[ID][MatX],matInfo[ID][MatY],matInfo[ID][MatZ],matInfo[ID][MatRX],matInfo[ID][MatRY],matInfo[ID][MatRZ]);
-			ShowPlayerDialog(playerid, DIALOG_FONTCOLOR , DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Material Text - Choose Color", ""MYRED"Red\n"MYBLUE"Blue\n"MYYELLOW"Yellow\n"MYORANGE"Orange\n"MYPURPLE"Purple\n"MYGREEN"Green\n"MYLBLUE"Light Blue\n"MYWHITE"White\n"MYBLACK"Black\n"MYCYAN"Cyan\n"MYPINK"Pink\n"MYBROWN"Brown\n"MYLPURPLE"Light Purple\n"MYLGREEN"Light Green\n"MYGREY"Gray", "Select", "Back");
+			ShowPlayerDialog(playerid, DIALOG_FONTCOLOR , DIALOG_STYLE_LIST, ""ORANGE_E"Server: "WHITE_E"Material Text - Choose Color", ""MYRED"Red\n"MYBLUE"Blue\n"MYYELLOW"Yellow\n"MYORANGE"Orange\n"MYPURPLE"Purple\n"MYGREEN"Green\n"MYLBLUE"Light Blue\n"MYWHITE"White\n"MYBLACK"Black\n"MYCYAN"Cyan\n"MYPINK"Pink\n"MYBROWN"Brown\n"MYLPURPLE"Light Purple\n"MYLGREEN"Light Green\n"MYGREY"Gray", "Select", "Back");
 		}
 		case DIALOG_BGCOLOR:
 		{
@@ -551,14 +551,14 @@ public MATERIAL_OnDialogResponse(playerid, dialogid, response, listitem, inputte
 					case 14: matInfo[ID][MatBGC] = MGRAY;
 					case 15: matInfo[ID][MatBGC] = 0;
 				}
-				ShowPlayerDialog(playerid, DIALOG_BGCOLOR , DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Material Text - Background Color",""MYRED"Red\n"MYBLUE"Blue\n"MYYELLOW"Yellow\n"MYORANGE"Orange\n"MYPURPLE"Purple\n"MYGREEN"Green\n"MYLBLUE"Light Blue\n"MYWHITE"White\n"MYBLACK"Black\n"MYCYAN"Cyan\n"MYPINK"Pink\n"MYBROWN"Brown\n"MYLPURPLE"Light Purple\n"MYLGREEN"Light Green\n"MYGREY"Gray\nNo Background", "Select", "Back");
+				ShowPlayerDialog(playerid, DIALOG_BGCOLOR , DIALOG_STYLE_LIST, ""ORANGE_E"Server: "WHITE_E"Material Text - Background Color",""MYRED"Red\n"MYBLUE"Blue\n"MYYELLOW"Yellow\n"MYORANGE"Orange\n"MYPURPLE"Purple\n"MYGREEN"Green\n"MYLBLUE"Light Blue\n"MYWHITE"White\n"MYBLACK"Black\n"MYCYAN"Cyan\n"MYPINK"Pink\n"MYBROWN"Brown\n"MYLPURPLE"Light Purple\n"MYLGREEN"Light Green\n"MYGREY"Gray\nNo Background", "Select", "Back");
 				CreateMat(3,ID,matInfo[ID][MatX],matInfo[ID][MatY],matInfo[ID][MatZ],matInfo[ID][MatRX],matInfo[ID][MatRY],matInfo[ID][MatRZ]);
 			}
 		}
 		case DIALOG_CHANGEOBJECT:
 		{
 		    if(!response) return ShowMatDialog(playerid);
-			if(!isnumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_CHANGEOBJECT , DIALOG_STYLE_INPUT, ""ORANGE_E"CHANGEME: "WHITE_E"Material Text - Change Object","Please enter an object ID to change!\n{FF0000}ERROR: Must be numeric", "Enter", "Back");
+			if(!isnumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_CHANGEOBJECT , DIALOG_STYLE_INPUT, ""ORANGE_E"Server: "WHITE_E"Material Text - Change Object","Please enter an object ID to change!\n{FF0000}ERROR: Must be numeric", "Enter", "Back");
 
 			DestroyDynamicObject(matInfo[ID][MatObj]);
 		    matInfo[ID][MatObjectID] = strval(inputtext);
@@ -569,8 +569,8 @@ public MATERIAL_OnDialogResponse(playerid, dialogid, response, listitem, inputte
 		case DIALOG_CHANGEINDEX:
 		{
 		    if(!response) return ShowMatDialog(playerid);
-			if(!isnumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_CHANGEINDEX , DIALOG_STYLE_INPUT, ""ORANGE_E"CHANGEME: "WHITE_E"Material Text - Change Index","Please enter an material index to set the Text on, (0 to 15)!\n{FF0000}ERROR: Must be numeric.", "Enter", "Back");
-	 		if(strval(inputtext) > 15 || strval(inputtext) < 0) return ShowPlayerDialog(playerid, DIALOG_CHANGEINDEX , DIALOG_STYLE_INPUT, ""ORANGE_E"CHANGEME: "WHITE_E"Material Text - Change Index","Please enter an material index to set the Text on, (0 to 15)!\n{FF0000}ERROR: Material index ranges from 0 to 15.", "Enter", "Back");
+			if(!isnumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_CHANGEINDEX , DIALOG_STYLE_INPUT, ""ORANGE_E"Server: "WHITE_E"Material Text - Change Index","Please enter an material index to set the Text on, (0 to 15)!\n{FF0000}ERROR: Must be numeric.", "Enter", "Back");
+	 		if(strval(inputtext) > 15 || strval(inputtext) < 0) return ShowPlayerDialog(playerid, DIALOG_CHANGEINDEX , DIALOG_STYLE_INPUT, ""ORANGE_E"Server: "WHITE_E"Material Text - Change Index","Please enter an material index to set the Text on, (0 to 15)!\n{FF0000}ERROR: Material index ranges from 0 to 15.", "Enter", "Back");
 			DestroyDynamicObject(matInfo[ID][MatObj]);
 		    matInfo[ID][MatIndex] = strval(inputtext);
 			CreateMat(3,ID,matInfo[ID][MatX],matInfo[ID][MatY],matInfo[ID][MatZ],matInfo[ID][MatRX],matInfo[ID][MatRY],matInfo[ID][MatRZ]);
@@ -591,28 +591,28 @@ public MATERIAL_OnDialogResponse(playerid, dialogid, response, listitem, inputte
 						{
 							format(string, sizeof(string), "%s%s\n", string, FontInfo[a][FontName]);
 						}
-						ShowPlayerDialog(playerid, DIALOG_FONT , DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Material Text - Choose Font", string, "Select", "Back");
+						ShowPlayerDialog(playerid, DIALOG_FONT , DIALOG_STYLE_LIST, ""ORANGE_E"Server: "WHITE_E"Material Text - Choose Font", string, "Select", "Back");
 					}
-					case 2: ShowPlayerDialog(playerid, DIALOG_FONTCOLOR , DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Material Text - Choose Color", ""MYRED"Red\n"MYBLUE"Blue\n"MYYELLOW"Yellow\n"MYORANGE"Orange\n"MYPURPLE"Purple\n"MYGREEN"Green\n"MYLBLUE"Light Blue\n"MYWHITE"White\n"MYBLACK"Black\n"MYCYAN"Cyan\n"MYPINK"Pink\n"MYBROWN"Brown\n"MYLPURPLE"Light Purple\n"MYLGREEN"Light Green\n"MYGREY"Gray", "Select", "Back");
+					case 2: ShowPlayerDialog(playerid, DIALOG_FONTCOLOR , DIALOG_STYLE_LIST, ""ORANGE_E"Server: "WHITE_E"Material Text - Choose Color", ""MYRED"Red\n"MYBLUE"Blue\n"MYYELLOW"Yellow\n"MYORANGE"Orange\n"MYPURPLE"Purple\n"MYGREEN"Green\n"MYLBLUE"Light Blue\n"MYWHITE"White\n"MYBLACK"Black\n"MYCYAN"Cyan\n"MYPINK"Pink\n"MYBROWN"Brown\n"MYLPURPLE"Light Purple\n"MYLGREEN"Light Green\n"MYGREY"Gray", "Select", "Back");
 					case 3: ShowPlayerDialog(playerid, DIALOG_FONTSIZE , DIALOG_STYLE_INPUT, "Material Text - Font Size","Please enter a font size for your Material\nMust be Numeric.", "Enter", "Back");
-					case 4: ShowPlayerDialog(playerid, DIALOG_BGCOLOR , DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Material Text - Background Color",""MYRED"Red\n"MYBLUE"Blue\n"MYYELLOW"Yellow\n"MYORANGE"Orange\n"MYPURPLE"Purple\n"MYGREEN"Green\n"MYLBLUE"Light Blue\n"MYWHITE"White\n"MYBLACK"Black\n"MYCYAN"Cyan\n"MYPINK"Pink\n"MYBROWN"Brown\n"MYLPURPLE"Light Purple\n"MYLGREEN"Light Green\n"MYGREY"Gray\nNo Background", "Select", "Back");
-					case 5: ShowPlayerDialog(playerid, DIALOG_ALLIGNMENT , DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Material Text - Choose Allignment", "Left Allignment\nCenter Allignment\nRight Allignment", "Select", "Back");
+					case 4: ShowPlayerDialog(playerid, DIALOG_BGCOLOR , DIALOG_STYLE_LIST, ""ORANGE_E"Server: "WHITE_E"Material Text - Background Color",""MYRED"Red\n"MYBLUE"Blue\n"MYYELLOW"Yellow\n"MYORANGE"Orange\n"MYPURPLE"Purple\n"MYGREEN"Green\n"MYLBLUE"Light Blue\n"MYWHITE"White\n"MYBLACK"Black\n"MYCYAN"Cyan\n"MYPINK"Pink\n"MYBROWN"Brown\n"MYLPURPLE"Light Purple\n"MYLGREEN"Light Green\n"MYGREY"Gray\nNo Background", "Select", "Back");
+					case 5: ShowPlayerDialog(playerid, DIALOG_ALLIGNMENT , DIALOG_STYLE_LIST, ""ORANGE_E"Server: "WHITE_E"Material Text - Choose Allignment", "Left Allignment\nCenter Allignment\nRight Allignment", "Select", "Back");
 					case 6:
 					{
 						if(matInfo[ID][MatBold] == 1)
 						{
 							matInfo[ID][MatBold] = 0;
-							SendClientMessage(playerid,-1,""RED_E":: "WHITEP_E"CHANGEME "RED_E":: "LB2_E"Material unbolded succesfully.");
+							SendClientMessage(playerid,-1,""RED_E":: "WHITEP_E"Server "RED_E":: "LB2_E"Material unbolded succesfully.");
 						}
 						else
 						{
 							matInfo[ID][MatBold] = 1;
-							SendClientMessage(playerid,-1,""RED_E":: "WHITEP_E"CHANGEME "RED_E":: "LB2_E"Material bolded succesfully.");
+							SendClientMessage(playerid,-1,""RED_E":: "WHITEP_E"Server "RED_E":: "LB2_E"Material bolded succesfully.");
 						}
 						CreateMat(3,ID,matInfo[ID][MatX],matInfo[ID][MatY],matInfo[ID][MatZ],matInfo[ID][MatRX],matInfo[ID][MatRY],matInfo[ID][MatRZ]);
 						ShowMatDialog(playerid);
 					}
-					case 7: ShowPlayerDialog(playerid, DIALOG_RESOLUTION , DIALOG_STYLE_LIST, ""ORANGE_E"CHANGEME: "WHITE_E"Material Text - Choose Resolution", "32x32\n64x32\n64x64\n128x32\n128x64\n128x128\n256x32\n256x64\n256x128\n256x256\n512x64\n512x128\n512x256\n512x512", "Select", "Back");
+					case 7: ShowPlayerDialog(playerid, DIALOG_RESOLUTION , DIALOG_STYLE_LIST, ""ORANGE_E"Server: "WHITE_E"Material Text - Choose Resolution", "32x32\n64x32\n64x64\n128x32\n128x64\n128x128\n256x32\n256x64\n256x128\n256x256\n512x64\n512x128\n512x256\n512x512", "Select", "Back");
 					case 8:
 					{
 						EditDynamicObject(playerid,matInfo[ID][MatObj]);
@@ -645,7 +645,7 @@ public MATERIAL_OnDialogResponse(playerid, dialogid, response, listitem, inputte
 						format(matInfo[id][MatFont],30,matInfo[ID][MatFont]);
 						CreateMat(2,id,matInfo[ID][MatX],matInfo[ID][MatY],matInfo[ID][MatZ],matInfo[ID][MatRX],matInfo[ID][MatY],matInfo[ID][MatZ]);
 						EditDynamicObject(playerid,matInfo[id][MatObj]);
-						format(string,sizeof(string),""RED_E":: "WHITEP_E"CHANGEME "RED_E":: "LB2_E"Material ID %d succesfully duplicated on %d!",ID,id);
+						format(string,sizeof(string),""RED_E":: "WHITEP_E"Server "RED_E":: "LB2_E"Material ID %d succesfully duplicated on %d!",ID,id);
 						SendClientMessage(playerid,-1,string);
 						format(matInfo[id][MatOwner],MAX_PLAYER_NAME+1,GetName(playerid));
 					}
@@ -655,7 +655,7 @@ public MATERIAL_OnDialogResponse(playerid, dialogid, response, listitem, inputte
 						{
 							if(strcmp(GetName(i),matInfo[ID][MatOwner] , true) == 0)
 							{
-								format(string,sizeof(string),""RED_E":: "WHITEP_E"CHANGEME "RED_E":: "LB2_E"Your material id: %d has been deleted !",ID);
+								format(string,sizeof(string),""RED_E":: "WHITEP_E"Server "RED_E":: "LB2_E"Your material id: %d has been deleted !",ID);
 								SendClientMessage(i,-1,string);
 								format(query, sizeof(query), "DELETE FROM `materials` WHERE `MatID` = %d;",ID);
 								mysql_query(g_SQL_handle, query);
@@ -666,7 +666,7 @@ public MATERIAL_OnDialogResponse(playerid, dialogid, response, listitem, inputte
 							{
 								format(query, sizeof(query), "DELETE FROM `materials` WHERE `MatID` = %d;",ID);
 								mysql_query(g_SQL_handle, query);
-	       						format(string,sizeof(string),""RED_E":: "WHITEP_E"CHANGEME "RED_E":: "LB2_E"Material ID: %d has been deleted !",ID);
+	       						format(string,sizeof(string),""RED_E":: "WHITEP_E"Server "RED_E":: "LB2_E"Material ID: %d has been deleted !",ID);
 								SendClientMessage(playerid,-1,string);
 								DeleteMat(ID);
 								break;
@@ -687,11 +687,11 @@ public MATERIAL_OnDialogResponse(playerid, dialogid, response, listitem, inputte
 							return true;
 						}
 						SetPlayerPosition(playerid, matInfo[ID][MatX], matInfo[ID][MatY]+3, matInfo[ID][MatZ], matInfo[ID][MatRZ]);
-						format(string,sizeof(string),""RED_E":: "WHITEP_E"CHANGEME "RED_E":: "LB2_E"You've succesfully teleported to Material ID %d",ID);
+						format(string,sizeof(string),""RED_E":: "WHITEP_E"Server "RED_E":: "LB2_E"You've succesfully teleported to Material ID %d",ID);
 						SendClientMessage(playerid,-1,string);
 					}
-					case 12: if(pAdmin[playerid] == 6 || pDeveloper[playerid] == 1) ShowPlayerDialog(playerid, DIALOG_CHANGEOBJECT , DIALOG_STYLE_INPUT, ""ORANGE_E"CHANGEME: "WHITE_E"Material Text","Please enter an object ID to change!", "Enter", "Back");
-					case 13: if(pAdmin[playerid] == 6|| pDeveloper[playerid] == 1) ShowPlayerDialog(playerid, DIALOG_CHANGEINDEX , DIALOG_STYLE_INPUT, ""ORANGE_E"CHANGEME: "WHITE_E"Material Text","Please enter an material index to set the Text on, (0 to 15)!.", "Enter", "Back");
+					case 12: if(pAdmin[playerid] == 6 || pDeveloper[playerid] == 1) ShowPlayerDialog(playerid, DIALOG_CHANGEOBJECT , DIALOG_STYLE_INPUT, ""ORANGE_E"Server: "WHITE_E"Material Text","Please enter an object ID to change!", "Enter", "Back");
+					case 13: if(pAdmin[playerid] == 6|| pDeveloper[playerid] == 1) ShowPlayerDialog(playerid, DIALOG_CHANGEINDEX , DIALOG_STYLE_INPUT, ""ORANGE_E"Server: "WHITE_E"Material Text","Please enter an material index to set the Text on, (0 to 15)!.", "Enter", "Back");
 				}
 			}
 		}
@@ -712,7 +712,7 @@ public MATERIAL_OPEDynamicObject(playerid, objectid, response, Float:x, Float:y,
 	{
 		if(editing >= 0)
 		{
-			SendClientMessage(playerid, COLOR_RED,""RED_E":: "WHITEP_E"CHANGEME "RED_E":: "LB2_E" Material editing canceled !");
+			SendClientMessage(playerid, COLOR_RED,""RED_E":: "WHITEP_E"Server "RED_E":: "LB2_E" Material editing canceled !");
 			DeletePVar(playerid, "matID");
   			ShowMatDialog(playerid);
 			SOID[playerid] = editing;
@@ -730,7 +730,7 @@ public MATERIAL_OPEDynamicObject(playerid, objectid, response, Float:x, Float:y,
 			matInfo[editing][MatRX] = rx;
 			matInfo[editing][MatRY] = ry;
 			matInfo[editing][MatRZ] = rz;
-		    format(string, sizeof(string), ""RED_E":: "WHITEP_E"CHANGEME "RED_E":: "LB2_E" You have succesfully edited ID: %d's Material", editing);
+		    format(string, sizeof(string), ""RED_E":: "WHITEP_E"Server "RED_E":: "LB2_E" You have succesfully edited ID: %d's Material", editing);
 		    SendClientMessage(playerid, COLOR_RED, string);
    			DeletePVar(playerid, "matID");
 		    SetDynamicObjectPos(objectid, x, y, z);

@@ -13,11 +13,11 @@ pawno/settings.ini
 pawno/include/audio.inc
 pawno/include/fader.inc
 pawno/pawn.cfg
-gamemodes/CHANGEME/minigames/rus.txt
+gamemodes/Server/minigames/rus.txt
 pawno/include/ProxyDetector.inc
 pawno/settings.ini
 *.ini
 .vscode/tasks.json
 .vscode/launch.json
-gamemodes/CHANGEME_1 (2).pwn
+gamemodes/Server_1 (2).pwn
 filterscripts/rus.txt

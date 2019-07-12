@@ -1,16 +1,6 @@
-																																																/*
-									_____ ______
-								  / ____|  ____|
-							__  _| (___ | |__
-							\ \/ /\___ \|  __|
-							 >  < ____) | |
-							/_/\_\_____/|_|
+/*
 
-						  xTreme Stunt Freeroam
-							  By ReV (2013)
-
-
-Configuration Settings.																																									*/
+Configuration Settings.		Vehicles, moneybag, some configuration and variables..																																							*/
 
 // sscanf
 /*native sscanf(const data[], const format[], {Float,_}:...);
@@ -128,7 +118,7 @@ new PlayerColors[840] = {
 // Random Colors - Originally from AndreT Modified by ReV for 0.3x
 new randomColors[24] = {6, 7, 126, 128, 2, 152, 158, 228, 181, 229, 211, 1, 6, 243, 3, 175, 137, 155, 158, 79, 161, 162, 192, 3};
 
-new CHANGEMEColors[8] = {0, 1, 2, 3, 6, 103, 175, 252};
+new ServerColors[8] = {0, 1, 2, 3, 6, 103, 175, 252};
 // Vehicle Names
 new vehName[][] =
 {
@@ -486,7 +476,7 @@ new vID,
 new playerSpectated[MAX_PLAYERS],   // amount of admins spectating the player
 	pSpectating[MAX_PLAYERS]; 		// -1: not spectating; otherwise spectated player's ID
 
-/*stock SetPlayerVirtualWorld_CHANGEME(playerid, vw)
+/*stock SetPlayerVirtualWorld_Server(playerid, vw)
 {
 	SetPlayerVirtualWorld(playerid, vw);
 	if(GetPVarInt(playerid, "HideObjects"))
@@ -510,7 +500,7 @@ new playerSpectated[MAX_PLAYERS],   // amount of admins spectating the player
 		}
 	}
 }
-#define SetPlayerVirtualWorld SetPlayerVirtualWorld_CHANGEME*/
+#define SetPlayerVirtualWorld SetPlayerVirtualWorld_Server*/
 
 
 LoadVehicles()
@@ -570,42 +560,42 @@ LoadVehicles()
 	veh_cnr[15] = AddStaticVehicleEx(415, 2256.1121, 2442.0830, 10.5049, 180.0000, 0, 0, RESPAWN_TIME, 1);
 
 	// Robber Vehicles
-	veh_cnr[16] = AddStaticVehicleEx(411, 1280.0061, 2695.6333, 10.4000, 180.5275, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[17] = AddStaticVehicleEx(411, 1285.6471, 2695.7056, 10.4000, 180.5275, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[18] = AddStaticVehicleEx(411, 1291.1995, 2695.4111, 10.4000, 180.5275, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[19] = AddStaticVehicleEx(429, 1302.4000, 2695.8667, 10.3835, 180.5275, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[20] = AddStaticVehicleEx(429, 1307.9850, 2695.8362, 10.4000, 180.5275, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[21] = AddStaticVehicleEx(429, 1297.1378, 2695.7798, 10.4000, 180.5275, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[22] = AddStaticVehicleEx(402, 1313.4661, 2695.5857, 10.4000, 180.5275, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[23] = AddStaticVehicleEx(402, 1319.1223, 2695.5850, 10.4000, 180.5275, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[24] = AddStaticVehicleEx(541, 1324.4031, 2695.5764, 10.4000, 180.5275, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[25] = AddStaticVehicleEx(541, 1330.2311, 2695.4443, 10.4000, 180.5275, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[26] = AddStaticVehicleEx(415, 1279.8021, 2648.6233, 10.4000, 0.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[27] = AddStaticVehicleEx(415, 1285.6569, 2648.7864, 10.4000, 0.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[28] = AddStaticVehicleEx(411, 1291.5170, 2648.9045, 10.4000, 0.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[29] = AddStaticVehicleEx(411, 1297.0155, 2648.9978, 10.4000, 0.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[30] = AddStaticVehicleEx(560, 1302.3193, 2649.0042, 10.4000, 0.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[31] = AddStaticVehicleEx(560, 1307.9081, 2649.2947, 10.4000, 0.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[32] = AddStaticVehicleEx(560, 1313.3921, 2649.1892, 10.4000, 0.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[33] = AddStaticVehicleEx(560, 1318.9828, 2649.0398, 10.4000, 0.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[34] = AddStaticVehicleEx(480, 1324.3802, 2648.9885, 10.4000, 0.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[35] = AddStaticVehicleEx(480, 1330.2117, 2649.1299, 10.4000, 0.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[36] = AddStaticVehicleEx(487, 1270.8619, 2693.8574, 10.9383, 270.2402, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[37] = AddStaticVehicleEx(579, 1267.5758, 2665.1628, 10.6000, 270.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[38] = AddStaticVehicleEx(579, 1267.6429, 2660.3694, 10.6000, 270.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[39] = AddStaticVehicleEx(560, 1267.2524, 2680.3022, 10.6000, 270.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[40] = AddStaticVehicleEx(560, 1267.2820, 2684.6252, 10.6000, 270.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[41] = AddStaticVehicleEx(521, 1298.4913, 2669.3699, 10.6000, 270.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[42] = AddStaticVehicleEx(521, 1303.1528, 2669.4624, 10.6000, 270.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[43] = AddStaticVehicleEx(521, 1307.7366, 2669.5107, 10.6000, 270.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[44] = AddStaticVehicleEx(461, 1307.1868, 2676.7117, 10.6000, 270.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[45] = AddStaticVehicleEx(461, 1302.6726, 2676.9072, 10.6000, 270.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[46] = AddStaticVehicleEx(461, 1298.3093, 2677.1536, 10.6000, 270.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[47] = AddStaticVehicleEx(487, 1368.5327, 2652.2581, 11.0928, 0.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[48] = AddStaticVehicleEx(487, 1355.8174, 2651.9392, 11.0928, 0.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[49] = AddStaticVehicleEx(476, 1340.8507, 2649.2686, 11.8100, 0.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[50] = AddStaticVehicleEx(470, 1391.6516, 2672.1060, 10.5461, 90.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[51] = AddStaticVehicleEx(470, 1391.6101, 2677.2314, 10.5461, 90.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
+	veh_cnr[16] = AddStaticVehicleEx(411, 1280.0061, 2695.6333, 10.4000, 180.5275, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[17] = AddStaticVehicleEx(411, 1285.6471, 2695.7056, 10.4000, 180.5275, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[18] = AddStaticVehicleEx(411, 1291.1995, 2695.4111, 10.4000, 180.5275, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[19] = AddStaticVehicleEx(429, 1302.4000, 2695.8667, 10.3835, 180.5275, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[20] = AddStaticVehicleEx(429, 1307.9850, 2695.8362, 10.4000, 180.5275, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[21] = AddStaticVehicleEx(429, 1297.1378, 2695.7798, 10.4000, 180.5275, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[22] = AddStaticVehicleEx(402, 1313.4661, 2695.5857, 10.4000, 180.5275, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[23] = AddStaticVehicleEx(402, 1319.1223, 2695.5850, 10.4000, 180.5275, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[24] = AddStaticVehicleEx(541, 1324.4031, 2695.5764, 10.4000, 180.5275, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[25] = AddStaticVehicleEx(541, 1330.2311, 2695.4443, 10.4000, 180.5275, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[26] = AddStaticVehicleEx(415, 1279.8021, 2648.6233, 10.4000, 0.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[27] = AddStaticVehicleEx(415, 1285.6569, 2648.7864, 10.4000, 0.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[28] = AddStaticVehicleEx(411, 1291.5170, 2648.9045, 10.4000, 0.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[29] = AddStaticVehicleEx(411, 1297.0155, 2648.9978, 10.4000, 0.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[30] = AddStaticVehicleEx(560, 1302.3193, 2649.0042, 10.4000, 0.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[31] = AddStaticVehicleEx(560, 1307.9081, 2649.2947, 10.4000, 0.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[32] = AddStaticVehicleEx(560, 1313.3921, 2649.1892, 10.4000, 0.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[33] = AddStaticVehicleEx(560, 1318.9828, 2649.0398, 10.4000, 0.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[34] = AddStaticVehicleEx(480, 1324.3802, 2648.9885, 10.4000, 0.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[35] = AddStaticVehicleEx(480, 1330.2117, 2649.1299, 10.4000, 0.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[36] = AddStaticVehicleEx(487, 1270.8619, 2693.8574, 10.9383, 270.2402, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[37] = AddStaticVehicleEx(579, 1267.5758, 2665.1628, 10.6000, 270.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[38] = AddStaticVehicleEx(579, 1267.6429, 2660.3694, 10.6000, 270.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[39] = AddStaticVehicleEx(560, 1267.2524, 2680.3022, 10.6000, 270.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[40] = AddStaticVehicleEx(560, 1267.2820, 2684.6252, 10.6000, 270.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[41] = AddStaticVehicleEx(521, 1298.4913, 2669.3699, 10.6000, 270.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[42] = AddStaticVehicleEx(521, 1303.1528, 2669.4624, 10.6000, 270.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[43] = AddStaticVehicleEx(521, 1307.7366, 2669.5107, 10.6000, 270.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[44] = AddStaticVehicleEx(461, 1307.1868, 2676.7117, 10.6000, 270.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[45] = AddStaticVehicleEx(461, 1302.6726, 2676.9072, 10.6000, 270.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[46] = AddStaticVehicleEx(461, 1298.3093, 2677.1536, 10.6000, 270.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[47] = AddStaticVehicleEx(487, 1368.5327, 2652.2581, 11.0928, 0.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[48] = AddStaticVehicleEx(487, 1355.8174, 2651.9392, 11.0928, 0.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[49] = AddStaticVehicleEx(476, 1340.8507, 2649.2686, 11.8100, 0.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[50] = AddStaticVehicleEx(470, 1391.6516, 2672.1060, 10.5461, 90.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[51] = AddStaticVehicleEx(470, 1391.6101, 2677.2314, 10.5461, 90.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
 
 	// Extra CNR Vehicles
 	veh_cnr[52] = AddStaticVehicleEx(429, 2315.6377, 2490.2546, 2.9531,90.5976,0,1, RESPAWN_TIME, 1); // banshee
@@ -646,32 +636,32 @@ LoadVehicles()
 	veh_cnr[86] = AddStaticVehicleEx(522,2315.1082,2466.6951,2.8463,90.7273,0,154, RESPAWN_TIME, 1); // Police NRG
 
 	// CNR LVAir Vehicles.
-	veh_cnr[87] = AddStaticVehicleEx(411, 1309.5747, 1278.8414, 10.5105, 0.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME, 1);
-	veh_cnr[88] = AddStaticVehicleEx(411, 1312.8395, 1278.8396, 10.5105, 0.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME, 1);
-	veh_cnr[89] = AddStaticVehicleEx(429, 1315.9796, 1278.9790, 10.5105, 0.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME, 1);
-	veh_cnr[90] = AddStaticVehicleEx(429, 1319.1512, 1279.0945, 10.5105, 0.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME, 1);
-	veh_cnr[91] = AddStaticVehicleEx(415, 1322.2698, 1279.0577, 10.5105, 0.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME, 1);
-	veh_cnr[92] = AddStaticVehicleEx(415, 1325.5930, 1279.2817, 10.5105, 0.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME, 1);
-	veh_cnr[93] = AddStaticVehicleEx(451, 1328.8311, 1279.0909, 10.5105, 0.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME, 1);
-	veh_cnr[94] = AddStaticVehicleEx(541, 1282.9833, 1287.7239, 10.5422, 271.1091, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME, 1);
-	veh_cnr[95] = AddStaticVehicleEx(541, 1282.9558, 1290.8872, 10.5422, 271.1091, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME, 1);
-	veh_cnr[96] = AddStaticVehicleEx(411, 1283.0532, 1294.1323, 10.5422, 271.1091, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME, 1);
-	veh_cnr[97] = AddStaticVehicleEx(411, 1283.0544, 1297.4629, 10.5422, 271.1091, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME, 1);
-	veh_cnr[98] = AddStaticVehicleEx(506, 1283.2983, 1300.6232, 10.5422, 271.1091, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME, 1);
-	veh_cnr[99] = AddStaticVehicleEx(601, 1285.1306, 1304.5479, 10.5422, 271.1091, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME, 1);
-	veh_cnr[100] = AddStaticVehicleEx(601, 1285.0521, 1308.4935, 10.5422, 271.1091, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME, 1);
-	veh_cnr[101] = AddStaticVehicleEx(490, 1337.5485, 1269.9567, 10.9254, 0.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME, 1);
-	veh_cnr[102] = AddStaticVehicleEx(522, 1307.0708, 1278.8146, 10.5105, 0.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME, 1);
-	veh_cnr[103] = AddStaticVehicleEx(522, 1305.7250, 1278.7140, 10.5105, 0.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME, 1);
-	veh_cnr[104] = AddStaticVehicleEx(522, 1307.0139, 1283.0350, 10.5105, 0.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME, 1);
-	veh_cnr[105] = AddStaticVehicleEx(522, 1305.6306, 1283.0891, 10.5105, 0.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME, 1);
-	veh_cnr[106] = AddStaticVehicleEx(497, 1343.3812, 1274.6497, 10.9254, 0.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME, 1);
-	veh_cnr[107] = AddStaticVehicleEx(497, 1355.7439, 1274.8292, 10.9254, 0.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME, 1);
-	veh_cnr[108] = AddStaticVehicleEx(476, 1290.3831, 1324.4240, 11.9787, 271.1091, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME, 1);
-	veh_cnr[109] = AddStaticVehicleEx(476, 1290.0220, 1362.5779, 11.9787, 271.1091, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME, 1);
-	veh_cnr[110] = AddStaticVehicleEx(476, 1287.8682, 1382.6012, 11.9787, 271.1091, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME, 1);
-	veh_cnr[111] = AddStaticVehicleEx(476, 1287.7076, 1394.9185, 11.9787, 271.1091, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME, 1);
-	veh_cnr[112] = AddStaticVehicleEx(490, 1333.1863, 1269.9811, 10.9254, 0.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME, 1);
+	veh_cnr[87] = AddStaticVehicleEx(411, 1309.5747, 1278.8414, 10.5105, 0.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME, 1);
+	veh_cnr[88] = AddStaticVehicleEx(411, 1312.8395, 1278.8396, 10.5105, 0.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME, 1);
+	veh_cnr[89] = AddStaticVehicleEx(429, 1315.9796, 1278.9790, 10.5105, 0.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME, 1);
+	veh_cnr[90] = AddStaticVehicleEx(429, 1319.1512, 1279.0945, 10.5105, 0.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME, 1);
+	veh_cnr[91] = AddStaticVehicleEx(415, 1322.2698, 1279.0577, 10.5105, 0.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME, 1);
+	veh_cnr[92] = AddStaticVehicleEx(415, 1325.5930, 1279.2817, 10.5105, 0.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME, 1);
+	veh_cnr[93] = AddStaticVehicleEx(451, 1328.8311, 1279.0909, 10.5105, 0.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME, 1);
+	veh_cnr[94] = AddStaticVehicleEx(541, 1282.9833, 1287.7239, 10.5422, 271.1091, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME, 1);
+	veh_cnr[95] = AddStaticVehicleEx(541, 1282.9558, 1290.8872, 10.5422, 271.1091, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME, 1);
+	veh_cnr[96] = AddStaticVehicleEx(411, 1283.0532, 1294.1323, 10.5422, 271.1091, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME, 1);
+	veh_cnr[97] = AddStaticVehicleEx(411, 1283.0544, 1297.4629, 10.5422, 271.1091, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME, 1);
+	veh_cnr[98] = AddStaticVehicleEx(506, 1283.2983, 1300.6232, 10.5422, 271.1091, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME, 1);
+	veh_cnr[99] = AddStaticVehicleEx(601, 1285.1306, 1304.5479, 10.5422, 271.1091, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME, 1);
+	veh_cnr[100] = AddStaticVehicleEx(601, 1285.0521, 1308.4935, 10.5422, 271.1091, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME, 1);
+	veh_cnr[101] = AddStaticVehicleEx(490, 1337.5485, 1269.9567, 10.9254, 0.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME, 1);
+	veh_cnr[102] = AddStaticVehicleEx(522, 1307.0708, 1278.8146, 10.5105, 0.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME, 1);
+	veh_cnr[103] = AddStaticVehicleEx(522, 1305.7250, 1278.7140, 10.5105, 0.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME, 1);
+	veh_cnr[104] = AddStaticVehicleEx(522, 1307.0139, 1283.0350, 10.5105, 0.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME, 1);
+	veh_cnr[105] = AddStaticVehicleEx(522, 1305.6306, 1283.0891, 10.5105, 0.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME, 1);
+	veh_cnr[106] = AddStaticVehicleEx(497, 1343.3812, 1274.6497, 10.9254, 0.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME, 1);
+	veh_cnr[107] = AddStaticVehicleEx(497, 1355.7439, 1274.8292, 10.9254, 0.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME, 1);
+	veh_cnr[108] = AddStaticVehicleEx(476, 1290.3831, 1324.4240, 11.9787, 271.1091, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME, 1);
+	veh_cnr[109] = AddStaticVehicleEx(476, 1290.0220, 1362.5779, 11.9787, 271.1091, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME, 1);
+	veh_cnr[110] = AddStaticVehicleEx(476, 1287.8682, 1382.6012, 11.9787, 271.1091, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME, 1);
+	veh_cnr[111] = AddStaticVehicleEx(476, 1287.7076, 1394.9185, 11.9787, 271.1091, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME, 1);
+	veh_cnr[112] = AddStaticVehicleEx(490, 1333.1863, 1269.9811, 10.9254, 0.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME, 1);
 
 	// Extra Cnr Vehicles (LV)
 	veh_cnr[113] = AddStaticVehicleEx(402, 2103.9365, 1409.2023, 10.4270, 0.0000, -1, -1, RESPAWN_TIME);
@@ -756,42 +746,42 @@ LoadVehicles()
 	veh_cnr[192] = AddStaticVehicleEx(415, 2891.4436, 2379.5432, 10.5303, 90.0000, -1, -1, RESPAWN_TIME);
 
 	// CnR Vehicles Robber Spawn 2
-	veh_cnr[193] = AddStaticVehicleEx(411, 2765.0442, 1265.5535, 10.4536, 270.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[194] = AddStaticVehicleEx(415, 2765.0293, 1268.8038, 10.4536, 270.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[196] = AddStaticVehicleEx(429, 2765.1980, 1272.0405, 10.4536, 270.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[197] = AddStaticVehicleEx(541, 2765.4146, 1275.2354, 10.4536, 270.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[198] = AddStaticVehicleEx(559, 2765.4106, 1278.4106, 10.4536, 270.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[199] = AddStaticVehicleEx(451, 2765.4412, 1281.5879, 10.4536, 270.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[200] = AddStaticVehicleEx(411, 2765.3840, 1284.7849, 10.4536, 270.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[201] = AddStaticVehicleEx(415, 2765.3730, 1288.0205, 10.4536, 270.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[202] = AddStaticVehicleEx(461, 2784.5842, 1294.2311, 10.3363, 180.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[203] = AddStaticVehicleEx(461, 2786.0305, 1294.2556, 10.3363, 180.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[204] = AddStaticVehicleEx(521, 2787.7935, 1294.3330, 10.3363, 180.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[205] = AddStaticVehicleEx(521, 2789.2507, 1294.3242, 10.3363, 180.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[206] = AddStaticVehicleEx(468, 2790.9614, 1294.3700, 10.3363, 180.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[207] = AddStaticVehicleEx(468, 2792.2700, 1294.3771, 10.3363, 180.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[208] = AddStaticVehicleEx(521, 2795.6921, 1294.3262, 10.3363, 180.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[209] = AddStaticVehicleEx(461, 2794.2910, 1294.3749, 10.3363, 180.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[210] = AddStaticVehicleEx(541, 2772.3320, 1295.2655, 10.4250, 180.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[211] = AddStaticVehicleEx(560, 2775.5068, 1295.1967, 10.4250, 180.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[212] = AddStaticVehicleEx(560, 2781.9297, 1295.2877, 10.4250, 180.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[213] = AddStaticVehicleEx(411, 2778.6670, 1295.3494, 10.4250, 180.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[214] = AddStaticVehicleEx(470, 2831.0859, 1267.6276, 10.4750, 90.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[215] = AddStaticVehicleEx(470, 2831.1555, 1263.3196, 10.4750, 90.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[216] = AddStaticVehicleEx(579, 2830.9846, 1244.2028, 10.5850, 90.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[217] = AddStaticVehicleEx(579, 2819.0112, 1269.6533, 10.4250, 90.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[218] = AddStaticVehicleEx(579, 2830.8774, 1240.2238, 10.5850, 90.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[219] = AddStaticVehicleEx(476, 2846.3262, 1348.4125, 11.9002, 90.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[220] = AddStaticVehicleEx(476, 2846.2710, 1360.7991, 11.9002, 90.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[221] = AddStaticVehicleEx(487, 2837.8398, 1369.9240, 10.8845, 180.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[222] = AddStaticVehicleEx(487, 2824.4790, 1369.9354, 10.8845, 180.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[223] = AddStaticVehicleEx(487, 2811.0303, 1369.8270, 10.8845, 180.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[224] = AddStaticVehicleEx(560, 2804.8704, 1326.1536, 10.4250, 270.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[225] = AddStaticVehicleEx(415, 2804.8391, 1329.4180, 10.4250, 270.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[226] = AddStaticVehicleEx(411, 2804.8352, 1332.5953, 10.4250, 270.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[227] = AddStaticVehicleEx(437, 2805.3179, 1341.8086, 11.0727, 180.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[228] = AddStaticVehicleEx(579, 2818.8008, 1311.1056, 10.4250, 90.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
-	veh_cnr[229] = AddStaticVehicleEx(437, 2805.3098, 1356.4868, 11.0727, 180.0000, CHANGEMEColors[random(8)], CHANGEMEColors[random(8)], RESPAWN_TIME);
+	veh_cnr[193] = AddStaticVehicleEx(411, 2765.0442, 1265.5535, 10.4536, 270.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[194] = AddStaticVehicleEx(415, 2765.0293, 1268.8038, 10.4536, 270.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[196] = AddStaticVehicleEx(429, 2765.1980, 1272.0405, 10.4536, 270.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[197] = AddStaticVehicleEx(541, 2765.4146, 1275.2354, 10.4536, 270.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[198] = AddStaticVehicleEx(559, 2765.4106, 1278.4106, 10.4536, 270.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[199] = AddStaticVehicleEx(451, 2765.4412, 1281.5879, 10.4536, 270.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[200] = AddStaticVehicleEx(411, 2765.3840, 1284.7849, 10.4536, 270.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[201] = AddStaticVehicleEx(415, 2765.3730, 1288.0205, 10.4536, 270.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[202] = AddStaticVehicleEx(461, 2784.5842, 1294.2311, 10.3363, 180.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[203] = AddStaticVehicleEx(461, 2786.0305, 1294.2556, 10.3363, 180.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[204] = AddStaticVehicleEx(521, 2787.7935, 1294.3330, 10.3363, 180.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[205] = AddStaticVehicleEx(521, 2789.2507, 1294.3242, 10.3363, 180.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[206] = AddStaticVehicleEx(468, 2790.9614, 1294.3700, 10.3363, 180.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[207] = AddStaticVehicleEx(468, 2792.2700, 1294.3771, 10.3363, 180.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[208] = AddStaticVehicleEx(521, 2795.6921, 1294.3262, 10.3363, 180.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[209] = AddStaticVehicleEx(461, 2794.2910, 1294.3749, 10.3363, 180.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[210] = AddStaticVehicleEx(541, 2772.3320, 1295.2655, 10.4250, 180.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[211] = AddStaticVehicleEx(560, 2775.5068, 1295.1967, 10.4250, 180.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[212] = AddStaticVehicleEx(560, 2781.9297, 1295.2877, 10.4250, 180.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[213] = AddStaticVehicleEx(411, 2778.6670, 1295.3494, 10.4250, 180.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[214] = AddStaticVehicleEx(470, 2831.0859, 1267.6276, 10.4750, 90.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[215] = AddStaticVehicleEx(470, 2831.1555, 1263.3196, 10.4750, 90.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[216] = AddStaticVehicleEx(579, 2830.9846, 1244.2028, 10.5850, 90.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[217] = AddStaticVehicleEx(579, 2819.0112, 1269.6533, 10.4250, 90.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[218] = AddStaticVehicleEx(579, 2830.8774, 1240.2238, 10.5850, 90.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[219] = AddStaticVehicleEx(476, 2846.3262, 1348.4125, 11.9002, 90.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[220] = AddStaticVehicleEx(476, 2846.2710, 1360.7991, 11.9002, 90.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[221] = AddStaticVehicleEx(487, 2837.8398, 1369.9240, 10.8845, 180.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[222] = AddStaticVehicleEx(487, 2824.4790, 1369.9354, 10.8845, 180.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[223] = AddStaticVehicleEx(487, 2811.0303, 1369.8270, 10.8845, 180.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[224] = AddStaticVehicleEx(560, 2804.8704, 1326.1536, 10.4250, 270.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[225] = AddStaticVehicleEx(415, 2804.8391, 1329.4180, 10.4250, 270.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[226] = AddStaticVehicleEx(411, 2804.8352, 1332.5953, 10.4250, 270.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[227] = AddStaticVehicleEx(437, 2805.3179, 1341.8086, 11.0727, 180.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[228] = AddStaticVehicleEx(579, 2818.8008, 1311.1056, 10.4250, 90.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
+	veh_cnr[229] = AddStaticVehicleEx(437, 2805.3098, 1356.4868, 11.0727, 180.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
 
 	for(new iit = 0; iit < sizeof(veh_cnr); iit++)
 	{
@@ -863,9 +853,9 @@ LoadVehicles()
 	AddStaticVehicle(538,1462.0745,2630.8787,10.8203,200.0,-1,-1); // LV passenger
 	AddStaticVehicle(538,-1942.7950,168.4164,27.0006,200.0,-1,-1); // SF passenger
 	AddStaticVehicle(537,1700.7551,-1953.6531,14.8756,200.0,-1,-1); // LS passenger
-	Tram[0] = AddStaticVehicle(449,-2004.1682,278.8217,33.6609,358.6192,CHANGEMEColors[random(8)], CHANGEMEColors[random(8)]); // Tram in front of Wangs
-	Tram[1] = AddStaticVehicle(449,-1619.6893,1232.5928,7.4973,44.9046,CHANGEMEColors[random(8)], CHANGEMEColors[random(8)]); // Tram in front of Ottos
-	Tram[2] = AddStaticVehicle(449,-2056.3936,1287.1257,7.7827,144.0699,CHANGEMEColors[random(8)], CHANGEMEColors[random(8)]); // Tram Near SF Stunt Zone
+	Tram[0] = AddStaticVehicle(449,-2004.1682,278.8217,33.6609,358.6192,ServerColors[random(8)], ServerColors[random(8)]); // Tram in front of Wangs
+	Tram[1] = AddStaticVehicle(449,-1619.6893,1232.5928,7.4973,44.9046,ServerColors[random(8)], ServerColors[random(8)]); // Tram in front of Ottos
+	Tram[2] = AddStaticVehicle(449,-2056.3936,1287.1257,7.7827,144.0699,ServerColors[random(8)], ServerColors[random(8)]); // Tram Near SF Stunt Zone
 
 	// Farm
 	AddStaticVehicleEx(522,79.7956696,116.8847046,2.3713145,148.0000000,-1,-1,30); //NRG-500
@@ -2678,3 +2668,543 @@ iterfunc ValidComponents(modelid, start)
 
 	return -1;
 }
+
+
+//=== Global Variables ===
+new tmp[128],
+	str[150],
+	line[512];
+
+new LastLoginRequest[MAX_PLAYERS];
+// Player Information
+enum Info
+{
+	pKills,
+	pDeaths,
+	pSeePMs,
+	pEventsWon,
+	pRacesWon,
+	pParkoursWon,
+	pMBFound,
+	pSaveSkin,
+	pRainbow,
+}
+new PMSound[MAX_PLAYERS];
+new TogAnn[MAX_PLAYERS];
+new warStats[10000];
+new WarAway[MAX_PLAYERS];
+new GangWarMinutes[10000];
+new GangWarTimer[10000];
+new ParticipatingWar[MAX_PLAYERS];
+new OpponentGang[MAX_PLAYERS];
+new GangWarRequester[10000];
+new Float:GangWarLoc[10000][3];
+
+new pInfo[MAX_PLAYERS][Info];
+new pName[MAX_PLAYERS][24];
+new pIP[MAX_PLAYERS][25];
+new pCountry[MAX_PLAYERS][30];
+
+new pWelcome[MAX_PLAYERS];
+new pWelcomeR[MAX_PLAYERS];
+new Garage[2];
+new bool:GarageStatus[3];
+
+new
+	HayclimbChallenge[MAX_PLAYERS],
+	ParkourChallenge[MAX_PLAYERS],
+	MonsterChallenge[MAX_PLAYERS],
+	QuadChallenge[MAX_PLAYERS],
+	Bike1Challenge[MAX_PLAYERS],
+	Skydive1Challenge[MAX_PLAYERS],
+	Skydive2Challenge[MAX_PLAYERS],
+	BMXChallenge[MAX_PLAYERS],
+	Skydive3Challenge[MAX_PLAYERS],
+	MultiPChallenge[MAX_PLAYERS],
+	BP1Challenge[MAX_PLAYERS],
+	BP2Challenge[MAX_PLAYERS],
+	BP3Challenge[MAX_PLAYERS],
+	BP4Challenge[MAX_PLAYERS],
+	Parkour2Challenge[MAX_PLAYERS],
+	BC2Challenge[MAX_PLAYERS],
+	Parkour3Challenge[MAX_PLAYERS],
+	Skydive4Challenge[MAX_PLAYERS],
+	Hayclimb2Challenge[MAX_PLAYERS],
+	Hayclimb3Challenge[MAX_PLAYERS],
+	BP5Challenge[MAX_PLAYERS],
+	BP6Challenge[MAX_PLAYERS],
+	BP7Challenge[MAX_PLAYERS],
+	Hayclimb4Challenge[MAX_PLAYERS],
+	Quad2Challenge[MAX_PLAYERS],
+	BP8Challenge[MAX_PLAYERS],
+	Hayclimb5Challenge[MAX_PLAYERS],
+	Hayclimb6Challenge[MAX_PLAYERS],
+	Hayclimb7Challenge[MAX_PLAYERS],
+	SanchezChallenge[MAX_PLAYERS],
+	Sanchez2Challenge[MAX_PLAYERS],
+	BC3Challenge[MAX_PLAYERS],
+	Parkour4Challenge[MAX_PLAYERS],
+	Skydive5Challenge[MAX_PLAYERS],
+	Parkour5Challenge[MAX_PLAYERS],
+	Skydive6Challenge[MAX_PLAYERS],
+	Parkour6Challenge[MAX_PLAYERS],
+	Parkour7Challenge[MAX_PLAYERS],
+	BP9Challenge[MAX_PLAYERS],
+	BC4Challenge[MAX_PLAYERS],
+	Parkour8Challenge[MAX_PLAYERS],
+	BP10Challenge[MAX_PLAYERS],
+	Quad3Challenge[MAX_PLAYERS],
+	Hayclimb8Challenge[MAX_PLAYERS],
+	Sanchez3Challenge[MAX_PLAYERS],
+	Skydive7Challenge[MAX_PLAYERS],
+	MC2Challenge[MAX_PLAYERS],
+	BC5Challenge[MAX_PLAYERS];
+
+new bool:pLogged[MAX_PLAYERS],
+	bool:togTag[MAX_PLAYERS],
+	pGTag[MAX_PLAYERS][40],
+	HideTD[MAX_PLAYERS],
+	bool:LastTag[MAX_PLAYERS],
+	pAdmin[MAX_PLAYERS],
+	Helper[MAX_PLAYERS],
+	pPremium[MAX_PLAYERS],
+	pMapper[MAX_PLAYERS],
+	pDeveloper[MAX_PLAYERS],
+	pSpawned[MAX_PLAYERS],
+	pAutoTune[MAX_PLAYERS],
+	pMute[MAX_PLAYERS],
+	pBlocked[MAX_PLAYERS],
+	pJail[MAX_PLAYERS],
+	pWarns[MAX_PLAYERS],
+	pScore[MAX_PLAYERS],
+	pTotalHours[MAX_PLAYERS],
+	pTotalMinutes[MAX_PLAYERS],
+	pTotalSeconds[MAX_PLAYERS],
+	pCurrHours[MAX_PLAYERS],
+	pCurrMinutes[MAX_PLAYERS],
+	pCurrSeconds[MAX_PLAYERS],
+	pCookies[MAX_PLAYERS],
+	pDuelsWon[MAX_PLAYERS],
+	pFallouts[MAX_PLAYERS],
+	pDerbys[MAX_PLAYERS],
+	pWeaponSet[MAX_PLAYERS],
+	pCookieJars[MAX_PLAYERS],
+	specOFF[MAX_PLAYERS],
+	pSpawnPlace[MAX_PLAYERS],
+	Float:pSpawnPos[MAX_PLAYERS][4];
+
+new gEveryonesPlaylist;
+new PUBG_Wins[MAX_PLAYERS];
+new PUBG_KP[MAX_PLAYERS];
+new PUBG_RP[MAX_PLAYERS];
+new PUBG_Kills[MAX_PLAYERS];
+new PUBG_Deaths[MAX_PLAYERS];
+new Float:gSpawnPos[MAX_PLAYERS][3];
+new enabledMusic[MAX_PLAYERS] = 1;
+new lastDM[MAX_PLAYERS];
+new dmMessages[MAX_PLAYERS] = 1;
+new pRegDate[MAX_PLAYERS][50];
+new pLastDate[MAX_PLAYERS][50];
+new pTime[MAX_PLAYERS];
+new houseID[MAX_PLAYERS];
+new pWeather[MAX_PLAYERS];
+new admOnTime[MAX_PLAYERS];
+new SavedVehicle[MAX_PLAYERS];
+new reactionsWon[MAX_PLAYERS];
+new mathsWon[MAX_PLAYERS];
+new RobberyCount[MAX_PLAYERS];
+new pRegID[MAX_PLAYERS];
+new pAutoFix[MAX_PLAYERS];
+new pSpawnVehicle[MAX_PLAYERS];
+new pPlate[MAX_PLAYERS][20];
+new pGoTo[MAX_PLAYERS];
+new pJoinTick[MAX_PLAYERS];
+new pDescription[MAX_PLAYERS][60];
+new GOD[MAX_PLAYERS];
+new pHidden[MAX_PLAYERS];
+new pmhidden[MAX_PLAYERS];
+new doingStunt[MAX_PLAYERS];
+new pLastVehicle[MAX_PLAYERS];
+new LastSeat[MAX_PLAYERS];
+new premiumExpired[MAX_PLAYERS];
+new hideMSG[MAX_PLAYERS];
+new autoLogin[MAX_PLAYERS];
+new duelsOFF[MAX_PLAYERS];
+new pReportPoints[MAX_PLAYERS];
+new bool:PlayerHit[MAX_PLAYERS];
+new bool:PurchasedToy[MAX_PLAYERS];
+new bool:canUseKey[MAX_PLAYERS];
+new bool:Freezed[MAX_PLAYERS];
+//new bool:justSpawnedVehicle[MAX_PLAYERS];
+new LastStatSave[MAX_PLAYERS];
+new housestring[8196];
+new afkstring[4096];
+// Group System
+new pGroupID[MAX_PLAYERS],
+	pGroupRank[MAX_PLAYERS],
+	pGroupName[MAX_PLAYERS][24],
+	pGroupColor[MAX_PLAYERS];
+
+// CnR Stats
+new pArrests[MAX_PLAYERS],
+	pTakedowns[MAX_PLAYERS],
+	pRobberies[MAX_PLAYERS],
+	pPlayerRobberies[MAX_PLAYERS],
+	pCopKills[MAX_PLAYERS],
+	pTimesArrested[MAX_PLAYERS];
+
+new pJailTimer[MAX_PLAYERS];
+// Anti-Spam (Chat)
+new RepeatMsg[MAX_PLAYERS];
+new LastText[MAX_PLAYERS][128];
+
+new PMs[MAX_PLAYERS][MAX_PMS][150];
+new Reports[MAX_REPORTS][150];
+new Questions[MAX_QUESTIONS][150];//New
+// DM Variables
+new CnR,
+	BattleField,
+	WarDM,
+	TDM,
+	FieldDM,
+	Mini,
+	OneShotDM,
+	Rocket,
+	DssDM;
+
+// Warp Hack
+new vehxTime[MAX_PLAYERS];
+new myzobject;
+
+// Remote Jacking
+//new LastState[MAX_PLAYERS];
+//new Float:LastFootPos[3][MAX_PLAYERS];
+
+// Objects
+new Gate[11];
+new Fast_Map[36];
+
+// Player Info
+new otherid;
+new	PlayerIP[16];
+new	PlayerName[24];
+new	giveplayer[24];
+new Float:POS[3], Float:A;
+//new RedCount = 0;
+//new BlueCount = 0;
+
+// Limiting flip
+new canFlip[MAX_PLAYERS];
+
+// DM check
+new InDM[MAX_PLAYERS];
+
+// Time/Weather Update
+new TW_Update;
+
+// Custom Vehicle Objects
+//new sObjects[25][MAX_PLAYERS];
+
+// Neon
+new NeonObject[2][MAX_PLAYERS];
+
+// Bounty System
+new bounty[MAX_PLAYERS];
+
+// Random Messages
+new msgTDswitch;
+new bmsgTDswitch;
+
+// Server Statistics
+new serverStartTime;
+new joinPlayerCount;
+new totalPlayersJoined;
+new pRegs;
+new RegisteredPlayers;
+new telesUsed;
+new msgsSent;
+new StatsObject;
+
+
+// [3D Texts]
+new Text3D:god3D[MAX_PLAYERS];
+new Text3D:admin3D[MAX_PLAYERS];
+new Text3D:clan3D[MAX_PLAYERS];
+new Text3D:PV_3DLabel[MAX_PLAYERS][2];
+
+// Message Box
+new Text:TD_line[4],
+	szString_0[60],
+	szString_1[60],
+	szString_2[60],
+	szString_3[60];
+
+// mSelection
+new skinlist = mS_INVALID_LISTID,
+	toyslist = mS_INVALID_LISTID;
+
+new rampTimer[MAX_PLAYERS] = -1;
+
+
+new lastEventTime;
+// killCam
+new killCam[MAX_PLAYERS];
+new bool:killCamON[MAX_PLAYERS];
+new killCamCounter[MAX_PLAYERS];
+new killCamTimer[MAX_PLAYERS];
+
+// Achivements
+new pAch1[MAX_PLAYERS], // 150 kills. - Grim Reaper
+	pAch2[MAX_PLAYERS], // 20 killstreak. - Mass Killer
+	pAch3[MAX_PLAYERS], // Earned 5 million - You're Rich
+	pAch4[MAX_PLAYERS], // Played for more than 24 hours. - Official Stunter
+	pAch5[MAX_PLAYERS], // Played for more than 200 hours. - No Lifer
+	pAch6[MAX_PLAYERS], // Win race more than 10 times - Elite Racer
+	pAch7[MAX_PLAYERS], // Find 100 moneybags - Moneybag Hunter
+	pAch8[MAX_PLAYERS], // Get 2000 score - Score Whore
+	pAch9[MAX_PLAYERS], // Win 20 events. - Event Champion
+	pAch10[MAX_PLAYERS], // Answer 50 reaction tests. - TooFast
+	pAch11[MAX_PLAYERS], // Earned 20 million - Filthy Rich
+	pAch12[MAX_PLAYERS], // Finish 3 skydives in a row. - SkyDiver
+	pAch13[MAX_PLAYERS], // Get killed 50 times. - Rest In Peace
+	pAch14[MAX_PLAYERS], // 50 cookies. - Cookie Monster
+	pAch15[MAX_PLAYERS], // Kill a player with a knife. - Silent Killer
+	pAch16[MAX_PLAYERS], // Complete a hit - Hitman
+	pAch17[MAX_PLAYERS], // Beat a race record - Pro Racer
+	pAch18[MAX_PLAYERS], // Make 50 arrests in CnR - Elite Cop.
+	pAch19[MAX_PLAYERS], // Win 50+ duels - Duelist
+	pAch20[MAX_PLAYERS], // Pro Biker, complete all 4 bike parkours.
+	pAch21[MAX_PLAYERS], // Fallout King, win 50 fallout minigames.
+	pAch22[MAX_PLAYERS], // Human Calculator - Answer 80 math questions
+	pAch23[MAX_PLAYERS], // Derby Pro - Win 50 derbies.
+	pAch24[MAX_PLAYERS], // Pro Cop - Make 50 takedowns in CnR.
+	pAch25[MAX_PLAYERS], // Pro Thief - Rob 50 shops in /CnR
+	pAch26[MAX_PLAYERS], // Pickpocketer - Rob 50 players in /CnR
+	pAch27[MAX_PLAYERS], // Ruthless - Kill 100 cops in /CnR
+	pAch28[MAX_PLAYERS]; // CookieJar Hunter - Find 150 cookie bags
+
+
+
+// Countdown
+new Count = -1;
+new countTimer;
+new showCD[MAX_PLAYERS];
+new CountText[5][5] =
+{
+	"~r~1",
+	"~g~2",
+	"~y~3",
+	"~g~4",
+	"~b~5"
+};
+
+// Connection flood
+new ipCheck[16], IPfound, IPtime;
+
+// Vehicle Lock
+new bool: CarLocked[MAX_VEHICLES] = false;
+
+// Reaction Test
+new bool:reactionActive,
+	xCharacters[][] =
+	{
+		"A", "B", "C", "D", "E", "F", "G", "H", "J", "K", "L", "M",
+		"N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z",
+		"a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "m",
+		"n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z",
+		"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "$", "."
+	},
+	xChars[28] = "",
+	reactionAward,
+	reactionTimeStart,
+	reactionWinnerID,
+	mathTimeStart;
+
+
+// Siren
+new Siren[MAX_PLAYERS];
+new SirenObject[MAX_PLAYERS];
+
+new controlPlayer[MAX_PLAYERS];
+new muteSec[MAX_PLAYERS];
+
+new pLastCommandTick[MAX_PLAYERS],
+	SpamCount[MAX_PLAYERS],
+	SpawnHack[MAX_PLAYERS],
+	pLastSpawnTick[MAX_PLAYERS];
+
+new pChallengeCompleted[MAX_PLAYERS];
+new pLastCapsed[MAX_PLAYERS];
+
+new ignore[MAX_PLAYERS][MAX_PLAYERS];
+new iTemp;
+
+// Vehicle Control
+new engine, lights, alarm, doors, bonnet, boot, objective;
+
+new Float:speedBoost[MAX_PLAYERS];
+new pSuperJump[MAX_PLAYERS];
+new speedBreak[MAX_PLAYERS];
+new pColor[MAX_PLAYERS];
+new pChatColor[MAX_PLAYERS];
+new pIDColor[MAX_PLAYERS];
+new pBounce[MAX_PLAYERS];
+new RainbowTimer[MAX_PLAYERS];
+new RobberyTimer[MAX_PLAYERS];
+new bool:pAirbreak[MAX_PLAYERS];
+new bool:pInvincible[MAX_PLAYERS];
+
+// Tops
+enum e_top_score
+{
+	E_playerid,
+	E_pscore
+}
+enum e_top_richlist
+{
+	E_playerid,
+	E_money
+}
+enum e_top_kills
+{
+	E_playerid,
+	E_kills
+}
+enum e_top_deaths
+{
+	E_playerid,
+	E_deaths
+}
+enum e_top_time
+{
+	E_playerid,
+	E_time,
+	E_time2
+}
+enum e_top_eventwins
+{
+	E_playerid,
+	E_eWins
+}
+enum e_top_pubgwins
+{
+	E_playerid,
+	E_pWins
+}
+enum e_top_racewins
+{
+	E_playerid,
+	E_races
+}
+enum e_top_mbsfound
+{
+	E_playerid,
+	E_mbs
+}
+enum e_top_duels
+{
+	E_playerid,
+	E_duels
+}
+enum e_top_cookies
+{
+	E_playerid,
+	E_cookies
+}
+enum e_top_ks
+{
+	E_playerid,
+	E_ks
+}
+enum e_top_rec
+{
+	E_playerid,
+	E_rec
+}
+enum e_top_math
+{
+	E_playerid,
+	E_math
+}
+enum e_top_ar
+{
+	E_playerid,
+	E_ar
+}
+
+// Race Position Data
+enum e_race_position
+{
+	RP_iPlayer,
+	RP_iValue
+}
+
+// Save Position Feature
+enum SpawnPosENUM { Float:sX, Float:sY, Float:sZ, Float:sA, SpawnSavedPos };
+new SpawnPos[MAX_PLAYERS][SpawnPosENUM];
+
+// AFK System
+new AFK[MAX_PLAYERS];
+new cAFK[MAX_PLAYERS];
+
+// Maths
+new mathsAnswered = -1,
+	mathsCurrent[14],
+	mathsAnswer,
+	mathsAward;
+
+
+// Fake-Kill AntiCheat
+new LastKill[ MAX_PLAYERS ];
+new DamageVar[ MAX_PLAYERS ];
+new LastDeath[ MAX_PLAYERS ];
+new DeathSpam[ MAX_PLAYERS char ];
+
+// Kill-Streak
+new killStreak[MAX_PLAYERS]; // Kill-Streak
+new TotalKillStreak[MAX_PLAYERS]; // Total Kill-Streak
+
+// Speedometer
+new Speedo[MAX_PLAYERS];
+
+// Gangzones
+new Zone[9];
+
+//new changeHostname;
+
+//=== RoadBlock ===
+new block[10][MAX_PLAYERS],
+	pblock[MAX_PLAYERS];
+
+new pWheels[MAX_PLAYERS];
+
+//Event System
+//=== Locations ===
+new CageFight, CageFightOn;
+new EventGoingOn;
+new EventStarted;
+new evcd, ecd, dcd;
+new EStartTimer;
+new DerbyStartTimer;
+new EventDialogPlayer;
+new EventDialogTimer;
+
+//=== Counters ===
+new NumEventPlayers;
+new DerbyPlayers;
+new PlayersJoined;
+
+//=== Weapons ===
+new EventWeap;
+
+//=== Other ===
+new InEvent[MAX_PLAYERS];
+new InDerby[MAX_PLAYERS];
+new DerbyEvent;
+
+//=== Money System ===
+new pCash[MAX_PLAYERS];
+new BankMoney[MAX_PLAYERS];
+
+new lsbank;
+new bool:CJrunning;

@@ -1,5 +1,5 @@
 /*
-		CHANGEME - xTreme Stunt Freeroam (c) 2017
+		Server - xTreme Stunt Freeroam (c) 2017
 		Live Map
 		Author: Xeon
 */

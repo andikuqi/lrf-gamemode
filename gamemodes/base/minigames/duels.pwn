@@ -1,5 +1,5 @@
 /*
-				CHANGEME - xTreme Stunt Freeroam (c) 2017
+				Server - xTreme Stunt Freeroam (c) 2017
 				Duel System
 				Author: J0shES
 				
@@ -1097,7 +1097,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[]) {
 				InitDuel(otherplayer, playerid);
 			}
 			else {
-				format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%d) has denied your request for a duel.", pName[playerid], playerid);
+				format(str, sizeof(str), ""Server" "GREY_E"%s(%d) has denied your request for a duel.", pName[playerid], playerid);
 				SendClientMessage(otherplayer, COLOR_GREY, str);
 			}
 			DeletePVar(playerid, "duelPlayer");
@@ -1309,7 +1309,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[]) {
 			SendClientMessage(otherplayer, COLOR_GREY, str);
 			
 			format(line, sizeof(line), ""RED_E"%s(%d) "WHITE_E"has invited you to a double duel!\n\n"dot""WHITE_E"Weapon: "LB2_E"%s\n"dot""WHITE_E"Area: "LB2_E"%s\n\n"dot"Team: %s(%i) and %s(%i)\n"dot"%s(%i) and %s(%i)"WHITE_E"Click on accept to confirm to duel, or cancel to deny it.", pName[playerid], playerid, DuelWeapon[playerid], DuelMapName[playerid], pName[playerid], playerid, pName[otherplayer], otherplayer, pName[nextplayer], nextplayer, pName[lastplayer], lastplayer);
-			ShowPlayerDialog(otherplayer, DIALOG_DUEL + 5, DIALOG_STYLE_MSGBOX, ""RED_E"CHANGEME - Double Duel", line, "Accept", "Deny");
+			ShowPlayerDialog(otherplayer, DIALOG_DUEL + 5, DIALOG_STYLE_MSGBOX, ""RED_E"Server - Double Duel", line, "Accept", "Deny");
 		}
 		case DIALOG_DUEL + 5: { // DDUEL - PLAYER TEAMMATE
 			new player = GetPVarInt(playerid, "duelPlayer");
@@ -1344,7 +1344,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[]) {
 			SendClientMessage(player, COLOR_GREY, str);
 			
 			format(line, sizeof(line), ""RED_E"%s(%d) and %s(%d) "WHITE_E"has invited you to a double duel!\n\n"dot""WHITE_E"Weapon: "LB2_E"%s\n"dot""WHITE_E"Area: "LB2_E"%s\n\n"dot"Team: %s(%i) and %s(%i)\n"dot"%s(%i) and %s(%i)"WHITE_E"Click on accept to confirm to duel, or cancel to deny it.", pName[player], player, pName[playerid], playerid, DuelWeapon[player], DuelMapName[player], pName[player], player, pName[playerid], playerid, pName[nextplayer], nextplayer, pName[lastplayer], lastplayer);
-			ShowPlayerDialog(nextplayer, DIALOG_DUEL + 6, DIALOG_STYLE_MSGBOX, ""RED_E"CHANGEME - Double Duel", line, "Accept", "Deny");
+			ShowPlayerDialog(nextplayer, DIALOG_DUEL + 6, DIALOG_STYLE_MSGBOX, ""RED_E"Server - Double Duel", line, "Accept", "Deny");
 		}
 		case DIALOG_DUEL + 6: { // DDUEL - ENEMY 1
 			new player = GetPVarInt(playerid, "duelPlayer");
@@ -1379,7 +1379,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[]) {
 			SendClientMessage(player, COLOR_GREY, str);
 			
 			format(line, sizeof(line), ""RED_E"%s(%d) "WHITE_E"has invited you to a double duel!\n\n"dot""WHITE_E"Weapon: "LB2_E"%s\n"dot""WHITE_E"Area: "LB2_E"%s\n\n"dot"Team: %s(%i) and %s(%i)\n"dot"%s(%i) and %s(%i)"WHITE_E"Click on accept to confirm to duel, or cancel to deny it.", pName[playerid], playerid, DuelWeapon[player], DuelMapName[player], pName[player], player, pName[otherplayer], otherplayer, pName[playerid], playerid, pName[lastplayer], lastplayer);
-			ShowPlayerDialog(lastplayer, DIALOG_DUEL + 7, DIALOG_STYLE_MSGBOX, ""RED_E"CHANGEME - Double Duel", line, "Accept", "Deny");
+			ShowPlayerDialog(lastplayer, DIALOG_DUEL + 7, DIALOG_STYLE_MSGBOX, ""RED_E"Server - Double Duel", line, "Accept", "Deny");
 		}
 		case DIALOG_DUEL + 7: { // DDUEL - ENEMY 2 - TEAMMATE
 			new player = GetPVarInt(playerid, "duelPlayer");
@@ -1523,7 +1523,7 @@ CMD:duel(playerid, params[])
 	}
 	if(cAFK[tempDuelID] >= 10 || AFK[tempDuelID] == 1)
 	{
-		format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) is currently in AFK and can't be requested to duel!", pName[tempDuelID], tempDuelID);
+		format(str, sizeof(str), ""Server" "GREY_E"%s(%i) is currently in AFK and can't be requested to duel!", pName[tempDuelID], tempDuelID);
 		SendClientMessage(playerid, COLOR_GREY, str);
 		return true;
 	}
@@ -1539,25 +1539,25 @@ CMD:duel(playerid, params[])
 	}
 	if(InDM[tempDuelID] != 0 || InEvent[tempDuelID] != 0 || RaceParticipant[tempDuelID] != 0)
 	{
-		format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) is currently in a Race/DM or Event and can't be requested to duel!", pName[tempDuelID], tempDuelID);
+		format(str, sizeof(str), ""Server" "GREY_E"%s(%i) is currently in a Race/DM or Event and can't be requested to duel!", pName[tempDuelID], tempDuelID);
 		SendClientMessage(playerid, COLOR_GREY, str);
 		return true;
 	}
 	if(doingStunt[tempDuelID] == 33 || doingStunt[tempDuelID] == 18 || doingStunt[tempDuelID] == 19 || doingStunt[tempDuelID] == 88)
 	{
-		format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) is currently in a minigame and can't be requested to duel!", pName[tempDuelID], tempDuelID);
+		format(str, sizeof(str), ""Server" "GREY_E"%s(%i) is currently in a minigame and can't be requested to duel!", pName[tempDuelID], tempDuelID);
 		SendClientMessage(playerid, COLOR_GREY, str);
 		return true;
 	}
 	if(GetPVarInt(tempDuelID, "ParticipatingHG"))
 	{
-		format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) is currently in a hungergame and can't be requested to duel!", pName[tempDuelID], tempDuelID);
+		format(str, sizeof(str), ""Server" "GREY_E"%s(%i) is currently in a hungergame and can't be requested to duel!", pName[tempDuelID], tempDuelID);
 		SendClientMessage(playerid, COLOR_GREY, str);
 		return true;
 	}
 	if(GetPlayerVirtualWorld(tempDuelID) == SKYDIVE_WORLD)
 	{
-		format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) is currently in skydive and can't be requested to duel!", pName[tempDuelID], tempDuelID);
+		format(str, sizeof(str), ""Server" "GREY_E"%s(%i) is currently in skydive and can't be requested to duel!", pName[tempDuelID], tempDuelID);
 		SendClientMessage(playerid, COLOR_GREY, str);
 	}
 
@@ -1615,7 +1615,7 @@ CMD:dduel(playerid, params[])//dduel
 	}
 	if(cAFK[tempDuelID] >= 10 || AFK[tempDuelID] == 1)
 	{
-		format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) is currently in AFK and can't be requested to duel!", pName[tempDuelID], tempDuelID);
+		format(str, sizeof(str), ""Server" "GREY_E"%s(%i) is currently in AFK and can't be requested to duel!", pName[tempDuelID], tempDuelID);
 		SendClientMessage(playerid, COLOR_GREY, str);
 		return true;
 	}
@@ -1631,13 +1631,13 @@ CMD:dduel(playerid, params[])//dduel
 	}
 	if(InDM[tempDuelID] != 0 || InEvent[tempDuelID] != 0 || RaceParticipant[tempDuelID] != 0)
 	{
-		format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) is currently in a Race/DM or Event and can't be requested to duel!", pName[tempDuelID], tempDuelID);
+		format(str, sizeof(str), ""Server" "GREY_E"%s(%i) is currently in a Race/DM or Event and can't be requested to duel!", pName[tempDuelID], tempDuelID);
 		SendClientMessage(playerid, COLOR_GREY, str);
 		return true;
 	}
 	if(doingStunt[tempDuelID] == 33 || doingStunt[tempDuelID] == 18 || doingStunt[tempDuelID] == 19 || doingStunt[tempDuelID] == 88)
 	{
-		format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) is currently in a minigame and can't be requested to duel!", pName[tempDuelID], tempDuelID);
+		format(str, sizeof(str), ""Server" "GREY_E"%s(%i) is currently in a minigame and can't be requested to duel!", pName[tempDuelID], tempDuelID);
 		SendClientMessage(playerid, COLOR_GREY, str);
 		return true;
 	}
@@ -1662,7 +1662,7 @@ CMD:dduel(playerid, params[])//dduel
 	}
 	if(cAFK[p2] >= 10 || AFK[p2] == 1)
 	{
-		format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) is currently in AFK and can't be requested to duel!", pName[p2], p2);
+		format(str, sizeof(str), ""Server" "GREY_E"%s(%i) is currently in AFK and can't be requested to duel!", pName[p2], p2);
 		SendClientMessage(playerid, COLOR_GREY, str);
 		return true;
 	}
@@ -1673,13 +1673,13 @@ CMD:dduel(playerid, params[])//dduel
 
 	if(InDM[p2] != 0 || InEvent[p2] != 0 || RaceParticipant[p2] != 0)
 	{
-		format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) is currently in a Race/DM or Event and can't be requested to duel!", pName[p2], p2);
+		format(str, sizeof(str), ""Server" "GREY_E"%s(%i) is currently in a Race/DM or Event and can't be requested to duel!", pName[p2], p2);
 		SendClientMessage(playerid, COLOR_GREY, str);
 		return true;
 	}
 	if(doingStunt[p2] == 33 || doingStunt[p2] == 18 || doingStunt[p2] == 19 || doingStunt[p2] == 88)
 	{
-		format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) is currently in a minigame and can't be requested to duel!", pName[p2], p2);
+		format(str, sizeof(str), ""Server" "GREY_E"%s(%i) is currently in a minigame and can't be requested to duel!", pName[p2], p2);
 		SendClientMessage(playerid, COLOR_GREY, str);
 		return true;
 	}
@@ -1704,7 +1704,7 @@ CMD:dduel(playerid, params[])//dduel
 	}
 	if(cAFK[companion] >= 10 || AFK[companion] == 1)
 	{
-		format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) is currently in AFK and can't be requested to duel!", pName[companion], companion);
+		format(str, sizeof(str), ""Server" "GREY_E"%s(%i) is currently in AFK and can't be requested to duel!", pName[companion], companion);
 		SendClientMessage(playerid, COLOR_GREY, str);
 		return true;
 	}
@@ -1715,13 +1715,13 @@ CMD:dduel(playerid, params[])//dduel
 
 	if(InDM[companion] != 0 || InEvent[companion] != 0 || RaceParticipant[companion] != 0)
 	{
-		format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) is currently in a Race/DM or Event and can't be requested to duel!", pName[companion], companion);
+		format(str, sizeof(str), ""Server" "GREY_E"%s(%i) is currently in a Race/DM or Event and can't be requested to duel!", pName[companion], companion);
 		SendClientMessage(playerid, COLOR_GREY, str);
 		return true;
 	}
 	if(doingStunt[companion] == 33 || doingStunt[companion] == 18 || doingStunt[companion] == 19 || doingStunt[companion] == 88)
 	{
-		format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%i) is currently in a minigame and can't be requested to duel!", pName[companion], companion);
+		format(str, sizeof(str), ""Server" "GREY_E"%s(%i) is currently in a minigame and can't be requested to duel!", pName[companion], companion);
 		SendClientMessage(playerid, COLOR_GREY, str);
 		return true;
 	}
@@ -1885,7 +1885,7 @@ ToggleDuelMapsForPlayer(playerid, duel_map, bool:enabled)
 			}
 			else
 			{
-				format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%d) has denied your request for a duel.", pName[playerid], playerid);
+				format(str, sizeof(str), ""Server" "GREY_E"%s(%d) has denied your request for a duel.", pName[playerid], playerid);
 				SendClientMessage(otherplayer, COLOR_GREY, str);
 				DeletePVar(otherplayer, "duelPlayer4");
 				DeletePVar(otherplayer, "duelPlayer3");
@@ -1941,7 +1941,7 @@ ToggleDuelMapsForPlayer(playerid, duel_map, bool:enabled)
 			}
 			else
 			{
-				format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%d) has denied your request for a duel.", pName[playerid], playerid);
+				format(str, sizeof(str), ""Server" "GREY_E"%s(%d) has denied your request for a duel.", pName[playerid], playerid);
 				SendClientMessage(otherplayer, COLOR_GREY, str);
 				SendClientMessage(first, COLOR_GREY, str);
 				DeletePVar(first, "duelPlayer4");
@@ -2012,7 +2012,7 @@ ToggleDuelMapsForPlayer(playerid, duel_map, bool:enabled)
 			}
 			else
 			{
-				format(str, sizeof(str), ""CHANGEME" "GREY_E"%s(%d) has denied your request for a duel.", pName[playerid], playerid);
+				format(str, sizeof(str), ""Server" "GREY_E"%s(%d) has denied your request for a duel.", pName[playerid], playerid);
 				SendClientMessage(otherplayer, COLOR_GREY, str);
 				SendClientMessage(first, COLOR_GREY, str);
 				DeletePVar(first, "duelPlayer4");
@@ -2167,7 +2167,7 @@ public DuelCancel(playerid)
 {
 	new id = GetPVarInt(playerid, "duelPlayer");
 
-	format(str, sizeof(str), ""CHANGEME" "GREY_E"Your duel has been cancelled as %s(%i) did not respond to it.", pName[id], id);
+	format(str, sizeof(str), ""Server" "GREY_E"Your duel has been cancelled as %s(%i) did not respond to it.", pName[id], id);
 	SendClientMessage(playerid, COLOR_GREY, str);
 
 	SetPVarInt(playerid, "duelInvited", 0);

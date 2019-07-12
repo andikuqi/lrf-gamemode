@@ -1,5 +1,5 @@
 /*
-		CHANGEME: Hunger Games
+		Server: Hunger Games
 		Author: Private200
 */
 

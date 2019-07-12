@@ -27,11 +27,11 @@ public IRC_ConnectDelay(tempid)
 
 IRC_QuitBots()
 {
-	IRC_Quit(ircBot[0], "CHANGEMEserver.com (server restarting)");
-	IRC_Quit(ircBot[1], "CHANGEMEserver.com (server restarting)");
-	IRC_Quit(ircBot[2], "CHANGEMEserver.com (server restarting)");
-	IRC_Quit(ircBot[3], "CHANGEMEserver.com (server restarting)");
-	IRC_Quit(ircBot[4], "CHANGEMEserver.com (server restarting)");
+	IRC_Quit(ircBot[0], "Serverserver.com (server restarting)");
+	IRC_Quit(ircBot[1], "Serverserver.com (server restarting)");
+	IRC_Quit(ircBot[2], "Serverserver.com (server restarting)");
+	IRC_Quit(ircBot[3], "Serverserver.com (server restarting)");
+	IRC_Quit(ircBot[4], "Serverserver.com (server restarting)");
 }
 
 public IRC_OnConnect(botid)
@@ -57,10 +57,10 @@ public IRC_OnJoinChannel(botid, channel[])
 
 	if(botid == ircBot[0] && !strcmp(channel, IRC_CHANNEL, true))
 	{
-		IRC_GroupSay(ircGroup, IRC_CHANNEL, "2Visit our site at 3CHANGEMEserver.com!");
-		IRC_GroupSay(ircGroup, IRC_CHANNEL, "3CHANGEME2,0 is running at samp.CHANGEMEserver.com");
+		IRC_GroupSay(ircGroup, IRC_CHANNEL, "2Visit our site at 3Serverserver.com!");
+		IRC_GroupSay(ircGroup, IRC_CHANNEL, "3Server2,0 is running at samp.Serverserver.com");
 		IRC_GroupSay(ircGroup, IRC_aCHANNEL, "2This is the staff only IRC channel.");
-		IRC_GroupSay(ircGroup, IRC_aCHANNEL, "3CHANGEME2,0 is running at samp.CHANGEMEserver.com");
+		IRC_GroupSay(ircGroup, IRC_aCHANNEL, "3Server2,0 is running at samp.Serverserver.com");
 	}
 }
 
@@ -505,7 +505,7 @@ IRCCMD:saveallstats(botid, channel[], user[], host[], params[])
 	{
 		SavePlayerStats(ii);
 	}
-	format(tmp, sizeof(tmp), ""CHANGEME" %s(IRC) has manually saved your stats.", user);
+	format(tmp, sizeof(tmp), ""Server" %s(IRC) has manually saved your stats.", user);
 	SendClientMessageToAll(COLOR_YELLOW, tmp);
 	IRC_GroupSay(ircGroup, channel,  "4* 3All server player stats have been saved!");
 	GameTextForAll("~b~~h~Server Restarting~w~!", 6500, 3);
@@ -520,7 +520,7 @@ IRCCMD:gmx(botid, channel[], user[], host[], params[])
 	SetTimer("RestartServer", 1000, true);
 	format(str, sizeof(str), "4Server:3 %s(IRC) is restarting the server in 10 seconds!", user);
 	IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
-	format(str, sizeof(str), ""CHANGEME" "GREY2_E"Server restarting in 10 seconds, /savestats to save your data!", user);
+	format(str, sizeof(str), ""Server" "GREY2_E"Server restarting in 10 seconds, /savestats to save your data!", user);
 	SendClientMessageToAll(COLOR_RED, str);
 	return true;
 }
@@ -539,7 +539,7 @@ IRCCMD:spectators(botid, channel[], user[], host[], params[])
 	}
 
 	if(speccers == 0)
-		return IRC_GroupSay(ircGroup, channel, "4"CHANGEME"3 There aren't any spectators!");
+		return IRC_GroupSay(ircGroup, channel, "4"Server"3 There aren't any spectators!");
 
 	format(str, sizeof(str), "2Displaying a list of %d admin(s)/VIP(s) spectating:", speccers);
 	IRC_GroupSay(ircGroup, channel, str);
@@ -576,7 +576,7 @@ IRCCMD:caps(botid, channel[], user[], host[], params[])
 	{
 		//Disable Caps
 		SetPVarInt(otherid, "Caps", 1);
-		format(str, sizeof(str), ""CHANGEME" "RED_E"Administrator %s(IRC) has disabled your caps in chat.", user);
+		format(str, sizeof(str), ""Server" "RED_E"Administrator %s(IRC) has disabled your caps in chat.", user);
 		SendClientMessage(otherid, COLOR_GREY, str);
 		format(str, sizeof(str), "* "GREY2_E"Administrator %s(IRC) has disabled %s(%i) caps in chat.", user, pName[otherid], otherid);
 		SendClientMessageToAll(COLOR_RED, str);
@@ -587,7 +587,7 @@ IRCCMD:caps(botid, channel[], user[], host[], params[])
 	{
 		//Enable Caps
 		DeletePVar(otherid, "Caps");
-		format(str, sizeof(str), ""CHANGEME" "GREY2_E"Administrator %s(IRC) has enabled your caps in chat. Do not constantly use it.", user);
+		format(str, sizeof(str), ""Server" "GREY2_E"Administrator %s(IRC) has enabled your caps in chat. Do not constantly use it.", user);
 		SendClientMessage(otherid, COLOR_GREY, str);
 		format(str, sizeof(str), "4Server: 2%s(%i) has enabled %s(%i) caps in chat.", user, pName[otherid], otherid);
 		IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
@@ -1029,7 +1029,7 @@ public ChangePlayerName_IRC(otherplayer, ircAdmin[], nname[])
 		GetPlayerName(otherplayer, oldname, sizeof(oldname));
 		format(query, sizeof(query), "UPDATE players SET name='%s' WHERE reg_id=%d", nname, pRegID[otherplayer]);
 		MySQL_updateQuery(query);
-		format(str, sizeof(str), ""CHANGEME" "LB2_E"%s(IRC) has changed your name to '%s'", ircAdmin, nname);
+		format(str, sizeof(str), ""Server" "LB2_E"%s(IRC) has changed your name to '%s'", ircAdmin, nname);
 		SendClientMessage(otherplayer, COLOR_LB, str);
 		Info(otherplayer, "Make sure you log in with this new name on every connect!");
 		format(str, sizeof(str), "4Server:3 %s(IRC) has changed %s's name to '%s'", ircAdmin, oldname, nname);
@@ -1155,7 +1155,7 @@ IRCCMD:takemoney(botid, channel[], user[], host[], params[])
 
 	GetPlayerName(otherid, giveplayer, sizeof(giveplayer));
 	GivePlayerCash(otherid, -money);
-	format(str, sizeof(str), ""CHANGEME" "RED_E"Administrator %s(IRC) has taken "GREEN_E"$%d "RED_E"from you.", user, money);
+	format(str, sizeof(str), ""Server" "RED_E"Administrator %s(IRC) has taken "GREEN_E"$%d "RED_E"from you.", user, money);
 	SendClientMessage(otherid, COLOR_RED, str);
 	format(str, sizeof(str), "4Server:3Administrator %s(IRC) has taken $%d from %s(%i) ", user, money, giveplayer, otherid);
 	IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
@@ -1182,7 +1182,7 @@ IRCCMD:throw(botid, channel[], user[], host[], params[])
 	GetPlayerPos(otherid, POS[0], POS[1], POS[2]);
 	SetPlayerPos(otherid, POS[0], POS[1], POS[2] + 40);
 
-	format(str, sizeof(str), ""CHANGEME" %s(IRC) has thrown %s(%i).", user, giveplayer, otherid);
+	format(str, sizeof(str), ""Server" %s(IRC) has thrown %s(%i).", user, giveplayer, otherid);
 	SendClientMessageToAll(COLOR_GREY, str);
 	format(str, sizeof(str), "4Server:3 %s(IRC) has thrown %s(%i).", user, giveplayer, otherid);
 	IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
@@ -1238,7 +1238,7 @@ IRCCMD:rcon(botid, channel[], user[], host[], params[])
 	format(str, sizeof(str), "4Server:3 %s(IRC) sent RCON CMD: %s", user, params);
 	IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
 
-	format(str, sizeof(str), ""CHANGEME" %s(IRC) sent RCON CMD: %s", user, params);
+	format(str, sizeof(str), ""Server" %s(IRC) sent RCON CMD: %s", user, params);
 	SendClientMessageToAll(COLOR_GREY, str);
 
 	SendRconCommand(params);
@@ -1313,14 +1313,14 @@ IRCCMD:die(botid, channel[], user[], host[], params[])
 	format(str, sizeof(str), "4Server:3 %s(IRC) has disconnected the IRC echo bots.", user);
 	IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
 
-	format(str, sizeof(str), ""CHANGEME" %s(IRC) has disconnected the IRC echo bots.", user);
+	format(str, sizeof(str), ""Server" %s(IRC) has disconnected the IRC echo bots.", user);
 	SendClientMessageToAll(COLOR_GREY, str);
 
-	IRC_Quit(ircBot[0], "" "CHANGEMEserver.com (!die)");
-	IRC_Quit(ircBot[1], "" "CHANGEMEserver.com (!die)");
-	IRC_Quit(ircBot[2], "" "CHANGEMEserver.com (!die)");
-	IRC_Quit(ircBot[3], "" "CHANGEMEserver.com (!die)");
-	IRC_Quit(ircBot[4], "" "CHANGEMEserver.com (!die)");
+	IRC_Quit(ircBot[0], "" "Serverserver.com (!die)");
+	IRC_Quit(ircBot[1], "" "Serverserver.com (!die)");
+	IRC_Quit(ircBot[2], "" "Serverserver.com (!die)");
+	IRC_Quit(ircBot[3], "" "Serverserver.com (!die)");
+	IRC_Quit(ircBot[4], "" "Serverserver.com (!die)");
 	return true;
 }
 
@@ -1380,7 +1380,7 @@ IRCCMD:asay(botid, channel[], user[], host[], params[])
 	format(str, sizeof(str), ""RED_E"* "YELLOW_E"Administrator %s on IRC: "WHITEP_E"%s", user, params);
 	SendClientMessageToAll(COLOR_RED, str);
 
-	format(str, sizeof(str), "2CHANGEME3 IRC Admin (%s): 4%s", user, params);
+	format(str, sizeof(str), "2Server3 IRC Admin (%s): 4%s", user, params);
 	IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
 
 	return true;
@@ -1439,7 +1439,7 @@ IRCCMD:ban(botid, channel[], user[], host[], params[])
 	SendClientMessage(otherid, COLOR_GREY2, str);
 	format(str, sizeof(str), "The time is %02d/%02d/%d %02d:%02d", day, month, year, hour, minute);
 	SendClientMessage(otherid, COLOR_GREY2, str);
-	format(str, sizeof(str), "Go to CHANGEMEserver.com/forums to appeal your ban. Include a screenshot of your ban.");
+	format(str, sizeof(str), "Go to Serverserver.com/forums to appeal your ban. Include a screenshot of your ban.");
 	SendClientMessage(otherid, COLOR_GREY2, str);
 	SetPlayerPosition(otherid, 405.1100,2474.0784,35.7369,360.0000);
 	SetPVarInt(otherid, "pRemoved", 1);
@@ -1501,7 +1501,7 @@ IRCCMD:tempban(botid, channel[], user[], host[], params[])
 	SendClientMessage(otherid, COLOR_GREY2, str);
 	format(str, sizeof(str), "The time is %02d/%02d/%d %02d:%02d", day, month, year, hour, minute);
 	SendClientMessage(otherid, COLOR_GREY2, str);
-	format(str, sizeof(str), "Go to CHANGEMEserver.com/forums to appeal your ban. Include a screenshot of your ban.");
+	format(str, sizeof(str), "Go to Serverserver.com/forums to appeal your ban. Include a screenshot of your ban.");
 	SendClientMessage(otherid, COLOR_GREY2, str);
 	if(datez != 0)
 	{
@@ -1566,7 +1566,7 @@ function OnIRCBanData(admin[], NameToBan[], banReason[], banTime)
 
 		format(str, sizeof(str), "4Server:3 %s(IRC) has banned %s from the server.", admin, NameToBan);
 		IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
-		format(str, sizeof(str), ""CHANGEME" "RED_E"%s(IRC) has banned %s from the server.", admin, NameToBan);
+		format(str, sizeof(str), ""Server" "RED_E"%s(IRC) has banned %s from the server.", admin, NameToBan);
 		SendClientMessageToAll(COLOR_GREY, str);
 	}
 	return true;
@@ -1632,7 +1632,7 @@ IRCCMD:warn(botid, channel[], user[], host[], params[])
 		format(str, sizeof(str), "4Server: %s(%i) has been kicked for excessive warnings.", giveplayer, otherid);
 		IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
 		SetPlayerPosition(otherid, 405.1100,2474.0784,35.7369,360.0000);
-		format(str, sizeof(str), ""RED_E""CHANGEME" "GREY_E"%s(%i) has been kicked for excessive warnings.", giveplayer, otherid);
+		format(str, sizeof(str), ""RED_E""Server" "GREY_E"%s(%i) has been kicked for excessive warnings.", giveplayer, otherid);
 		SendClientMessageToAll(COLOR_WHITE, str);
 		KickEx(otherid);
 		return true;
@@ -1663,7 +1663,7 @@ IRCCMD:botnick(botid, channel[], user[], host[], params[])
 IRCCMD:info(botid, channel[], user[], host[], params[])
 {
 	IRC_GroupSay(ircGroup, channel, "7- Server Information -");
-	IRC_GroupSay(ircGroup, channel, "4IP Address:17 samp.CHANGEMEserver.com");
+	IRC_GroupSay(ircGroup, channel, "4IP Address:17 samp.Serverserver.com");
 	format(str, sizeof(str), "4Players:17 %d/%d", Iter_Count(Player), GetMaxPlayers());
 	IRC_GroupSay(ircGroup, channel, str);
 
@@ -1825,7 +1825,7 @@ IRCCMD:banip(botid, channel[], user[], host[], params[])
 	format(str, sizeof(str), "4Server:3 %s has IP banned address %s.", user, params);
 	IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
 
-	format(str, sizeof(str), ""CHANGEME" "GREY2_E"%s(IRC) IP banned address %s.", user, params);
+	format(str, sizeof(str), ""Server" "GREY2_E"%s(IRC) IP banned address %s.", user, params);
 	SendClientMessageToAll(COLOR_GREY2, str);
 
 	format(str, sizeof(str), "banip %s", params);
@@ -1887,7 +1887,7 @@ function OnIRCUnbanData(channel, admin[], BannedName[])
 
 		format(str, sizeof(str), "4Server:3 %s(IRC) has unbanned %s from the server.", admin, BannedName);
 		IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
-		format(str, sizeof(str), ""CHANGEME" "GREY2_E"%s(IRC) has unbanned %s from the server.", admin, BannedName);
+		format(str, sizeof(str), ""Server" "GREY2_E"%s(IRC) has unbanned %s from the server.", admin, BannedName);
 		SendClientMessageToAll(COLOR_GREY, str);
 	}
 	return true;
@@ -2019,7 +2019,7 @@ IRCCMD:unmute(botid, channel[], user[], host[], params[])
 	format(str, sizeof(str), "4Server:3 %s(IRC) has unmuted %s(%i).",user, giveplayer, otherid);
 	IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
 
-	format(str, sizeof(str), ""CHANGEME" %s(IRC) has unmuted %s(%i).", user, giveplayer, otherid);
+	format(str, sizeof(str), ""Server" %s(IRC) has unmuted %s(%i).", user, giveplayer, otherid);
 	SendClientMessageToAll(COLOR_GREY, str);
 	pMute[otherid] = 0;
 
