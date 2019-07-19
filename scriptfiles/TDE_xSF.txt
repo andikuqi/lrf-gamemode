@@ -1,7 +1,7 @@
 //Global TextDraws: 
 
 
-new Text:Server_TD[7];
+new Text:xSF_TD[7];
 
 
 
