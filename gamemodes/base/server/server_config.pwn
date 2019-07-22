@@ -6,10 +6,22 @@
 
 //=== PLEASE CHANGE THIS ===============
 #define BIND_MAIN "CHANGE ME TO YOUR PUBLIC IP"
-#define MYSQL_HOST "" //if on same server, "localhost" is used here.
-#define MYSQL_USER "" //mysql user - DO NOT USE ROOT!!!! (Make a user that does not have access to f.ex "DROP")
-#define MYSQL_PASS "" //mysql password
-#define MYSQL_DB   "" //mysql database name
+if TEST_SERVER == 0 //production, main server (where players join)
+	#define MYSQL_HOST "" //if on same server, "localhost" is used here.
+	#define MYSQL_USER "" //mysql user - DO NOT USE ROOT!!!! (Make a user that does not have access to f.ex "DROP")
+	#define MYSQL_PASS "" //mysql password
+	#define MYSQL_DB   "" //mysql database name
+#elseif TEST_SERVER == 1 //test server on host
+	#define MYSQL_HOST "" 
+	#define MYSQL_USER ""  
+	#define MYSQL_PASS "" 
+	#define MYSQL_DB   "" 
+#elseif TEST_SERVER == 2 //test server locally..
+	#define MYSQL_HOST "" 
+	#define MYSQL_USER ""  
+	#define MYSQL_PASS "" 
+	#define MYSQL_DB   "" 
+#endif
 
 //feel free to change IRC stuff on bottom as well.
 ////////////////////////////////////

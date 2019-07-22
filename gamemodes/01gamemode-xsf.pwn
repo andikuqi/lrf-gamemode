@@ -88,6 +88,10 @@ new oldHColors[MAX_PLAYERS];
 
 #define MySQL_rowCount(%0) cache_num_rows()
 
+
+
+
+
 #define ClosePlayerDialog(%0) ShowPlayerDialog(%0, -1, DIALOG_STYLE_LIST, "Close", "Close", "Close", "Close")
 // Fire instead of intros
 
@@ -349,7 +353,7 @@ public GiveRefund(playerid,score,money,bank,kills,deaths,reactions,maths,winderb
 	pFallouts[playerid] = winfallout;
 	pDuelsWon[playerid] = duelwins;
 	pTotalHours[playerid] = time;
-    SendClientMessage(playerid,-1, ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"You've been succesfully refunded!");
+    SendClientMessage(playerid,-1, ""RED_E":: "WHITEP_E"server "RED_E":: "LB2_E"You've been succesfully refunded!");
 }
 
 ResetPlayerCash(playerid)
@@ -1122,7 +1126,7 @@ public OnPlayerText(playerid, text[])
 #include "events/pubg/main.pwn"
 
 #include <attachment-fix>
-new mfi_Bitches[4], mfi_DJ[3], mfi_Dancing[7], mfi_Siting[6], mfi_CP[5];
+new serveri_Bitches[4], serveri_DJ[3], serveri_Dancing[7], serveri_Siting[6], serveri_CP[5];
 
 public OnGameModeInit()
 {
@@ -1151,13 +1155,13 @@ public OnGameModeInit()
 	if(strcmp(str, BIND_LOCAL) && strcmp(str, BIND_MAIN))
 	{
 		SetGameModeText( "fail" );
-		for( ;; ) print( "Sorry, mf is not authenticated to run on this server!" );
+		for( ;; ) print( "Sorry, server is not authenticated to run on this server!" );
 	}*/
 	for(new i = 0; MAX_LABELS > i; i++) TextInfo[i][Label] = Text3D:0xFFFF;
 	SetGameModeText("Freeroam¤Race¤DM¤Stunt¤CnR¤PUBG");
 	SendRconCommand("hostname \t       "HOSTNAME_1"");
-	SendRconCommand("mapname " "mf (Build "BUILD")");
-	SendRconCommand("weburl " "www.mfserver.com");
+	SendRconCommand("mapname " "server (Build "BUILD")");
+	SendRconCommand("weburl " "www.serverserver.com");
 	SendRconCommand("language " "Build "BUILD" [English]");
 	UsePlayerPedAnims();
 	EnableVehicleFriendlyFire();
@@ -1184,17 +1188,9 @@ public OnGameModeInit()
 
 
 
-	//PLEASE ONLY CHANGE SERVER_CONFIG, DO NOT EDIT MANUALLY.
-	#if TEST_SERVER == 2
-		mysql_connect("127.0.0.1", "root", "SERVER_INITIALS", "");  
-	#endif
-	#if TEST_SERVER == 1                            
-		mysql_connect("127.0.0.1", "testserver", "mf_test", "M2lyQDFNefgXilgA");   // TEST SERVER
-	#endif
-	#if TEST_SERVER == 0
-		mysql_connect("127.0.0.1", "SERVER_INITIALS", "mf_server", "Dh9EhBeBF2Ml01pb");       // MAIN SERVER
-	#endif
-	//Do not edit manually ^
+	//PLEASE ONLY CHANGE SERVER_CONFIG.pwn, DO NOT EDIT MANUALLY!!
+	mysql_connect(MYSQL_HOST, MYSQL_USER, MYSQL_DB, MYSQL_PASS);  
+
 
 
 
@@ -1322,7 +1318,7 @@ public OnGameModeInit()
 
 	//HQ
 	CreateDynamicCP(58.6891,2297.0420,26.6056, 2.0, -1, -1, -1, 100.0);
-	CreateDynamic3DTextLabel("mf\n"LB_E"HQ", COLOR_GREY, 58.6891,2297.0420,26.6056, 90.0, .testlos = 1); //HQ
+	CreateDynamic3DTextLabel("server\n"LB_E"HQ", COLOR_GREY, 58.6891,2297.0420,26.6056, 90.0, .testlos = 1); //HQ
 	CreateDynamicCP(389.7614,173.6989,1008.3828, 2.0, -1, -1, -1, 100.0); //hq exit
 
 	CreateDynamicCP(1747.4559,-3008.4915,39.4380, 8.0, -1, -1, -1, 100.0); // Monster Challenge Reward
@@ -1571,14 +1567,14 @@ public OnGameModeInit()
 	CreateDynamic3DTextLabel("Bar", COLOR_ORANGE, -3957.7227,1312.4315,2.2741, 60.0, .testlos = 1); //Bar
 	CreateDynamic3DTextLabel("Bar", COLOR_ORANGE, 602.7739,-1520.6984,15.1956, 60.0, .testlos = 1); //Bar
 
-	CreateDynamic3DTextLabel("mf\n"GREEN_E"Abandoned Airport", COLOR_WHITE, 418.1797,2553.7546,19.8000, 80.0, .testlos = 1);
-	CreateDynamic3DTextLabel("mf\n"GREEN_E"AA Jump", COLOR_WHITE, 418.5897,3199.0986,739.8063, 80.0, .testlos = 1);
-	CreateDynamic3DTextLabel("mf\n"GREEN_E"Los Santos Airport", COLOR_WHITE, 2100.1575,-2598.9028,13.5469, 80.0, .testlos = 1);
-	CreateDynamic3DTextLabel("mf\n"GREEN_E"Mount Chilliad", COLOR_WHITE, -2340.5293,-1624.4954,483.8803, 80.0, .testlos = 1);
-	CreateDynamic3DTextLabel("mf\n"GREEN_E"Las Venturas", COLOR_WHITE, 2170.7761,1678.0466,10.8803, 80.0, .testlos = 1);
-	CreateDynamic3DTextLabel("mf\n"GREEN_E"San Fierro", COLOR_WHITE, -2617.1680,1384.0463,7.1911, 80.0, .testlos = 1);
-	CreateDynamic3DTextLabel("mf\n"GREEN_E"San Fierro Airport", COLOR_WHITE, -1231.4115,30.2661,14.3903, 80.0, .testlos = 1);
-	CreateDynamic3DTextLabel("mf\n"GREEN_E"Las Venturas Airport", COLOR_WHITE, 1319.8982,1312.0378,10.8268, 80.0, .testlos = 1);
+	CreateDynamic3DTextLabel("server\n"GREEN_E"Abandoned Airport", COLOR_WHITE, 418.1797,2553.7546,19.8000, 80.0, .testlos = 1);
+	CreateDynamic3DTextLabel("server\n"GREEN_E"AA Jump", COLOR_WHITE, 418.5897,3199.0986,739.8063, 80.0, .testlos = 1);
+	CreateDynamic3DTextLabel("server\n"GREEN_E"Los Santos Airport", COLOR_WHITE, 2100.1575,-2598.9028,13.5469, 80.0, .testlos = 1);
+	CreateDynamic3DTextLabel("server\n"GREEN_E"Mount Chilliad", COLOR_WHITE, -2340.5293,-1624.4954,483.8803, 80.0, .testlos = 1);
+	CreateDynamic3DTextLabel("server\n"GREEN_E"Las Venturas", COLOR_WHITE, 2170.7761,1678.0466,10.8803, 80.0, .testlos = 1);
+	CreateDynamic3DTextLabel("server\n"GREEN_E"San Fierro", COLOR_WHITE, -2617.1680,1384.0463,7.1911, 80.0, .testlos = 1);
+	CreateDynamic3DTextLabel("server\n"GREEN_E"San Fierro Airport", COLOR_WHITE, -1231.4115,30.2661,14.3903, 80.0, .testlos = 1);
+	CreateDynamic3DTextLabel("server\n"GREEN_E"Las Venturas Airport", COLOR_WHITE, 1319.8982,1312.0378,10.8268, 80.0, .testlos = 1);
 
 	CreateDynamic3DTextLabel("LVPD", COLOR_LB, 2287.0718,2432.3665,10.8203, 60.0, .testlos = 1);
 	CreateDynamic3DTextLabel("Bank", COLOR_GREEN, 2271.0574,2293.2908,10.8203, 60.0, .testlos = 1);
@@ -1805,7 +1801,7 @@ public OnGameModeInit()
 	CreateObject(8210, 2607.89, 1343.68, 80.05,   0.00, 0.00, 90.00,200);
 
 	StatsObject = CreateDynamicObject(7914, 402.31, 2433.15, 21.96,   0.00, 0.00, 180.03);
-	SetDynamicObjectMaterialText(StatsObject, 0, ""RED_E"mf :: xTreme Stunt Freeroam\n"ORANGE_E"Build "BUILD" "RED_E"- www.mfserver.com\n\n"RED_E"Players Online: 0", OBJECT_MATERIAL_SIZE_256x128, "Arial", 22, 0, 0xFF0000FF, 9, 0);
+	SetDynamicObjectMaterialText(StatsObject, 0, ""RED_E"server :: xTreme Stunt Freeroam\n"ORANGE_E"Build "BUILD" "RED_E"- www.serverserver.com\n\n"RED_E"Players Online: 0", OBJECT_MATERIAL_SIZE_256x128, "Arial", 22, 0, 0xFF0000FF, 9, 0);
 
 	SetTimer("CookieJar", 1730000, true);
 	SetTimer("Maths", 400000, true); 
@@ -1821,7 +1817,7 @@ public OnGameModeInit()
 	SetTimer("RespawnVehiclesAuto", 3600000, true);
 
 	print("\n - - - - - - - - - - - - - - - - - - -	");
-	print("\n       mf :: xTreme Stunt Freeroam	");
+	print("\n       server :: xTreme Stunt Freeroam	");
 	print("\n      	(C) 2017 - Build "BUILD"!     	");
 	print("\n - - - - - - - - - - - - - - - - - - - ");
 	serverStartTime = gettime(); // Store the current UNIX timestamp.
@@ -1910,7 +1906,7 @@ public OnGameModeInit()
 	CreateActor(164, -1965.9806,-1191.7620,34.5625,357.2310);
 	CreateActor(165, -1936.1024,-1191.4988,34.5568,2.2209);
 
-	// mf Island
+	// server Island
 	// Part I (Actors)
 
 	// 1st Serie (Bar)
@@ -1918,33 +1914,33 @@ public OnGameModeInit()
 	CreateDynamic3DTextLabel(""RED_E"[Bar]", -1, 948.8795,1770.6375,1395.5178, 100.0);
 
 	// 2st Serie (Bitches)
-	mfi_Bitches[0] = CreateActor(244, 933.6581, 1715.9011, 1396.6276, 275.7344);
-	mfi_Bitches[1] = CreateActor(246, 939.0660, 1711.3763, 1396.6276, 187.0604);
-	mfi_Bitches[2] = CreateActor(257, 934.4635, 1706.1031, 1396.6276, 99.9529);
-	mfi_Bitches[3] = CreateActor(256, 929.1562, 1710.5127, 1396.6276, 13.5845);
+	serveri_Bitches[0] = CreateActor(244, 933.6581, 1715.9011, 1396.6276, 275.7344);
+	serveri_Bitches[1] = CreateActor(246, 939.0660, 1711.3763, 1396.6276, 187.0604);
+	serveri_Bitches[2] = CreateActor(257, 934.4635, 1706.1031, 1396.6276, 99.9529);
+	serveri_Bitches[3] = CreateActor(256, 929.1562, 1710.5127, 1396.6276, 13.5845);
 
 	// 3th Serie (DJ)
-	mfi_DJ[0] = CreateActor(178, 886.0068, 1740.3477, 1395.4980, 273.4460);
-	mfi_DJ[1] = CreateActor(178, 888.4205, 1742.7144, 1395.4980, 271.5660);
-	mfi_DJ[2] = CreateActor(178, 888.4203, 1737.2096, 1395.4980, 264.3593);
+	serveri_DJ[0] = CreateActor(178, 886.0068, 1740.3477, 1395.4980, 273.4460);
+	serveri_DJ[1] = CreateActor(178, 888.4205, 1742.7144, 1395.4980, 271.5660);
+	serveri_DJ[2] = CreateActor(178, 888.4203, 1737.2096, 1395.4980, 264.3593);
 
 	// 4th Serie (Dancers)
 
-	mfi_Dancing[0] = CreateActor(12, 900.8261, 1745.9618, 1395.4980, 162.8384);
-	mfi_Dancing[1] = CreateActor(17, 899.5042, 1736.1602, 1395.4980, 342.5251);
-	mfi_Dancing[2] = CreateActor(59, 894.8812, 1739.0768, 1395.4980, 72.5250);
-	mfi_Dancing[3] = CreateActor(170, 891.3968, 1736.3011, 1395.4980, 342.5251);
-	mfi_Dancing[4] = CreateActor(188, 892.4300, 1744.1254, 1395.4980, 120.4655);
-	mfi_Dancing[5] = CreateActor(192, 894.0394, 1739.7719, 1395.4980, 30.4655);
-	mfi_Dancing[6] = CreateActor(216, 899.9917, 1732.4010, 1395.4980, 313.1673);
+	serveri_Dancing[0] = CreateActor(12, 900.8261, 1745.9618, 1395.4980, 162.8384);
+	serveri_Dancing[1] = CreateActor(17, 899.5042, 1736.1602, 1395.4980, 342.5251);
+	serveri_Dancing[2] = CreateActor(59, 894.8812, 1739.0768, 1395.4980, 72.5250);
+	serveri_Dancing[3] = CreateActor(170, 891.3968, 1736.3011, 1395.4980, 342.5251);
+	serveri_Dancing[4] = CreateActor(188, 892.4300, 1744.1254, 1395.4980, 120.4655);
+	serveri_Dancing[5] = CreateActor(192, 894.0394, 1739.7719, 1395.4980, 30.4655);
+	serveri_Dancing[6] = CreateActor(216, 899.9917, 1732.4010, 1395.4980, 313.1673);
 
 	// 5th Serie (Siting People)
-	mfi_Siting[0] = CreateActor(223, 934.6729,1764.2766,1395.5178,87.0345);
-	mfi_Siting[1] = CreateActor(224, 933.4960,1767.4211,1395.5178,177.1070);
-	mfi_Siting[2] = CreateActor(233, 931.2798,1767.5198,1395.5178,177.1070);
-	mfi_Siting[3] = CreateActor(249, 930.2480,1763.3760,1395.5178,263.4428);
-	mfi_Siting[4] = CreateActor(263, 930.0859,1774.9424,1395.5178,273.3970);
-	mfi_Siting[5] = CreateActor(293, 934.7422,1775.1680,1395.5178,90.7946);
+	serveri_Siting[0] = CreateActor(223, 934.6729,1764.2766,1395.5178,87.0345);
+	serveri_Siting[1] = CreateActor(224, 933.4960,1767.4211,1395.5178,177.1070);
+	serveri_Siting[2] = CreateActor(233, 931.2798,1767.5198,1395.5178,177.1070);
+	serveri_Siting[3] = CreateActor(249, 930.2480,1763.3760,1395.5178,263.4428);
+	serveri_Siting[4] = CreateActor(263, 930.0859,1774.9424,1395.5178,273.3970);
+	serveri_Siting[5] = CreateActor(293, 934.7422,1775.1680,1395.5178,90.7946);
 
 
 	Garage[0] = CreateDynamicObject(11327,1530.496,768.535,12.471,0.000,0.000,-90.100,-1,-1,-1,300.000,300.000);
@@ -1967,19 +1963,19 @@ public OnGameModeInit()
 	// Part II (Animations)
 	for(new i = 0; i < 2; i++)
 	{
-		for(new ii = 0; ii < 3; ii++) ApplyActorAnimation(mfi_DJ[ii], "RAPPING", "RAP_B_Loop", 4.1, 1, 0, 0, 1, 0);
-		for(new ii = 0; ii < 4; ii++) ApplyActorAnimation(mfi_Bitches[ii], "BAR", "dnk_stndF_loop", 4.1, 1, 0, 0, 1, 0);
-		for(new ii = 0; ii < 7; ii++) ApplyActorAnimation(mfi_Dancing[ii], "DANCING", "dance_loop", 4.1, 1, 0, 0, 1, 0);
-		for(new ii = 0; ii < 6; ii++) ApplyActorAnimation(mfi_Siting[ii], "PED","SEAT_down", 4.1, 0, 1, 1, 1, 1);
+		for(new ii = 0; ii < 3; ii++) ApplyActorAnimation(serveri_DJ[ii], "RAPPING", "RAP_B_Loop", 4.1, 1, 0, 0, 1, 0);
+		for(new ii = 0; ii < 4; ii++) ApplyActorAnimation(serveri_Bitches[ii], "BAR", "dnk_stndF_loop", 4.1, 1, 0, 0, 1, 0);
+		for(new ii = 0; ii < 7; ii++) ApplyActorAnimation(serveri_Dancing[ii], "DANCING", "dance_loop", 4.1, 1, 0, 0, 1, 0);
+		for(new ii = 0; ii < 6; ii++) ApplyActorAnimation(serveri_Siting[ii], "PED","SEAT_down", 4.1, 0, 1, 1, 1, 1);
 	}
 
 	// Part III (Checkpoints)
-	mfi_CP[4] = CreateDynamicCP(948.8795,1770.6375,1395.5178, 4.0, -1, -1, -1, 40.0);
+	serveri_CP[4] = CreateDynamicCP(948.8795,1770.6375,1395.5178, 4.0, -1, -1, -1, 40.0);
 
-	mfi_CP[0] = CreateDynamicCP(928.8619, 1712.5627, 1395.4980, 4.0, -1, -1, -1, 40.0);
-	mfi_CP[1] = CreateDynamicCP(932.4051, 1716.1498, 1395.4980, 4.0, -1, -1, -1, 40.0);
-	mfi_CP[2] = CreateDynamicCP(939.2830, 1712.7633, 1395.4980, 4.0, -1, -1, -1, 40.0);
-	mfi_CP[3] = CreateDynamicCP(935.6843, 1705.8818, 1395.4980, 4.0, -1, -1, -1, 40.0);
+	serveri_CP[0] = CreateDynamicCP(928.8619, 1712.5627, 1395.4980, 4.0, -1, -1, -1, 40.0);
+	serveri_CP[1] = CreateDynamicCP(932.4051, 1716.1498, 1395.4980, 4.0, -1, -1, -1, 40.0);
+	serveri_CP[2] = CreateDynamicCP(939.2830, 1712.7633, 1395.4980, 4.0, -1, -1, -1, 40.0);
+	serveri_CP[3] = CreateDynamicCP(935.6843, 1705.8818, 1395.4980, 4.0, -1, -1, -1, 40.0);
 
 	lsbank = CreateDynamicCP(2527.2336,-1523.2710,24.0118, 1.5, -1, -1, -1, 75.0);
 	
@@ -2710,7 +2706,7 @@ public OnGameModeExit()
 	printf("==================================================");
 	printf("|        Unloaded on: %d/%d/%d at %d:%d:%d        |", year, month, day, hour, minute, second);
 	printf("==================================================");
-	printf("|                 mf unloaded!					  |");
+	printf("|                 server unloaded!					  |");
 	printf("==================================================");
  	PUBG_OnGameModeExit();
 	return true;
@@ -2745,13 +2741,13 @@ public OnPlayerConnect(playerid)
 
 	UpdateDMText();
 	SetTimerEx("MoveCamera", 2000, false, "i", playerid);
-	PlayAudioStreamForPlayer(playerid, "http://mfserver.com/mf-introb60.mp3");
+	PlayAudioStreamForPlayer(playerid, "http://serverserver.com/server-introb60.mp3");
 	for(new l; l < 10; l++) SendClientMessage(playerid, COLOR_GREY2, "\n");
 	//SendClientMessage(playerid, -1, ""SERVER_INITIALS" "YELLOW_E"Checking your files, Hold on..");
 	SendClientMessage(playerid, 0xE65555FF, "----------------------------------------------------------------------------------------------------");
-	SendClientMessage(playerid, COLOR_SBLUE, "{FF0000}*** "SBLUE_E"Welcome to mf "RED_E":: "SBLUE_E"xTreme Stunt Freeroam!");
+	SendClientMessage(playerid, COLOR_SBLUE, "{FF0000}*** "SBLUE_E"Welcome to server "RED_E":: "SBLUE_E"xTreme Stunt Freeroam!");
 	SendClientMessage(playerid, COLOR_SBLUE, "{FF0000}*** "SBLUE_E"Teleports: "LB_E"/tele {FF0000}|| "SBLUE_E"Commands: "LB_E"/cmds {FF0000}|| "SBLUE_E"Rules: "LB_E"/rules");
-	SendClientMessage(playerid, COLOR_SBLUE, "{FF0000}*** "SBLUE_E"          www.mfserver.com");
+	SendClientMessage(playerid, COLOR_SBLUE, "{FF0000}*** "SBLUE_E"          www.serverserver.com");
 	//SendClientMessage(playerid, COLOR_SBLUE, "{FF0000}*** "SBLUE_E"We wish everyone a Merry Christmas and a Happy New Year! ");
 	SendClientMessage(playerid, 0xE65555FF, "----------------------------------------------------------------------------------------------------");
 	GetPlayerName(playerid, PlayerName, 24);
@@ -3206,17 +3202,17 @@ OnUserLogin(playerid)
 	{
 		if(Helper[playerid] == 1)
 		{
-			format(str, sizeof(str), ""RED_E"[mf] "YELLOW_E"Community Helper {%06x}%s(%i) "YELLOW_E"has been auto-logged in.", pColor[playerid], pName[playerid], playerid);
+			format(str, sizeof(str), ""RED_E"[server] "YELLOW_E"Community Helper {%06x}%s(%i) "YELLOW_E"has been auto-logged in.", pColor[playerid], pName[playerid], playerid);
 			SendClientMessageToAll(COLOR_YELLOW, str);
 		}
 		if(pMapper[playerid] == 1)
 		{
-			format(str, sizeof(str), ""RED_E"[mf] "YELLOW_E"Community Mapper {%06x}%s(%i) "YELLOW_E"has been auto-logged in.", pColor[playerid], pName[playerid], playerid);
+			format(str, sizeof(str), ""RED_E"[server] "YELLOW_E"Community Mapper {%06x}%s(%i) "YELLOW_E"has been auto-logged in.", pColor[playerid], pName[playerid], playerid);
 			SendClientMessageToAll(COLOR_YELLOW, str);
 		}
 		if(pDeveloper[playerid] == 1)
 		{
-			format(str, sizeof(str), ""RED_E"[mf] "YELLOW_E"Community Developer {%06x}%s(%i) "YELLOW_E"has been auto-logged in.", pColor[playerid], pName[playerid], playerid);
+			format(str, sizeof(str), ""RED_E"[server] "YELLOW_E"Community Developer {%06x}%s(%i) "YELLOW_E"has been auto-logged in.", pColor[playerid], pName[playerid], playerid);
 			SendClientMessageToAll(COLOR_YELLOW, str);
 		}
 	}
@@ -3224,7 +3220,7 @@ OnUserLogin(playerid)
 	{
 		if(pHidden[playerid] == 0)
 		{
-			format(str, sizeof(str), ""RED_E"[mf] "YELLOW_E"%s {%06x}%s(%i) "YELLOW_E"has been auto-logged in.", GetPlayerAdminLevelName(playerid), pColor[playerid], pName[playerid], playerid);
+			format(str, sizeof(str), ""RED_E"[server] "YELLOW_E"%s {%06x}%s(%i) "YELLOW_E"has been auto-logged in.", GetPlayerAdminLevelName(playerid), pColor[playerid], pName[playerid], playerid);
 			SendClientMessageToAll(COLOR_YELLOW, str);
 
 			/*if(!strcmp(pName[playerid], "Gabie", false))
@@ -3240,7 +3236,7 @@ OnUserLogin(playerid)
 				pChatColor[playerid] = 0;
 				pIDColor[playerid] = 0;
 				speedBoost[playerid] = 1.3;
-				Info(playerid, "Your premium membership has been expired today! You can renew on our site at mfserver.com!");
+				Info(playerid, "Your premium membership has been expired today! You can renew on our site at serverserver.com!");
 			}
 		}
 	}
@@ -3288,19 +3284,19 @@ OnUserManualLogin(playerid)
 	{
 		if(Helper[playerid] == 1)
 		{
-			format(str, sizeof(str), ""RED_E"[mf] "YELLOW_E"Community Helper {%06x}%s(%i) "YELLOW_E"has been logged in.", pColor[playerid], pName[playerid], playerid);
+			format(str, sizeof(str), ""RED_E"[server] "YELLOW_E"Community Helper {%06x}%s(%i) "YELLOW_E"has been logged in.", pColor[playerid], pName[playerid], playerid);
 			SendClientMessageToAll(COLOR_YELLOW, str);
 		}
 		if(pMapper[playerid] == 1)
 		{
-			format(str, sizeof(str), ""RED_E"[mf] "YELLOW_E"Community Mapper {%06x}%s(%i) "YELLOW_E"has been logged in.", pColor[playerid], pName[playerid], playerid);
+			format(str, sizeof(str), ""RED_E"[server] "YELLOW_E"Community Mapper {%06x}%s(%i) "YELLOW_E"has been logged in.", pColor[playerid], pName[playerid], playerid);
 			SendClientMessageToAll(COLOR_YELLOW, str);
 		}
  		if(pHidden[playerid] == 0)
 		{
 			if(pDeveloper[playerid] == 1)
 			{
-				format(str, sizeof(str), ""RED_E"[mf] "YELLOW_E"Community Developer {%06x}%s(%i) "YELLOW_E"has been logged in.", pColor[playerid], pName[playerid], playerid);
+				format(str, sizeof(str), ""RED_E"[server] "YELLOW_E"Community Developer {%06x}%s(%i) "YELLOW_E"has been logged in.", pColor[playerid], pName[playerid], playerid);
 				SendClientMessageToAll(COLOR_YELLOW, str);
 			}
 		}
@@ -3309,7 +3305,7 @@ OnUserManualLogin(playerid)
 	{
 		if(pHidden[playerid] == 0)
 		{
-			format(str, sizeof(str), ""RED_E"[mf] "YELLOW_E"%s {%06x}%s(%i) "YELLOW_E"has been logged in.", GetPlayerAdminLevelName(playerid), pColor[playerid], pName[playerid], playerid);
+			format(str, sizeof(str), ""RED_E"[server] "YELLOW_E"%s {%06x}%s(%i) "YELLOW_E"has been logged in.", GetPlayerAdminLevelName(playerid), pColor[playerid], pName[playerid], playerid);
 			SendClientMessageToAll(COLOR_YELLOW, str);
 
 		}
@@ -3323,7 +3319,7 @@ OnUserManualLogin(playerid)
 				pChatColor[playerid] = 0;
 				pIDColor[playerid] = 0;
 				speedBoost[playerid] = 1.3;
-				Info(playerid, "Your premium membership has been expired today! You can renew on our site at mfserver.com!");
+				Info(playerid, "Your premium membership has been expired today! You can renew on our site at serverserver.com!");
 			}
 		}
 	}
@@ -3367,7 +3363,7 @@ OnUserManualLogin(playerid)
 
 ShowRegisterDialog(playerid)
 {
-	format(line, sizeof(line), ""WHITEP_E"Welcome to mf "RED_E":: "WHITEP_E"xTreme Stunt Freeroam, "YELLOW_E"%s\n\n"WHITE_E"You are not registered yet on this server.\nEnter your password below to register.\nYou can also continue without reigstering however your stats won't be saved!\n\n"RED_E"Info:\n- "WHITE_E"Your password must contain at least 4 characters\n"RED_E"- "WHITE_E"Remember your password, you will need it for your next login", pName[playerid]);
+	format(line, sizeof(line), ""WHITEP_E"Welcome to server "RED_E":: "WHITEP_E"xTreme Stunt Freeroam, "YELLOW_E"%s\n\n"WHITE_E"You are not registered yet on this server.\nEnter your password below to register.\nYou can also continue without reigstering however your stats won't be saved!\n\n"RED_E"Info:\n- "WHITE_E"Your password must contain at least 4 characters\n"RED_E"- "WHITE_E"Remember your password, you will need it for your next login", pName[playerid]);
 	ShowPlayerDialog(playerid, 4, DIALOG_STYLE_PASSWORD, ""LB2_E"Register your account", line, "Register", "Continue");
 }
 
@@ -4152,43 +4148,43 @@ public OnPlayerSpawn(playerid)
 
 	if(pWelcome[playerid] == 1)
 	{
-		ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "PINK_E"Unregistered Player Help", ""RED_E"""\n\
+		ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "PINK_E"Unregistered Player Help", ""RED_E"""\n\
 	    "WHITE_E"Your name is not registered. Please use the "LB_E"/register "WHITE_E"command to automatically save your stats. If you register an acount,\n\
 		"WHITE_E"you will receive money and score every few minutes you play and you will have access to more server features!\n\
 		"WHITE_E"\n\
-		"WHITE_E"Command "LB_E"/help"WHITE_E" for helpful information about mf.\n\
+		"WHITE_E"Command "LB_E"/help"WHITE_E" for helpful information about server.\n\
 		"WHITE_E"\n\
-		"WHITE_E"On mf we have many different commands. Command "LB_E"/c"WHITE_E" to receive useful information about server commands.\n\
+		"WHITE_E"On server we have many different commands. Command "LB_E"/c"WHITE_E" to receive useful information about server commands.\n\
 		"WHITE_E"\n\
 		"WHITE_E"Command "LB_E"/teles"WHITE_E" to view many fun stunts and areas to teleport to.\n\
 		"WHITE_E"\n\
 		"WHITE_E"If you want to spawn a vehicle, command"LB_E" /v (name/id)"WHITE_E" or use the vehicle menu by using "LB_E"/v\n\
 		"WHITE_E"\n\
-		"WHITE_E"To keep mf fun for everyone, we set a few rules. If you are new, please read our rules, command"LB_E" /rules\n\
+		"WHITE_E"To keep server fun for everyone, we set a few rules. If you are new, please read our rules, command"LB_E" /rules\n\
 		"WHITE_E"\n\
-		"WHITE_E"For more help, tips and useful information, please visit our website at"LB_E" www.mfserver.com\n\
+		"WHITE_E"For more help, tips and useful information, please visit our website at"LB_E" www.serverserver.com\n\
 	    ", "Close", "");
 		pWelcome[playerid] = 0;
 	}
 	if(pWelcomeR[playerid] == 1)
 	{
-		ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "PINK_E"Newly Registered Player Help", ""RED_E"\
-		"WHITE_E"Welcome to mf!\n\
+		ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "PINK_E"Newly Registered Player Help", ""RED_E"\
+		"WHITE_E"Welcome to server!\n\
 		"WHITE_E"\n\
 		"WHITE_E"Your account has succesfully been registered, your stats will now be saved, you will receive money and score every few minutes you play\n\
 		"WHITE_E"and you now have access to more server features!\n\
 		"WHITE_E"\n\
-		"WHITE_E"Command "LB_E"/help"WHITE_E" for helpful information about mf.\n\
+		"WHITE_E"Command "LB_E"/help"WHITE_E" for helpful information about server.\n\
 		"WHITE_E"\n\
-		"WHITE_E"On mf we have many different commands. Command "LB_E"/c"WHITE_E" to receive useful information about server commands.\n\
+		"WHITE_E"On server we have many different commands. Command "LB_E"/c"WHITE_E" to receive useful information about server commands.\n\
 		"WHITE_E"\n\
 		"WHITE_E"Command "LB_E"/teles"WHITE_E" to view many fun stunts and areas to teleport to.\n\
 		"WHITE_E"\n\
 		"WHITE_E"If you want to spawn a vehicle, command"LB_E" /v (name/id)"WHITE_E" or use the vehicle menu by using "LB_E"/v\n\
 		"WHITE_E"\n\
-		"WHITE_E"To keep mf fun for everyone, we set a few rules. If you are new, please read our rules, command"LB_E" /rules\n\
+		"WHITE_E"To keep server fun for everyone, we set a few rules. If you are new, please read our rules, command"LB_E" /rules\n\
 		"WHITE_E"\n\
-		"WHITE_E"For more help, tips and useful information, please visit our website at"LB_E" www.mfserver.com\n\
+		"WHITE_E"For more help, tips and useful information, please visit our website at"LB_E" www.serverserver.com\n\
 	    ", "Close", "");
 		pWelcomeR[playerid] = 0;
 	}
@@ -5386,8 +5382,8 @@ public OnPlayerTakeDamage(playerid, issuerid, Float:amount, weaponid, bodypart)
 		{
 			new Float:x, Float:y, Float:z;
 			GetPlayerPos(issuerid, x, y, z);
-			PlayAudioStreamForPlayer(issuerid, "https://mfserver.com/mp3/headshot.mp3");
-			PlayAudioStreamForPlayer(playerid, "https://mfserver.com/mp3/headshot.mp3");
+			PlayAudioStreamForPlayer(issuerid, "https://serverserver.com/mp3/headshot.mp3");
+			PlayAudioStreamForPlayer(playerid, "https://serverserver.com/mp3/headshot.mp3");
 			GameTextForPlayer(playerid, "~r~Ouch, Headshot!!", 2000, 6);
 			GameTextForPlayer(issuerid, "~r~Headshot!!", 2000, 6);
 			new Float:armour;
@@ -5992,8 +5988,8 @@ public OnPlayerLoginAuth(playerid, inserted_pass[])
 
 			format(str, sizeof(str), ""RED_E"ERROR: "DARK_E"Wrong Password! [%d/3]", GetPVarInt(playerid, "FailedLogin"));
 			SendClientMessage(playerid, COLOR_DARK, str);
-			SendClientMessage(playerid, COLOR_DARK, "If you forgot your password, recover it at mfserver.com!");
-			InfoTD_MSG(playerid, 4000, "~r~~h~Error logging in!~n~~w~Wrong password. Go to mfserver.com to recover your password!");
+			SendClientMessage(playerid, COLOR_DARK, "If you forgot your password, recover it at serverserver.com!");
+			InfoTD_MSG(playerid, 4000, "~r~~h~Error logging in!~n~~w~Wrong password. Go to serverserver.com to recover your password!");
 
 			format(line, sizeof(line), ""RED_E"Welcome back, "YELLOW_E"%s\n\n"RED_E"This account is registered.\n"WHITE_E"Enter your password below to login\n\n"RED_E"Wrong Password. %d attempts left!\n"RED_E"Note:\n- "WHITE_E"You will not be able to spawn until you login.\n"PINK_E"- "WHITE_E"If this is not your account please quit and change your name.", pName[playerid], (3 - GetPVarInt(playerid, "FailedLogin")));
 			ShowPlayerDialog(playerid, 5, DIALOG_STYLE_PASSWORD, ""ORANGE_E"Login", line, "Login", "");*/
@@ -6025,8 +6021,8 @@ public OnPlayerLoginAuth(playerid, inserted_pass[])
 
 			format(str, sizeof(str), ""RED_E"ERROR: "DARK_E"Wrong Password! [%d/3]", GetPVarInt(playerid, "FailedLogin"));
 			SendClientMessage(playerid, COLOR_DARK, str);
-			SendClientMessage(playerid, COLOR_DARK, "If you forgot your password, recover it at mfserver.com!");
-			InfoTD_MSG(playerid, 4000, "~r~~h~Error logging in!~n~~w~Wrong password. Go to mfserver.com to recover your password!");
+			SendClientMessage(playerid, COLOR_DARK, "If you forgot your password, recover it at serverserver.com!");
+			InfoTD_MSG(playerid, 4000, "~r~~h~Error logging in!~n~~w~Wrong password. Go to serverserver.com to recover your password!");
 
 			format(line, sizeof(line), ""RED_E"Welcome back, "YELLOW_E"%s\n\n"RED_E"This account is registered.\n"WHITE_E"Enter your password below to login\n\n"RED_E"Wrong Password. %d attempts left!\n"RED_E"Note:\n- "WHITE_E"You will not be able to spawn until you login.\n"PINK_E"- "WHITE_E"If this is not your account please quit and change your name.", pName[playerid], (3 - GetPVarInt(playerid, "FailedLogin")));
 			ShowPlayerDialog(playerid, 5, DIALOG_STYLE_PASSWORD, ""ORANGE_E"Login", line, "Login", "");
@@ -6240,7 +6236,7 @@ public OnPlayerRegister(playerid, passwd[])
 	pRegs++;
 
 	GetPlayerName(playerid, PlayerName, sizeof(PlayerName));
-	format(str, sizeof str, ""RED_E"[mf] {%06x}%s(%i) "GREEN_E"has registered, making the server have a total of "LB2_E"%s "GREEN_E"players registered.", pColor[playerid], PlayerName, playerid, ToCurrency(pRegID[playerid]));
+	format(str, sizeof str, ""RED_E"[server] {%06x}%s(%i) "GREEN_E"has registered, making the server have a total of "LB2_E"%s "GREEN_E"players registered.", pColor[playerid], PlayerName, playerid, ToCurrency(pRegID[playerid]));
 	SendClientMessageToAll(COLOR_GREEN, str);
 	format(str, sizeof(str), "5,9- RegServ -3,0 %s(%i) has registered making the server have a total of %s players registered.", PlayerName, playerid, ToCurrency(pRegID[playerid]));
 	IRC_GroupSay(ircGroup, IRC_CHANNEL, str);
@@ -6250,14 +6246,14 @@ public OnPlayerRegister(playerid, passwd[])
 
 	new nStr[700];
 	new rStr[800];
-	format(nStr, sizeof(nStr), ""WHITE_E"Thank you %s for registering here at xTreme Stunt Freeroam!\nYou can also register on our website at mfserver.com.\n\n"DARK_E"Benefits of registering:\n"dot"All of your stats are now saved (/stats)\n"dot"You now have access to all commands (/cmds)", PlayerName);
+	format(nStr, sizeof(nStr), ""WHITE_E"Thank you %s for registering here at xTreme Stunt Freeroam!\nYou can also register on our website at serverserver.com.\n\n"DARK_E"Benefits of registering:\n"dot"All of your stats are now saved (/stats)\n"dot"You now have access to all commands (/cmds)", PlayerName);
 	strcat(rStr, nStr);
 	format(nStr, sizeof(nStr), "\n"dot"You can now purchase houses and private vehicles.\n"dot"All your attached objects are saved (/toys)\n"dot"You can now access your user control panel (/settings)\n"dot"Remember your password ("LB_E"%s"WHITE_E") and set your /email to receive important news.\n\nYou are now logged in and received "GREEN_E"$"WHITE_E"50,000 as a bonus for registering.", passwd);
 	strcat(rStr, nStr);
 
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""WHITE_E"mf "ORANGE_E":: "WHITE_E"xTreme Stunt Freeraom", rStr, "OK", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""WHITE_E"server "ORANGE_E":: "WHITE_E"xTreme Stunt Freeraom", rStr, "OK", "");
 
-	format(str, sizeof(str), "~b~~h~~h~Welcome to mf, ~w~%s~b~~h~!~n~~b~~h~~h~You have successfully registered and logged in!", pName[playerid]);
+	format(str, sizeof(str), "~b~~h~~h~Welcome to server, ~w~%s~b~~h~!~n~~b~~h~~h~You have successfully registered and logged in!", pName[playerid]);
 	InfoTD_MSG(playerid, 5500, str);
 	GivePlayerCash(playerid, 50000);
 
@@ -6274,7 +6270,7 @@ public SendWelcomeMessage(playerid)
 	{
 		case 0:
 		{
-			format(str, sizeof(str), "Hey %s, welcome to mf!", pName[playerid]);
+			format(str, sizeof(str), "Hey %s, welcome to server!", pName[playerid]);
 			SendBotMsgToPlayer(playerid, str);
 		}
 		case 1:
@@ -6335,7 +6331,7 @@ public LotteryFinish() {
 		if(IsPlayerConnected(winnerID)) {
 		    new tempStr[150], tempPlayerName[24];
 			GetPlayerName(winnerID, tempPlayerName, sizeof tempPlayerName);
-		    format(tempStr, sizeof tempStr, "{FF0000}[LOTTERY] {FFFFFF}Winner of the mf Lottery is %s[%i] - %i$! Congratulations!", tempPlayerName, winnerID, LotteryInfo[lotteryValue]);
+		    format(tempStr, sizeof tempStr, "{FF0000}[LOTTERY] {FFFFFF}Winner of the server Lottery is %s[%i] - %i$! Congratulations!", tempPlayerName, winnerID, LotteryInfo[lotteryValue]);
 			SendClientMessageToAll(-1, tempStr);
 			GivePlayerCash(winnerID, LotteryInfo[lotteryValue]);
 			format(LotteryInfo[lastWinner], 24, tempPlayerName);
@@ -6350,7 +6346,7 @@ public LotteryFinish() {
 		}
 		if(canceled == 1) {
 		    format(LotteryInfo[lastWinner], 24, "{FF0000}Canceled");
-		    SendClientMessageToAll(-1, "{FF0000}[LOTTERY] {FFFFFF}mf Lottery has been canceled due to winner leaving the game!");
+		    SendClientMessageToAll(-1, "{FF0000}[LOTTERY] {FFFFFF}server Lottery has been canceled due to winner leaving the game!");
 		}
 		foreach(new i : Player) {
 		    lottCount[i] = 0;
@@ -6397,55 +6393,55 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		            {
 		            	format(longstr, sizeof(longstr), "{FF0000}Hayclimb Statistics:\n"LB_E"> Hayclimb 1: "WHITE_E"%d\n"LB_E"> Hayclimb 2: "WHITE_E"%d\n"LB_E"> Hayclimb 3: "WHITE_E"%d\n"LB_E"> Hayclimb 4: "WHITE_E"%d\n"LB_E"> Hayclimb 5: "WHITE_E"%d\n"LB_E"> Hayclimb 6: "WHITE_E"%d\n"LB_E"> Hayclimb 7: "WHITE_E"%d\n"LB_E"> Hayclimb 8: "WHITE_E"%d",HayclimbChallenge[playerid],\
 						Hayclimb2Challenge[playerid] , Hayclimb3Challenge[playerid] , Hayclimb4Challenge[playerid] , Hayclimb5Challenge[playerid] , Hayclimb6Challenge[playerid] , Hayclimb7Challenge[playerid] , Hayclimb8Challenge[playerid]);
-	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Challenge Statistics",longstr, "Close", "");
+	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "WHITE_E"Challenge Statistics",longstr, "Close", "");
 					}
 		            case 1:
 		            {
 		            	format(longstr, sizeof(longstr), "{FF0000}Parkour Statistics:\n"LB_E"> Parkour 1: "WHITE_E"%d\n"LB_E"> Parkour 2: "WHITE_E"%d\n"LB_E"> Parkour 3: "WHITE_E"%d\n"LB_E"> Parkour 4: "WHITE_E"%d\n"LB_E"> Parkour 5: "WHITE_E"%d\n"LB_E"> Parkour 6: "WHITE_E"%d\n"LB_E"> Parkour 7: "WHITE_E"%d\n"LB_E"> Parkour 8: "WHITE_E"%d",ParkourChallenge[playerid],\
 						Parkour2Challenge[playerid] , Parkour3Challenge[playerid] , Parkour4Challenge[playerid] , Parkour5Challenge[playerid] , Parkour6Challenge[playerid] , Parkour7Challenge[playerid] , Parkour8Challenge[playerid]);
-	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Challenge Statistics",longstr, "Close", "");
+	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "WHITE_E"Challenge Statistics",longstr, "Close", "");
 					}
 	 	            case 2:
 		            {
 		            	format(longstr, sizeof(longstr), "{FF0000}Monster Challenge Statistics:\n"LB_E"> Monster Challenge 1: "WHITE_E"%d\n"LB_E"> Monster Challenge 2: "WHITE_E"%d",MonsterChallenge[playerid],MC2Challenge[playerid]);
-	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Challenge Statistics",longstr, "Close", "");
+	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "WHITE_E"Challenge Statistics",longstr, "Close", "");
 					}
 					case 3:
 					{
 	   					format(longstr, sizeof(longstr), "{FF0000}Quad Challenge Statistics:\n"LB_E"> Quad Challenge 1: "WHITE_E"%d\n"LB_E"> Quad Challenge 2: "WHITE_E"%d\n"LB_E"> Quad Challenge 3: "WHITE_E"%d",QuadChallenge[playerid],Quad2Challenge[playerid] , Quad3Challenge[playerid] );
-	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Challenge Statistics",longstr, "Close", "");
+	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "WHITE_E"Challenge Statistics",longstr, "Close", "");
 					}
 					case 4:
 					{
 		            	format(longstr, sizeof(longstr), "{FF0000}Skydive Statistics:\n"LB_E"> Skydive 1: "WHITE_E"%d\n"LB_E"> Skydive 2: "WHITE_E"%d\n"LB_E"> Skydive 3: "WHITE_E"%d\n"LB_E"> Skydive 4: "WHITE_E"%d\n"LB_E"> Skydive 5: "WHITE_E"%d\n"LB_E"> Skydive 6: "WHITE_E"%d\n"LB_E"> Skydive 7: "WHITE_E"%d",Skydive1Challenge[playerid],\
 						Skydive2Challenge[playerid] , Skydive3Challenge[playerid] , Skydive4Challenge[playerid] , Skydive5Challenge[playerid] , Skydive6Challenge[playerid] ,Skydive7Challenge[playerid]);
-	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Challenge Statistics",longstr, "Close", "");
+	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "WHITE_E"Challenge Statistics",longstr, "Close", "");
 					}
 	 				case 5:
 					{
 	   					format(longstr, sizeof(longstr), "{FF0000}BMX Challenge Statistics:\n"LB_E"> BMX Challenge 1: "WHITE_E"%d",BMXChallenge[playerid]);
-	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Challenge Statistics",longstr, "Close", "");
+	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "WHITE_E"Challenge Statistics",longstr, "Close", "");
 					}
 	  				case 6:
 					{
 	   					format(longstr, sizeof(longstr), "{FF0000}Multi Parkour Statistics:\n"LB_E"> Multi Parkour 1: "WHITE_E"%d",MultiPChallenge[playerid]);
-	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Challenge Statistics",longstr, "Close", "");
+	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "WHITE_E"Challenge Statistics",longstr, "Close", "");
 					}
 					case 7:
 					{
 		            	format(longstr, sizeof(longstr), "{FF0000}Skydive Statistics:\n"LB_E"> Bike Parkour 1: "WHITE_E"%d\n"LB_E"> Bike Parkour 2: "WHITE_E"%d\n"LB_E"> Bike Parkour 3: "WHITE_E"%d\n"LB_E"> Bike Parkour 4: "WHITE_E"%d\n"LB_E"> Bike Parkour 5: "WHITE_E"%d\n"LB_E"> Bike Parkour 6: "WHITE_E"%d\n"LB_E"> Bike Parkour 7: "WHITE_E"%d\n"LB_E"> Bike Parkour 8: "WHITE_E"%d\n"LB_E"> Bike Parkour 9: "WHITE_E"%d\n"LB_E"> Bike Parkour 10: "WHITE_E"%d",BP1Challenge[playerid],\
 						BP2Challenge[playerid] , BP3Challenge[playerid] , BP4Challenge[playerid] , BP5Challenge[playerid] , BP6Challenge[playerid] ,BP7Challenge[playerid],BP8Challenge[playerid],BP9Challenge[playerid],BP10Challenge[playerid]);
-	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Challenge Statistics",longstr, "Close", "");
+	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "WHITE_E"Challenge Statistics",longstr, "Close", "");
 					}
 	  	            case 8:
 		            {
 		            	format(longstr, sizeof(longstr), "{FF0000}Bike Challenge Statistics:\n"LB_E"> Bike Challenge 1: "WHITE_E"%d\n"LB_E"> Bike Challenge 2: "WHITE_E"%d\n"LB_E"> Bike Challenge 3: "WHITE_E"%d\n"LB_E"> Bike Challenge 4: "WHITE_E"%d\n"LB_E"> Bike Challenge 5: "WHITE_E"%d",Bike1Challenge[playerid],BC2Challenge[playerid],BC3Challenge[playerid],BC4Challenge[playerid],BC5Challenge[playerid]);
-	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Challenge Statistics",longstr, "Close", "");
+	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "WHITE_E"Challenge Statistics",longstr, "Close", "");
 					}
 	 				case 9:
 					{
 	   					format(longstr, sizeof(longstr), "{FF0000}Sanchez Parkour Statistics:\n"LB_E"> Sanchez Parkour 1: "WHITE_E"%d\n"LB_E"> Sanchez Parkour 2: "WHITE_E"%d\n"LB_E"> Sanchez Parkour 3: "WHITE_E"%d",SanchezChallenge[playerid],Sanchez2Challenge[playerid] , Sanchez3Challenge[playerid] );
-	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Challenge Statistics",longstr, "Close", "");
+	     				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "WHITE_E"Challenge Statistics",longstr, "Close", "");
 					}
 				}
 			}
@@ -6583,7 +6579,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 			SetPVarInt(playerid, "VehicleP", listitem);
 			format(line, sizeof(line), ""dot"Spawn Vehicle\n"dot"Attach Neon\n"dot"Vehicle Locked: %s\n"dot"Change Number Plate\n"dot"Change Vehicle Color\n"dot""GREY_E"Sell vehicle", tmp);
-			ShowPlayerDialog(playerid, CARBUY_DIALOG+9, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Private Vehicle Menu", line, "Select", "Cancel");
+			ShowPlayerDialog(playerid, CARBUY_DIALOG+9, DIALOG_STYLE_LIST, ""ORANGE_E"server: "WHITE_E"Private Vehicle Menu", line, "Select", "Cancel");
 		}
 	}
 	if(dialogid == DIALOG_MUSICBOX)
@@ -7705,7 +7701,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						}
 						else
 						{
-							ShowPlayerDialog(playerid, TOY_DIALOG + 1, DIALOG_STYLE_LIST, ""RED_E"mf: "WHITE_E"Player Toys", ""dot"Edit Toy Position\n"dot"Change Bone\n"dot""GREY_E"Remove Toy", "Select", "Cancel");
+							ShowPlayerDialog(playerid, TOY_DIALOG + 1, DIALOG_STYLE_LIST, ""RED_E"server: "WHITE_E"Player Toys", ""dot"Edit Toy Position\n"dot"Change Bone\n"dot""GREY_E"Remove Toy", "Select", "Cancel");
 						}
 					}
 					case 1: //slot 2
@@ -7717,7 +7713,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						}
 						else
 						{
-							ShowPlayerDialog(playerid, TOY_DIALOG + 1, DIALOG_STYLE_LIST, ""RED_E"mf: "WHITE_E"Player Toys", ""dot"Edit Toy Position\n"dot"Change Bone\n"dot""GREY_E"Remove Toy", "Select", "Cancel");
+							ShowPlayerDialog(playerid, TOY_DIALOG + 1, DIALOG_STYLE_LIST, ""RED_E"server: "WHITE_E"Player Toys", ""dot"Edit Toy Position\n"dot"Change Bone\n"dot""GREY_E"Remove Toy", "Select", "Cancel");
 						}
 					}
 					case 2: //slot 3
@@ -7729,7 +7725,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						}
 						else
 						{
-							ShowPlayerDialog(playerid, TOY_DIALOG + 1, DIALOG_STYLE_LIST, ""RED_E"mf: "WHITE_E"Player Toys", ""dot"Edit Toy Position\n"dot"Change Bone\n"dot""GREY_E"Remove Toy", "Select", "Cancel");
+							ShowPlayerDialog(playerid, TOY_DIALOG + 1, DIALOG_STYLE_LIST, ""RED_E"server: "WHITE_E"Player Toys", ""dot"Edit Toy Position\n"dot"Change Bone\n"dot""GREY_E"Remove Toy", "Select", "Cancel");
 						}
 					}
 					case 3: //slot 4
@@ -7741,7 +7737,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						}
 						else
 						{
-							ShowPlayerDialog(playerid, TOY_DIALOG + 1, DIALOG_STYLE_LIST, ""RED_E"mf: "WHITE_E"Player Toys", ""dot"Edit Toy Position\n"dot"Change Bone\n"dot""GREY_E"Remove Toy", "Select", "Cancel");
+							ShowPlayerDialog(playerid, TOY_DIALOG + 1, DIALOG_STYLE_LIST, ""RED_E"server: "WHITE_E"Player Toys", ""dot"Edit Toy Position\n"dot"Change Bone\n"dot""GREY_E"Remove Toy", "Select", "Cancel");
 						}
 					}
 					case 4: //slot 5
@@ -7753,7 +7749,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						}
 						else
 						{
-							ShowPlayerDialog(playerid, TOY_DIALOG + 1, DIALOG_STYLE_LIST, ""RED_E"mf: "WHITE_E"Player Toys", ""dot"Edit Toy Position\n"dot"Change Bone\n"dot""GREY_E"Remove Toy", "Select", "Cancel");
+							ShowPlayerDialog(playerid, TOY_DIALOG + 1, DIALOG_STYLE_LIST, ""RED_E"server: "WHITE_E"Player Toys", ""dot"Edit Toy Position\n"dot"Change Bone\n"dot""GREY_E"Remove Toy", "Select", "Cancel");
 						}
 					}
 					case 5: //slot 6
@@ -7765,7 +7761,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						}
 						else
 						{
-							ShowPlayerDialog(playerid, TOY_DIALOG + 1, DIALOG_STYLE_LIST, ""RED_E"mf: "WHITE_E"Player Toys", ""dot"Edit Toy Position\n"dot"Change Bone\n"dot""GREY_E"Remove Toy", "Select", "Cancel");
+							ShowPlayerDialog(playerid, TOY_DIALOG + 1, DIALOG_STYLE_LIST, ""RED_E"server: "WHITE_E"Player Toys", ""dot"Edit Toy Position\n"dot"Change Bone\n"dot""GREY_E"Remove Toy", "Select", "Cancel");
 						}
 					}
 				}
@@ -7790,7 +7786,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						strcat(finstring, ""dot"Spine\n"dot"Head\n"dot"Left upper arm\n"dot"Right upper arm\n"dot"Left hand\n"dot"Right hand\n"dot"Left thigh\n"dot"Right thigh\n"dot"Left foot\n"dot"Right foot");
 						strcat(finstring, "\n"dot"Right calf\n"dot"Left calf\n"dot"Left forearm\n"dot"Right forearm\n"dot"Left clavicle\n"dot"Right clavicle\n"dot"Neck\n"dot"Jaw");
 
-						ShowPlayerDialog(playerid, TOY_DIALOG + 2, DIALOG_STYLE_LIST, ""RED_E"mf: "WHITE_E"Player Toys", finstring, "Select", "Cancel");
+						ShowPlayerDialog(playerid, TOY_DIALOG + 2, DIALOG_STYLE_LIST, ""RED_E"server: "WHITE_E"Player Toys", finstring, "Select", "Cancel");
 					}
 					case 2: // remove toy
 					{
@@ -7979,7 +7975,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			if(!response)
 			{
 				SendClientMessage(playerid, COLOR_RED, ""SERVER_INITIALS" {DB881A}You have chosen to not register. Note that your statistics won't be saved.");
-				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""WHITE_E"SERVER_INITIALS", ""WHITE_E"You have chosen not to register.\n\n"RED_E"Please note:\n"dot"Your statistics won't be saved.\n"dot"You will be limited to some features.\n"dot"You can register at anytime using /register.\n\nEnjoy playing here at mf!", "OK", "");
+				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""WHITE_E"SERVER_INITIALS", ""WHITE_E"You have chosen not to register.\n\n"RED_E"Please note:\n"dot"Your statistics won't be saved.\n"dot"You will be limited to some features.\n"dot"You can register at anytime using /register.\n\nEnjoy playing here at server!", "OK", "");
 				pWelcome[playerid] = 1;
 				return true;
 			}
@@ -8011,14 +8007,14 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			if(!response)
 			{
 				Error(playerid, "This account is registered, you must login or connect with a new name!");
-				format(line, sizeof(line), ""WHITE_E"Welcome to mf :: xTreme Stunt Freeroam, "YELLOW_E"%s\n\n"RED_E"This account is registered.\n"WHITE_E"Enter your password below to login\n\n"RED_E"Note:\n- "WHITE_E"You will not be able to spawn until you login.\n"RED_E"- "WHITE_E"If this is not your account please quit and change your name.", pName[playerid]);
+				format(line, sizeof(line), ""WHITE_E"Welcome to server :: xTreme Stunt Freeroam, "YELLOW_E"%s\n\n"RED_E"This account is registered.\n"WHITE_E"Enter your password below to login\n\n"RED_E"Note:\n- "WHITE_E"You will not be able to spawn until you login.\n"RED_E"- "WHITE_E"If this is not your account please quit and change your name.", pName[playerid]);
 				ShowPlayerDialog(playerid, 5, DIALOG_STYLE_PASSWORD, ""RED_E"Login", line, "Login", "");
 				return true;
 			}
 			if(!(3 < strlen(inputtext) < 18))
 			{
 				Error(playerid, "Please insert a valid password! Must be between 4-18 characters.");
-				format(line, sizeof(line), ""WHITE_E"Welcome to mf :: xTreme Stunt Freeroam, "YELLOW_E"%s\n\n"RED_E"This account is registered.\n"WHITE_E"Enter your password below to login\n\n"RED_E"Note:\n- "WHITE_E"You will not be able to spawn until you login.\n"RED_E"- "WHITE_E"If this is not your account please quit and change your name.", pName[playerid]);
+				format(line, sizeof(line), ""WHITE_E"Welcome to server :: xTreme Stunt Freeroam, "YELLOW_E"%s\n\n"RED_E"This account is registered.\n"WHITE_E"Enter your password below to login\n\n"RED_E"Note:\n- "WHITE_E"You will not be able to spawn until you login.\n"RED_E"- "WHITE_E"If this is not your account please quit and change your name.", pName[playerid]);
 				ShowPlayerDialog(playerid, 5, DIALOG_STYLE_PASSWORD, "Password must be 4-28 characters", line, "Login", "");
 				return true;
 			}
@@ -8026,7 +8022,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			{
 				Error(playerid, "Password can contain only A-Z, a-z, 0-9, _, [ ], ( )");
 				InfoTD_MSG(playerid, 3000, "~r~~h~Error logging in!~n~~w~Invalid character(s) in password.");
-				format(line, sizeof(line), ""WHITE_E"Welcome to mf :: xTreme Stunt Freeroam, "YELLOW_E"%s\n\n"RED_E"This account is registered.\n"WHITE_E"Enter your password below to login\n\n"RED_E"Note:\n- "WHITE_E"You will not be able to spawn until you login.\n"RED_E"- "WHITE_E"If this is not your account please quit and change your name.", pName[playerid]);
+				format(line, sizeof(line), ""WHITE_E"Welcome to server :: xTreme Stunt Freeroam, "YELLOW_E"%s\n\n"RED_E"This account is registered.\n"WHITE_E"Enter your password below to login\n\n"RED_E"Note:\n- "WHITE_E"You will not be able to spawn until you login.\n"RED_E"- "WHITE_E"If this is not your account please quit and change your name.", pName[playerid]);
 				ShowPlayerDialog(playerid, 5, DIALOG_STYLE_PASSWORD, "Invalid Characters", line, "Login", "");
 				return true;
 			}*/
@@ -8100,11 +8096,11 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				case 6: // Color
 				{
 					SendClientMessage(playerid, COLOR_GREY, ""RED_E"Server: "YELLOW_E"You can also set your own color using RGB values. /color <0-255> <0-255> <0-255>");
-					ShowPlayerDialog(playerid, 6, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "LB_E"Colors", ""RED_E"Red\n"BLUE_E"Blue\n"WHITE_E"White\n{FFFF82}Ivory\n"PINK_E"Pink\n"YELLOW_E"Yellow\n"GREEN_E"Green\n"LB_E"Lightblue\n"GREY_E"Grey\n"ORANGE_E"Orange\n{800080}Purple\n"LG_E"Light Green\n{B0C4DE}Steelblue", "Select", "Exit");
+					ShowPlayerDialog(playerid, 6, DIALOG_STYLE_LIST, ""ORANGE_E"server: "LB_E"Colors", ""RED_E"Red\n"BLUE_E"Blue\n"WHITE_E"White\n{FFFF82}Ivory\n"PINK_E"Pink\n"YELLOW_E"Yellow\n"GREEN_E"Green\n"LB_E"Lightblue\n"GREY_E"Grey\n"ORANGE_E"Orange\n{800080}Purple\n"LG_E"Light Green\n{B0C4DE}Steelblue", "Select", "Exit");
 				}
 				case 7: // Wheels
 				{
-					ShowPlayerDialog(playerid, 504, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "RED_E"Wheels", ""RED_E"Random\nOffroad\nMega\nWires\nTwist\nGrove\nImport\nAtomic\nAhab\nVirtual\nAccess\nTrance\nShadow\nRimshine\nClassic\nCutter\nSwitch\nDollar\n"RED_E"Remove Wheels", "Apply", "Back");
+					ShowPlayerDialog(playerid, 504, DIALOG_STYLE_LIST, ""ORANGE_E"server: "RED_E"Wheels", ""RED_E"Random\nOffroad\nMega\nWires\nTwist\nGrove\nImport\nAtomic\nAhab\nVirtual\nAccess\nTrance\nShadow\nRimshine\nClassic\nCutter\nSwitch\nDollar\n"RED_E"Remove Wheels", "Apply", "Back");
 				}
 				case 8: // SpawnPlace
 				{
@@ -8471,7 +8467,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				strcat(line3, "\n"IVORY_E"/dive\t\t"RED_E"» "WHITE_E"Throw yourself 500 feet.\n"IVORY_E"/irc\t\t"RED_E"» "WHITE_E"Send a message to the IRC channel.\n"IVORY_E"/ircpm\t\t"RED_E"» "WHITE_E"Send a PM to a player on the IRC channel.\n"IVORY_E"/answer\t"RED_E"» "WHITE_E"Answer a math question.\n"IVORY_E"/bug\t\t"RED_E"» "WHITE_E"Report a bug.\n"IVORY_E"/cookiehelp\t"RED_E"» "WHITE_E"Information on the cookie(karma) system.");
 				strcat(line3, "\n"IVORY_E"/drunklevel\t"RED_E"» "WHITE_E"Set your drunk level.\n"IVORY_E"/reclass\t"RED_E"» "WHITE_E"Force yourself back to the class selection.\n"IVORY_E"/myworld\t"RED_E"» "WHITE_E"Change your virtual world.\n"IVORY_E"/richlist\t"RED_E"» "WHITE_E"View the richest people currently ingame.\n"IVORY_E"/hit\t\t"RED_E"» "WHITE_E"Place a bounty on a player.");
 				strcat(line3, "\n"IVORY_E"/bounties\t"RED_E"» "WHITE_E"View the players that have a hit on them.\n"IVORY_E"/ignore\t\t"RED_E"» "WHITE_E"Block a player from PMing you.\n"IVORY_E"/loc\t\t"RED_E"» "WHITE_E"Locate a player.\n"IVORY_E"/afklist\t\t"RED_E"» "WHITE_E"View a list of AFK players.\n"IVORY_E"/tag\t\t"RED_E"» "WHITE_E"Set a 3D Text label above your name.\n"IVORY_E"/ostats\t\t"RED_E"» "WHITE_E"View statistics of offline players.");
-				ShowPlayerDialog(playerid, 224, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Player Commands (2/2)", line3, "Back", "Exit");
+				ShowPlayerDialog(playerid, 224, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "WHITE_E"Player Commands (2/2)", line3, "Back", "Exit");
 			}
 		}
 		case 224: //Command Menu
@@ -9497,7 +9493,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						KillTimer(EventDialogTimer);
 						return Error(playerid, "You have recently started a Kill the president event, you must wait before starting another one");
 					}
-					//ShowPlayerDialog(playerid, DIALOG_KTP, DIALOG_STYLE_INPUT, ""RED_E"mf Events: "WHITE_E"Kill the president", "Please choose a player to be the president", "Next", "Cancel");
+					//ShowPlayerDialog(playerid, DIALOG_KTP, DIALOG_STYLE_INPUT, ""RED_E"server Events: "WHITE_E"Kill the president", "Please choose a player to be the president", "Next", "Cancel");
 				}*/
 			}
 			return 1;
@@ -9513,12 +9509,12 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		    if(!IsPlayerConnected(id))
 		    {
 		    	Error(playerid, "This player isn't connected.");
-		    	ShowPlayerDialog(playerid, DIALOG_KTP, DIALOG_STYLE_INPUT, ""RED_E"mf Events: "WHITE_E"Kill The President", "Please choose a player to be the president", "Next", "Back");
+		    	ShowPlayerDialog(playerid, DIALOG_KTP, DIALOG_STYLE_INPUT, ""RED_E"server Events: "WHITE_E"Kill The President", "Please choose a player to be the president", "Next", "Back");
 		    	return 1;
 		    }
 
 		    President = id;
-		    ShowPlayerDialog(playerid, DIALOG_KTP2, DIALOG_STYLE_INPUT, ""RED_E"mf Events: "WHITE_E"Kill The President", "Cool, Now Please insert 3 ids of guards\n Ex: 2 3 4", "Next", "Back");
+		    ShowPlayerDialog(playerid, DIALOG_KTP2, DIALOG_STYLE_INPUT, ""RED_E"server Events: "WHITE_E"Kill The President", "Cool, Now Please insert 3 ids of guards\n Ex: 2 3 4", "Next", "Back");
 		    return 1;
 		}
 		case DIALOG_KTP2:
@@ -9526,13 +9522,13 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		    if (!response)
 		    {
 		    	President = INVALID_PLAYER_ID;
-		    	ShowPlayerDialog(playerid, DIALOG_KTP, DIALOG_STYLE_INPUT, ""RED_E"mf Events: "WHITE_E"Kill The President", "Please choose a player to be the president", "Next", "Back");
+		    	ShowPlayerDialog(playerid, DIALOG_KTP, DIALOG_STYLE_INPUT, ""RED_E"server Events: "WHITE_E"Kill The President", "Please choose a player to be the president", "Next", "Back");
 		    	return 1;
 		    }
-		    if(sscanf(inputtext, "ddd", Guards[0], Guards[1], Guards[2])) return ShowPlayerDialog(playerid, DIALOG_KTP2, DIALOG_STYLE_INPUT, ""RED_E"mf Events: "WHITE_E"Kill The President", "Please choose a player to be the president", "Next", "Back");
-		   	if(!IsPlayerConnected(Guards[0])) return Error(playerid, "Player 1 isn't connected."), ShowPlayerDialog(playerid, DIALOG_KTP2, DIALOG_STYLE_INPUT, ""RED_E"mf Events: "WHITE_E"Kill The President", "Cool, Now Please insert 3 ids of guards\n Ex: 2 3 4", "Next", "Back");
-		    if(!IsPlayerConnected(Guards[1])) return Error(playerid, "Player 2 isn't connected."), ShowPlayerDialog(playerid, DIALOG_KTP2, DIALOG_STYLE_INPUT, ""RED_E"mf Events: "WHITE_E"Kill The President", "Cool, Now Please insert 3 ids of guards\n Ex: 2 3 4", "Next", "Back");
-		    if(!IsPlayerConnected(Guards[2])) return Error(playerid, "Player 3 isn't connected."), ShowPlayerDialog(playerid, DIALOG_KTP2, DIALOG_STYLE_INPUT, ""RED_E"mf Events: "WHITE_E"Kill The President", "Cool, Now Please insert 3 ids of guards\n Ex: 2 3 4", "Next", "Back");
+		    if(sscanf(inputtext, "ddd", Guards[0], Guards[1], Guards[2])) return ShowPlayerDialog(playerid, DIALOG_KTP2, DIALOG_STYLE_INPUT, ""RED_E"server Events: "WHITE_E"Kill The President", "Please choose a player to be the president", "Next", "Back");
+		   	if(!IsPlayerConnected(Guards[0])) return Error(playerid, "Player 1 isn't connected."), ShowPlayerDialog(playerid, DIALOG_KTP2, DIALOG_STYLE_INPUT, ""RED_E"server Events: "WHITE_E"Kill The President", "Cool, Now Please insert 3 ids of guards\n Ex: 2 3 4", "Next", "Back");
+		    if(!IsPlayerConnected(Guards[1])) return Error(playerid, "Player 2 isn't connected."), ShowPlayerDialog(playerid, DIALOG_KTP2, DIALOG_STYLE_INPUT, ""RED_E"server Events: "WHITE_E"Kill The President", "Cool, Now Please insert 3 ids of guards\n Ex: 2 3 4", "Next", "Back");
+		    if(!IsPlayerConnected(Guards[2])) return Error(playerid, "Player 3 isn't connected."), ShowPlayerDialog(playerid, DIALOG_KTP2, DIALOG_STYLE_INPUT, ""RED_E"server Events: "WHITE_E"Kill The President", "Cool, Now Please insert 3 ids of guards\n Ex: 2 3 4", "Next", "Back");
 
 		    SendClientMessage(playerid, -1, ""SERVER_INITIALS" Okay, Announcing it....");
 
@@ -10626,7 +10622,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			{
 				switch(listitem)
 				{
-					case 0: str = "http://mfserver.com:8000/stream/0/";
+					case 0: str = "http://serverserver.com:8000/stream/0/";
 					case 1: str = "http://cnr-radio.com/listen.m3u";
 					case 2: str = "http://listen.radionomy.com/americantop40";
 					case 3: str = "http://sc-01.deep.fm/";
@@ -10661,22 +10657,22 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			{
 				switch(listitem)
 				{
-					case 0: str = "http://mfserver.com/music/despacito.mp3";
-					case 1: str = "http://mfserver.com/music/migente.mp3";
-					case 2: str = "http://mfserver.com/music/friends.mp3";
-					case 3: str = "http://mfserver.com/music/wildthoughts.mp3";
-					case 4: str = "http://mfserver.com/music/feels.mp3";
-					case 5: str = "http://mfserver.com/music/newrules.mp3";
-					case 6: str = "http://mfserver.com/music/2u.mp3";
-					case 7: str = "http://mfserver.com/music/shapeofyou.mp3";
-					case 8: str = "http://mfserver.com/music/attention.mp3";
-					case 9: str = "http://mfserver.com/music/theone.mp3";
-					case 10: str = "http://mfserver.com/music/StripThatDown.mp3";
-					case 11: str = "http://mfserver.com/music/sorrynotsorry.mp3";
-					case 12: str = "http://mfserver.com/music/thunder.mp3";
-					case 13: str = "http://mfserver.com/music/stressedout.mp3";
-					case 14: str = "http://mfserver.com/music/morethanyouknow.mp3";
-					case 15: str = "http://mfserver.com/music/merehuso.mp3";
+					case 0: str = "http://serverserver.com/music/despacito.mp3";
+					case 1: str = "http://serverserver.com/music/migente.mp3";
+					case 2: str = "http://serverserver.com/music/friends.mp3";
+					case 3: str = "http://serverserver.com/music/wildthoughts.mp3";
+					case 4: str = "http://serverserver.com/music/feels.mp3";
+					case 5: str = "http://serverserver.com/music/newrules.mp3";
+					case 6: str = "http://serverserver.com/music/2u.mp3";
+					case 7: str = "http://serverserver.com/music/shapeofyou.mp3";
+					case 8: str = "http://serverserver.com/music/attention.mp3";
+					case 9: str = "http://serverserver.com/music/theone.mp3";
+					case 10: str = "http://serverserver.com/music/StripThatDown.mp3";
+					case 11: str = "http://serverserver.com/music/sorrynotsorry.mp3";
+					case 12: str = "http://serverserver.com/music/thunder.mp3";
+					case 13: str = "http://serverserver.com/music/stressedout.mp3";
+					case 14: str = "http://serverserver.com/music/morethanyouknow.mp3";
+					case 15: str = "http://serverserver.com/music/merehuso.mp3";
 					case 16: return cmd_radio(playerid);
 					case 17:
 					{
@@ -10895,7 +10891,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					case 8:
 					{
 						new line3[2000];
-						strcat(line3, ""LB_E"Welcome to mf :: xTreme Stunt Freeroam!\n\n"PINK_E"How to earn money?\n"WHITE_E"There are many different ways you can earn cash on this server!\n- Complete stunt/challenges listed in /teles (/challenges)\n- Win reaction tests/answer math questions\n- You can earn cash just by spending your time on the server.");
+						strcat(line3, ""LB_E"Welcome to server :: xTreme Stunt Freeroam!\n\n"PINK_E"How to earn money?\n"WHITE_E"There are many different ways you can earn cash on this server!\n- Complete stunt/challenges listed in /teles (/challenges)\n- Win reaction tests/answer math questions\n- You can earn cash just by spending your time on the server.");
 						strcat(line3, "\n- Find moneybags\n- Win deathmatch and derby events for massive amount of cash\n- Eliminating players in /dm zones\n"PINK_E"What can I do with my money?\n"WHITE_E"You can purchase your own house/house interiors around the server.\nPurchase /toys for your chararacter and private vehicles (/vshop)\nPurchase /weapons in DM zones.\nThere will be more things you can use your money for coming soon, stay tuned and stack that mula!");
 						strcat(line3, "\n\n"PINK_E"How to earn score?\n"WHITE_E"There are many ways to earn score on this server!\n- Complete reaction tests and math questions\n- Complete challenges and stunts listed in /teles.\n- Participate in events and try to win!\n- Kill as much people as you can in /DMs!\n- Find moneybags!");
 						strcat(line3, "\n- You can earn score and money every 10 minutes you play!\n"PINK_E"What can I do with my score?\n"WHITE_E"There's nothing much you can do with score now besides show it off\nHowever score does determine how active a player is on the server/how long they've been playing.\nThere will be uses for score in the near future, so stack up your score!");
@@ -10906,7 +10902,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					case 9:
 					{
 						new line3[1350];
-						strcat(line3, ""LB_E"Welcome to mf :: xTreme Stunt Freeroam!\n\n"PINK_E"What can you do on this server?\n"WHITE_E"There are many things you can do in this server. ranging from stunts to DMs!\n"LB2_E"Stunting "WHITE_E"- We have many stunting locations and challenges, check out /teles -> StuntZones and Challenges.");
+						strcat(line3, ""LB_E"Welcome to server :: xTreme Stunt Freeroam!\n\n"PINK_E"What can you do on this server?\n"WHITE_E"There are many things you can do in this server. ranging from stunts to DMs!\n"LB2_E"Stunting "WHITE_E"- We have many stunting locations and challenges, check out /teles -> StuntZones and Challenges.");
 						strcat(line3, "\n"LB2_E"Racing "WHITE_E"- Compete in races with players! Races usually start every 5-10 minutes, you can also request a race to one of our admins.\n"LB2_E"Events/Minigames "WHITE_E"- Our admins host events/derbys multiple times a day, be sure to join in for special prizes!");
 						strcat(line3, "\n"LB2_E"Duels "WHITE_E"- Challenge other players using /duel for score and money!\n"LB2_E"DeathMatch "WHITE_E"- We have many interesting deathmatch locations! Compete with your fellow players for score/money.. check out /dm!\nYou can also freeroam and do whatever you like as long as you dont break any rules :D!");
 						ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""PINK_E"What can you do on this server?", line3, "OK", "");
@@ -11579,7 +11575,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			SetPlayerCameraPos(playerid, -2591.6941, 1353.3341, 23.0);
 			SetPlayerCameraLookAt(playerid, -2665.5579, 1340.2844, 17.0);
 			new line3[500];
-			strcat(line3, "Here on mf we have strict rules against cheating.\nCheats give an unfair advantage to the user, thus making the game less fun for others.\nHacking is also not allowed and any hacker (DoS'ers in particular) will be severely punished.");
+			strcat(line3, "Here on server we have strict rules against cheating.\nCheats give an unfair advantage to the user, thus making the game less fun for others.\nHacking is also not allowed and any hacker (DoS'ers in particular) will be severely punished.");
 			strcat(line3, "\nAnyone that is caught cheating and/or hacking will be permanently banned from the server.\nPlease abide by the /rules and dont give admins a hard time, otherwise there will be consequences.");
 			ShowPlayerDialog(playerid, 556, DIALOG_STYLE_MSGBOX, "Part 2: "LB2_E"Cheating and Hacking", line3, "Next", "");
 		}
@@ -11666,7 +11662,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						case 15: return cmd_wallride(playerid);
 						case 16: return cmd_skatepark(playerid);
 						case 17: return cmd_waterpark(playerid);
-						case 18: return cmd_mfisland(playerid);
+						case 18: return cmd_serverisland(playerid);
 						case 19: return cmd_rlounge(playerid);
 						case 20: ShowTeleportMenu(playerid);
 					}
@@ -11813,7 +11809,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					switch(listitem)
 					{
 						case 0: return cmd_party(playerid);
-						case 1: return cmd_mfisland(playerid);
+						case 1: return cmd_serverisland(playerid);
 						case 2: return cmd_mc2(playerid);
 						case 3: return cmd_rlounge(playerid);
 						case 6: ShowTeleportMenu(playerid);
@@ -11889,7 +11885,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				switch(listitem)
 				{
 
-				    case 0: { SendClientMessage(playerid, COLOR_RED, ""SERVER_INITIALS" "YELLOW_E"This feature is temporary disabled.") , ShowPlayerDialog(playerid, 3131, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "LB_E"Vehicle List", ""PINK_E"Special Vehicles\n"LG_E"Bikes\n"WHITE_E"Convertibles\nIndustrial\nLowriders\nOff Road\nPublic Service Vehicles\nSaloons\n"LG_E"Sport Vehicles\n"WHITE_E"Station Wagons\nUnique Vehicles", "Next", "Exit"); return 1; }
+				    case 0: { SendClientMessage(playerid, COLOR_RED, ""SERVER_INITIALS" "YELLOW_E"This feature is temporary disabled.") , ShowPlayerDialog(playerid, 3131, DIALOG_STYLE_LIST, ""ORANGE_E"server: "LB_E"Vehicle List", ""PINK_E"Special Vehicles\n"LG_E"Bikes\n"WHITE_E"Convertibles\nIndustrial\nLowriders\nOff Road\nPublic Service Vehicles\nSaloons\n"LG_E"Sport Vehicles\n"WHITE_E"Station Wagons\nUnique Vehicles", "Next", "Exit"); return 1; }
 
 					//case 0: ShowPlayerDialog(playerid, 3449, DIALOG_STYLE_LIST,
 					//	""YELLOW_E"Special Vehicles", ""RED_E"Custom Cheetah\n"DARK_E"Custom Infernus\n"LB_E"Police Infernus\n"YELLOW_E"Custom NRG\n"GREEN_E"Custom Bullet\n"WHITE_E"Custom Huntley", "Select", "Back");
@@ -11920,7 +11916,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				if(!IsPlayerInAnyVehicle(playerid) && RaceParticipant[playerid] != 0)
 				{
 					SendClientMessage(playerid, COLOR_RED, ""SERVER_INITIALS" "YELLOW_E"You must have a vehicle in order to participate in the race!");
-					ShowPlayerDialog(playerid, 3131, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "LB_E"Vehicle List", ""PINK_E"Special Vehicles\n"LG_E"Bikes\n"WHITE_E"Convertibles\nIndustrial\nLowriders\nOff Road\nPublic Service Vehicles\nSaloons\n"LG_E"Sport Vehicles\n"WHITE_E"Station Wagons\nUnique Vehicles", "Next", "Exit");
+					ShowPlayerDialog(playerid, 3131, DIALOG_STYLE_LIST, ""ORANGE_E"server: "LB_E"Vehicle List", ""PINK_E"Special Vehicles\n"LG_E"Bikes\n"WHITE_E"Convertibles\nIndustrial\nLowriders\nOff Road\nPublic Service Vehicles\nSaloons\n"LG_E"Sport Vehicles\n"WHITE_E"Station Wagons\nUnique Vehicles", "Next", "Exit");
 					InfoTD_MSG(playerid, 2500, "~r~~h~You need a vehicle to participate!");
 				}
 			}
@@ -12336,7 +12332,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					}
 					case 6: // Neon
 					{
-						ShowPlayerDialog(playerid, 2679, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "LB_E"Neon Colors","Red\nBlue\nGreen\nYellow\nWhite\nPink\nRemove Neon", "Add", "Exit");
+						ShowPlayerDialog(playerid, 2679, DIALOG_STYLE_LIST, ""ORANGE_E"server: "LB_E"Neon Colors","Red\nBlue\nGreen\nYellow\nWhite\nPink\nRemove Neon", "Add", "Exit");
 					}
 					case 7: // Extra Mods
 					{
@@ -12912,17 +12908,17 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				case 0: // Deposit
 				{
 					format(line, sizeof(line), "{F6F6F6}You have "LB_E"$%s {F6F6F6}in bank account.\n\nType in the amount you want to deposit below:", ToCurrency(BankMoney[playerid]));
-					ShowPlayerDialog(playerid, 127, DIALOG_STYLE_INPUT, ""ORANGE_E"mf: "LB_E"Bank", line, "Deposit", "Cancel");
+					ShowPlayerDialog(playerid, 127, DIALOG_STYLE_INPUT, ""ORANGE_E"server: "LB_E"Bank", line, "Deposit", "Cancel");
 				}
 				case 1: // Withdraw
 				{
 					format(line, sizeof(line), "{F6F6F6}You have "LB_E"$%s {F6F6F6}in your bank account.\n\nType in the amount you want to withdraw below:", ToCurrency(BankMoney[playerid]));
-					ShowPlayerDialog(playerid, 128, DIALOG_STYLE_INPUT, ""ORANGE_E"mf: "LB_E"Bank", line, "Withdraw", "Cancel");
+					ShowPlayerDialog(playerid, 128, DIALOG_STYLE_INPUT, ""ORANGE_E"server: "LB_E"Bank", line, "Withdraw", "Cancel");
 				}
 				case 2: // Check Balance
 				{
 					format(str, sizeof(str), "{F6F6F6}You have "LB_E"$%s {F6F6F6}in your bank account.", ToCurrency(BankMoney[playerid]));
-					ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "LB_E"Bank", str, "Close", "");
+					ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "LB_E"Bank", str, "Close", "");
 				}
 			}
 			return 1;
@@ -12947,7 +12943,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				format(query, sizeof(query), "UPDATE players SET bmoney=%d,money=%d WHERE reg_id=%d", BankMoney[playerid], pCash[playerid], pRegID[playerid]);
 				MySQL_updateQuery(query);
 				format(line, sizeof(line), "{F6F6F6}You have successfully deposited "LB_E"$%s {F6F6F6}into your bank account.\n"LB_E"Current Balance: {F6F6F6}$%s", ToCurrency(amount), ToCurrency(BankMoney[playerid]));
-				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "LB_E"Bank", line, "Close", "");
+				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "LB_E"Bank", line, "Close", "");
 			}
 			return 1;
 		}
@@ -12969,7 +12965,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				format(query, sizeof(query), "UPDATE players SET bmoney=%d,money=%d WHERE reg_id=%d", BankMoney[playerid], pCash[playerid], pRegID[playerid]);
 				MySQL_updateQuery(query);
 				format(line, sizeof(line), "{F6F6F6}You have successfully withdrawed "LB_E"$%s {F6F6F6}from your bank account.\n"LB_E"Current Balance: {F6F6F6}$%s", ToCurrency(amount), ToCurrency(BankMoney[playerid]));
-				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "LB_E"Bank", line, "Close", "");
+				ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "LB_E"Bank", line, "Close", "");
 			}
 			return 1;
 		}
@@ -15911,7 +15907,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
     }
 
 	if(pSpectating[playerid] != -1) return true;
-	if(checkpointid == mfi_CP[4])
+	if(checkpointid == serveri_CP[4])
 	{
 		if(GetPlayerMoney(playerid) < 1000) return Error(playerid, "You should carry $1000 in order to buy a Winsky bottle");
 		if(GetPlayerDrunkLevel(playerid) > 1000) SetPlayerDrunkLevel(playerid, GetPlayerDrunkLevel(playerid)*4);
@@ -15919,14 +15915,14 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 
 		SetPlayerSpecialAction(playerid, SPECIAL_ACTION_DRINK_WINE);
 	}
-	if(checkpointid == mfi_CP[0] || checkpointid == mfi_CP[1] || checkpointid == mfi_CP[2] || checkpointid == mfi_CP[3])
+	if(checkpointid == serveri_CP[0] || checkpointid == serveri_CP[1] || checkpointid == serveri_CP[2] || checkpointid == serveri_CP[3])
 	{
 		GivePlayerCash(playerid, -100);
 		ApplyAnimation(playerid, "PED", "KAT_Throw_K", 4.1, 0, 1, 1, 0, 2000, 1);
 	}
 	if(checkpointid == lsbank)
 	{
-	    ShowPlayerDialog(playerid, 126, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "LB_E"Bank", "Deposit Money\nWithdraw Money\nCheck Balance", "Select", "Cancel");
+	    ShowPlayerDialog(playerid, 126, DIALOG_STYLE_LIST, ""ORANGE_E"server: "LB_E"Bank", "Deposit Money\nWithdraw Money\nCheck Balance", "Select", "Cancel");
 	}
 	switch(checkpointid)
 	{
@@ -16015,16 +16011,16 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 			SetPlayerVirtualWorld(playerid, 0);
 			doingStunt[playerid] = 0;
 		}
-		case 10: // mf HQ
+		case 10: // server HQ
 		{
 			if(GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
 			{
 				SetPlayerPosition(playerid, 377.6150,173.7396,1008.3828,89.7775, 3);
 				SetPlayerVirtualWorld(playerid, 10);
-				SendClientMessage(playerid, COLOR_BLUE, ""SERVER_INITIALS" "YELLOW_E"Welcome to the mf HeadQuarters.");
+				SendClientMessage(playerid, COLOR_BLUE, ""SERVER_INITIALS" "YELLOW_E"Welcome to the server HeadQuarters.");
 			}
 		}
-		case 11: // mf HQ exit
+		case 11: // server HQ exit
 		{
 			SetPlayerPosition(playerid, 58.0462,2301.5356,26.7352,359.0816);
 			SetPlayerVirtualWorld(playerid, 0);
@@ -16278,7 +16274,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 		{
 			if(GOD[playerid] == 1 && InDM[playerid] != 13) return Error(playerid, "You can't purchase weapons with godmode enabled!");
 
-			if(InDM[playerid] == 13) ShowPlayerDialog(playerid, WEAPON_DIALOG, DIALOG_STYLE_LIST, ""YELLOW_E"mf: "RED_E"Weapons", ""dot"Rifles\t\t\t"LG_E"$8000\n"dot"Submachine Guns\t"LG_E"$5000\n"dot"Shot Guns\t\t"LG_E"$6000\n"dot"Hand Guns\t\t"LG_E"$4000\n"dot"Melee Weapons\t"LG_E"$1000\n"dot"Special Weapons\t"LG_E"$10000\n"dot"VIP Weapons", "Select", "Cancel");
+			if(InDM[playerid] == 13) ShowPlayerDialog(playerid, WEAPON_DIALOG, DIALOG_STYLE_LIST, ""YELLOW_E"server: "RED_E"Weapons", ""dot"Rifles\t\t\t"LG_E"$8000\n"dot"Submachine Guns\t"LG_E"$5000\n"dot"Shot Guns\t\t"LG_E"$6000\n"dot"Hand Guns\t\t"LG_E"$4000\n"dot"Melee Weapons\t"LG_E"$1000\n"dot"Special Weapons\t"LG_E"$10000\n"dot"VIP Weapons", "Select", "Cancel");
 			else ShowWeaponMenu(playerid);
 		}
 		case 30: //PD Refill
@@ -16482,7 +16478,7 @@ public OnPlayerEnterDynamicCP(playerid, checkpointid)
 		}
 		case 54: // Bank CP
 		{
-			ShowPlayerDialog(playerid, 126, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "LB_E"Bank", "Deposit Money\nWithdraw Money\nCheck Balance", "Select", "Cancel");
+			ShowPlayerDialog(playerid, 126, DIALOG_STYLE_LIST, ""ORANGE_E"server: "LB_E"Bank", "Deposit Money\nWithdraw Money\nCheck Balance", "Select", "Cancel");
 		}
 		case 55: // Wang's Private Vehicles
 		{
@@ -18235,7 +18231,7 @@ public OnPlayerPickUpDynamicPickup(playerid, pickupid)
 							case 0:
 							{
 								format(line, sizeof(line), ""WHITE_E"This house belongs to "WHITEP_E"%s. "WHITE_E"It is currently locked by the owner.\n\n"GREY2_E"Commands:\n"RED_E"- "WHITE_E"Use /enter <password> to enter this house using a password.\n"RED_E"- "WHITE_E"Type /breakin to attempt to break into the house.", hInfo[h][HouseOwner]);
-								ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "LB_E"Houses", line, "Close", "");
+								ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "LB_E"Houses", line, "Close", "");
 							}
 							case 1:
 							{
@@ -18334,9 +18330,9 @@ DisplayStats(playerid, p2)
 
 		if(p2 == playerid)
 		{
-			ShowPlayerDialog(playerid, DESCRIPTION_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Statistics", line3, "Edit", "Close");
+			ShowPlayerDialog(playerid, DESCRIPTION_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "WHITE_E"Statistics", line3, "Edit", "Close");
 		}
-		else ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Statistics", line3, "Close", "");
+		else ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "WHITE_E"Statistics", line3, "Close", "");
 		return 1;
 	}*/
 
@@ -18457,9 +18453,9 @@ DisplayStats(playerid, p2)
 
 	if(p2 == playerid)
 	{
-		ShowPlayerDialog(playerid, DESCRIPTION_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Statistics", line3, "Edit", "Close");
+		ShowPlayerDialog(playerid, DESCRIPTION_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "WHITE_E"Statistics", line3, "Edit", "Close");
 	}
-	else ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Statistics", line3, "Close", "");
+	else ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "WHITE_E"Statistics", line3, "Close", "");
 	return true;
 }
 DisplayCnRStats(playerid, p2)
@@ -18472,7 +18468,7 @@ DisplayCnRStats(playerid, p2)
 	else format(longstr, sizeof(longstr), "{%06x}%s (ID: %i) "WHITEP_E"stats:\n\n{FF4545}Cops and Robbers Stats:\n"LB_E"> Arrests: "WHITE_E"0\n"LB_E"> Takedowns: "WHITE_E"0\n\
 			"LB_E"> Robberies: "WHITE_E"0\n"LB_E"> Player Robberies: "WHITE_E"0\n"LB_E"> Cops Killed: "WHITE_E"0\n"LB_E"> Times Arrested: "WHITE_E"0", pColor[p2], pName[p2], p2);
 
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"CnR Statistics", longstr, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "WHITE_E"CnR Statistics", longstr, "Close", "");
 	return true;
 }
 DisplayPUBGStats(playerid, p2)
@@ -18482,7 +18478,7 @@ DisplayPUBGStats(playerid, p2)
 	new longstr[900];
 	if(!pHidden[p2]) format(longstr, sizeof(longstr), "{%06x}%s (ID: %i) "WHITEP_E"stats:\n\n{FF4545}PUBG Statistics:\n"LB_E"> PUBG Wins: "WHITE_E"%d\n"LB_E"> PUBG Rank Points: "WHITE_E"%d\n"LB_E"> PUBG Kill Points: "WHITE_E"%d\n"LB_E"> PUBG Kills: "WHITE_E"%d\n"LB_E"> PUBG Deaths: "WHITE_E"%d\n"LB_E"> PUBG KDR: "WHITE_E"%.2f", pColor[p2], pName[p2], p2, PUBG_Wins[p2] , PUBG_RP[p2],PUBG_KP[p2] , PUBG_Kills[p2] , PUBG_Deaths[p2] ,Float:PUBG_Kills[p2] / PUBG_Deaths[p2]);
 	else format(longstr, sizeof(longstr), "{%06x}%s (ID: %i) "WHITEP_E"stats:\n\n{FF4545}PUBG Statistics:\n"LB_E"> PUBG Wins: "WHITE_E"%d\n"LB_E"> PUBG Points: "WHITE_E"%d\n"LB_E"> PUBG Kills: "WHITE_E"%d\n"LB_E"> PUBG Deaths: "WHITE_E"%d\n"LB_E"> PUBG KDR: "WHITE_E"%.2f", pColor[p2], pName[p2], p2,0,0,0,0.0);
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"CnR Statistics", longstr, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "WHITE_E"CnR Statistics", longstr, "Close", "");
 	return true;
 }
 new p3 = 420;
@@ -18649,7 +18645,7 @@ function LoadOfflineStats(playerid, PlayersName[])
 		\n\n"LB2_E"> Description:\n   "WHITEP_E"%s\n", reactionsWon[p3], mathsWon[p3], pFallouts[p3], pDerbys[p3], pReportPoints[p3], pDescription[p3]);
 		strcat(line3, line4);
 
-		ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Offline Statistics", line3, "Close", "");
+		ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "WHITE_E"Offline Statistics", line3, "Close", "");
 	}
 	return true;
 }
@@ -18833,7 +18829,7 @@ DisplayAch(playerid, player2)
 	strcat(line3, str);
 
 	SetPVarInt(playerid, "achPlayer", player2);
-	ShowPlayerDialog(playerid, 221, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "GREY_E"Achievements", line3, "Next", "");
+	ShowPlayerDialog(playerid, 221, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "GREY_E"Achievements", line3, "Next", "");
 }
 DisplayAch2(playerid, player2)
 {
@@ -18906,7 +18902,7 @@ DisplayAch2(playerid, player2)
 
 	format(line, sizeof(line), "\n"WHITE_E"["GREEN_E"•"WHITE_E"] - "LB_E"Completed. "RED_E"|| "WHITE_E"["RED_E"•"WHITE_E"] - "LB_E"Not Completed "RED_E"|| "LB_E"Complete all and get 2000 cookies!");
 	strcat(line3, line);
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "GREY_E"Achievements", line3, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "GREY_E"Achievements", line3, "Close", "");
 
 	DeletePVar(playerid, "achPlayer");
 }
@@ -19203,16 +19199,16 @@ BanPlayerMSG(playerid, adminid, reason[], bool:serverBan = false)
 	SendClientMessage(playerid, COLOR_GREY, str);
 	format(str, sizeof(str), ""SERVER_INITIALS" "GREY_E"The time is %02d:%02d (%02d/%02d/%d)", hour, minute, month, day, year);
 	SendClientMessage(playerid, COLOR_GREY, str);
-	SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"Go to mfserver.com/forums to appeal your ban. Include a screenshot of your ban.");
+	SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"Go to serverserver.com/forums to appeal your ban. Include a screenshot of your ban.");
 	GameTextForPlayer(playerid, "~r~~h~Banned!", 4000, 5);
 
 	if(GetPVarInt(adminid, "FullHidden"))
 	{
 		new name[24];
 		GetPVarString(adminid, "OldNick", name, sizeof(name));
-		format(line, sizeof(line), ""RED_E"You have been banned!\n\n"LB2_E"Ban Info:\n"RED_E"Name: "GREY2_E"%s\n"RED_E"IP: "GREY2_E"%s\n"RED_E"Admin: "GREY2_E"%s\n"RED_E"Ban Reason: "GREY2_E"%s\n"RED_E"Ban Date: "GREY2_E"%02d:%02d (%02d/%02d/%d)\n\n"WHITE_E"Feel that you were wrongfully banned? Appeal at mfserver.com/forums", pName[playerid], pIP[playerid], name, reason, hour, minute, month, day, year);
+		format(line, sizeof(line), ""RED_E"You have been banned!\n\n"LB2_E"Ban Info:\n"RED_E"Name: "GREY2_E"%s\n"RED_E"IP: "GREY2_E"%s\n"RED_E"Admin: "GREY2_E"%s\n"RED_E"Ban Reason: "GREY2_E"%s\n"RED_E"Ban Date: "GREY2_E"%02d:%02d (%02d/%02d/%d)\n\n"WHITE_E"Feel that you were wrongfully banned? Appeal at serverserver.com/forums", pName[playerid], pIP[playerid], name, reason, hour, minute, month, day, year);
 	}
-	else format(line, sizeof(line), ""RED_E"You have been banned!\n\n"LB2_E"Ban Info:\n"RED_E"Name: "GREY2_E"%s\n"RED_E"IP: "GREY2_E"%s\n"RED_E"Admin: "GREY2_E"%s\n"RED_E"Ban Reason: "GREY2_E"%s\n"RED_E"Ban Date: "GREY2_E"%02d:%02d (%02d/%02d/%d)\n\n"WHITE_E"Feel that you were wrongfully banned? Appeal at mfserver.com/forums", pName[playerid], pIP[playerid], pName[adminid], reason, hour, minute, month, day, year);
+	else format(line, sizeof(line), ""RED_E"You have been banned!\n\n"LB2_E"Ban Info:\n"RED_E"Name: "GREY2_E"%s\n"RED_E"IP: "GREY2_E"%s\n"RED_E"Admin: "GREY2_E"%s\n"RED_E"Ban Reason: "GREY2_E"%s\n"RED_E"Ban Date: "GREY2_E"%02d:%02d (%02d/%02d/%d)\n\n"WHITE_E"Feel that you were wrongfully banned? Appeal at serverserver.com/forums", pName[playerid], pIP[playerid], pName[adminid], reason, hour, minute, month, day, year);
 	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""RED_E"BANNED", line, "Exit", "");
 }
 
@@ -20903,8 +20899,8 @@ function RandMsgs()
 	{
 		case 1:
 		{
-			TextDrawSetString(msgTD, "      Join our ~r~~h~forums~w~! Register at ~b~~h~mfserver.com!");
-			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"Looking for a "LB_E"speedboost"LB2_E"? Type "LB_E"/sb "LB2_E"to activate it!");
+			TextDrawSetString(msgTD, "      Join our ~r~~h~forums~w~! Register at ~b~~h~serverserver.com!");
+			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"server "RED_E":: "LB2_E"Looking for a "LB_E"speedboost"LB2_E"? Type "LB_E"/sb "LB2_E"to activate it!");
 		}
 		case 2:
 		{
@@ -20913,24 +20909,24 @@ function RandMsgs()
 		case 3:
 		{
 			TextDrawSetString(msgTD, "Want access to ~y~bonus commands~w~? Check out ~r~/premium~w~!");
-			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"Access your personal user control panel using "LB_E"/settings!");
+			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"server "RED_E":: "LB2_E"Access your personal user control panel using "LB_E"/settings!");
 		}
 		case 4: TextDrawSetString(msgTD, "      In for a challenge? Check out ~g~/loop ~w~and ~g~/tugfun!");
 		case 5:
 		{
 			TextDrawSetString(msgTD, "        Check out our ~y~Team Deathmatch ~w~- ~r~/tdm");
-			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"Type "LB_E"/teles"LB2_E" for teleports and "LB_E"/cmds "LB2_E"for commands!");
+			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"server "RED_E":: "LB2_E"Type "LB_E"/teles"LB2_E" for teleports and "LB_E"/cmds "LB2_E"for commands!");
 		}
 		case 6:
 		{
-			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"See a cheater? Don't scream in chat, use /report and it will be handled!");
+			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"server "RED_E":: "LB2_E"See a cheater? Don't scream in chat, use /report and it will be handled!");
 			TextDrawSetString(msgTD, "Looking for an ~y~Infernus paradise? ~w~Check out ~r~/ip ~w~and ~r~/ip2");
 		}
 		case 7: TextDrawSetString(msgTD, "Don't wanna get killed in stuntzones? Enable ~g~/god!");
 		case 8:
 		{
 			TextDrawSetString(msgTD, "    Need a ~b~~h~~h~vehicle?~w~ Spawn one using ~r~/v ~w~or ~r~/v <ID>~w~!");
-			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"We are currently looking for "LB_E"new helpers"LB2_E" apply at "LB_E"www.mfserver.com/forums"); // Going to replace this in build 56.
+			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"server "RED_E":: "LB2_E"We are currently looking for "LB_E"new helpers"LB2_E" apply at "LB_E"www.serverserver.com/forums"); // Going to replace this in build 56.
 		}
 		case 9:
 		{
@@ -20939,14 +20935,14 @@ function RandMsgs()
 			foreach(new i : Player)
 				if(Helper[i])
 					count_helper++;
-			format(str, sizeof(str), ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"Need help? Type /ask to ask one of our server helpers! Helpers online: %i", count_helper);
+			format(str, sizeof(str), ""RED_E":: "WHITEP_E"server "RED_E":: "LB2_E"Need help? Type /ask to ask one of our server helpers! Helpers online: %i", count_helper);
 			SendClientMessageToAll(COLOR_LB, str);
 		}
 		case 10: TextDrawSetString(msgTD, "         Make your car ~r~f~g~l~y~a~b~s~y~h~g~~h~~h~y~w~, use the ~r~/rainbow ~w~effect!");
 		case 11:
 		{
 			TextDrawSetString(msgTD, "       Type ~g~~h~~h~/cmds ~b~~h~~h~/teles~w~ for ~y~commands ~w~and ~y~teleports!");
-			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"Want access to bonus commands and features? Check out "LB_E"/premium!");
+			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"server "RED_E":: "LB2_E"Want access to bonus commands and features? Check out "LB_E"/premium!");
 		}
 		case 12: TextDrawSetString(msgTD, "                 In for a ~g~~h~crazy spin!? ~w~Check out ~r~/spiral!");
 		case 13:
@@ -20958,52 +20954,52 @@ function RandMsgs()
 		case 14:
 		{
 			TextDrawSetString(msgTD, "~w~Edit your server preferences and features using ~r~/settings~w~!");
-			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"Spawn any vehicle you like using the command "LB_E"/v or /v <ID>!");
+			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"server "RED_E":: "LB2_E"Spawn any vehicle you like using the command "LB_E"/v or /v <ID>!");
 		}
 		case 15:
 		{
 			TextDrawSetString(msgTD, "     Prevent your vehicle from being stolen! Use ~r~~h~/lock~w~!");
-			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"Follow us on twitter (twitter.com/mfdev) and facebook (facebook.com/mfdev)!");
+			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"server "RED_E":: "LB2_E"Follow us on twitter (twitter.com/serverdev) and facebook (facebook.com/serverdev)!");
 		}
 		case 16:
 		{
 			TextDrawSetString(msgTD, "  Do you want a ~g~~h~speedboost~w~? Type ~r~/sb ~w~to activate it!");
-			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"Visit "LB_E"/cshop "LB2_E"to purchase cool items with your cookies!");
+			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"server "RED_E":: "LB2_E"Visit "LB_E"/cshop "LB2_E"to purchase cool items with your cookies!");
 		}
 		case 17:
 		{
 			TextDrawSetString(msgTD, "   Check out our new maps! ~r~/tm /tm2 ~w~and ~r~/tm3!");
-			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"Save your position using "LB_E"/spos "LB2_E"and load it using "LB_E"/lpos.");
+			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"server "RED_E":: "LB2_E"Save your position using "LB_E"/spos "LB2_E"and load it using "LB_E"/lpos.");
 		}
 		case 18:
 		{
 			TextDrawSetString(msgTD, "~w~Attach permanent objects to your skin using ~b~~h~/toys~w~!");
-			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"Enjoying the server? Add our IP "LB_E"(samp.mfserver.com) "LB2_E"to your favorites!");
+			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"server "RED_E":: "LB2_E"Enjoying the server? Add our IP "LB_E"(samp.serverserver.com) "LB2_E"to your favorites!");
 		}
 		case 19:
 		{
 			TextDrawSetString(msgTD, "~w~Want to access ~y~bonus features~w~? Read up ~r~~h~/premium!");
-			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"Want to start a countdown? Use "LB_E"/count "LB2_E"instead of counting in chat!");
+			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"server "RED_E":: "LB2_E"Want to start a countdown? Use "LB_E"/count "LB2_E"instead of counting in chat!");
 		}
 		case 20:
 		{
 			TextDrawSetString(msgTD, "         ~w~Press ~y~Y~w~ to open up the help menu!");
-			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"Press "YELLOW_E"Y "LB2_E"on your keyboard to open up the help menu.");
+			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"server "RED_E":: "LB2_E"Press "YELLOW_E"Y "LB2_E"on your keyboard to open up the help menu.");
 		}
 		case 21:
 		{
 			TextDrawSetString(msgTD, "~w~Looking for a 1v1? Use ~r~/duel ~w~to challenge a player!");
-			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"Duel with your fellow players using the command "LB_E"/duel!");
+			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"server "RED_E":: "LB2_E"Duel with your fellow players using the command "LB_E"/duel!");
 		}
 		case 22:
 		{
 			TextDrawSetString(msgTD, "   ~w~Check our ~b~~h~/vip ~w~for awesome command and features!");
-			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"That teleport message box on the bottom right annoying? Simply type /tpmsgs to disable it!");
+			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"server "RED_E":: "LB2_E"That teleport message box on the bottom right annoying? Simply type /tpmsgs to disable it!");
 		}
 		case 23:
 		{
 			TextDrawSetString(msgTD, "        ~w~Cool statistics for the server - ~r~~h~/uptime!");
-			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"Check out "LB_E"/uptime "LB2_E"for cool statistics about the server!");
+			SendClientMessageToAll(COLOR_LB, ""RED_E":: "WHITEP_E"server "RED_E":: "LB2_E"Check out "LB_E"/uptime "LB2_E"for cool statistics about the server!");
 			msgTDswitch = 0;
 		}
 	}
@@ -21029,7 +21025,7 @@ function RandBotMsgs()
 		case 11: BestRacer();
 		case 12: SendBotMsg("Most lipstick contains fish scales.");
 		case 13: SendBotMsg("Like fingerprints, everyone's tongue print is different.");
-		case 14: SendBotMsg("The longest serving administrator on mf is Fartman!");
+		case 14: SendBotMsg("The longest serving administrator on server is Fartman!");
 		case 15: TopHours();
 		case 16: SendBotMsg("Hot water is heavier than cold.");
 		case 17: SendBotMsg("Your heart beats over 100,000 times a day.");
@@ -21041,7 +21037,7 @@ function RandBotMsgs()
 		case 23: SendBotMsg("BAZINGA!");
 		case 24:
 		{
-			format(str, sizeof(str), "mf currently has "WHITEP_E"%s "WHITE_E"registered users!", ToCurrency(RegisteredPlayers));
+			format(str, sizeof(str), "server currently has "WHITEP_E"%s "WHITE_E"registered users!", ToCurrency(RegisteredPlayers));
 			SendBotMsg(str);
 		}
 		case 25: SendBotMsg("The longest recorded flight of a chicken is 13 seconds.");
@@ -21059,7 +21055,7 @@ function RandBotMsgs()
 		case 37: SendBotMsg("Starfish have no brains. That explains Patrick!");
 		case 38: SendBotMsg("Polar bears are left-handed.");
 		case 39: TopEvents();
-		case 40: SendBotMsg("mf was released on 18/09/2012.");
+		case 40: SendBotMsg("server was released on 18/09/2012.");
 		case 41: SendBotMsg("There are 42 dots on a pair of dice.");
 		case 42: SendBotMsg("Adolf Hitler was a vegetarian, and had only ONE testicle.");
 		case 43: SendBotMsg("More people are allergic to cow’s milk than any other food.");
@@ -21117,7 +21113,7 @@ function RandBotMsgs()
 		}
 		case 84: SendBotMsg("You can now participate and buy lottery tickets through /lottery!");
 		case 85: BestPUBG();
-		case 86: SendBotMsg("Check our new mf Vehicle Festival Event map (/festival)");
+		case 86: SendBotMsg("Check our new server Vehicle Festival Event map (/festival)");
 		case 87..89: SendBotMsg("Check out our new upcoming vehicle festival on forums (/festival)");
 		case 90..93: SendBotMsg("Don't forget to participate in our Vehicle Festival Event, Check forums for more info");
 	}
@@ -21297,7 +21293,7 @@ function onlineTimer()
 		}
 	}
 	// Update AA Object Material
-	format(str, sizeof(str), ""RED_E"mf :: xTreme Stunt Freeroam\n"ORANGE_E"Build "BUILD" "RED_E"- www.mfserver.com\n\n"RED_E"Players Online: %d", Iter_Count(Player));
+	format(str, sizeof(str), ""RED_E"server :: xTreme Stunt Freeroam\n"ORANGE_E"Build "BUILD" "RED_E"- www.serverserver.com\n\n"RED_E"Players Online: %d", Iter_Count(Player));
 	SetDynamicObjectMaterialText(StatsObject, 0, str, OBJECT_MATERIAL_SIZE_256x128, "Arial", 22, 0, 0xFF0000FF, 9, 0);
 
 	// Derby
@@ -23212,7 +23208,7 @@ CMD:c(playerid) return cmd_cmds(playerid);
 CMD:cmd(playerid) return cmd_cmds(playerid);
 CMD:cmds(playerid)
 {
-	ShowPlayerDialog(playerid, 222, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Commands", ""dot"Player Commands\t"DARK_E"(/pcmds)\n"dot"Vehicle Commands\t"DARK_E"(/vcmds)\n"dot"Group Commands\t"DARK_E"(/gcmds)\n"dot"Premium Commands\t"DARK_E"(/premium)\n"dot"Teleports\t\t"DARK_E"(/teles)", "Select", "Exit");
+	ShowPlayerDialog(playerid, 222, DIALOG_STYLE_LIST, ""ORANGE_E"server: "WHITE_E"Commands", ""dot"Player Commands\t"DARK_E"(/pcmds)\n"dot"Vehicle Commands\t"DARK_E"(/vcmds)\n"dot"Group Commands\t"DARK_E"(/gcmds)\n"dot"Premium Commands\t"DARK_E"(/premium)\n"dot"Teleports\t\t"DARK_E"(/teles)", "Select", "Exit");
 	return true;
 }
 CMD:buyhouse(playerid)// Purchase House
@@ -23637,7 +23633,7 @@ CMD:pcmds(playerid)
 	strcat(line3, "\n"IVORY_E"/givecash\t"RED_E"» "WHITE_E"Send a player money.\n"IVORY_E"/savestats\t"RED_E"» "WHITE_E"Manually save your stats.\n"IVORY_E"/me\t\t"RED_E"» "WHITE_E"Perform an action.\n"IVORY_E"/afk\t\t"RED_E"» "WHITE_E"Teleport to an AFK area, adds [AFK] to your nick.\n"IVORY_E"/time\t\t"RED_E"» "WHITE_E"Set your own time.\n"IVORY_E"/weather\t"RED_E"» "WHITE_E"Set your own weather.");
 	strcat(line3, "\n"IVORY_E"/weapons\t"RED_E" "WHITE_E"Opens up a weapon menu.\n"IVORY_E"/saveskin\t"RED_E" "WHITE_E"Spawn with your saved skin on every connect.\n"IVORY_E"/sync\t\t"RED_E" "WHITE_E"Use this command to sync yourself when stuck.\n"IVORY_E"/kill\t\t"RED_E" "WHITE_E"Commit suicide.");
 	strcat(line3, "\n"IVORY_E"/fightstyles\t"RED_E"» "WHITE_E"Select your fightstyle.\n"IVORY_E"/color\t\t"RED_E"» "WHITE_E"Set your nick color.\n"IVORY_E"/toggoto\t"RED_E"» "WHITE_E"Toggle players from teleporting to you.\n"IVORY_E"/cshop\t\t"RED_E"» "WHITE_E"Purchase items using your cookies\n"IVORY_E"/togeventann\t\t"RED_E"» "WHITE_E"Toggle the event dialog from appearing!");
-	ShowPlayerDialog(playerid, 223, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Player Commands (1/2)", line3, "Next", "Exit");
+	ShowPlayerDialog(playerid, 223, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "WHITE_E"Player Commands (1/2)", line3, "Next", "Exit");
 	return true;
 }
 
@@ -23649,7 +23645,7 @@ CMD:vcmds(playerid)
 	strcat(line3, "\n"IVORY_E"/nos\t\t"RED_E"» "WHITE_E"Add nitro to your vehicle\n"IVORY_E"/paintjob\t"RED_E"» "WHITE_E"Change your vehicle paintjob\n"IVORY_E"/antifall\t\t"RED_E"» "WHITE_E"Enable antifall for bikes.\n"IVORY_E"/plate\t\t"RED_E"» "WHITE_E"Change your vehicle plate.\n"IVORY_E"/speedo\t"RED_E"» "WHITE_E"Enable the speedometer.\n"IVORY_E"/autofix\t"RED_E"» "WHITE_E"Toggle the auto vehicle fix.");
 	strcat(line3, "\n"IVORY_E"/siren\t\t"RED_E"» "WHITE_E"Add police sirens to your vehicle.\n"IVORY_E"/removewheels "RED_E"» "WHITE_E"Remove custom wheels from your vehicle.\n"IVORY_E"/lights\t\t"RED_E"» "WHITE_E"Toggle vehicle lights.\n"IVORY_E"/pv\t\t"RED_E"» "WHITE_E"Access your private vehicle controls.\n"IVORY_E"/eject\t\t"RED_E"» "WHITE_E"Eject a passenger from your vehicle.");
 	strcat(line3, "\n\n"WHITE_E"Shortcut Keys:\n"PINK_E"MMB - Teleport to your last vehicle\nNUM 2 - Flip your vehicle.\nCTRL - Add nos to your vehicle\n\n"RED_E"» "LB_E"Use /v or /veh <name> to spawn your own vehicle!");
-	ShowPlayerDialog(playerid, 224, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Vehicle Commands", line3, "Back", "Exit");
+	ShowPlayerDialog(playerid, 224, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "WHITE_E"Vehicle Commands", line3, "Back", "Exit");
 	return true;
 }
 CMD:locate(playerid, params[]) return cmd_loc(playerid, params);
@@ -24135,7 +24131,7 @@ CMD:topkdr(playerid)
 			strcat(finstring, tmp);
 		}
 	}
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf - "WHITE_E"Top KDR", finstring, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server - "WHITE_E"Top KDR", finstring, "Close", "");
 	return 1;
 }
 CMD:top5(playerid) return cmd_tops(playerid);
@@ -24149,7 +24145,7 @@ CMD:tops(playerid)
 	strcat(tStr, "\n"dot"Top Race Wins\t"GREY_E"[/topracers]\n"dot"Top Moneybags Found "GREY_E"[/topmbs]\n"dot"Top Duel Wins\t\t"GREY_E"[/topduels]\n"dot"Top Cookies\t\t"GREY_E"[/topcookies]\n"dot"Top Groups\t\t"GREY_E"[/topgroups]\n"dot"Top Killstreaks\t"GREY_E"[/topks]");
 	strcat(tStr, "\n"dot"Top Reaction Wins\t"GREY_E"[/topreactions]\n"dot"Top Arrests\t\t"GREY_E"[/toparrests]\n"dot"Top Maths\t\t"GREY_E"[/topmaths]\n"dot"Top Kills & Deaths Rate\t\t"GREY_E"[/topkdr]\n"dot"Top PUBG\t\t"GREY_E"[/toppubg]");
 
-	ShowPlayerDialog(playerid, TOPLIST_DIALOG, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Top List", tStr, "Select", "Exit");
+	ShowPlayerDialog(playerid, TOPLIST_DIALOG, DIALOG_STYLE_LIST, ""ORANGE_E"server: "WHITE_E"Top List", tStr, "Select", "Exit");
 	return 1;
 }
 /*CMD:record(playerid) return cmd_records(playerid);
@@ -24387,7 +24383,7 @@ CMD:groups(playerid)
 				break;
 			}
 		}
-		ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf - "WHITE_E"Groups Online", finstring, "OK", "");
+		ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server - "WHITE_E"Groups Online", finstring, "OK", "");
 	}
 	else
 	{
@@ -24426,7 +24422,7 @@ function ShowTopGroups(playerid)
 			strcat(finstring, tmp);
 			count++;
 		}
-		ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Top Groups", finstring, "OK", "");
+		ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "WHITE_E"Top Groups", finstring, "OK", "");
 	}
 }
 CMD:toprp(playerid)
@@ -24474,7 +24470,7 @@ function CheckRaceRecord(playerid,race[])
 		{
 		    return Error(playerid,"Race doesn't have a record yet.");
 		}
-		ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Race Record", string, "OK", "");
+		ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "WHITE_E"Race Record", string, "OK", "");
 	}
 	else
 	{
@@ -24508,7 +24504,7 @@ function RaceRecordLoad(playerid)
 				count++;
 			}
 		}
-		ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Last 10 Race Records", finstring, "OK", "");
+		ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "WHITE_E"Last 10 Race Records", finstring, "OK", "");
 	}
 }
 function ShowTopRP(playerid)
@@ -24537,7 +24533,7 @@ function ShowTopRP(playerid)
 				strcat(finstring, tmp);
 			}
 		}
-		ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Top Rank Points", finstring, "OK", "");
+		ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "WHITE_E"Top Rank Points", finstring, "OK", "");
 	}
 }
 CMD:score(playerid) return cmd_topscore(playerid);
@@ -24575,7 +24571,7 @@ CMD:topscore(playerid)
 			strcat(finstring, tmp);
 		}
 	}
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf - "WHITE_E"Top Scores", finstring, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server - "WHITE_E"Top Scores", finstring, "Close", "");
 	return 1;
 }
 CMD:toppubg(playerid)
@@ -24613,7 +24609,7 @@ CMD:toppubg(playerid)
 			strcat(finstring, tmp);
 		}
 	}
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf - "WHITE_E"Top PUBGs Wins", finstring, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server - "WHITE_E"Top PUBGs Wins", finstring, "Close", "");
 	return 1;
 }
 CMD:richlist(playerid) return cmd_topcash(playerid);
@@ -24657,7 +24653,7 @@ CMD:topcash(playerid)
 			strcat(finstring, tmp);
 		}
 	}
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf - "WHITE_E"Rich List", finstring, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server - "WHITE_E"Rich List", finstring, "Close", "");
 	return 1;
 }
 
@@ -24696,7 +24692,7 @@ CMD:topkills(playerid)
 			strcat(finstring, tmp);
 		}
 	}
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf - "WHITE_E"Top Kills", finstring, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server - "WHITE_E"Top Kills", finstring, "Close", "");
 	return 1;
 }
 
@@ -24734,7 +24730,7 @@ CMD:topdeaths(playerid)
 			strcat(finstring, tmp);
 		}
 	}
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf - "WHITE_E"Top Deaths", finstring, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server - "WHITE_E"Top Deaths", finstring, "Close", "");
 	return 1;
 }
 CMD:toptime(playerid)
@@ -24773,7 +24769,7 @@ CMD:toptime(playerid)
 			strcat(finstring, tmp);
 		}
 	}
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf - "WHITE_E"Top Online Time", finstring, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server - "WHITE_E"Top Online Time", finstring, "Close", "");
 	return 1;
 }
 CMD:topevent(playerid)
@@ -24810,7 +24806,7 @@ CMD:topevent(playerid)
 			strcat(finstring, tmp);
 		}
 	}
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf - "WHITE_E"Top Event Wins", finstring, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server - "WHITE_E"Top Event Wins", finstring, "Close", "");
 	return 1;
 }
 CMD:topracers(playerid)
@@ -24847,7 +24843,7 @@ CMD:topracers(playerid)
 			strcat(finstring, tmp);
 		}
 	}
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf - "WHITE_E"Top Racers", finstring, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server - "WHITE_E"Top Racers", finstring, "Close", "");
 	return 1;
 }
 CMD:topmbs(playerid)
@@ -24884,7 +24880,7 @@ CMD:topmbs(playerid)
 			strcat(finstring, tmp);
 		}
 	}
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf - "WHITE_E"Top Moneybags Found", finstring, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server - "WHITE_E"Top Moneybags Found", finstring, "Close", "");
 	return 1;
 }
 
@@ -24921,7 +24917,7 @@ CMD:topcjs(playerid) {
 			strcat(finstring, tmp);
 		}
 	}
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf - "WHITE_E"Top Cookie Jars Found", finstring, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server - "WHITE_E"Top Cookie Jars Found", finstring, "Close", "");
 	return 1;
 }
 
@@ -24959,7 +24955,7 @@ CMD:topduels(playerid)
 			strcat(finstring, tmp);
 		}
 	}
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf - "WHITE_E"Top Duels Won", finstring, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server - "WHITE_E"Top Duels Won", finstring, "Close", "");
 	return 1;
 }
 
@@ -24997,7 +24993,7 @@ CMD:topcookies(playerid)
 			strcat(finstring, tmp);
 		}
 	}
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf - "WHITE_E"Top Cookies", finstring, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server - "WHITE_E"Top Cookies", finstring, "Close", "");
 	return 1;
 }
 CMD:topkillstreaks(playerid) return cmd_topks(playerid);
@@ -25035,7 +25031,7 @@ CMD:topks(playerid)
 			strcat(finstring, tmp);
 		}
 	}
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf - "WHITE_E"Top Killstreaks", finstring, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server - "WHITE_E"Top Killstreaks", finstring, "Close", "");
 	return 1;
 }
 CMD:topreactions(playerid) return cmd_toprecs(playerid);
@@ -25073,7 +25069,7 @@ CMD:toprecs(playerid)
 			strcat(finstring, tmp);
 		}
 	}
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf - "WHITE_E"Top Reaction Wins", finstring, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server - "WHITE_E"Top Reaction Wins", finstring, "Close", "");
 	return 1;
 }
 CMD:topmaths(playerid)
@@ -25110,7 +25106,7 @@ CMD:topmaths(playerid)
 			strcat(finstring, tmp);
 		}
 	}
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf - "WHITE_E"Top Math Wins", finstring, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server - "WHITE_E"Top Math Wins", finstring, "Close", "");
 	return 1;
 }
 CMD:topar(playerid) return cmd_toparrests(playerid);
@@ -25148,7 +25144,7 @@ CMD:toparrests(playerid)
 			strcat(finstring, tmp);
 		}
 	}
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf - "WHITE_E"Top Arrests", finstring, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server - "WHITE_E"Top Arrests", finstring, "Close", "");
 	return 1;
 }
 CMD:vmenu(playerid) return cmd_vctrl(playerid);
@@ -25157,7 +25153,7 @@ CMD:vctrl(playerid)
 {
 	if(GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
 	{
-		ShowPlayerDialog(playerid, VEHICLE_CONTROL_DIALOG, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "LB_E"Vehicle Control", "Engine control\nLight control\nAlarm\nLock or Unlock\nBonnet\nBoot\nCustom Licence Plate", "Toggle", "Cancel");
+		ShowPlayerDialog(playerid, VEHICLE_CONTROL_DIALOG, DIALOG_STYLE_LIST, ""ORANGE_E"server: "LB_E"Vehicle Control", "Engine control\nLight control\nAlarm\nLock or Unlock\nBonnet\nBoot\nCustom Licence Plate", "Toggle", "Cancel");
 	}
 	else Error(playerid, "You must be the driver of a vehicle to use this command!");
 	return 1;
@@ -26414,8 +26410,8 @@ CMD:changeworld(playerid)
 
 CMD:radio(playerid)
 {
-	ShowPlayerDialog(playerid, 501, DIALOG_STYLE_LIST, ""YELLOW_E"mf: "WHITE_E"Radio stations",
-	""dot""ORANGE_E"mf Radio "PINK_E"(Official Radio)\n"dot"Crazybob's Radio "PINK_E"(SA-MP Radio)\n"dot"Top 40\n"dot"Dance\n"dot"HipHop\n"dot"Pop Music\n"dot"Classic Rock\n"dot"Dubstep\n"dot"Anon Plus\n"dot"Your Own Stream\n"dot""RED_E"Stop Radio", "Play", "Cancel");
+	ShowPlayerDialog(playerid, 501, DIALOG_STYLE_LIST, ""YELLOW_E"server: "WHITE_E"Radio stations",
+	""dot""ORANGE_E"server Radio "PINK_E"(Official Radio)\n"dot"Crazybob's Radio "PINK_E"(SA-MP Radio)\n"dot"Top 40\n"dot"Dance\n"dot"HipHop\n"dot"Pop Music\n"dot"Classic Rock\n"dot"Dubstep\n"dot"Anon Plus\n"dot"Your Own Stream\n"dot""RED_E"Stop Radio", "Play", "Cancel");
 	return true;
 }
 
@@ -26536,7 +26532,7 @@ CMD:toys(playerid)
 	}
 	else strcat(string, ""dot"Slot 6 "RED_E"(Used)\n");
 
-	ShowPlayerDialog(playerid, TOY_DIALOG, DIALOG_STYLE_LIST, ""RED_E"mf: "WHITE_E"Player Toys", string, "Select", "Cancel");
+	ShowPlayerDialog(playerid, TOY_DIALOG, DIALOG_STYLE_LIST, ""RED_E"server: "WHITE_E"Player Toys", string, "Select", "Cancel");
 	return 1;
 }
 
@@ -26793,7 +26789,7 @@ CMD:settings(playerid)
 	format(line4, sizeof(line4), "\n"LB_E"14)\t"WHITE_E"GOD Mode:\t\t%s\n"LB_E"15)\t"WHITE_E"Private Messages:\t%s\n"LB_E"16)\t"WHITE_E"Weapon Set:\t\t%s\n"LB_E"17)\t"WHITE_E"Vehicle Plate:\t\t%s\n"LB_E"18)\t"WHITE_E"Auto Login:\t\t%s\n"LB_E"19)\t"GREY2_E"My Stats\n"LB_E"20)\t"GREY2_E"Change E-Mail\n"LB_E"21)\t"GREY2_E"Change Password", str8, str9, str10, str15, str17);
 	strcat(line5, line), strcat(line5, line3), strcat(line5, line4);
 
-	ShowPlayerDialog(playerid, SETTINGS_DIALOG, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Player Settings", line5, "Select", "Exit");
+	ShowPlayerDialog(playerid, SETTINGS_DIALOG, DIALOG_STYLE_LIST, ""ORANGE_E"server: "WHITE_E"Player Settings", line5, "Select", "Exit");
 	return true;
 }
 //"
@@ -27018,7 +27014,7 @@ CMD:playsong(playerid, params[])
 		return true;
 	}
 	GetPlayerPos(playerid, POS[0], POS[1], POS[2]);
-	format(tmp, sizeof(tmp), "http://mfserver.com/music/%s.mp3", songname);
+	format(tmp, sizeof(tmp), "http://serverserver.com/music/%s.mp3", songname);
 	foreach(new ii : Player)
 	{
 		if(IsPlayerInRangeOfPoint(ii, 35.0, POS[0], POS[1], POS[2]))
@@ -27042,7 +27038,7 @@ CMD:playsongforall(playerid, params[])
 		Usage(playerid, "/playsong <songname>");
 		return true;
 	}
-	format(tmp, sizeof(tmp), "http://mfserver.com/music/%s.mp3", songname);
+	format(tmp, sizeof(tmp), "http://serverserver.com/music/%s.mp3", songname);
 	foreach(new ii : Player)
 	{
 		if(GetPVarType(ii, "MusicDisabled") == 0)
@@ -27130,9 +27126,9 @@ CMD:rules(playerid)
 	14) "LB2_E"We do not refund stupidity");
 
 	strcat(line3, "\n"YELLOW_E"\nBe sure to follow these rules in order to avoid punishment, if you disagree with any of the above quit the server now."LG_E"\n\
-	For more information visit our forum at mfserver.com");
+	For more information visit our forum at serverserver.com");
 
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Server Rules", line3, "OK", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "WHITE_E"Server Rules", line3, "OK", "");
 	return true;
 }
 
@@ -27278,12 +27274,12 @@ CMD:credits(playerid)
 	"LB_E"Owner: "YELLOW_E"denNorske\n\
 	"LB_E"Current Developer: "YELLOW_E"FuNkY, denNorske\n\
 	"LB_E"Honorable Mentions: "YELLOW_E"ReV, Kevin, Private200, XeonTM, Fartman, KostasGR\n\
-	"GREEN_E"Other Credits: Y_Less, Incognito, Nerve and %s for playing here at mf!", pName[playerid]);
+	"GREEN_E"Other Credits: Y_Less, Incognito, Nerve and %s for playing here at server!", pName[playerid]);
 	/*"LB_E"Current Mappers: "YELLOW_E"ADoKaN\n\
 	"LB_E"Former Mappers: "YELLOW_E"Jese, swredder, [gB]GeN, Luggi, Impulse, Micka, Marko, Joey_Falcon, Mixa, Impak, Zoey\n\
 	"LB_E"Website Developers: "YELLOW_E"Kevin, iLearner\n\
 	"LB_E"Honorable Mentions: "YELLOW_E"AndreT, ReV\n\*/
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Credits", line, "OK", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "WHITE_E"Credits", line, "OK", "");
 	return true;
 }
 
@@ -27339,7 +27335,7 @@ CMD:spawnplace(playerid)
 		"dot"Group spawn\t\t"GREY_E"(/gspawn)\n\
 		"dot"Custom Spawn\t\t"GREY_E"(Set your own)\n\
 		"dot"Default\t\t"GREY_E"(Random Spawnpoint)");
-	ShowPlayerDialog(playerid, 993, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Spawn Area", bigStr, "Select", "Cancel");
+	ShowPlayerDialog(playerid, 993, DIALOG_STYLE_LIST, ""ORANGE_E"server: "WHITE_E"Spawn Area", bigStr, "Select", "Cancel");
 	return true;
 }
 CMD:weaponset(playerid)
@@ -27372,7 +27368,7 @@ CMD:weaponset(playerid)
 	new wString[1028];
 	strcat(wString, ""dot"Weapon Set 1 "LG_E"($550,000)  "GREY_E"[Knife/M4/Deagle/MP5/Combat Shotgun]\n"dot"Weapon Set 2 "LG_E"($500,000)  "GREY_E"[Katana/AK/Deagle/TEC-9/Sawnoff Shotgun]");
 	strcat(wString, "\n"dot"Weapon Set 3 "LG_E"($600,000)  "GREY_E"[Chainsaw/M4/cRifle/Silenced 9mm/TEC-9/Shotgun]\n"dot"Weapon Set 4 "LG_E"($700,000)  "GREY_E"[Shovel/AK/Sniper/Deagle/Uzi/Sawnoff Shotgun]\n"dot"Default Weapons");
-	ShowPlayerDialog(playerid, WEAPON_DIALOG+7, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Weapon Sets (Permanent)", wString, "Select", "Cancel");
+	ShowPlayerDialog(playerid, WEAPON_DIALOG+7, DIALOG_STYLE_LIST, ""ORANGE_E"server: "WHITE_E"Weapon Sets (Permanent)", wString, "Select", "Cancel");
 	if(pPremium[playerid] == 3) SendClientMessage(playerid, COLOR_GREY, ""SERVER_INITIALS" "GREY_E"As a VIP player you can purchase weaponsets for free.");
 	return true;
 }
@@ -27419,7 +27415,7 @@ CMD:dmplayers(playerid)
 		    count ++;
 		}
 	}
-	if(count != 0) ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_TABLIST_HEADERS, ""ORANGE_E"mf: "WHITE_E"Deathmatch Players", mainstring, "Okay", "");
+	if(count != 0) ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_TABLIST_HEADERS, ""ORANGE_E"server: "WHITE_E"Deathmatch Players", mainstring, "Okay", "");
 	else Error(playerid,"No players were found in deathmatch");
 	return 1;
 }
@@ -27444,7 +27440,7 @@ CMD:cshop(playerid)
 		strcat(wString, ""dot"+50percent Health\t\t\t"LG_E"Price: 5 cookies\n"dot"Full Health\t\t\t"LG_E"Price: 10 cookies\n"dot"Buy Armour\t\t\t"LG_E"Price: 20 cookies\n"dot"Buy Jetpack\t\t\t"LG_E"Price: 20 cookies\n"dot"Buy Name Change\t\t"LG_E"Price: 650 cookies\n"dot"Reset KDR (Kills/Deaths)\t"LG_E"Price: 1500 cookies");
 		strcat(wString, "\n"dot"Temporary Premium (Level 1)\t"LG_E"Price: 300 cookies "GREY_E"(One Connect)\n"dot"Temporary Premium (Level 2)\t"LG_E"Price: 500 cookies "GREY_E"(One Connect)\n"dot"Temporary VIP\t\t\t"LG_E"Price: 1200 cookies "GREY_E"(One Connect)");
 		strcat(wString, "\n"dot"Premium (Level 2) "LB_E"(7 Days)\t"LG_E"Price: 4000 cookies\n"dot""RED_E"VIP "LB_E"(7 Days)\t\t\t"LG_E"Price: 12000 cookies");
-		ShowPlayerDialog(playerid, COOKIE_DIALOG, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Cookie Shop", wString, "Select", "Cancel");
+		ShowPlayerDialog(playerid, COOKIE_DIALOG, DIALOG_STYLE_LIST, ""ORANGE_E"server: "WHITE_E"Cookie Shop", wString, "Select", "Cancel");
 	}
 	else
 	{
@@ -27453,14 +27449,14 @@ CMD:cshop(playerid)
 	}
 	return true;
 }
-CMD:mf(playerid) return cmd_help(playerid);
+CMD:server(playerid) return cmd_help(playerid);
 CMD:menu(playerid) return cmd_help(playerid);
 CMD:help(playerid)
 {
 	new wString[1300];
 	strcat(wString, ""dot"General Help\t\t\t"GREY2_E"[/ghelp]\n"dot"Server Commands\t\t"GREY2_E"[/cmds]\n"dot"Server Teleports\t\t"GREY2_E"[/teles]\n"dot"Vehicle Menu\t\t\t"GREY2_E"[/v]\n"dot"Premium Features\t\t"GREY2_E"[/premium]\n"dot"Server Credits\t\t"GREY2_E"[/credits]\n");
-	strcat(wString, ""dot""PINK_E"My Settings\n"dot""PINK_E"My Statistics\n"dot"How do I earn money/score/cookies?\n"dot"What can I do on this server?\n"dot""GREY2_E"Server IP: samp.mfserver.com");
-	ShowPlayerDialog(playerid, 506, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Help", wString, "Select", "Close");
+	strcat(wString, ""dot""PINK_E"My Settings\n"dot""PINK_E"My Statistics\n"dot"How do I earn money/score/cookies?\n"dot"What can I do on this server?\n"dot""GREY2_E"Server IP: samp.serverserver.com");
+	ShowPlayerDialog(playerid, 506, DIALOG_STYLE_LIST, ""ORANGE_E"server: "WHITE_E"Help", wString, "Select", "Close");
 	return true;
 }
 CMD:ghelp(playerid)
@@ -27468,13 +27464,13 @@ CMD:ghelp(playerid)
 	new wString[1700];
 	strcat(wString, ""LRED_E"Commands and Teleports\n"WHITE_E"You can access commands using /cmds and teleports using /teles.\n\n"LRED_E"Vehicles\n"WHITE_E"You can spawn a vehicle at anytime using /v.\nYou can also purchase your own private vehicle at /pvshop.\nType /vcmds to access vehicle commands.\n\n");
 	strcat(wString, ""LRED_E"Minigames\n"WHITE_E"This server features many minigames such as:\n/CnR /Derby /Fallout /LMS /Race /TDM\n\n"LRED_E"Premium and VIP\n"WHITE_E"You can access premium features through donating\nCommands and features are listed on /premium, visit our website for more info.\n\n");
-	strcat(wString, ""LRED_E"Groups\n"WHITE_E"You can create your own groups/gangs on this server, type /gcmds for more info.\n\n"LRED_E"Houses\n"WHITE_E"You can check available houses using /houses\nType /housemenu to access your house features.\n\n"WHITEP_E"Need more help? Visit our forum at www.mfserver.com!");
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"General Help", wString, "OK", "");
+	strcat(wString, ""LRED_E"Groups\n"WHITE_E"You can create your own groups/gangs on this server, type /gcmds for more info.\n\n"LRED_E"Houses\n"WHITE_E"You can check available houses using /houses\nType /housemenu to access your house features.\n\n"WHITEP_E"Need more help? Visit our forum at www.serverserver.com!");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "WHITE_E"General Help", wString, "OK", "");
 	return 1;
 }
 CMD:cookiehelp(playerid)
 {
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Cookie System", ""LB2_E"Cookies are similar to karma!\n\n"YELLOW_E"Commands:\n"WHITE_E"/givecookie <playerid> - "LB2_E"Give someone a cookie.\n"WHITE_E"/cookies <playerid> - "LB2_E"Check the smount of cookies a player has.\n\
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "WHITE_E"Cookie System", ""LB2_E"Cookies are similar to karma!\n\n"YELLOW_E"Commands:\n"WHITE_E"/givecookie <playerid> - "LB2_E"Give someone a cookie.\n"WHITE_E"/cookies <playerid> - "LB2_E"Check the smount of cookies a player has.\n\
 	"WHITE_E"/sellcookies <id> <cookies> <price> - "LB2_E"Sell cookies to another player.\n\n"WHITEP_E"You can purchase special items using your cookies in /cshop!\n", "OK", "");
 	return 1;
 }
@@ -27740,7 +27736,7 @@ CMD:tour(playerid)
 	TextDrawShowForPlayer(playerid, letterbox[0]);
 	TextDrawShowForPlayer(playerid, letterbox[1]);
 	new newline[450];
-	strcat(newline, "Welcome to mf :: xTreme Stunt Freeroam. A unique stunt server, with loads of fun stuff to do.\nThe main goal is to have fun, accomplish the best stunts and earn score.\nYou can earn it by killing people in DM zones, winning events/races and doing stunt challenges.");
+	strcat(newline, "Welcome to server :: xTreme Stunt Freeroam. A unique stunt server, with loads of fun stuff to do.\nThe main goal is to have fun, accomplish the best stunts and earn score.\nYou can earn it by killing people in DM zones, winning events/races and doing stunt challenges.");
 	strcat(newline, "\nAll your statistics are saved upon registering, Type /help to see what you can do with your money and score.\n"LB2_E"Type "RED_E"/endtour "LB2_E"to end this tour at anytime.");
 	ShowPlayerDialog(playerid, 555, DIALOG_STYLE_MSGBOX, "Part 1: "LB2_E"Introduction", newline, "Next", "");
 	return 1;
@@ -27801,13 +27797,13 @@ CMD:premium(playerid)
 	"YELLOW_E"13) "WHITE_E"Ability to send a special message to all connected players (/vsay)\n\
 	"YELLOW_E"14) "WHITE_E"Ability to create 3D Text (Materials) anywhere around SA (/createmat)");
 	strcat(longstr, "\n\n"LB_E"All premium members will be able to access premium chat "LB2_E"(/p) "LB_E"and listed on "LB2_E"/premiums.\n\
-	"YELLOW_E"For information on how to buy premium/vip membership visit mfserver.com!");
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "PINK_E"Premium", longstr, "Close", "");
+	"YELLOW_E"For information on how to buy premium/vip membership visit serverserver.com!");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "PINK_E"Premium", longstr, "Close", "");
 	return true;
 }
 CMD:website(playerid)
 {
-	InfoTD_MSG(playerid, 6000, "~g~~h~Visit our website at ~b~~h~www.mfserver.com~w~!");
+	InfoTD_MSG(playerid, 6000, "~g~~h~Visit our website at ~b~~h~www.serverserver.com~w~!");
 	return 1;
 }
 
@@ -27937,7 +27933,7 @@ CMD:dm(playerid)
 	strcat(line7, ""YELLOW_E"BattleField\t\t"LB_E"[/bf]\n"YELLOW_E"Rocket DM\t\t"LB_E"[/rocket]\n"YELLOW_E"War Zone\t\t"LB_E"[/war]\n"YELLOW_E"Tank DM\t\t"LB_E"[/tankdm]\n"YELLOW_E"Minigun DM\t\t"LB_E"[/mini]\n"YELLOW_E"Ship DM\t\t"LB_E"[/shipdm]");
 	strcat(line7, "\n"YELLOW_E"UnderWater DM\t"LB_E"[/uwdm]\n"YELLOW_E"DM Island\t\t"LB_E"[/dmisland]\n"YELLOW_E"Minigun DM 2\t\t"LB_E"[/mini2]\n"YELLOW_E"Field DM\t\t"LB_E"[/fielddm]");
 	strcat(line7, "\n"ORANGE_E"Team Deathmatch\t"RED_E"[/tdm]\n"ORANGE_E"Team Deathmatch 2\t"RED_E"[/tdm2]\n"ORANGE_E"One-Shot DM\t\t"RED_E"[/odm] \n"ORANGE_E"One-Shot DM 2\t\t"RED_E"[/odm2]\n"ORANGE_E"Sniper DM\t\t"RED_E"[/sniper]\n"ORANGE_E"Sniper DM2\t\t"RED_E"[/sniper2]\n"ORANGE_E"Castle DM\t\t"RED_E"[/castle]\n"ORANGE_E"Cops and Robbers\t"RED_E"[/cnr]\n"ORANGE_E"DSS DM\t\t"RED_E"[/dss]\n"ORANGE_E"Deagle DM\t\t"RED_E"[/ddm]\n"ORANGE_E"Sawnoff DM\t\t"RED_E"[/sawndm]\n"RED_E"Back");
-	ShowPlayerDialog(playerid, 30, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"DM Zones", line7, "Select", "Back");
+	ShowPlayerDialog(playerid, 30, DIALOG_STYLE_LIST, ""ORANGE_E"server: "WHITE_E"DM Zones", line7, "Select", "Back");
 	return true;
 }
 CMD:tdm(playerid)
@@ -28143,7 +28139,7 @@ ShowVehicleMenu(playerid)
 	line = "";
 	strcat(line, ""YELLOW_E""dot" "GREEN_E"Special Vehicles\n"dot"Airplanes\n"dot"Helicopters\n"dot"Bikes\n"dot"Convertibles\n"dot"Industrial\n"dot"Lowriders\n"dot"Off Road\n"dot"Public Service Vehicles");
 	strcat(line, "\n"dot"Saloons\n"dot"Sport Vehicles\n"dot"Station Wagons\n"dot"Boats\n"dot"RC Vehicles\n"dot"Unique Vehicles");
-	ShowPlayerDialog(playerid, 3434, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "LB_E"Vehicle List", line, "Select", "Exit");
+	ShowPlayerDialog(playerid, 3434, DIALOG_STYLE_LIST, ""ORANGE_E"server: "LB_E"Vehicle List", line, "Select", "Exit");
 }
 ShowVehicleMenu2(playerid)
 {
@@ -28534,7 +28530,7 @@ ShowUniqueVehicles(playerid)
 
 ShowWeaponMenu(playerid)
 {
-	ShowPlayerDialog(playerid, WEAPON_DIALOG, DIALOG_STYLE_LIST, ""YELLOW_E"mf: "RED_E"Weapons", ""dot"Rifles\t\t\t"LG_E"$8000\n"dot"Submachine Guns\t"LG_E"$5000\n"dot"Shot Guns\t\t"LG_E"$6000\n"dot"Hand Guns\t\t"LG_E"$4000\n"dot"Melee Weapons\t"LG_E"$1000\n"dot"Special Weapons\t"LG_E"$10000\n"dot""GREY_E"Custom Weapon Set\n"dot"VIP Weapons", "Select", "Cancel");
+	ShowPlayerDialog(playerid, WEAPON_DIALOG, DIALOG_STYLE_LIST, ""YELLOW_E"server: "RED_E"Weapons", ""dot"Rifles\t\t\t"LG_E"$8000\n"dot"Submachine Guns\t"LG_E"$5000\n"dot"Shot Guns\t\t"LG_E"$6000\n"dot"Hand Guns\t\t"LG_E"$4000\n"dot"Melee Weapons\t"LG_E"$1000\n"dot"Special Weapons\t"LG_E"$10000\n"dot""GREY_E"Custom Weapon Set\n"dot"VIP Weapons", "Select", "Cancel");
 }
 
 ShowTeleportMenu(playerid)
@@ -28542,25 +28538,25 @@ ShowTeleportMenu(playerid)
 	new tStr[450];
 	strcat(tStr, ""ORANGE_E"Stunt Zones\t\t"GREY_E"[/stunt]\n"LG_E"Jumps\t\t\t"GREY_E"[/jumps]\n"YELLOW_E"Fun Maps\t\t"GREY_E"[/funmaps]\n"PINK_E"Challenges\t\t"GREY_E"[/challenge]\n"WHITEP_E"Tune Shops\t\t"GREY_E"[/tunes]");
 	strcat(tStr, "\n"YELLOW_E"Drifts\t\t\t"GREY_E"[/drift]\n"DARK_E"Miscellaneous\t\t"GREY_E"[/misc]\n"LG_E"Races\t\t\t"GREY_E"[/races]\n"RED_E"DM Zones\t\t"GREY_E"[/dm]\n"LB_E"New Maps\t\t"GREY_E"[/newmaps]\n"LIME_E"Minigames\t\t"GREY_E"[/minigames]");
-	ShowPlayerDialog(playerid, TELE_DIALOG, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Teleports", tStr, "Select", "Exit");
+	ShowPlayerDialog(playerid, TELE_DIALOG, DIALOG_STYLE_LIST, ""ORANGE_E"server: "WHITE_E"Teleports", tStr, "Select", "Exit");
 	return 1;
 }
 
 ShowCarBuyMenu(playerid)
 {
-	ShowPlayerDialog(playerid, CARBUY_DIALOG, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Private Vehicle Shop", ""dot"Sport Vehicles\n"dot"Bikes\n"dot"Convertibles\n"dot"Lowriders\n"dot"Casual Vehicles\n"dot"Off Road\n"dot"Unique Vehicles\n"dot""WHITEP_E"VIP Vehicles", "Select", "Cancel");
+	ShowPlayerDialog(playerid, CARBUY_DIALOG, DIALOG_STYLE_LIST, ""ORANGE_E"server: "WHITE_E"Private Vehicle Shop", ""dot"Sport Vehicles\n"dot"Bikes\n"dot"Convertibles\n"dot"Lowriders\n"dot"Casual Vehicles\n"dot"Off Road\n"dot"Unique Vehicles\n"dot""WHITEP_E"VIP Vehicles", "Select", "Cancel");
 	return 1;
 }
 
 ShowDerbyVotingDialog(playerid)
 {
-	ShowPlayerDialog(playerid, DERBY_VOTING_DIALOG, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Derby Map Voting", ""dot""GREY_E"None\n"dot"Sport Car Madness\n"dot"Skyscraper\n"dot"Rocky Roads\n"dot"Tropical Roads\n"dot"Mine Madness\n"dot"Egypt\n"dot"Ramp Tower\n"dot"Waterfall\n"dot"Sports Car Madness 2\n"dot"Flatline Park\n\
+	ShowPlayerDialog(playerid, DERBY_VOTING_DIALOG, DIALOG_STYLE_LIST, ""ORANGE_E"server: "WHITE_E"Derby Map Voting", ""dot""GREY_E"None\n"dot"Sport Car Madness\n"dot"Skyscraper\n"dot"Rocky Roads\n"dot"Tropical Roads\n"dot"Mine Madness\n"dot"Egypt\n"dot"Ramp Tower\n"dot"Waterfall\n"dot"Sports Car Madness 2\n"dot"Flatline Park\n\
 	"dot""RED_E"(New) "WHITE_E"WaterFall 2", "Vote", "");
 }
 
 ShowTuneMenu(playerid)
 {
-	ShowPlayerDialog(playerid, TUNE_DIALOG, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Car Tuning Menu", ""dot"Car Colors\n"dot"Paint Jobs\n"dot"Wheels\n"dot"Hydraulics\n"dot"Add Nitro\n"dot"Repair Car\n"dot"Neon\n"WHITE_E"-> "PINK_E"Extra Modifications", "Select", "Close");
+	ShowPlayerDialog(playerid, TUNE_DIALOG, DIALOG_STYLE_LIST, ""ORANGE_E"server: "WHITE_E"Car Tuning Menu", ""dot"Car Colors\n"dot"Paint Jobs\n"dot"Wheels\n"dot"Hydraulics\n"dot"Add Nitro\n"dot"Repair Car\n"dot"Neon\n"WHITE_E"-> "PINK_E"Extra Modifications", "Select", "Close");
 }
 
 public OnPlayerModelSelection(playerid, response, listid, modelid)
@@ -29270,7 +29266,7 @@ CMD:whisper(playerid, params[])
 	}
 	if(dotCount >= 2 && numCount >= 7)
 	{
-		if(strfind(params, "samp.mfserver.com") == -1)
+		if(strfind(params, "samp.serverserver.com") == -1)
 		{
 			format(str, sizeof(str), "* ADMIN-MSG: "GREY_E"%s(%i) has attempted to advertise! (msg: %s)", pName[playerid], playerid, params);
 			SendAdminMessage(COLOR_RED, str);
@@ -29703,7 +29699,7 @@ CMD:wheels(playerid, params[])
 		Error(playerid, "You can't add wheels to this vehicle!");
 		return true;
 	}
-	ShowPlayerDialog(playerid, 504, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Wheels", ""RED_E"Random\nOffroad\nMega\nWires\nTwist\nGrove\nImport\nAtomic\nEmpty slot\nVirtual\nAccess\nTrance\nShadow\nEmpty Slot\nClassic\nCutter\nSwitch\nDollar\n"RED_E"Remove Wheels", "Apply", "Back");
+	ShowPlayerDialog(playerid, 504, DIALOG_STYLE_LIST, ""ORANGE_E"server: "WHITE_E"Wheels", ""RED_E"Random\nOffroad\nMega\nWires\nTwist\nGrove\nImport\nAtomic\nEmpty slot\nVirtual\nAccess\nTrance\nShadow\nEmpty Slot\nClassic\nCutter\nSwitch\nDollar\n"RED_E"Remove Wheels", "Apply", "Back");
 	return true;
 }
 
@@ -29888,7 +29884,7 @@ CMD:color(playerid, params[])
 	{
 		SendClientMessage(playerid, COLOR_YELLOW, ""RED_E"Server: "YELLOW_E"You can also set your own player color using RGB values. /color <0-255> <0-255> <0-255>");
 		SendClientMessage(playerid, COLOR_YELLOW, ""RED_E"Server: "YELLOW_E"Use /cc to change your vehicle color.");
-		ShowPlayerDialog(playerid, 6, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "LB_E"Colors", ""RED_E"Red\n"BLUE_E"Blue\n"WHITE_E"White\n{FFFF82}Ivory\n"PINK_E"Pink\n"YELLOW_E"Yellow\n"GREEN_E"Green\n"LB_E"Lightblue\n"GREY_E"Grey\n"ORANGE_E"Orange\n{800080}Purple\n"LG_E"Light Green\n{B0C4DE}Steelblue", "Select", "Exit");
+		ShowPlayerDialog(playerid, 6, DIALOG_STYLE_LIST, ""ORANGE_E"server: "LB_E"Colors", ""RED_E"Red\n"BLUE_E"Blue\n"WHITE_E"White\n{FFFF82}Ivory\n"PINK_E"Pink\n"YELLOW_E"Yellow\n"GREEN_E"Green\n"LB_E"Lightblue\n"GREY_E"Grey\n"ORANGE_E"Orange\n{800080}Purple\n"LG_E"Light Green\n{B0C4DE}Steelblue", "Select", "Exit");
 	}
 	else
 	{
@@ -30099,7 +30095,7 @@ CMD:v(playerid, params[])
 	{
 		if(RaceParticipant[playerid] != 0)
 		{
-			ShowPlayerDialog(playerid, 3131, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "LB_E"Vehicle List", ""PINK_E"Special Vehicles\n"LG_E"Bikes\n"WHITE_E"Convertibles\nIndustrial\nLowriders\nOff Road\nPublic Service Vehicles\nSaloons\n"LG_E"Sport Vehicles\n"WHITE_E"Station Wagons\nUnique Vehicles", "Next", "Exit");
+			ShowPlayerDialog(playerid, 3131, DIALOG_STYLE_LIST, ""ORANGE_E"server: "LB_E"Vehicle List", ""PINK_E"Special Vehicles\n"LG_E"Bikes\n"WHITE_E"Convertibles\nIndustrial\nLowriders\nOff Road\nPublic Service Vehicles\nSaloons\n"LG_E"Sport Vehicles\n"WHITE_E"Station Wagons\nUnique Vehicles", "Next", "Exit");
 		}
 		else
 		{
@@ -30953,20 +30949,20 @@ CMD:eject(playerid, params[])
 	if(BoughtVehicle[playerid] == true && Bought2Vehicle[playerid] == false)
 	{
 		format(line, sizeof(line), ""dot"Vehicle 1\n");
-		ShowPlayerDialog(playerid, CARBUY_DIALOG+13, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Private Vehicle Menu", line, "Select", "Cancel");
+		ShowPlayerDialog(playerid, CARBUY_DIALOG+13, DIALOG_STYLE_LIST, ""ORANGE_E"server: "WHITE_E"Private Vehicle Menu", line, "Select", "Cancel");
 	}
 	else if(Bought2Vehicle[playerid] == true && BoughtVehicle[playerid] == true)
 	{
 		format(line, sizeof(line), ""dot"Vehicle 2 (VIP)\n");
-		ShowPlayerDialog(playerid, CARBUY_DIALOG+13, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Private Vehicle Menu", line, "Select", "Cancel");
+		ShowPlayerDialog(playerid, CARBUY_DIALOG+13, DIALOG_STYLE_LIST, ""ORANGE_E"server: "WHITE_E"Private Vehicle Menu", line, "Select", "Cancel");
 	}
 	else if(BoughtVehicle[playerid] == true && BoughtVehicle[playerid] == true)
 	{
 		format(line, sizeof(line), ""dot"Vehicle 1\n"dot"Vehicle 2 (VIP)\n");
-		ShowPlayerDialog(playerid, CARBUY_DIALOG+14, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Private Vehicle Menu", line, "Select", "Cancel");
+		ShowPlayerDialog(playerid, CARBUY_DIALOG+14, DIALOG_STYLE_LIST, ""ORANGE_E"server: "WHITE_E"Private Vehicle Menu", line, "Select", "Cancel");
 	}
 	//format(line, sizeof(line), ""dot"Spawn Vehicle\n"dot"Attach Neon\n"dot"Vehicle Locked: %s\n"dot"Change Number Plate\n"dot"Change Vehicle Color\n"dot""GREY_E"Sell vehicle", tmp);
-	ShowPlayerDialog(playerid, CARBUY_DIALOG+9, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Private Vehicle Menu", line, "Select", "Cancel");
+	ShowPlayerDialog(playerid, CARBUY_DIALOG+9, DIALOG_STYLE_LIST, ""ORANGE_E"server: "WHITE_E"Private Vehicle Menu", line, "Select", "Cancel");
 	return 1;
 }
 //"
@@ -31017,7 +31013,7 @@ CMD:pv(playerid, params[])
 		if(sscanf(params, "i", id) && (BoughtVehicle[playerid][0] == true && BoughtVehicle[playerid][1] == true))
 		{
 			format(str, sizeof(str), ""WHITE_E"Private "RED_E"%s\n"WHITE_E"Private "RED_E"%s", vehName[PlayerInfoVeh[playerid][0][Model] - 400], vehName[PlayerInfoVeh[playerid][1][Model] - 400]);
-			ShowPlayerDialog(playerid, 10345, DIALOG_STYLE_LIST, ""RED_E"mf: "WHITE_E"Private Vehicles", str, "Select", "Exit");
+			ShowPlayerDialog(playerid, 10345, DIALOG_STYLE_LIST, ""RED_E"server: "WHITE_E"Private Vehicles", str, "Select", "Exit");
 			return 1;
 		}
 		if(BoughtVehicle[playerid][1]) id = 1;
@@ -31035,7 +31031,7 @@ CMD:pv(playerid, params[])
 
 	SetPVarInt(playerid, "VehicleP", id);
 	format(line, sizeof(line), ""dot"Spawn Vehicle\n"dot"Attach Neon\n"dot"Vehicle Locked: %s\n"dot"Change Number Plate\n"dot"Change Vehicle Color\n"dot""GREY_E"Sell vehicle", tmp);
-	ShowPlayerDialog(playerid, CARBUY_DIALOG+9, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Private Vehicle Menu", line, "Select", "Cancel");
+	ShowPlayerDialog(playerid, CARBUY_DIALOG+9, DIALOG_STYLE_LIST, ""ORANGE_E"server: "WHITE_E"Private Vehicle Menu", line, "Select", "Cancel");
 	return 1;
 }
 CMD:neon(playerid)
@@ -31050,7 +31046,7 @@ CMD:neon(playerid)
 		Error(playerid, "You must be the driver in a vehicle to use neon!");
 		return true;
 	}
-	ShowPlayerDialog(playerid, 2679, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "LB_E"Neon Colors","Red\nBlue\nGreen\nYellow\nWhite\nPink\nRemove Neon", "Add", "Exit");
+	ShowPlayerDialog(playerid, 2679, DIALOG_STYLE_LIST, ""ORANGE_E"server: "LB_E"Neon Colors","Red\nBlue\nGreen\nYellow\nWhite\nPink\nRemove Neon", "Add", "Exit");
 	return 1;
 }
 CMD:plate(playerid, params[])
@@ -31570,7 +31566,7 @@ CMD:chstats(playerid, params[])
 		Error(playerid, "You must be logged in to check challenge statistics!");
 		return true;
 	}
-	ShowPlayerDialog(playerid, CHALLENGE_DIALOG_1, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Challenge Statistics","Hayclimb\nParkour\nMonster Challenge\nQuad Challenge\nSkydive Challenge\nBMX Challenge\nMulti Parkour\nBike Parkour\nBike Challenge\nSanchez Parkour", "Okay", "Close");
+	ShowPlayerDialog(playerid, CHALLENGE_DIALOG_1, DIALOG_STYLE_LIST, ""ORANGE_E"server: "WHITE_E"Challenge Statistics","Hayclimb\nParkour\nMonster Challenge\nQuad Challenge\nSkydive Challenge\nBMX Challenge\nMulti Parkour\nBike Parkour\nBike Challenge\nSanchez Parkour", "Okay", "Close");
 	return true;
 }
 
@@ -32743,7 +32739,7 @@ CMD:me(playerid, params[])
 	}
 	if(dotCount > 2 && numCount > 7)
 	{
-		if(strfind(params, "samp.mfserver.com") == -1)
+		if(strfind(params, "samp.serverserver.com") == -1)
 		{
 			format(str, sizeof(str), "* ADMIN-MSG: "GREY_E"%s(%i) has attempted to advertise! (Text: %s)", pName[playerid], playerid, params);
 			SendAdminMessage(COLOR_RED, str);
@@ -32794,7 +32790,7 @@ CMD:animlist(playerid)
 	{BB0000}/dab /blowjob /sex /animkiss {FF0000}(NEW)\n\n\
 	"WHITE_E"- Type /stopanim to stop your current animation.");
 
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: {0FF5CF}Animations", line3, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: {0FF5CF}Animations", line3, "Close", "");
 	return true;
 }
 CMD:handstand(playerid)
@@ -34248,7 +34244,7 @@ CMD:festival(playerid)
 	{
 	    SetPlayerPosition(playerid, 1493.2147,717.7756,10.8279,359.9996);
 	}
-	TeleMSG(playerid, "mf's Vehicle Festival (/festival)");
+	TeleMSG(playerid, "server's Vehicle Festival (/festival)");
 	return true;
 }
 CMD:teleports(playerid) return cmd_teles(playerid);
@@ -34267,8 +34263,8 @@ CMD:stunt(playerid)
 	if(!CanPlayerTeleport(playerid)) return true;
 	new line6[900];
 	strcat(line6, ""YELLOW_E"San Fierro\t\t"LB_E"[/SF]\n"YELLOW_E"Abandoned Airport\t"LB_E"[/aa]\n"YELLOW_E"Las Venturas\t\t"LB_E"[/lv]\n"YELLOW_E"Los Santos\t\t"LB_E"[/ls]\n"YELLOW_E"Chilliad \t\t"LB_E"[/chilliad]\n"YELLOW_E"SF Airport\t\t"LB_E"[/sfair]\n"YELLOW_E"LS Airport\t\t"LB_E"[/lsair]\n"YELLOW_E"LV Airport\t\t"LB_E"[/lvair]\n"YELLOW_E"Abandoned Farm\t"LB_E"[/af]\n"YELLOW_E"Sherman Dam\t\t"LB_E"[/dam]");
-	strcat(line6, "\n"YELLOW_E"Beach Stunt\t\t"LB_E"[/beach]\n"YELLOW_E"Monster Arena\t\t"LB_E"[/monster]\n"YELLOW_E"Boats\t\t\t"LB_E"[/boats]\n"YELLOW_E"Bumper Cars\t\t"LB_E"[/bumpercars]\n"YELLOW_E"Bike Fun\t\t"LB_E"[/bikefun]\n"YELLOW_E"Wallride\t\t"LB_E"[/wallride]\n"YELLOW_E"Skate Park\t\t"LB_E"[/skatepark]\n"YELLOW_E"Water Park\t\t"LB_E"[/waterpark]\n"YELLOW_E"mf Island\t\t"LB_E"[/mfisland]\n"YELLOW_E"Regular lounge\t\t"LB_E"[/rlounge]\n"RED_E"Back");
-	ShowPlayerDialog(playerid, 23, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Stunt Zones", line6, "Select", "Back");
+	strcat(line6, "\n"YELLOW_E"Beach Stunt\t\t"LB_E"[/beach]\n"YELLOW_E"Monster Arena\t\t"LB_E"[/monster]\n"YELLOW_E"Boats\t\t\t"LB_E"[/boats]\n"YELLOW_E"Bumper Cars\t\t"LB_E"[/bumpercars]\n"YELLOW_E"Bike Fun\t\t"LB_E"[/bikefun]\n"YELLOW_E"Wallride\t\t"LB_E"[/wallride]\n"YELLOW_E"Skate Park\t\t"LB_E"[/skatepark]\n"YELLOW_E"Water Park\t\t"LB_E"[/waterpark]\n"YELLOW_E"server Island\t\t"LB_E"[/serverisland]\n"YELLOW_E"Regular lounge\t\t"LB_E"[/rlounge]\n"RED_E"Back");
+	ShowPlayerDialog(playerid, 23, DIALOG_STYLE_LIST, ""ORANGE_E"server: "WHITE_E"Stunt Zones", line6, "Select", "Back");
 	return true;
 }
 CMD:jumps(playerid)
@@ -34277,7 +34273,7 @@ CMD:jumps(playerid)
 	new line3[600];
 	strcat(line3, ""YELLOW_E"AA Jump\t\t"LB_E"[/aajump]\n"YELLOW_E"Huge Jump\t\t"LB_E"[/hugejump]\n"YELLOW_E"Glass Jump\t\t"LB_E"[/glassjump]\n"YELLOW_E"Bike Jump\t\t"LB_E"[/bikejump]\n"YELLOW_E"Water Jump\t\t"LB_E"[/waterjump]\n"YELLOW_E"Tunnel Jump\t\t"LB_E"[/tunneljump]");
 	strcat(line3, "\n"YELLOW_E"Pipe Jump\t\t"LB_E"[/pipejump]\n"YELLOW_E"Quarry Jump\t\t"LB_E"[/qjump]\n"YELLOW_E"Big Jump\t\t"LB_E"[/bigjump]\n"YELLOW_E"Ski Ramp\t\t"LB_E"[/skiramp]\n"YELLOW_E"Loop Jump\t\t"LB_E"[/loopjump]\n"YELLOW_E"Death Jump\t\t"LB_E"[/dj]\n"YELLOW_E"City Jump\t\t"LB_E"[/cityjump]\n"YELLOW_E"Spiral\t\t"LB_E"[/spiral]\n"RED_E"Back");
-	ShowPlayerDialog(playerid, 24, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Jumps", line3, "Select", "Back");
+	ShowPlayerDialog(playerid, 24, DIALOG_STYLE_LIST, ""ORANGE_E"server: "WHITE_E"Jumps", line3, "Select", "Back");
 	return true;
 }
 CMD:funmaps(playerid)
@@ -34286,7 +34282,7 @@ CMD:funmaps(playerid)
 	new line4[700];
 	strcat(line4, ""YELLOW_E"Loop\t\t\t"LB_E"[/loop]\n"YELLOW_E"Drop!\t\t\t"LB_E"[/drop]\n"YELLOW_E"GoingDown\t\t"LB_E"[/gd]\n"YELLOW_E"Loop Fun\t\t"LB_E"[/lf]\n"YELLOW_E"Tug Fun\t\t"LB_E"[/tugfun]");
 	strcat(line4, "\n"YELLOW_E"Pipe\t\t\t"LB_E"[/pipe]\n"YELLOW_E"Car Sumo\t\t"LB_E"[/carsumo]\n"YELLOW_E"Slide\t\t\t"LB_E"[/slide]\n"YELLOW_E"NRG Coaster\t\t"LB_E"[/nrgcoaster]\n"YELLOW_E"Fun Road\t\t"LB_E"[/funroad]\n"YELLOW_E"NRG Paradise\t\t"LB_E"[/np]\n"YELLOW_E"NRG Paradise 2\t\t"LB_E"[/np2]\n"YELLOW_E"SkyCoaster\t\t"LB_E"[/SKC]\n"RED_E"Back");
-	ShowPlayerDialog(playerid, 25, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Fun Maps", line4, "Select", "Back");
+	ShowPlayerDialog(playerid, 25, DIALOG_STYLE_LIST, ""ORANGE_E"server: "WHITE_E"Fun Maps", line4, "Select", "Back");
 	return true;
 }
 CMD:challenge(playerid)
@@ -34298,23 +34294,23 @@ CMD:challenge(playerid)
 	strcat(line9, "\n"YELLOW_E""YELLOW_E"SkyDive 7\t\t"LB_E"[/skydive7]\n"YELLOW_E"Multi Parkour\t\t"LB_E"[/mp]\n"YELLOW_E"Bike Parkour 1\t\t"LB_E"[/bp1]\n"YELLOW_E"Bike Parkour 2\t\t"LB_E"[/bp2]\n"YELLOW_E"Bike Parkour 3\t\t"LB_E"[/bp3]\n"YELLOW_E"Bike Parkour 4\t\t"LB_E"[/bp4]\n"YELLOW_E"Bike Parkour 5\t\t"LB_E"[/bp5]\n"YELLOW_E"Hay Climb 2\t\t"LB_E"[/hayclimb2]\n"YELLOW_E"Hay Climb 3\t\t"LB_E"[/hayclimb3]");
 	strcat(line9, "\n"YELLOW_E"Hay Climb 4\t\t"LB_E"[/hayclimb4]\n"YELLOW_E"Bike Parkour 6\t\t"LB_E"[/bp6]\n"YELLOW_E"Bike Parkour 7\t\t"LB_E"[/bp7]\n"YELLOW_E"Bike Parkour 8\t\t"LB_E"[/bp8]\n"YELLOW_E"Quad Parkour 2\t\t"LB_E"[/quadparkour2]\n"YELLOW_E"Hay Climb 5\t\t"LB_E"[/hayclimb5]\n"YELLOW_E"Hay Climb 6\t\t"LB_E"[/hayclimb6]");
 	strcat(line9, "\n"YELLOW_E"Hay Climb 7\t\t"LB_E"[/hayclimb7]\n"YELLOW_E"Hay Climb 8\t\t"LB_E"[/hayclimb8]\n"YELLOW_E"Sanchez Parkour\t"LB_E"[/sparkour]\n"YELLOW_E"Sanchez Parkour 3\t"LB_E"[/sparkour3]\n"YELLOW_E"Bike Challenge 3\t"LB_E"[/bc3]\n"YELLOW_E"Quad Parkour 3\t\t"LB_E"[/quad3]\n"YELLOW_E"Parkour4\t\t"LB_E"[/parkour4]\n"YELLOW_E"Parkour5\t\t"LB_E"[/parkour5]\n"YELLOW_E"SkyDive 5\t\t"LB_E"[/skydive5]\n"YELLOW_E"SkyDive 6\t\t"LB_E"[/skydive6]\n"YELLOW_E"Parkour 6\t\t"LB_E"[/parkour6]\n\n"YELLOW_E"Parkour 7\t\t"LB_E"[/parkour7]\n"YELLOW_E"Monster Challenge 2\t"LB_E"[/mc2]\n"RED_E"Back");
-	ShowPlayerDialog(playerid, 32, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Challenges", line9, "Select", "Back");
+	ShowPlayerDialog(playerid, 32, DIALOG_STYLE_LIST, ""ORANGE_E"server: "WHITE_E"Challenges", line9, "Select", "Back");
 	return true;
 }
 CMD:tunes(playerid)
 {
 	if(!CanPlayerTeleport(playerid)) return true;
 	ShowPlayerDialog(playerid, 26, DIALOG_STYLE_LIST,
-		""ORANGE_E"mf: "WHITE_E"Tune Shops", ""YELLOW_E"Loco\t\t\t"LB_E"[/loco]\n"YELLOW_E"Arch Angels\t\t"LB_E"[/arch]\n"YELLOW_E"Transfender\t\t"LB_E"[/trans]\n"YELLOW_E"Pay'n'Spray\t\t"LB_E"[/ps]\n"RED_E"Back", "Select", "Back");
+		""ORANGE_E"server: "WHITE_E"Tune Shops", ""YELLOW_E"Loco\t\t\t"LB_E"[/loco]\n"YELLOW_E"Arch Angels\t\t"LB_E"[/arch]\n"YELLOW_E"Transfender\t\t"LB_E"[/trans]\n"YELLOW_E"Pay'n'Spray\t\t"LB_E"[/ps]\n"RED_E"Back", "Select", "Back");
 	return true;
 }
 CMD:misc(playerid)
 {
 	if(!CanPlayerTeleport(playerid)) return true;
 	new line5[800];
-	strcat(line5, ""RED_E"Interiors\t\t"LB_E"[/interiors]\n"YELLOW_E"mf Club\t\t"LB_E"[/club]\n"YELLOW_E"mf Bar\t\t"LB_E"[/bar]\n"YELLOW_E"Wangs\t\t\t"LB_E"[/wang]\n"YELLOW_E"Ottos\t\t\t"LB_E"[/otto]\n"YELLOW_E"Hippy\t\t\t"LB_E"[/hippy]\n"YELLOW_E"Truck Stop\t\t"LB_E"[/truckstop]\n"YELLOW_E"LS Dive\t\t"LB_E"[/LSdive]\n"YELLOW_E"Grotto\t\t\t"LB_E"[/grotto]\n"YELLOW_E"Andromeda\t\t"LB_E"[/andro]");
+	strcat(line5, ""RED_E"Interiors\t\t"LB_E"[/interiors]\n"YELLOW_E"server Club\t\t"LB_E"[/club]\n"YELLOW_E"server Bar\t\t"LB_E"[/bar]\n"YELLOW_E"Wangs\t\t\t"LB_E"[/wang]\n"YELLOW_E"Ottos\t\t\t"LB_E"[/otto]\n"YELLOW_E"Hippy\t\t\t"LB_E"[/hippy]\n"YELLOW_E"Truck Stop\t\t"LB_E"[/truckstop]\n"YELLOW_E"LS Dive\t\t"LB_E"[/LSdive]\n"YELLOW_E"Grotto\t\t\t"LB_E"[/grotto]\n"YELLOW_E"Andromeda\t\t"LB_E"[/andro]");
 	strcat(line5, "\n"YELLOW_E"Stadium\t\t"LB_E"[/stadium]\n"YELLOW_E"Underwater\t\t"LB_E"[/under]\n"YELLOW_E"ReV's Palace\t\t"LB_E"[/palace]\n"YELLOW_E"Tree House\t\t"LB_E"[/treehouse]\n"YELLOW_E"Underground Club\t"LB_E"[/uclub]\n"GREEN_E"Bank\t\t\t"LB_E"[/bank]\n"GREEN_E"LS Bank\t\t"LB_E"[/lsbank]\n"YELLOW_E"Hover\t\t\t"LB_E"[/hover]\n"YELLOW_E"Party\t\t\t"LB_E"[/party]\n"YELLOW_E"Niagara Falls\t\t"LB_E"[/niagara]\n"RED_E"Back");
-	ShowPlayerDialog(playerid, 28, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Misc", line5, "Select", "Back");
+	ShowPlayerDialog(playerid, 28, DIALOG_STYLE_LIST, ""ORANGE_E"server: "WHITE_E"Misc", line5, "Select", "Back");
 	return true;
 }
 
@@ -34331,7 +34327,7 @@ CMD:interiors(playerid)
 		Error(playerid, "You can't use this command in this area, type /leave.");
 		return true;
 	}
-	ShowPlayerDialog(playerid, INTERIORMENU, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Interiors","24/7's\nAirports\nAmmunations\nHouses\nHouses 2\nMissions\nStadiums\nCasinos\nShops\nGarages\nGirlfriends\nClothing/Barber Store\nResturants/Clubs\nNo Category\nBurglary\nBurglary 2\nGym\nDepartment\nWorld Locations", "Select", "Back");
+	ShowPlayerDialog(playerid, INTERIORMENU, DIALOG_STYLE_LIST, ""ORANGE_E"server: "WHITE_E"Interiors","24/7's\nAirports\nAmmunations\nHouses\nHouses 2\nMissions\nStadiums\nCasinos\nShops\nGarages\nGirlfriends\nClothing/Barber Store\nResturants/Clubs\nNo Category\nBurglary\nBurglary 2\nGym\nDepartment\nWorld Locations", "Select", "Back");
 	return true;
 }
 
@@ -34341,15 +34337,15 @@ CMD:races(playerid)
 	new line5[600];
 	strcat(line5, ""YELLOW_E"Race Map\t\t"LB_E"[/racemap]\n"YELLOW_E"RaceMap 2\t\t"LB_E"[/racemap2]\n"YELLOW_E"Kart Track\t\t"LB_E"[/karttrack]\n"YELLOW_E"LS Drag\t\t"LB_E"[/drag]\n"YELLOW_E"Race Track\t\t"LB_E"[/racetrack]\n"YELLOW_E"Race Track 2\t\t"LB_E"[/racetrack2]\n"YELLOW_E"Quad Race\t\t"LB_E"[/quadrace]\n"YELLOW_E"RC Track\t\t"LB_E"[/rctrack]\n");
 	strcat(line5, ""YELLOW_E"RC Track 2\t\t"LB_E"[/rctrack2]\n"RED_E"Back");
-	ShowPlayerDialog(playerid, 29, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Races", line5, "Select", "Back");
+	ShowPlayerDialog(playerid, 29, DIALOG_STYLE_LIST, ""ORANGE_E"server: "WHITE_E"Races", line5, "Select", "Back");
 	return true;
 }
 CMD:newmaps(playerid)
 {
 	if(!CanPlayerTeleport(playerid)) return true;
 	new line8[800];
-	strcat(line8, ""YELLOW_E"Party Map\t\t"LB_E"[/party]\n"YELLOW_E"mf Island\t\t"LB_E"[/mfisland]\n"YELLOW_E"Monster Challenge 2\t\t"LB_E"[/mc2]\n"YELLOW_E"Regular Lounge\t\t"LB_E"[/rlounge]\n"RED_E"Back");
-	ShowPlayerDialog(playerid, 31, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"New Maps", line8, "Select", "Back");
+	strcat(line8, ""YELLOW_E"Party Map\t\t"LB_E"[/party]\n"YELLOW_E"server Island\t\t"LB_E"[/serverisland]\n"YELLOW_E"Monster Challenge 2\t\t"LB_E"[/mc2]\n"YELLOW_E"Regular Lounge\t\t"LB_E"[/rlounge]\n"RED_E"Back");
+	ShowPlayerDialog(playerid, 31, DIALOG_STYLE_LIST, ""ORANGE_E"server: "WHITE_E"New Maps", line8, "Select", "Back");
 	return true;
 }
 CMD:minigame(playerid) return cmd_minigames(playerid);
@@ -34374,7 +34370,7 @@ CMD:minigames(playerid)
 	strcat(line3, line7);
 
 
-	ShowPlayerDialog(playerid, 33, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Minigames", line3, "Select", "Back");
+	ShowPlayerDialog(playerid, 33, DIALOG_STYLE_LIST, ""ORANGE_E"server: "WHITE_E"Minigames", line3, "Select", "Back");
 	return true;
 }
 
@@ -34454,7 +34450,7 @@ CMD:lounge(playerid)
 	if(!CanPlayerTeleport(playerid)) return true;
 
 	TelePlayer(playerid, -2211.8704,63.7226,-76.7872,275.9536);
-	TeleMSG(playerid, "mf Lounge (/lounge)");
+	TeleMSG(playerid, "server Lounge (/lounge)");
 	return true;
 }
 
@@ -34521,7 +34517,7 @@ CMD:skyroad(playerid)
 	TeleMSG(playerid, "SkyRoad (/skyroad)");
 	return true;
 }*/
-CMD:mfisland(playerid)
+CMD:serverisland(playerid)
 {
 	if(!CanPlayerTeleport(playerid)) return true;
 	if(GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
@@ -34532,7 +34528,7 @@ CMD:mfisland(playerid)
 	{
 		SetPlayerPosition(playerid, 855.2933, 5008.4556, 32.1002, 0.0);
 	}
-	TeleMSG(playerid, "mf Island (/mfisland)");
+	TeleMSG(playerid, "server Island (/serverisland)");
 	return true;
 }
 CMD:lc(playerid) return cmd_liberty(playerid);
@@ -35796,7 +35792,7 @@ CMD:drifts(playerid)
 {
 	if(!CanPlayerTeleport(playerid)) return true;
 	ShowPlayerDialog(playerid, 27, DIALOG_STYLE_LIST,
-		""ORANGE_E"mf: "WHITE_E"Drifts", ""YELLOW_E"LV Drift\t\t\t"LB_E"[/lvdrift]\n"YELLOW_E"San Fierro Drift\t\t"LB_E"[/sfdrift]\n"YELLOW_E"Drift Island\t\t"LB_E"[/driftisland)\n"YELLOW_E"Drift City\t\t"LB_E"[/dc]\n"RED_E"Back", "Select", "Back");
+		""ORANGE_E"server: "WHITE_E"Drifts", ""YELLOW_E"LV Drift\t\t\t"LB_E"[/lvdrift]\n"YELLOW_E"San Fierro Drift\t\t"LB_E"[/sfdrift]\n"YELLOW_E"Drift Island\t\t"LB_E"[/driftisland)\n"YELLOW_E"Drift City\t\t"LB_E"[/dc]\n"RED_E"Back", "Select", "Back");
 	return true;
 }
 
@@ -37675,7 +37671,7 @@ CMD:acmds(playerid)
 		/airbreak /createvehicle /givepremium /killall /muteall /setgroupscore /getfps");
 
 	strcat(line3, "\n\n"PINK_E"Click on any player on the tab menu to open up the admin panel.");
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "YELLOW_E"Staff Commands", line3, "OK","");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "YELLOW_E"Staff Commands", line3, "OK","");
 	return true;
 }
 CMD:getfps(playerid, params[])
@@ -37754,7 +37750,7 @@ CMD:hcmds(playerid)
 	str = "";
 	strcat(str, ""WHITE_E"Helper commands:"LB2_E"\n\
 	/event /eventkick /forcerespawn /forcerules /h /hsay /(un)jail /loadrace /(un)mute /questions /reply /slap /warn /checkweeklytime");
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "YELLOW_E"Helper Commands", str, "OK","");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "YELLOW_E"Helper Commands", str, "OK","");
 	return true;
 }
 
@@ -37764,7 +37760,7 @@ CMD:devcmds(playerid)
 	str = "";
 	strcat(str, ""WHITE_E"Helper commands:"LB2_E"\n\
 	/devkickplayers /devann /devgmx /devlock");
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "YELLOW_E"Helper Commands", str, "OK","");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "YELLOW_E"Helper Commands", str, "OK","");
 	return true;
 }
 
@@ -45123,7 +45119,7 @@ CMD:invite(playerid)
 	format(str, sizeof(str), ""ORANGE_E"Question of the day!:\n\n"LB2_E"%s", tmp);
 	foreach(new ii : Player)
 	{
-		ShowPlayerDialog(ii, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""LB2_E"mf: "RED_E"Announcement", str, "Yes", "Yes");
+		ShowPlayerDialog(ii, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""LB2_E"server: "RED_E"Announcement", str, "Yes", "Yes");
 	}
 	format(str, sizeof(str), "4>> 3 %s(%i) announced3 '%s'", pName[playerid], playerid, tmp);
 	IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
@@ -45139,7 +45135,7 @@ CMD:ann4(playerid, params[])
 		Usage(playerid, "/ann4 <msg>");
 		return true;
 	}
-	format(str, sizeof(str), ""RED_E":: "WHITEP_E"mf "RED_E":: "LB2_E"%s", tmp);
+	format(str, sizeof(str), ""RED_E":: "WHITEP_E"server "RED_E":: "LB2_E"%s", tmp);
 	SendClientMessageToAll(COLOR_LB, str);
 	return true;
 }
@@ -45514,7 +45510,7 @@ CMD:developers(playerid, params[])
 			displayed = displayed + 1;
 		}
 	}
-	format(line3, sizeof(line3), "%s\n\n\n"WHITE_E"You can suggest new features and report bugs at mfserver.com/forums!", line3);
+	format(line3, sizeof(line3), "%s\n\n\n"WHITE_E"You can suggest new features and report bugs at serverserver.com/forums!", line3);
 
 	ShowPlayerDialog(playerid, 16, DIALOG_STYLE_MSGBOX, str, line3, "Close", "");
 
@@ -45574,7 +45570,7 @@ CMD:mappers(playerid, params[])
 			displayed = displayed + 1;
 		}
 	}
-	format(line3, sizeof(line3), "%s\n\n\n"WHITE_E"You can suggest new features and report bugs at mfserver.com/forums!", line3);
+	format(line3, sizeof(line3), "%s\n\n\n"WHITE_E"You can suggest new features and report bugs at serverserver.com/forums!", line3);
 
 	ShowPlayerDialog(playerid, 16, DIALOG_STYLE_MSGBOX, str, line3, "Close", "");
 
@@ -47180,7 +47176,7 @@ CMD:loadrace(playerid, params[])
 		"LB2_E"Bigfoot\n"LB2_E"Bone\n"LB2_E"Tierra\n"LB2_E"Catalina\n"LB2_E"Quarry\n"LB2_E"Madness\n"LB2_E"LSmadness\n"LB2_E"Rock\n"LB2_E"Flint\n"LB2_E"Graveyard\n"LB2_E"UpDown\n"LB2_E"Chinarun\n"LB2_E"UpChilliad\n"LB2_E"Skyfall\n"LB2_E"GoingtoSF\n"LB2_E"Cesar");
 		strcat(line2, "\n"LB2_E"Badlands\n"LB2_E"NFS\n"LB2_E"Drag\n"LB2_E"Drag2\n"LB2_E"County\n"LB2_E"LsDrag\n"LB2_E"Boatrace\n"LB2_E"Smuggler\n"LB2_E"CountryRun\n"LB2_E"Mexico\n"LB2_E"8Track\n"LB2_E"DirtRace\n"LB2_E"Bandit\n"LB2_E"Liberty\n"LB2_E"LVDrag2\n"LB2_E"LsDrag2\n"LB2_E"Beach2\n"LB2_E"Circuit_LS\n"LB2_E"Canal\n"LB2_E"NP2");
 		strcat(line2, "\n"LB2_E"Roamer\n"LB2_E"VettelCircle\n"LB2_E"Fierro\n"LB2_E"ShortDrag\n"LB2_E"Detour\n"LB2_E"Ascension\n"LB2_E"VagosCircuit\n"LB2_E"CarparkShowdown\n"LB2_E"AlleyFreestyle\n"LB2_E"Meltdown\n"LB2_E"RaceInChina\n"LB2_E"Speedster\n"LB2_E"TrollBridge\n"LB2_E"MissionaryHillGP\n"LB2_E"Wallrider\n"LB2_E"GapTheBridge");
-		ShowPlayerDialog(playerid, 163, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Race List (76 Races)", line2, "Start", "Close");
+		ShowPlayerDialog(playerid, 163, DIALOG_STYLE_LIST, ""ORANGE_E"server: "WHITE_E"Race List (76 Races)", line2, "Start", "Close");
 		return true;
 	}
 
@@ -47228,7 +47224,7 @@ CMD:loadparkour(playerid, params[])
 		new line2[1500];
 		strcat(line2, ""LB2_E"Grove\n"LB2_E"Kinciad\n"LB2_E"Factory\n"LB2_E"Chinarun\n"LB2_E"Troll3\n"LB2_E"Niagara\n"LB2_E"SfSprint\n"LB2_E"BridgeSprint\n"LB2_E"Parkour5\n"LB2_E"Cicling\n"LB2_E"Stamina\n"LB2_E"KeyboardBreaker\n"LB2_E"Grove Street\n"LB2_E"Castle walls\n"LB2_E"KeyboardBreaker2\n"LB2_E"GoldClub\n"LB2_E"GetToPizza\n"LB2_E"BeFirst");
 		strcat(line2, "\n"LB2_E"Troll4\n"LB2_E"Troll5\n"LB2_E"Swim\n"LB2_E"Hayclimb\n"LB2_E"AroundTheBar\n"LB2_E"ChilliadExtra\n"LB2_E"1Million\n"LB2_E"AA_Race\n");
-		ShowPlayerDialog(playerid, 165, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "WHITE_E"Parkour list (24 Races)", line2, "Start", "Close");
+		ShowPlayerDialog(playerid, 165, DIALOG_STYLE_LIST, ""ORANGE_E"server: "WHITE_E"Parkour list (24 Races)", line2, "Start", "Close");
 		return true;
 	}
 
@@ -47326,10 +47322,10 @@ CMD:parkourlist(playerid) {
 	}
 
 	if(!count)
-		ShowPlayerDialog(playerid, 9999, DIALOG_STYLE_LIST, "mf - Parkour List", "There are currently no participants in the parkour!", "Ok", "");
+		ShowPlayerDialog(playerid, 9999, DIALOG_STYLE_LIST, "server - Parkour List", "There are currently no participants in the parkour!", "Ok", "");
 
 	else
-		ShowPlayerDialog(playerid, 9999, DIALOG_STYLE_LIST, "mf - Parkour List", str, "Ok", "");
+		ShowPlayerDialog(playerid, 9999, DIALOG_STYLE_LIST, "server - Parkour List", str, "Ok", "");
 
 	return 1;
 }
@@ -47521,7 +47517,7 @@ CMD:join(playerid)
 			{
 				SetPlayerPos(playerid, RaceCheckpoints[0][0], RaceCheckpoints[0][1] + random(7), RaceCheckpoints[0][2] + 1);
 				SetPlayerFacingAngle(playerid, Angle2D(RaceCheckpoints[0][0], RaceCheckpoints[0][1], RaceCheckpoints[1][0], RaceCheckpoints[1][1]));
-				ShowPlayerDialog(playerid, 3131, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "LB_E"Vehicle List", ""PINK_E"Special Vehicles\n"LG_E"Bikes\n"WHITE_E"Convertibles\nIndustrial\nLowriders\nOff Road\nPublic Service Vehicles\nSaloons\n"LG_E"Sport Vehicles\n"WHITE_E"Station Wagons\nUnique Vehicles", "Next", "Exit");
+				ShowPlayerDialog(playerid, 3131, DIALOG_STYLE_LIST, ""ORANGE_E"server: "LB_E"Vehicle List", ""PINK_E"Special Vehicles\n"LG_E"Bikes\n"WHITE_E"Convertibles\nIndustrial\nLowriders\nOff Road\nPublic Service Vehicles\nSaloons\n"LG_E"Sport Vehicles\n"WHITE_E"Station Wagons\nUnique Vehicles", "Next", "Exit");
 				SendClientMessage(playerid, COLOR_RED, "{FFFFFF}["LB_E"RACE{FFFFFF}] "ORANGE_E"Spawn a vehicle to race with. You must have a vehicle during the race.");
 			}
 		}
@@ -47555,7 +47551,7 @@ CMD:join(playerid)
 		{
 			SetPlayerPos(playerid, RaceCheckpoints[0][0], RaceCheckpoints[0][1] + random(7), RaceCheckpoints[0][2] + 1);
 			SetPlayerFacingAngle(playerid, Angle2D(RaceCheckpoints[0][0], RaceCheckpoints[0][1], RaceCheckpoints[1][0], RaceCheckpoints[1][1]));
-			ShowPlayerDialog(playerid, 3131, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "LB_E"Vehicle List", ""PINK_E"Special Vehicles\n"LG_E"Bikes\n"WHITE_E"Convertibles\nIndustrial\nLowriders\nOff Road\nPublic Service Vehicles\nSaloons\n"LG_E"Sport Vehicles\n"WHITE_E"Station Wagons\nUnique Vehicles", "Next", "Exit");
+			ShowPlayerDialog(playerid, 3131, DIALOG_STYLE_LIST, ""ORANGE_E"server: "LB_E"Vehicle List", ""PINK_E"Special Vehicles\n"LG_E"Bikes\n"WHITE_E"Convertibles\nIndustrial\nLowriders\nOff Road\nPublic Service Vehicles\nSaloons\n"LG_E"Sport Vehicles\n"WHITE_E"Station Wagons\nUnique Vehicles", "Next", "Exit");
 			SendClientMessage(playerid, COLOR_RED, "{FFFFFF}["LB_E"RACE{FFFFFF}] "ORANGE_E"Spawn a vehicle to race with. You must have a vehicle during the race.");
 		}
 	}
@@ -50584,7 +50580,7 @@ function CheckBan(playerid)
 			InfoTD_MSG(playerid, 5000, "~r~~h~You are banned from this server!");
 			for(new l; l < 20; l++) SendClientMessage(playerid, COLOR_DARK, "\n");
 			SendClientMessage(playerid, COLOR_RED, "You are banned from this server!");
-			format(line, sizeof(line), ""RED_E"You are banned from this server!\n\n"LB2_E"Ban Info:\n"RED_E"Name: "GREY2_E"%s\n"RED_E"IP: "GREY2_E"%s\n"RED_E"Admin: "GREY2_E"%s\n"RED_E"Ban Date: "GREY2_E"%s\n"RED_E"Ban Reason: "GREY2_E"%s\n"RED_E"Ban Time: "GREY2_E"%s\n\n"WHITE_E"Feel that you were wrongfully banned? Appeal at mfserver.com/forums", pName[playerid], PlayerIP, PlayerName, tmp, Reason, banTime);
+			format(line, sizeof(line), ""RED_E"You are banned from this server!\n\n"LB2_E"Ban Info:\n"RED_E"Name: "GREY2_E"%s\n"RED_E"IP: "GREY2_E"%s\n"RED_E"Admin: "GREY2_E"%s\n"RED_E"Ban Date: "GREY2_E"%s\n"RED_E"Ban Reason: "GREY2_E"%s\n"RED_E"Ban Time: "GREY2_E"%s\n\n"WHITE_E"Feel that you were wrongfully banned? Appeal at serverserver.com/forums", pName[playerid], PlayerIP, PlayerName, tmp, Reason, banTime);
 			ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""RED_E"BANNED", line, "Exit", "");
 			KickEx(playerid);
 			return 1;
@@ -50700,7 +50696,7 @@ public CheckManualBan(playerid)
 		InfoTD_MSG(playerid, 5000, "~r~~h~You are banned from this server!");
 		for(new l; l < 20; l++) SendClientMessage(playerid, COLOR_DARK, "\n");
 		SendClientMessage(playerid, COLOR_RED, "You are banned from this server!");
-		format(line, sizeof(line), ""RED_E"You are banned from this server!\n\n"LB2_E"Ban Info:\n"RED_E"Name: "GREY2_E"%s\n"RED_E"IP: "GREY2_E"%s\n"RED_E"Admin: "GREY2_E"%s\n"RED_E"Ban Date: "GREY2_E"%s\n"RED_E"Ban Reason: "GREY2_E"%s\n"RED_E"Ban Time: "GREY2_E"%s\n\n"WHITE_E"Feel that you were wrongfully banned? Appeal at mfserver.com/forums", pName[playerid], PlayerIP, giveplayer, tmp, Reason, banTime);
+		format(line, sizeof(line), ""RED_E"You are banned from this server!\n\n"LB2_E"Ban Info:\n"RED_E"Name: "GREY2_E"%s\n"RED_E"IP: "GREY2_E"%s\n"RED_E"Admin: "GREY2_E"%s\n"RED_E"Ban Date: "GREY2_E"%s\n"RED_E"Ban Reason: "GREY2_E"%s\n"RED_E"Ban Time: "GREY2_E"%s\n\n"WHITE_E"Feel that you were wrongfully banned? Appeal at serverserver.com/forums", pName[playerid], PlayerIP, giveplayer, tmp, Reason, banTime);
 		ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""RED_E"BANNED", line, "Exit", "");
 
 		// Update Banned IP
@@ -50883,11 +50879,11 @@ public IRC_ConnectDelay(tempid)
 
 IRC_QuitBots()
 {
-	IRC_Quit(ircBot[0], "mfserver.com (server restarting)");
-	IRC_Quit(ircBot[1], "mfserver.com (server restarting)");
-	IRC_Quit(ircBot[2], "mfserver.com (server restarting)");
-	IRC_Quit(ircBot[3], "mfserver.com (server restarting)");
-	IRC_Quit(ircBot[4], "mfserver.com (server restarting)");
+	IRC_Quit(ircBot[0], "serverserver.com (server restarting)");
+	IRC_Quit(ircBot[1], "serverserver.com (server restarting)");
+	IRC_Quit(ircBot[2], "serverserver.com (server restarting)");
+	IRC_Quit(ircBot[3], "serverserver.com (server restarting)");
+	IRC_Quit(ircBot[4], "serverserver.com (server restarting)");
 }
 
 public IRC_OnConnect(botid)
@@ -50913,10 +50909,10 @@ public IRC_OnJoinChannel(botid, channel[])
 
 	if(botid == ircBot[0] && !strcmp(channel, IRC_CHANNEL, true))
 	{
-		IRC_GroupSay(ircGroup, IRC_CHANNEL, "2Visit our site at 3mfserver.com!");
-		IRC_GroupSay(ircGroup, IRC_CHANNEL, "3mf2,0 is running at samp.mfserver.com");
+		IRC_GroupSay(ircGroup, IRC_CHANNEL, "2Visit our site at 3serverserver.com!");
+		IRC_GroupSay(ircGroup, IRC_CHANNEL, "3server2,0 is running at samp.serverserver.com");
 		IRC_GroupSay(ircGroup, IRC_aCHANNEL, "2This is the staff only IRC channel.");
-		IRC_GroupSay(ircGroup, IRC_aCHANNEL, "3mf2,0 is running at samp.mfserver.com");
+		IRC_GroupSay(ircGroup, IRC_aCHANNEL, "3server2,0 is running at samp.serverserver.com");
 	}
 }
 
@@ -52180,11 +52176,11 @@ IRCCMD:die(botid, channel[], user[], host[], params[])
 	format(str, sizeof(str), ""SERVER_INITIALS" %s(IRC) has disconnected the IRC echo bots.", user);
 	SendClientMessageToAll(COLOR_GREY, str);
 
-	IRC_Quit(ircBot[0], "" "mfserver.com (!die)");
-	IRC_Quit(ircBot[1], "" "mfserver.com (!die)");
-	IRC_Quit(ircBot[2], "" "mfserver.com (!die)");
-	IRC_Quit(ircBot[3], "" "mfserver.com (!die)");
-	IRC_Quit(ircBot[4], "" "mfserver.com (!die)");
+	IRC_Quit(ircBot[0], "" "serverserver.com (!die)");
+	IRC_Quit(ircBot[1], "" "serverserver.com (!die)");
+	IRC_Quit(ircBot[2], "" "serverserver.com (!die)");
+	IRC_Quit(ircBot[3], "" "serverserver.com (!die)");
+	IRC_Quit(ircBot[4], "" "serverserver.com (!die)");
 	return true;
 }
 
@@ -52244,7 +52240,7 @@ IRCCMD:asay(botid, channel[], user[], host[], params[])
 	format(str, sizeof(str), ""RED_E"* "YELLOW_E"Administrator %s on IRC: "WHITEP_E"%s", user, params);
 	SendClientMessageToAll(COLOR_RED, str);
 
-	format(str, sizeof(str), "2mf3 IRC Admin (%s): 4%s", user, params);
+	format(str, sizeof(str), "2server3 IRC Admin (%s): 4%s", user, params);
 	IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
 
 	return true;
@@ -52303,7 +52299,7 @@ IRCCMD:ban(botid, channel[], user[], host[], params[])
 	SendClientMessage(otherid, COLOR_GREY2, str);
 	format(str, sizeof(str), "The time is %02d/%02d/%d %02d:%02d", day, month, year, hour, minute);
 	SendClientMessage(otherid, COLOR_GREY2, str);
-	format(str, sizeof(str), "Go to mfserver.com/forums to appeal your ban. Include a screenshot of your ban.");
+	format(str, sizeof(str), "Go to serverserver.com/forums to appeal your ban. Include a screenshot of your ban.");
 	SendClientMessage(otherid, COLOR_GREY2, str);
 	SetPlayerPosition(otherid, 405.1100,2474.0784,35.7369,360.0000);
 	SetPVarInt(otherid, "pRemoved", 1);
@@ -52365,7 +52361,7 @@ IRCCMD:tempban(botid, channel[], user[], host[], params[])
 	SendClientMessage(otherid, COLOR_GREY2, str);
 	format(str, sizeof(str), "The time is %02d/%02d/%d %02d:%02d", day, month, year, hour, minute);
 	SendClientMessage(otherid, COLOR_GREY2, str);
-	format(str, sizeof(str), "Go to mfserver.com/forums to appeal your ban. Include a screenshot of your ban.");
+	format(str, sizeof(str), "Go to serverserver.com/forums to appeal your ban. Include a screenshot of your ban.");
 	SendClientMessage(otherid, COLOR_GREY2, str);
 	if(datez != 0)
 	{
@@ -52527,7 +52523,7 @@ IRCCMD:botnick(botid, channel[], user[], host[], params[])
 IRCCMD:info(botid, channel[], user[], host[], params[])
 {
 	IRC_GroupSay(ircGroup, channel, "7- Server Information -");
-	IRC_GroupSay(ircGroup, channel, "4IP Address:17 samp.mfserver.com");
+	IRC_GroupSay(ircGroup, channel, "4IP Address:17 samp.serverserver.com");
 	format(str, sizeof(str), "4Players:17 %d/%d", Iter_Count(Player), GetMaxPlayers());
 	IRC_GroupSay(ircGroup, channel, str);
 
@@ -53367,7 +53363,7 @@ IsVehicleOneSeater(playerid, vehicleid)
 
 HoldObjects(playerid)
 {
-	ShowPlayerDialog(playerid, DIALOG_HOLD+20, DIALOG_STYLE_LIST, ""ORANGE_E"mf: "LB_E"Holding Objects",
+	ShowPlayerDialog(playerid, DIALOG_HOLD+20, DIALOG_STYLE_LIST, ""ORANGE_E"server: "LB_E"Holding Objects",
 	""dot"Animals\n"dot"Weapons and Tools\n"dot"Cop Gear\n"dot"HeadGear\n"dot"Glasses\n"dot"Bandanna\n"dot"Masks\n"dot"Watches\n"dot"Others "PINK_E"(New!)\n"dot""ORANGE_E"Toys "WHITE_E"(Permanent)\n"dot""RED_E"Remove Objects\n\
 	","Select", "Exit");
 }
@@ -54538,7 +54534,7 @@ KillStreak(playerid)
 					case 0: str = "OH MY GOD.";
 					case 1: str = "Rest in peace.";
 					case 2: str = "Just wow!";
-					case 3: str = "RIP mf.";
+					case 3: str = "RIP server.";
 					case 4: str = "Amazing.";
 				}
 				format(str, sizeof(str), "**[Killstreak]** %s (%i) is on a kill streak with %s, %s", pName[playerid], playerid, killStreak[playerid], str);
@@ -54754,7 +54750,7 @@ SendPlayerPM(p1, p2, msg[])
 	}
 	if(dotCount >= 2 && numCount >= 7)
 	{
-		if(strfind(msg, "samp.mfserver.com") == -1)
+		if(strfind(msg, "samp.serverserver.com") == -1)
 		{
 			format(str, sizeof(str), "* ADMIN-MSG: "GREY_E"%s(%i) has attempted to advertise! (msg: %s)", pName[p1], p1, msg);
 			SendAdminMessage(COLOR_RED, str);
@@ -55477,7 +55473,7 @@ CMD:mylabels(playerid)
 	}
 	if(found == 0) return Error(playerid, "You don't own any labels yet. use /vlabel to create some of them!");
 	format(string, sizeof(string), ""RED_E"Id\t "RED_E"Text\n%s", string);
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_TABLIST_HEADERS, ""RED_E"mf: "WHITEP_E"Labels", string, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_TABLIST_HEADERS, ""RED_E"server: "WHITEP_E"Labels", string, "Close", "");
 	return true;
 }
 
@@ -55496,7 +55492,7 @@ CMD:vlabels(playerid)
 	}
 	if(found == 0) return Error(playerid, "There's no labels created yet.");
 	format(string, sizeof(string), ""RED_E"Id\t "RED_E"Owner\t "RED_E"RegId\t "RED_E"Text\n%s", string);
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_TABLIST_HEADERS, ""RED_E"mf: "WHITEP_E"Labels", string, "Close", "");
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_TABLIST_HEADERS, ""RED_E"server: "WHITEP_E"Labels", string, "Close", "");
 	return true;
 }
 
@@ -55732,7 +55728,7 @@ GivePlayerLevelRewards(playerid, level)
 
 CMD:ranks(playerid)
 {
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_TABLIST_HEADERS, ""RED_E"mf: "WHITEP_E"Ranks", ""RED_E"Name\t "RED_E"Requirement\t "RED_E"Rewards\n\
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_TABLIST_HEADERS, ""RED_E"server: "WHITEP_E"Ranks", ""RED_E"Name\t "RED_E"Requirement\t "RED_E"Rewards\n\
 	"LB_E"Little Clucker\t"RED_E"» "WHITE_E"0 Score.\t"RED_E"» "WHITE_E"None\n\
 	"LB_E"Newbie\t"RED_E"» "WHITE_E"500 Score.\t"RED_E"» "WHITE_E"25 Cookies\n\
 	"LB_E"Hobo\t"RED_E"» "WHITE_E"1,000 Score.\t"RED_E"» "WHITE_E"Bet Max: $25K, 50 Cookies\n\
@@ -55792,7 +55788,7 @@ public OnRaceDataQuery(playerid)
 		format(string, sizeof(string), "%s%s\t%s\t%01d:%01d\t%02d-%02d-%02d %02d:%02d:%02d\n", string, tmp, race, time, times, y, m, d, h, time_min, s);
 	}
 	format(string, sizeof(string), "Name\tRace\tTime\tDate\n%s", string);
-	ShowPlayerDialog(playerid, 9999, DIALOG_STYLE_TABLIST_HEADERS, ""RED_E"mf: "WHITE_E"Race Records", string, "OK", "");
+	ShowPlayerDialog(playerid, 9999, DIALOG_STYLE_TABLIST_HEADERS, ""RED_E"server: "WHITE_E"Race Records", string, "OK", "");
 	return true;
 }
 
@@ -55872,7 +55868,7 @@ CMD:specialskins(playerid)
 {
 	//if(!pLogged[playerid]) return Error(playerid, "You should be logged in to use this command.");
 	//if(pPremium[playerid] < 2) return Error(playerid, "You can't use this command since you are not premium 2+");
-	ShowPlayerDialog(playerid, DIALOG_SPECIAL_SKINS, DIALOG_STYLE_LIST, ""RED_E"mf: "WHITE_E"Special Skins",
+	ShowPlayerDialog(playerid, DIALOG_SPECIAL_SKINS, DIALOG_STYLE_LIST, ""RED_E"server: "WHITE_E"Special Skins",
 	"Donald Trump\n\
 	Dutch Police\n\
 	Alan Walker\n\
@@ -55887,7 +55883,7 @@ CMD:staffskins(playerid)
 {
 	//if(!pLogged[playerid]) return Error(playerid, "You should be logged in to use this command.");
 	//if(pAdmin[playerid] == 0) return Error(playerid, "You can't use this command since you are not admin");
-	ShowPlayerDialog(playerid, DIALOG_SPECIAL_SKINS+2, DIALOG_STYLE_TABLIST_HEADERS, ""RED_E"mf: "WHITE_E"Staff Skins",
+	ShowPlayerDialog(playerid, DIALOG_SPECIAL_SKINS+2, DIALOG_STYLE_TABLIST_HEADERS, ""RED_E"server: "WHITE_E"Staff Skins",
 	"Owner\t Skin Name\n\
 	euno\t BFORI\n\
 	Anicetus\t Doctor Strange\n\
@@ -55903,7 +55899,7 @@ CMD:staffskins(playerid)
 CMD:gtaskins(playerid)
 {
 	//if(!pLogged[playerid]) return Error(playerid, "You should be logged in to use this command.");
-	ShowPlayerDialog(playerid, DIALOG_SPECIAL_SKINS+1, DIALOG_STYLE_LIST, ""RED_E"mf: "WHITE_E"GTA Skins",
+	ShowPlayerDialog(playerid, DIALOG_SPECIAL_SKINS+1, DIALOG_STYLE_LIST, ""RED_E"server: "WHITE_E"GTA Skins",
 	"\n\
 	Trevor Philips\n\
 	Michael De Santa\n\
@@ -56042,7 +56038,7 @@ public OnPlayerCMDBlockCheck(playerid)
 	cache_get_field_content(0, "Reason", tmp);
 	new z_time = cache_get_field_content_int(0, "Time");
 	format(query, sizeof(query), "Name: %s\nAdmin: %s\nReason: %s\nTime: %d", str, giveplayer, tmp, z_time);
-	ShowPlayerDialog(playerid, 9999, DIALOG_STYLE_LIST, ""RED_E"mf: "WHITE_E"Command Blocked List", query, "OK", "");
+	ShowPlayerDialog(playerid, 9999, DIALOG_STYLE_LIST, ""RED_E"server: "WHITE_E"Command Blocked List", query, "OK", "");
 	return 1;
 }
 
@@ -56116,7 +56112,7 @@ stock SpawnGifts(count)
 {
 	for(new i = 0; count > i; i++)
 	{
-		if(i > MAX_GIFTS) return print("[mf::Gifts]: Cannot spawn more gifts (Error: max excceded).");
+		if(i > MAX_GIFTS) return print("[server::Gifts]: Cannot spawn more gifts (Error: max excceded).");
 		if(GiftsPickup[i] == -1)
 		{
 			new brk = 0, Float:x, Float:y, Float:z;
@@ -56263,7 +56259,7 @@ CMD:gifts(playerid)
 	SendClientMessage(playerid, -1, str);
 	SendClientMessage(playerid, -1, ""GREEN_E"[xMasGift]: "RED_E"This offer is limited, and will end very soon, so be fast!");
 
-	ShowPlayerDialog(playerid, 9999, DIALOG_STYLE_LIST, ""RED_E"mf: "WHITEP_E"Gifts", "\
+	ShowPlayerDialog(playerid, 9999, DIALOG_STYLE_LIST, ""RED_E"server: "WHITEP_E"Gifts", "\
 	"RED_E"» "WHITE_E"Random Cash   (range: 1K - 10K)\n\
 	"RED_E"» "WHITE_E"Random Score  (range: 1 - 10)\n\
 	"RED_E"» "WHITE_E"Random Cookie (range: 10 - 100)\n\
@@ -56438,7 +56434,7 @@ function CheckActivity(playerid)
 		format(string, sizeof(string), "%s\n%s\t%d\t%d\t%d", string, name, level, hours, time);
 	}
 	format(string, sizeof(string), "Name\tLevel\tHours\tMinutes%s", string);
-	ShowPlayerDialog(playerid, 9999, DIALOG_STYLE_TABLIST_HEADERS, ""RED_E"mf: "WHITE_E"Activity", string, "OK", "");
+	ShowPlayerDialog(playerid, 9999, DIALOG_STYLE_TABLIST_HEADERS, ""RED_E"server: "WHITE_E"Activity", string, "OK", "");
 	return 1;
 }
 
@@ -57209,7 +57205,7 @@ CMD:new(playerid)
 	"WHITE_E"- Thanks to Altair, Naranja, Akira, Nerve, Chris, Lilkapaa, and d00m for existing. Oh sec - someone named altair too? hmm\n\
 	"RED_E"NOTE: Check forum to view the full list of updates");
 
-	ShowPlayerDialog(playerid, 369, DIALOG_STYLE_MSGBOX, ""ORANGE_E"mf: "WHITE_E"Build "BUILD"",dialogstring ,"Exit", "");
+	ShowPlayerDialog(playerid, 369, DIALOG_STYLE_MSGBOX, ""ORANGE_E"server: "WHITE_E"Build "BUILD"",dialogstring ,"Exit", "");
 
 	return true;
 }
