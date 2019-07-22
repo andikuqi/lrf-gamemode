@@ -5,11 +5,13 @@ It is released under the MIT license, please read the license before you continu
 
 ## How to use
 - xSF has always been built to run on a Linux environment. The repository is not up to date with Windows plugins, however the Linux (Debian 8) plugins from the production server has been included in the `plugins` folder in the repo. We recommend you running Debian 7 --> to avoid UDP packet issues due to kernel issues on Ubuntu distros. If you run Windows based host OS's, there is no guarantee it works, but it should not be a problem.
-- Insert mysql and IRC information as you wish and need in `gamemodes/xSF/server/server_config.inc` (Passwords, IP's and usernames along with channels, bot names and channel names)
+- Insert mysql and IRC information as you wish and need in `gamemodes/base/server/server_config.inc` (Passwords, IP's and usernames along with channels, bot names and channel names)
 - change the rcon password in `server.cfg` --> and don't forget to change the URL for website, etc.
 - The current `server.cfg` is identical to how the production server used plugins, etc.
-- The `database_structure.sql` file contains all the tables (except for a few from build 60's update, as I forgot to dump the data before the host expired..). Keep an eye in the `mysql_log.txt`, it is related to group structures and a few other minor things. Report back so I can have this fixed.
-- Replace "Server"  with your server name. (Find and replace all is useful for this)
+- The `database_structure.sql` file contains all the tables (except for a few from build 60's update)
+- In the database, enter the playerdata and add the following float fields: pSpawnX, pSpawnY, pSpawnZ and pSpawnA. Make them default to 0.0. (Not Null, this will crash the script..)
+- Replace "Server"  with your server name. (Change the variable in the gamemode - on line 58 and 59 you will find it)
+- - NB! You will still see occurences of xSF around on the map and textdraws. Please edit this on your own. 
 
 
 ## Other
