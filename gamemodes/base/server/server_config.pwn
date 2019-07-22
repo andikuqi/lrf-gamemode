@@ -6,7 +6,7 @@
 
 //=== PLEASE CHANGE THIS ===============
 #define BIND_MAIN "CHANGE ME TO YOUR PUBLIC IP"
-if TEST_SERVER == 0 //production, main server (where players join)
+#if TEST_SERVER == 0 //production, main server (where players join)
 	#define MYSQL_HOST "" //if on same server, "localhost" is used here.
 	#define MYSQL_USER "" //mysql user - DO NOT USE ROOT!!!! (Make a user that does not have access to f.ex "DROP")
 	#define MYSQL_PASS "" //mysql password

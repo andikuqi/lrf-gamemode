@@ -1849,7 +1849,7 @@ public OnGameModeInit()
 	printf("Number of vehicles loaded: %d", (tmpVeh-1));
 	for(new veh = 0; veh != MAX_VEHICLES; ++veh)
 	{
-		SetVehicleNumberPlate(veh, ""RED_E"SERVER_INITIALS");
+		SetVehicleNumberPlate(veh, ""RED_E""SERVER_INITIALS"");
 	}
 
 	UpdateDMText();
