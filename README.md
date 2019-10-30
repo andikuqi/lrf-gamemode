@@ -8,7 +8,7 @@ It is released under the MIT license, please read the license before you continu
 - Insert mysql and IRC information as you wish and need in `gamemodes/base/server/server_config.inc` (Passwords, IP's and usernames along with channels, bot names and channel names)
 - change the rcon password in `server.cfg` --> and don't forget to change the URL for website, etc.
 - The current `server.cfg` is identical to how the production server used plugins, etc.
-- The `database_structure.sql` file contains all the tables (except for a few from build 60's update)
+- The `database_structure.sql` file contains all the tables from build 60.
 - Replace "Server"  with your server name. There are variables in the script to change this on the fly.
 
 
