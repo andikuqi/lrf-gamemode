@@ -982,6 +982,67 @@ CREATE TABLE `web_weeklyhours` (
   `year` int(11) NOT NULL,
   `week` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+
+---
+--- Table structure for table `ChallengeStats`
+---
+CREATE TABLE `ChallengeStats` (
+    `Name` varchar(25) NOT NULL DEFAULT 'NoName',
+    `HayclimbChallenge` int(5) NOT NULL,
+    `ParkourChallenge` int(5) NOT NULL,
+    `MonsterChallenge` int(5) NOT NULL,
+    `QuadChallenge` int(5) NOT NULL,
+    `Bike1Challenge` int(5) NOT NULL,
+    `Skydive1Challenge` int(5) NOT NULL,
+    `Skydive2Challenge` int(5) NOT NULL,
+    `BMXChallenge` int(5) NOT NULL,
+    `Skydive3Challenge` int(5) NOT NULL,
+    `MultiPChallenge` int(5) NOT NULL,
+    `BP1Challenge` int(5) NOT NULL,
+    `BP2Challenge` int(5) NOT NULL,
+    `BP3Challenge` int(5) NOT NULL,
+    `BP4Challenge` int(5) NOT NULL,
+    `Parkour2Challenge` int(5) NOT NULL,
+    `BC2Challenge` int(5) NOT NULL,
+    `Parkour3Challenge` int(5) NOT NULL,
+    `Skydive4Challenge` int(5) NOT NULL,
+    `Hayclimb2Challenge` int(5) NOT NULL,
+    `Hayclimb3Challenge` int(5) NOT NULL,
+    `BP5Challenge` int(5) NOT NULL,
+    `BP6Challenge` int(5) NOT NULL,
+    `BP7Challenge` int(5) NOT NULL,
+    `Hayclimb4Challenge` int(5) NOT NULL,
+    `Quad2Challenge` int(5) NOT NULL,
+    `BP8Challenge` int(5) NOT NULL,
+    `Hayclimb5Challenge` int(5) NOT NULL,
+    `Hayclimb6Challenge` int(5) NOT NULL,
+    `Hayclimb7Challenge` int(5) NOT NULL,
+    `SanchezChallenge` int(5) NOT NULL,
+    `Sanchez2Challenge` int(5) NOT NULL,
+    `BC3Challenge` int(5) NOT NULL,
+    `Parkour4Challenge` int(5) NOT NULL,
+    `Skydive5Challenge` int(5) NOT NULL,
+    `Parkour5Challenge` int(5) NOT NULL,
+    `Skydive6Challenge` int(5) NOT NULL,
+    `Parkour6Challenge` int(5) NOT NULL,
+    `Parkour7Challenge` int(5) NOT NULL,
+    `BP9Challenge` int(5) NOT NULL,
+    `BC4Challenge` int(5) NOT NULL,
+    `Parkour8Challenge` int(5) NOT NULL,
+    `BP10Challenge` int(5) NOT NULL,
+    `Quad3Challenge` int(5) NOT NULL,
+    `Hayclimb8Challenge` int(5) NOT NULL,
+    `Sanchez3Challenge` int(5) NOT NULL,
+    `Skydive7Challenge` int(5) NOT NULL,
+    `MC2Challenge` int(5) NOT NULL,
+    `BC5Challenge` int(5) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+
+
+
+
 /*!40101 SET character_set_client = @saved_cs_client */;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
