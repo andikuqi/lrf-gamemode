@@ -146,11 +146,7 @@ CREATE TABLE `accounts` (
   `enter_spawn` int(10) NOT NULL DEFAULT '0',
   `gang_spawn` int(10) NOT NULL DEFAULT '0',
   `gWarnings` int(10) NOT NULL DEFAULT '0',
-  `Refund` int(10) NOT NULL DEFAULT '0',
-  `pSpawnX` float NOT NULL DEFAULT '0.0',
-  `pSpawnY` float NOT NULL DEFAULT '0.0',
-  `pSpawnZ` float NOT NULL DEFAULT '0.0',
-  `pSpawnA` float NOT NULL DEFAULT '0.0',
+  `Refund` int(10) NOT NULL DEFAULT '0',,
   PRIMARY KEY (`id`),
   UNIQUE KEY `name` (`name`)
 ) ENGINE=InnoDB AUTO_INCREMENT=20845 DEFAULT CHARSET=latin1;
@@ -634,6 +630,10 @@ CREATE TABLE `players` (
   `gSpawnX` float NOT NULL DEFAULT '0',
   `gSpawnY` float NOT NULL DEFAULT '0',
   `gSpawnZ` float NOT NULL DEFAULT '0',
+  `pSpawnX` float NOT NULL DEFAULT '0.0',
+  `pSpawnY` float NOT NULL DEFAULT '0.0',
+  `pSpawnZ` float NOT NULL DEFAULT '0.0',
+  `pSpawnA` float NOT NULL DEFAULT '0.0',
   `pmhidden` int(11) NOT NULL DEFAULT '0',
   `TogArmour` int(11) DEFAULT '0',
   `bschat` int(11) DEFAULT NULL,
