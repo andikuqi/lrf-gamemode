@@ -146,7 +146,7 @@ CREATE TABLE `accounts` (
   `enter_spawn` int(10) NOT NULL DEFAULT '0',
   `gang_spawn` int(10) NOT NULL DEFAULT '0',
   `gWarnings` int(10) NOT NULL DEFAULT '0',
-  `Refund` int(10) NOT NULL DEFAULT '0',,
+  `Refund` int(10) NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`),
   UNIQUE KEY `name` (`name`)
 ) ENGINE=InnoDB AUTO_INCREMENT=20845 DEFAULT CHARSET=latin1;
