@@ -2741,7 +2741,7 @@ public OnPlayerConnect(playerid)
 
 	UpdateDMText();
 	SetTimerEx("MoveCamera", 2000, false, "i", playerid);
-	PlayAudioStreamForPlayer(playerid, "http://serverserver.com/server-introb60.mp3");
+	PlayAudioStreamForPlayer(playerid, "http://xsfserver.com/server-introb60.mp3");
 	for(new l; l < 10; l++) SendClientMessage(playerid, COLOR_GREY2, "\n");
 	//SendClientMessage(playerid, -1, ""SERVER_INITIALS" "YELLOW_E"Checking your files, Hold on..");
 	SendClientMessage(playerid, 0xE65555FF, "----------------------------------------------------------------------------------------------------");
@@ -5376,14 +5376,14 @@ public OnPlayerTakeDamage(playerid, issuerid, Float:amount, weaponid, bodypart)
 		format(str, sizeof(str), "-%2.f", amount);
 		SetPlayerChatBubble(playerid, str, 0xFF0000FF, 40.0, 4000);
 	}
-	if(bodypart == 9 && GetPlayerWeapon(issuerid) == WEAPON_SNIPER)
+	if(bodypart == 9 && GetPlayerWeapon(issuerid) == WEAPON_SNIPER && !GOD[playerid])
 	{
 		if(InDM[playerid] != 13) // Killing team mates CnR
 		{
 			new Float:x, Float:y, Float:z;
 			GetPlayerPos(issuerid, x, y, z);
-			PlayAudioStreamForPlayer(issuerid, "https://serverserver.com/mp3/headshot.mp3");
-			PlayAudioStreamForPlayer(playerid, "https://serverserver.com/mp3/headshot.mp3");
+			PlayAudioStreamForPlayer(issuerid, "https://xsfserver.com/mp3/headshot.mp3");
+			PlayAudioStreamForPlayer(playerid, "https://xsfserver.com/mp3/headshot.mp3");
 			GameTextForPlayer(playerid, "~r~Ouch, Headshot!!", 2000, 6);
 			GameTextForPlayer(issuerid, "~r~Headshot!!", 2000, 6);
 			new Float:armour;
@@ -56293,30 +56293,6 @@ function OnProxyDetect(playerid, response_code, data[])
 	    	foreach(new i : Player) if(pAdmin[i] > 0) 
 	    		cmd_ipinfo(i, str);
 
-	    	new GPCIlist[1][128] = 
-	    	{
-	    		"EE9E8E8A89D05DEEC8FE80E980849C4FD4844A84" //keepa's hash 14.02.18
-	    	};
-	    	new hash_str[128];
-	    	gpci(playerid, hash_str, sizeof(hash_str));
-	    	for(new i; i < sizeof(GPCIlist); i++)
-	    	{
-	    		//loops through hashes
-	    		if(!strlen(hash_str))
-	    			return 1;
-	    		if(!strcmp(hash_str, GPCIlist[i], true))
-	    		{
-	    			//hash matches and we have someone with VPN - we kick them. Probably keepa.
-	    			format(str, sizeof(str), "ban %i", playerid);
-	    			SendRconCommand(str);
-	    			foreach(new j : Player)
-	    			{
-	    				if(pAdmin[j] > 0)
-	    					SendClientMessage(j, -1, "Notice: Keepa detected by den's amazin' magic, automatically banned IP.");
-	    			}
-	    			break;
-	    		}
-	    	}
 		}
 		if(data[0] == 'N')
 		{
