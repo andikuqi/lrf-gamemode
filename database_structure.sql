@@ -993,6 +993,13 @@ INSERT INTO `interiors` (`int_name`, `intx`, `inty`, `intz`, `inta`, `cpx`, `cpy
 ('Aqua Interior',	1963.5,	-854.156,	126.504,	90.209,	1967.9,	-854.286,	126.504,	0,	10000000),
 ('Trash Thugs Interior',	1862.47,	-2399.82,	2307.91,	3.834,	1862.47,	-2393.82,	2307.91,	0,	7500000);
 
+/* Adding missing ranks from groups table */
+ALTER TABLE `groups`
+ADD `rank_1` varchar(26) NOT NULL DEFAULT 'New Member',
+ADD `rank_2` varchar(26) NOT NULL DEFAULT 'Member' AFTER `rank_1`,
+ADD `rank_3` varchar(26) NOT NULL DEFAULT 'Senior Member' AFTER `rank_2`,
+ADD `rank_4` varchar(26) NOT NULL DEFAULT 'Advisor' AFTER `rank_3`,
+ADD `rank_5` varchar(26) NOT NULL DEFAULT 'Leader' AFTER `rank_4`;
 
 /*!40101 SET character_set_client = @saved_cs_client */;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
