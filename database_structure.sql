@@ -80,7 +80,6 @@ CREATE TABLE `UpdateAdminCheck` (
 -- Table structure for table `achievements`
 --
 
-DROP TABLE IF EXISTS `achievements`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `achievements` (
@@ -999,7 +998,8 @@ ADD `rank_1` varchar(26) NOT NULL DEFAULT 'New Member',
 ADD `rank_2` varchar(26) NOT NULL DEFAULT 'Member' AFTER `rank_1`,
 ADD `rank_3` varchar(26) NOT NULL DEFAULT 'Senior Member' AFTER `rank_2`,
 ADD `rank_4` varchar(26) NOT NULL DEFAULT 'Advisor' AFTER `rank_3`,
-ADD `rank_5` varchar(26) NOT NULL DEFAULT 'Leader' AFTER `rank_4`;
+ADD `rank_5` varchar(26) NOT NULL DEFAULT 'Co-Leader' AFTER `rank_4`,
+ADD `rank_6` varchar(26) NOT NULL DEFAULT 'Leader' AFTER `rank_5`;
 
 /*!40101 SET character_set_client = @saved_cs_client */;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
