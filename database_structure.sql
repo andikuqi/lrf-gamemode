@@ -905,9 +905,9 @@ CREATE TABLE `web_weeklyhours` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 
----
---- Table structure for table `ChallengeStats`
----
+--
+-- Table structure for table `ChallengeStats`
+--
 CREATE TABLE `ChallengeStats` (
     `Name` varchar(25) NOT NULL DEFAULT 'NoName',
     `HayclimbChallenge` int(5) NOT NULL,
@@ -960,7 +960,7 @@ CREATE TABLE `ChallengeStats` (
     `BC5Challenge` int(5) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
---- inserting the interiors 
+-- inserting the interiors 
 INSERT INTO `interiors` (`int_name`, `intx`, `inty`, `intz`, `inta`, `cpx`, `cpy`, `cpz`, `interior`, `value`) VALUES
 ('House_1',	235.341,	1189.18,	1080.26,	358.923,	235.294,	1186.68,	1080.26,	3,	250000),
 ('House_2',	228.793,	1114.04,	1080.99,	267.174,	226.296,	1114.17,	1080.99,	5,	500000),
