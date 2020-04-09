@@ -57,7 +57,7 @@ new CMDSString[1200], IsInHouse[MAX_PLAYERS char];
 //------------------------------------------------------------------------------
 #define HOUSEFILE_LENGTH      		40
 #define INTERIORFILE_LENGTH   		30
-#define MIN_HOUSE_VALUE             5000000 // Min house value of a house (ofc prices will change when a house is bought/sold nearby)
+#define MIN_HOUSE_VALUE             1 // Min house value of a house (ofc prices will change when a house is bought/sold nearby)
 #define MAX_HOUSE_VALUE             1000000000 // Max house value of a house (ofc prices will change when a house is bought/sold nearby)
 #define E_MAX_HOUSES_OWNEDUSE_VALUE 25000000 // Max house value of a house (ofc prices will change when a house is bought/sold nearby)
 #define MIN_HINT_VALUE      		10000 // Min house interior value
@@ -101,7 +101,7 @@ enum Data
 {
 	HouseID,
 	HousePassword[40],
-	HouseOwner[25],
+	HouseOwner,
 	HouseName[80],
 	HouseLocation[MAX_ZONE_NAME],
 	Float:SpawnOutAngle,
@@ -284,9 +284,8 @@ function HouseSpawning(playerid)
 	GetPlayerName(playerid, tmpName, sizeof tmpName);
 	foreach(new h : Houses)
 	{
-        if(GetPVarInt(playerid, "TempNickChangeTime") == 0 && GetPVarInt(playerid, "TempNickChangeTime") > gettime())
-        {
-			if(!strcmp(hInfo[h][HouseOwner], tmpName, CASE_SENSETIVE))
+        
+			if(hInfo[h][HouseOwner] == pRegID[playerid])
 			{
 				houses++;
 				if(houseID[playerid] != -1)
@@ -304,7 +303,7 @@ function HouseSpawning(playerid)
 				}
 				break;
 			}
-		}
+		
 	}
 	if(houses == 0)
 	{
@@ -320,14 +319,19 @@ function HouseSpawning(playerid)
 }
 function LoadHouseData()
 {
-	new h;
+	new h,
+	s[32],
+	Cache:housecache;
+	housecache = cache_save();
 	for(new i = 0, r = cache_num_rows(); i < r; i++)	
 	{
+		cache_set_active(housecache);
+		h = Iter_Free(Houses);
 		hInfo[h][HouseID] = cache_get_field_content_int(i, "house_id");
 		cache_get_field_content(i, "hname", hInfo[h][HouseName], g_SQL_handle, 80);
-		cache_get_field_content(i, "howner", hInfo[h][HouseOwner], g_SQL_handle, 25);
 		cache_get_field_content(i, "hlocation", hInfo[h][HouseLocation], g_SQL_handle, MAX_ZONE_NAME);
 		cache_get_field_content(i, "hpass", hInfo[h][HousePassword], g_SQL_handle, 40);
+		hInfo[h][HouseOwner] = cache_get_field_content_int(i, "howner");
 		hInfo[h][SpawnOutX] = cache_get_field_content_float(i, "x");
 		hInfo[h][SpawnOutY] = cache_get_field_content_float(i, "y");
 		hInfo[h][SpawnOutZ] = cache_get_field_content_float(i, "z");
@@ -340,26 +344,26 @@ function LoadHouseData()
 		hInfo[h][HouseInterior] = cache_get_field_content_int(i, "hint");
 		hInfo[h][HousePrivacy] = cache_get_field_content_int(i, "hprivacy");
 		hInfo[h][HouseForSale] = cache_get_field_content_int(i, "hforsale");
-
+		cache_get_field_content(i, "name", s);
 		CreateCorrectHouseExitCP(h);
 		new labeltext[300];
-		if(!strcmp(hInfo[h][HouseOwner], INVALID_HOWNER_NAME, CASE_SENSETIVE))
+		if(hInfo[h][HouseOwner] == 0)
 		{
 			format(labeltext, sizeof(labeltext), LABELTEXT1, hInfo[h][HouseName], ToCurrency(hInfo[h][HouseValue]), h);
 			HouseMIcon[h] = CreateDynamicMapIcon(hInfo[h][CPOutX], hInfo[h][CPOutY], hInfo[h][CPOutZ], 31, -1, -1, -1, -1, MICON_VD);
 			HousePickupOut[h] = CreateDynamicPickup(PICKUP_MODEL_OUT, PICKUP_TYPE, hInfo[h][CPOutX], hInfo[h][CPOutY], hInfo[h][CPOutZ], -1, -1, -1, 30.0);
 		}
-		else if(strcmp(hInfo[h][HouseOwner], INVALID_HOWNER_NAME, CASE_SENSETIVE))
+		else
 		{
 			if(hInfo[h][HouseForSale] != 0)
 			{
-				format(labeltext, sizeof(labeltext), LABELTEXT3, hInfo[h][HouseName], hInfo[h][HouseOwner], ToCurrency(hInfo[h][HouseValue]), Answer(hInfo[h][HousePrivacy], "Open", "Closed"), h, ToCurrency(hInfo[h][HouseForSale]));
+				format(labeltext, sizeof(labeltext), LABELTEXT3, hInfo[h][HouseName], s, ToCurrency(hInfo[h][HouseValue]), Answer(hInfo[h][HousePrivacy], "Open", "Closed"), h, ToCurrency(hInfo[h][HouseForSale]));
 				HouseMIcon[h] = CreateDynamicMapIcon(hInfo[h][CPOutX], hInfo[h][CPOutY], hInfo[h][CPOutZ], 31, -1, -1, -1, -1, MICON_VD);
 				HousePickupOut[h] = CreateDynamicPickup(19524, PICKUP_TYPE, hInfo[h][CPOutX], hInfo[h][CPOutY], hInfo[h][CPOutZ], -1, -1, -1, 30.0);
 			}
 			else
 			{
-				format(labeltext, sizeof(labeltext), LABELTEXT2, hInfo[h][HouseName], hInfo[h][HouseOwner], ToCurrency(hInfo[h][HouseValue]), Answer(hInfo[h][HousePrivacy], "Open", "Closed"), h);
+				format(labeltext, sizeof(labeltext), LABELTEXT2, hInfo[h][HouseName], s, ToCurrency(hInfo[h][HouseValue]), Answer(hInfo[h][HousePrivacy], "Open", "Closed"), h);
 				HouseMIcon[h] = CreateDynamicMapIcon(hInfo[h][CPOutX], hInfo[h][CPOutY], hInfo[h][CPOutZ], 32, -1, -1, -1, -1, MICON_VD);
 				HousePickupOut[h] = CreateDynamicPickup(19522, PICKUP_TYPE, hInfo[h][CPOutX], hInfo[h][CPOutY], hInfo[h][CPOutZ], -1, -1, -1, 30.0);
 			}
@@ -369,8 +373,9 @@ function LoadHouseData()
 		Iter_Add(Houses, h);
 		h++;
 	}
+	cache_delete(housecache);
 	// DEBUG
-	printf("Number of houses loaded: %d", Iter_Count(Houses));
+	
 	return 1;
 }
 
@@ -391,7 +396,8 @@ stock Float:GetPosInFrontOfPlayer(playerid, &Float:x, &Float:y, Float:distance)
 stock LoadHouses()
 {
 	mysql_tquery(g_SQL_handle, "SELECT int_name,intx,inty,intz,inta,cpx,cpy,cpz,interior,value FROM interiors", "LoadHouseInteriorData");
-	mysql_tquery(g_SQL_handle, "SELECT * FROM houses ORDER BY house_id ASC", "LoadHouseData");
+	mysql_tquery(g_SQL_handle, "SELECT a.*, b.name FROM houses a LEFT JOIN players b ON a.howner = b.reg_id", "LoadHouseData");
+	//mysql_tquery(g_SQL_handle, "SELECT * FROM houses ORDER BY house_id ASC", "LoadHouseData");
 }
 
 function LoadHouseInteriorData()
@@ -425,16 +431,15 @@ stock GetOwnedHouses(playerid)
 	new tmpcount;
 	foreach(new h : Houses)
 	{
-        if(GetPVarInt(playerid, "TempNickChangeTime") == 0 && GetPVarInt(playerid, "TempNickChangeTime") > gettime())
-        {
-			if(!strcmp(hInfo[h][HouseOwner], pNick(playerid), CASE_SENSETIVE))
-			{
-				tmpcount++;
-			}
+		if(hInfo[h][HouseOwner] == pRegID[playerid])
+		{
+			tmpcount++;
 		}
+		
 	}
 	return tmpcount;
 }
+
 //==============================================================================
 // ReturnPlayerHouseID(playerid, houseslot);
 // This function is used to return the house id from a players house 'slot'
@@ -447,9 +452,8 @@ stock ReturnPlayerHouseID(playerid, houseslot)
 	if(houseslot < 1 && houseslot > MAX_HOUSES_OWNED) return -1;
 	foreach(new h : Houses)
 	{
-        if(GetPVarInt(playerid, "TempNickChangeTime") == 0 && GetPVarInt(playerid, "TempNickChangeTime") > gettime())
-        {
-			if(!strcmp(pNick(playerid), hInfo[h][HouseOwner], CASE_SENSETIVE))
+        
+			if(hInfo[h][HouseOwner] == pRegID[playerid])
 			{
 				tmpcount++;
 				if(tmpcount == houseslot)
@@ -457,7 +461,7 @@ stock ReturnPlayerHouseID(playerid, houseslot)
 					return h;
 				}
 			}
-		}
+		
 	}
 	return -1;
 }
@@ -509,17 +513,22 @@ stock ReturnProcent(Float:amount, Float:procent) return floatround(((amount / 10
 stock GetTotalHouses() return Iter_Count(Houses);
 stock UpdateHouseText(houseid)
 {
+	new h[32];
+	mysql_format(g_SQL_handle, query, 256, "SELECT name FROM players WHERE reg_id = %d", hInfo[houseid][HouseOwner]);
+	mysql_query(g_SQL_handle, query, true);
+	cache_get_field_content(0, "name", h);	
 	new labeltext[300];
 	if(hInfo[houseid][HouseForSale] != 0)
 	{
-		format(labeltext, sizeof(labeltext), LABELTEXT3, hInfo[houseid][HouseName], hInfo[houseid][HouseOwner], ToCurrency(hInfo[houseid][HouseValue]), Answer(hInfo[houseid][HousePrivacy], "Open", "Closed"), houseid, ToCurrency(hInfo[houseid][HouseForSale]));
+		format(labeltext, sizeof(labeltext), LABELTEXT3, hInfo[houseid][HouseName], h, ToCurrency(hInfo[houseid][HouseValue]), Answer(hInfo[houseid][HousePrivacy], "Open", "Closed"), houseid, ToCurrency(hInfo[houseid][HouseForSale]));
 	}
-	else switch(strcmp("INVALID_PLAYER_ID", hInfo[houseid][HouseOwner], CASE_SENSETIVE))
-	{
-		case 0: format(labeltext, sizeof(labeltext), LABELTEXT1, hInfo[houseid][HouseName], ToCurrency(hInfo[houseid][HouseValue]), houseid);
-		default: format(labeltext, sizeof(labeltext), LABELTEXT2, hInfo[houseid][HouseName], hInfo[houseid][HouseOwner], ToCurrency(hInfo[houseid][HouseValue]), Answer(hInfo[houseid][HousePrivacy], "Open", "Closed"), houseid);
-	}
+	if(hInfo[houseid][HouseOwner] == 0)
+		format(labeltext, sizeof(labeltext), LABELTEXT2, hInfo[houseid][HouseName], ToCurrency(hInfo[houseid][HouseValue]), Answer(hInfo[houseid][HousePrivacy], "Open", "Closed"), houseid);
+	else if(hInfo[houseid][HouseOwner] != 0)
+		format(labeltext, sizeof(labeltext), LABELTEXT2, hInfo[houseid][HouseName], h, ToCurrency(hInfo[houseid][HouseValue]), Answer(hInfo[houseid][HousePrivacy], "Open", "Closed"), houseid);
+	
 	UpdateDynamic3DTextLabelText(HouseLabel[houseid], COLOR_GREEN, labeltext);
+	printf("house bought %s", h);
 }
 stock AddS(amount)
 {
@@ -568,26 +577,22 @@ stock ExitHouse(playerid, houseid)
 CMD:hm(playerid) return cmd_housemenu(playerid);
 CMD:housemenu(playerid)
 {
-	if(GetPVarInt(playerid, "TempNickChangeTime") == 0 && GetPVarInt(playerid, "TempNickChangeTime") > gettime())
- 	{
-		new h = GetPVarInt(playerid, "LastHouseCP");
-		if(strcmp(hInfo[h][HouseOwner], pNick(playerid), CASE_SENSETIVE) && IsInHouse{playerid} == 1) return ShowInfoBoxEx(playerid, COLOR_SYSTEM, E_C_ACCESS_SE_HM);
-		if(IsInHouse{playerid} == 0) return ShowInfoBoxEx(playerid, COLOR_SYSTEM, E_NOT_IN_HOUSE);
-		if(InDM[playerid] != 0) return ShowInfoBoxEx(playerid, COLOR_SYSTEM, "You can't access your house menu while in a DM!");
-		if(GetOwnedHouses(playerid) == 0) return ShowInfoBoxEx(playerid, COLOR_SYSTEM, E_NOT_HOWNER);
-		if(IsInHouse{playerid} == 1 && !strcmp(hInfo[h][HouseOwner], pNick(playerid), CASE_SENSETIVE) && GetOwnedHouses(playerid) >= 1)
-		{
-			if(hInfo[h][HouseForSale] != 0)
-			{
-				ShowPlayerDialog(playerid, HOUSEMENU, DIALOG_STYLE_LIST, INFORMATION_HEADER, "House Selling\nHouse Storage\nHouse Name\nHouse Password\nHouse Privacy\nHouse Interior "LG_E"(New Interiors!)\nManage Players in House\nSet as Spawn Place\n"RED_E"Cancel House Selling", "Select", "Cancel");
-			}
-			else ShowPlayerDialog(playerid, HOUSEMENU, DIALOG_STYLE_LIST, INFORMATION_HEADER, "House Selling\nHouse Storage\nHouse Name\nHouse Password\nHouse Privacy\nHouse Interior "LG_E"(New Interiors!)\nManage Players in House\nSet as Spawn Place", "Select", "Cancel");
-		}
-	}
-	else
+	
+	new h = GetPVarInt(playerid, "LastHouseCP");
+	if(hInfo[h][HouseOwner] != pRegID[playerid] && IsInHouse{playerid} == 1) 
+		return ShowInfoBoxEx(playerid, COLOR_SYSTEM, E_C_ACCESS_SE_HM);
+	if(IsInHouse{playerid} == 0) return ShowInfoBoxEx(playerid, COLOR_SYSTEM, E_NOT_IN_HOUSE);
+	if(InDM[playerid] != 0) return ShowInfoBoxEx(playerid, COLOR_SYSTEM, "You can't access your house menu while in a DM!");
+	if(GetOwnedHouses(playerid) == 0) return ShowInfoBoxEx(playerid, COLOR_SYSTEM, E_NOT_HOWNER);
+	if(IsInHouse{playerid} == 1 && hInfo[h][HouseOwner] == pRegID[playerid] && GetOwnedHouses(playerid) >= 1)
 	{
-	    return ShowInfoBoxEx(playerid, COLOR_SYSTEM, E_C_ACCESS_SE_HM);
+		if(hInfo[h][HouseForSale] != 0)
+		{
+			ShowPlayerDialog(playerid, HOUSEMENU, DIALOG_STYLE_LIST, INFORMATION_HEADER, "House Selling\nHouse Storage\nHouse Name\nHouse Password\nHouse Privacy\nHouse Interior "LG_E"(New Interiors!)\nManage Players in House\nSet as Spawn Place\n"RED_E"Cancel House Selling", "Select", "Cancel");
+		}
+		else ShowPlayerDialog(playerid, HOUSEMENU, DIALOG_STYLE_LIST, INFORMATION_HEADER, "House Selling\nHouse Storage\nHouse Name\nHouse Password\nHouse Privacy\nHouse Interior "LG_E"(New Interiors!)\nManage Players in House\nSet as Spawn Place", "Select", "Cancel");
 	}
+	
 	return 1;
 }
 
@@ -617,16 +622,20 @@ CMD:breakin(playerid)
 	if(GetPVarInt(playerid, "breakIN") == 0) SetTimerEx("ResetBreakin", 60000, false, "i", playerid);
 	new counts = GetPVarInt(playerid, "breakIN") + 1;
 	SetPVarInt(playerid, "breakIN", counts);
+	new h[32];
+	mysql_format(g_SQL_handle, query, 256, "SELECT name FROM players WHERE reg_id = %d", hInfo[houseid][HouseOwner]);
+	mysql_query(g_SQL_handle, query, true);
+	cache_get_field_content(0, "name", h);	
 	switch(random(3))
 	{
 		case 0:
 		{
-			ShowInfoBox(playerid, I_SUCCESSFULL_BREAKIN2, hInfo[houseid][HouseName], hInfo[houseid][HouseOwner]);
+			ShowInfoBox(playerid, I_SUCCESSFULL_BREAKIN2, hInfo[houseid][HouseName], h);
 			SetPlayerHouseInterior(playerid, houseid);
 		}
 		case 1..2:
 		{
-			ShowInfoBox(playerid, E_FAILED_BREAKIN2, hInfo[houseid][HouseName], hInfo[houseid][HouseOwner]);
+			ShowInfoBox(playerid, E_FAILED_BREAKIN2, hInfo[houseid][HouseName], h);
 		}
 	}
 	return true;
@@ -658,14 +667,17 @@ CMD:enter(playerid, params[])
 	}
 	if(strfind(tmp, "%", CASE_SENSETIVE) != -1 || strfind(tmp, "~", CASE_SENSETIVE) != -1) return ShowInfoBoxEx(playerid, COLOR_SYSTEM, E_INVALID_HPASS_CHARS2);
 	if(strlen(tmp) < MIN_HOUSE_PASSWORD || strlen(tmp) > MAX_HOUSE_PASSWORD) return ShowInfoBoxEx(playerid, COLOR_SYSTEM, E_INVALID_HPASS_LENGTH);
-
+	new h[32];
+	mysql_format(g_SQL_handle, query, 256, "SELECT name FROM players WHERE reg_id = %d", hInfo[houseid][HouseOwner]);
+	mysql_query(g_SQL_handle, query, true);
+	cache_get_field_content(0, "name", h);	
 	if(strcmp(hInfo[houseid][HousePassword], tmp, false) != 0)
 	{
-		ShowInfoBox(playerid, I_WRONG_HPASS1, hInfo[houseid][HouseOwner], tmp);
+		ShowInfoBox(playerid, I_WRONG_HPASS1, h, tmp);
 	}
 	else
 	{
-		ShowInfoBox(playerid, I_CORRECT_HPASS1, hInfo[houseid][HouseOwner], tmp);
+		ShowInfoBox(playerid, I_CORRECT_HPASS1, h, tmp);
 		SetPlayerHouseInterior(playerid, houseid);
 	}
 	return 1;
@@ -803,7 +815,7 @@ CMD:createhouse(playerid, params[])
 		GetPlayerPos(playerid, X, Y, Z);
 		GetPosInFrontOfPlayer(playerid, X, Y, -2.5);
 
-		mysql_format(g_SQL_handle, query, sizeof(query), "INSERT INTO houses(hname,howner,hpass,x,y,z,a,cpx,cpy,cpz,hint,hvalue) VALUES('House For Sale!','INVALID_PLAYER_ID','INVALID_HOUSE_PASSWORD', %0.2f, %0.2f, %0.2f, %0.2f, %0.2f, %0.2f, %0.2f, %d, %d)", X, Y, Zp, (180.0 + Angle), Xp, Yp, Zp, interior, cost);
+		mysql_format(g_SQL_handle, query, sizeof(query), "INSERT INTO houses(hname,howner,hpass,x,y,z,a,cpx,cpy,cpz,hint,hvalue) VALUES('House For Sale!','0','INVALID_HOUSE_PASSWORD', %0.2f, %0.2f, %0.2f, %0.2f, %0.2f, %0.2f, %0.2f, %d, %d)", X, Y, Zp, (180.0 + Angle), Xp, Yp, Zp, interior, cost);
 		MySQL_query(query, false, "OnHouseCreate", "ifffffffii", playerid, Xp, Yp, Zp, (180.0 + Angle), X, Y, Zp, hint, cost);
 	}
 	return 1;
@@ -822,10 +834,9 @@ public OnHouseCreate(playerid, Float:inX, Float:inY, Float:inZ, Float:outA, Floa
 	hInfo[h][CPOutX] = inX, hInfo[h][CPOutY] = inY, hInfo[h][CPOutZ] = inZ;
 	hInfo[h][SpawnOutX] = outX, hInfo[h][SpawnOutY] = outY, hInfo[h][SpawnOutZ] = outZ, hInfo[h][SpawnOutAngle] = outA;
 	hInfo[h][HouseInterior] = interiorID;
-
+	hInfo[h][HouseOwner] = 0;
 	format(hInfo[h][HousePassword], 28, "%s", "INVALID_HOUSE_PASSWORD");
 	format(hInfo[h][HouseName], 28, "%s", DEFAULT_HOUSE_NAME);
-	format(hInfo[h][HouseOwner], 24, "%s", INVALID_HOWNER_NAME);
 	format(hInfo[h][HouseLocation], 30, "%s", GetHouseLocation(h));
 	hInfo[h][HouseValue] = cost, hInfo[h][HouseStorage] = 0, hInfo[h][HouseForSale] = 0;
 
@@ -999,7 +1010,8 @@ CMD:sellhouse(playerid, params[])
     new h;
     if(sscanf(params, "d", h)) return ShowInfoBoxEx(playerid, COLOR_SYSTEM, E_CMD_USAGE_SELLHOUSE);
    
-    if(!strcmp(hInfo[h][HouseOwner], INVALID_HOWNER_NAME, CASE_SENSETIVE)) return ShowInfoBoxEx(playerid, COLOR_SYSTEM, E_H_A_F_SALE);
+    if(hInfo[h][HouseOwner] == 0) 
+    	return ShowInfoBoxEx(playerid, COLOR_SYSTEM, E_H_A_F_SALE);
    
     //h = GetHouseIndexFromID(h);
     ShowInfoBox(playerid, I_H_SOLD, h);
@@ -1025,15 +1037,14 @@ function SellOldHouses(playerid)
 			if(iTemp > lastvisit_date && lastvisit_date != 0)
 			{
 				printf("Debug 4/5: House %d being deleted", h);
-				format(hInfo[h][HouseOwner], MAX_PLAYER_NAME, "%s", INVALID_HOWNER_NAME);
 				format(hInfo[h][HousePassword], 30, "%s", "INVALID_HOUSE_PASSWORD");
 				format(hInfo[h][HouseName], MAX_HOUSE_NAME, "%s", DEFAULT_HOUSE_NAME);
 				hInfo[h][HouseStorage] = 0;
 				hInfo[h][HousePrivacy] = 0;
 				hInfo[h][HouseForSale] = 0;
- 				
+ 				hInfo[h][HouseOwner] = 0;
  				print("Debug 4.33/5: Continued");
-				format(query, sizeof(query), "UPDATE houses SET hname='House For Sale!',howner='INVALID_PLAYER_ID',hpass='INVALID_HOUSE_PASSWORD',hstorage=0,hforsale=0,hprivacy=0,last_visited=0 WHERE house_id=%d", hInfo[h][HouseID]);
+				format(query, sizeof(query), "UPDATE houses SET hname='House For Sale!',howner = 0 ,hpass='INVALID_HOUSE_PASSWORD',hstorage=0,hforsale=0,hprivacy=0,last_visited=0 WHERE house_id=%d", hInfo[h][HouseID]);
 				MySQL_updateQuery(query);
  				
  				print("Debug 4.66/5: Continued");
@@ -1069,13 +1080,14 @@ function SellOldHouses(playerid)
 
 function SellHouse(playerid, h)
 {  
-    format(hInfo[h][HouseOwner], MAX_PLAYER_NAME, "%s", INVALID_HOWNER_NAME);
+ 
     format(hInfo[h][HousePassword], 30, "%s", "INVALID_HOUSE_PASSWORD");
     format(hInfo[h][HouseName], MAX_HOUSE_NAME, "%s", DEFAULT_HOUSE_NAME);
     hInfo[h][HouseStorage] = 0;
     hInfo[h][HousePrivacy] = 0;
     hInfo[h][HouseForSale] = 0;
-    format(query, sizeof(query), "UPDATE houses SET hname='House For Sale!',howner='INVALID_PLAYER_ID',hpass='INVALID_HOUSE_PASSWORD',hstorage=0,hprivacy=0,last_visited=0,hforsale=0 WHERE house_id=%d", hInfo[h][HouseID]);
+    hInfo[h][HouseOwner] = 0;
+    format(query, sizeof(query), "UPDATE houses SET hname='House For Sale!',howner=0,hpass='INVALID_HOUSE_PASSWORD',hstorage=0,hprivacy=0,last_visited=0,hforsale=0 WHERE house_id=%d", hInfo[h][HouseID]);
     MySQL_updateQuery(query);
    
     foreach(new i : Player)
@@ -1198,15 +1210,18 @@ CMD:changeowner(playerid, params[])
 {
 	if(pAdmin[playerid] < 4)
 		return Error(playerid, "You are not authorized to use this command!");
-	new h;
-	if(sscanf(params, "ds[30]", h, tmp)) return ShowInfoBoxEx(playerid, COLOR_SYSTEM, "Usage:{F6F6F6} /changeowner (houseid) (new owner)\nMake sure you enter the exact players name.");
+	new h, pid;
+	if(sscanf(params, "dd", h, pid)) 
+		return ShowInfoBoxEx(playerid, COLOR_SYSTEM, "Usage:{F6F6F6} /changeowner (houseid) (new owner id).");
 	//h = GetHouseIndexFromID(h);
+	if(!IsPlayerConnected(pid))
+		return ShowInfoBoxEx(playerid, COLOR_SYSTEM, "Error:player not found.");
 
-	format(hInfo[h][HouseOwner], MAX_HOUSE_NAME, "%s", tmp);
-	mysql_format(g_SQL_handle, query, sizeof(query), "UPDATE houses SET howner='%e' WHERE house_id=%d", tmp, hInfo[h][HouseID]);
+	hInfo[h][HouseOwner] = pRegID[pid];
+	mysql_format(g_SQL_handle, query, sizeof(query), "UPDATE houses SET howner=%d WHERE house_id=%d", tmp, hInfo[h][HouseID]);
 	MySQL_updateQuery(query);
 
-	ShowInfoBox(playerid, "{F6F6F6}The owner for house ID "LB_E"%d {F6F6F6}has been changed to "LB_E"%s{F6F6F6}.", h, tmp);
+	ShowInfoBox(playerid, "{F6F6F6}The owner for house ID "LB_E"%d {F6F6F6}has been changed to "LB_E"%p{F6F6F6}.", h, tmp);
 	UpdateHouseText(h);
 	return 1;
 }
@@ -1238,15 +1253,18 @@ CMD:movehouse(playerid, params[])
 	format(hInfo[h][HouseLocation], 30, "%s", GetHouseLocation(h));
 	hInfo[h][CPOutX] = cpX, hInfo[h][CPOutY] = cpY, hInfo[h][CPOutZ] = cpZ;
 	hInfo[h][SpawnOutX] = outX, hInfo[h][SpawnOutY] = outY, hInfo[h][SpawnOutZ] = outZ, hInfo[h][SpawnOutAngle] = outA;
-	
-	if(!strcmp(hInfo[h][HouseOwner], INVALID_HOWNER_NAME, CASE_SENSETIVE))
+	new s[32];
+	mysql_format(g_SQL_handle, query, 256, "SELECT name FROM players WHERE reg_id = %d", hInfo[h][HouseOwner]);
+	mysql_query(g_SQL_handle, query, true);
+	cache_get_field_content(0, "name", s);	
+	if(hInfo[h][HouseOwner] == 0)
 	{
 		format(labeltext, sizeof(labeltext), LABELTEXT1, hInfo[h][HouseName], ToCurrency(hInfo[h][HouseValue]), hInfo[h][HouseID]);
 		HouseMIcon[h] = CreateDynamicMapIcon(cpX, cpY, cpZ, 31, -1, -1, -1, -1, MICON_VD);
 	}
-	else if(strcmp(hInfo[h][HouseOwner], INVALID_HOWNER_NAME, CASE_SENSETIVE))
+	else
 	{
-		format(labeltext, sizeof(labeltext), LABELTEXT2, hInfo[h][HouseName], hInfo[h][HouseOwner], ToCurrency(hInfo[h][HouseValue]), Answer(hInfo[h][HousePrivacy], "Open", "Closed"), hInfo[h][HouseID]);
+		format(labeltext, sizeof(labeltext), LABELTEXT2, hInfo[h][HouseName], s, ToCurrency(hInfo[h][HouseValue]), Answer(hInfo[h][HousePrivacy], "Open", "Closed"), hInfo[h][HouseID]);
 		HouseMIcon[h] = CreateDynamicMapIcon(cpX, cpY, cpZ, 32, -1, -1, -1, -1, MICON_VD);
 	}
 	
@@ -1273,15 +1291,18 @@ CMD:reloadhouse(playerid, params[])
 	DestroyHouseEntrance(h, TYPE_OUT);
 	DestroyDynamicMapIcon(HouseMIcon[h]);
 	DestroyDynamic3DTextLabel(HouseLabel[h]);
-	
-	if(!strcmp(hInfo[h][HouseOwner], INVALID_HOWNER_NAME, CASE_SENSETIVE))
+	new s[32];
+	mysql_format(g_SQL_handle, query, 256, "SELECT name FROM players WHERE reg_id = %d", hInfo[h][HouseOwner]);
+	mysql_query(g_SQL_handle, query, true);
+	cache_get_field_content(0, "name", s);	
+	if(hInfo[h][HouseOwner] == 0)
 	{
 		format(labeltext, sizeof(labeltext), LABELTEXT1, hInfo[h][HouseName], ToCurrency(hInfo[h][HouseValue]), hInfo[h][HouseID]);
 		HouseMIcon[h] = CreateDynamicMapIcon(hInfo[h][CPOutX], hInfo[h][CPOutY], hInfo[h][CPOutZ], 31, -1, -1, -1, -1, MICON_VD);
 	}
-	else if(strcmp(hInfo[h][HouseOwner], INVALID_HOWNER_NAME, CASE_SENSETIVE))
+	else
 	{
-		format(labeltext, sizeof(labeltext), LABELTEXT2, hInfo[h][HouseName], hInfo[h][HouseOwner], ToCurrency(hInfo[h][HouseValue]), Answer(hInfo[h][HousePrivacy], "Open", "Closed"), hInfo[h][HouseID]);
+		format(labeltext, sizeof(labeltext), LABELTEXT2, hInfo[h][HouseName], s, ToCurrency(hInfo[h][HouseValue]), Answer(hInfo[h][HousePrivacy], "Open", "Closed"), hInfo[h][HouseID]);
 		HouseMIcon[h] = CreateDynamicMapIcon(hInfo[h][CPOutX], hInfo[h][CPOutY], hInfo[h][CPOutZ], 32, -1, -1, -1, -1, MICON_VD);
 	}
 
