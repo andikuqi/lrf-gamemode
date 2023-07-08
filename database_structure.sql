@@ -45,7 +45,7 @@ CREATE TABLE `BlackListedIPs` (
   `ID` int(11) NOT NULL AUTO_INCREMENT,
   `ip` varchar(24) NOT NULL,
   PRIMARY KEY (`ID`)
-) ENGINE=MyISAM AUTO_INCREMENT=33 DEFAULT CHARSET=latin1;
+) ENGINE=MyISAM AUTO_INCREMENT=0 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -115,7 +115,7 @@ CREATE TABLE `achievements` (
   `a27` tinyint(1) unsigned NOT NULL DEFAULT '0' COMMENT 'Ruthless',
   `a28` tinyint(1) unsigned NOT NULL DEFAULT '0' COMMENT 'CookieJar Hunter',
   PRIMARY KEY (`ID`)
-) ENGINE=MyISAM AUTO_INCREMENT=1237164 DEFAULT CHARSET=latin1 COMMENT='Player Achivements';
+) ENGINE=MyISAM AUTO_INCREMENT=0 DEFAULT CHARSET=latin1 COMMENT='Player Achivements';
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -172,7 +172,7 @@ CREATE TABLE `bans` (
   `ban_timestamp` int(11) unsigned NOT NULL COMMENT 'Ban Date',
   `ban_time` int(11) unsigned NOT NULL COMMENT 'Ban Time (0 = Permenant)',
   PRIMARY KEY (`BanID`)
-) ENGINE=MyISAM AUTO_INCREMENT=17815 DEFAULT CHARSET=latin1 ROW_FORMAT=COMPACT;
+) ENGINE=MyISAM AUTO_INCREMENT=0 DEFAULT CHARSET=latin1 ROW_FORMAT=COMPACT;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -222,7 +222,7 @@ CREATE TABLE `groups` (
   `gDate` int(11) NOT NULL DEFAULT '0',
   `gColor` int(11) NOT NULL DEFAULT '-1',
   PRIMARY KEY (`gID`)
-) ENGINE=MyISAM AUTO_INCREMENT=2288 DEFAULT CHARSET=latin1;
+) ENGINE=MyISAM AUTO_INCREMENT=0 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -254,7 +254,7 @@ CREATE TABLE `houses` (
   PRIMARY KEY (`house_id`),
   UNIQUE KEY `house_id` (`house_id`),
   KEY `hname` (`hname`)
-) ENGINE=MyISAM AUTO_INCREMENT=310 DEFAULT CHARSET=latin1 ROW_FORMAT=DYNAMIC;
+) ENGINE=MyISAM AUTO_INCREMENT=0 DEFAULT CHARSET=latin1 ROW_FORMAT=DYNAMIC;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -369,7 +369,7 @@ CREATE TABLE `monthlycomp` (
   `fallouts` int(11) NOT NULL,
   `derby_wins` int(11) NOT NULL,
   PRIMARY KEY (`test`)
-) ENGINE=InnoDB AUTO_INCREMENT=343873 DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB AUTO_INCREMENT=0 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -387,7 +387,7 @@ CREATE TABLE `namechanges` (
   `time` int(11) unsigned NOT NULL,
   PRIMARY KEY (`num`),
   KEY `reg_id` (`reg_id`)
-) ENGINE=MyISAM AUTO_INCREMENT=30976 DEFAULT CHARSET=latin1;
+) ENGINE=MyISAM AUTO_INCREMENT=0 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -423,7 +423,7 @@ CREATE TABLE `parkourtimes` (
   `ms` mediumint(7) NOT NULL DEFAULT '0',
   `time` int(12) NOT NULL,
   PRIMARY KEY (`parkourid`)
-) ENGINE=MyISAM AUTO_INCREMENT=136 DEFAULT CHARSET=latin1;
+) ENGINE=MyISAM AUTO_INCREMENT=0 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -440,7 +440,7 @@ CREATE TABLE `pcp_login_attempt` (
   `la_error` int(11) DEFAULT NULL,
   `la_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`la_id`)
-) ENGINE=MyISAM AUTO_INCREMENT=103 DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=MyISAM AUTO_INCREMENT=0 DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -573,7 +573,7 @@ CREATE TABLE `players` (
   PRIMARY KEY (`reg_id`),
   UNIQUE KEY `idx_name` (`name`),
   KEY `name` (`name`)
-) ENGINE=MyISAM AUTO_INCREMENT=1234899 DEFAULT CHARSET=latin1 ROW_FORMAT=DYNAMIC COMMENT='Player Data Storage';
+) ENGINE=MyISAM AUTO_INCREMENT=0 DEFAULT CHARSET=latin1 ROW_FORMAT=DYNAMIC COMMENT='Player Data Storage';
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -592,7 +592,7 @@ CREATE TABLE `racetimes` (
   `time` int(12) DEFAULT NULL,
   PRIMARY KEY (`raceid`),
   KEY `race` (`race`)
-) ENGINE=MyISAM AUTO_INCREMENT=565 DEFAULT CHARSET=latin1;
+) ENGINE=MyISAM AUTO_INCREMENT=0 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -776,7 +776,7 @@ CREATE TABLE `toys` (
   `Slot5_YScale` float(20,3) NOT NULL DEFAULT '0.000',
   `Slot5_ZScale` float(20,3) NOT NULL DEFAULT '0.000',
   PRIMARY KEY (`ID`)
-) ENGINE=MyISAM AUTO_INCREMENT=120733 DEFAULT CHARSET=latin1;
+) ENGINE=MyISAM AUTO_INCREMENT=0 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -825,7 +825,7 @@ CREATE TABLE `vehicles` (
   `Color2_3` smallint(3) NOT NULL DEFAULT '0',
   `VehicleCount` int(11) DEFAULT NULL,
   PRIMARY KEY (`ID`)
-) ENGINE=MyISAM AUTO_INCREMENT=8119 DEFAULT CHARSET=latin1;
+) ENGINE=MyISAM AUTO_INCREMENT=0 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -871,7 +871,7 @@ CREATE TABLE `web_news` (
   `body` mediumtext NOT NULL,
   `date` date NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB AUTO_INCREMENT=0 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
