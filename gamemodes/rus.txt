@@ -1,0 +1,33 @@
+C:\Users\TECHCOM\Desktop\Server\xsf-official-gamemode\pawno\include\YSI\..\YSI_Coding\..\YSI_Core\..\YSI_Internal\..\YSI_Server\y_scriptinit.inc(243) : îøèáêà 010: íåâåðíàÿ ôóíêöèÿ èëè îáúÿâëåíèå
+C:\Users\TECHCOM\Desktop\Server\xsf-official-gamemode\pawno\include\YSI\..\YSI_Coding\..\YSI_Core\..\YSI_Internal\..\YSI_Server\y_scriptinit.inc(251) : îøèáêà 010: íåâåðíàÿ ôóíêöèÿ èëè îáúÿâëåíèå
+C:\Users\TECHCOM\Desktop\Server\xsf-official-gamemode\pawno\include\YSI\..\YSI_Coding\..\YSI_Core\..\YSI_Internal\..\YSI_Server\y_scriptinit.inc(259) : îøèáêà 010: íåâåðíàÿ ôóíêöèÿ èëè îáúÿâëåíèå
+C:\Users\TECHCOM\Desktop\Server\xsf-official-gamemode\pawno\include\YSI\..\YSI_Coding\..\YSI_Core\..\YSI_Internal\..\YSI_Server\y_scriptinit.inc(267) : îøèáêà 010: íåâåðíàÿ ôóíêöèÿ èëè îáúÿâëåíèå
+C:\Users\TECHCOM\Desktop\Server\xsf-official-gamemode\pawno\include\YSI\..\YSI_Coding\..\YSI_Core\..\YSI_Internal\..\YSI_Server\y_scriptinit.inc(275) : îøèáêà 010: íåâåðíàÿ ôóíêöèÿ èëè îáúÿâëåíèå
+C:\Users\TECHCOM\Desktop\Server\xsf-official-gamemode\pawno\include\YSI\..\YSI_Coding\..\YSI_Core\..\YSI_Core\y_debug.inc(345) : îøèáêà 036: ïóñòîå äåéñòâèå
+C:\Users\TECHCOM\Desktop\Server\xsf-official-gamemode\pawno\include\YSI\..\YSI_Coding\..\YSI_Core\..\YSI_Core\y_debug.inc(345) : îøèáêà 036: ïóñòîå äåéñòâèå
+C:\Users\TECHCOM\Desktop\Server\xsf-official-gamemode\pawno\include\YSI\..\YSI_Coding\..\YSI_Core\..\YSI_Storage\y_amx.inc(358) : îøèáêà 036: ïóñòîå äåéñòâèå
+C:\Users\TECHCOM\Desktop\Server\xsf-official-gamemode\pawno\include\YSI\..\YSI_Coding\..\YSI_Core\..\YSI_Storage\y_amx.inc(358) : îøèáêà 036: ïóñòîå äåéñòâèå
+C:\Users\TECHCOM\Desktop\Server\xsf-official-gamemode\pawno\include\YSI\..\YSI_Coding\..\YSI_Core\..\YSI_Storage\y_amx.inc(402) : îøèáêà 036: ïóñòîå äåéñòâèå
+C:\Users\TECHCOM\Desktop\Server\xsf-official-gamemode\pawno\include\YSI\..\YSI_Coding\..\YSI_Core\..\YSI_Storage\y_amx.inc(402) : îøèáêà 036: ïóñòîå äåéñòâèå
+C:\Users\TECHCOM\Desktop\Server\xsf-official-gamemode\pawno\include\YSI\..\YSI_Coding\..\YSI_Core\..\YSI_Storage\y_amx.inc(447) : îøèáêà 036: ïóñòîå äåéñòâèå
+C:\Users\TECHCOM\Desktop\Server\xsf-official-gamemode\pawno\include\YSI\..\YSI_Coding\..\YSI_Core\..\YSI_Storage\y_amx.inc(447) : îøèáêà 036: ïóñòîå äåéñòâèå
+C:\Users\TECHCOM\Desktop\Server\xsf-official-gamemode\pawno\include\YSI\..\YSI_Coding\..\YSI_Core\..\YSI_Storage\y_amx.inc(623) : îøèáêà 036: ïóñòîå äåéñòâèå
+C:\Users\TECHCOM\Desktop\Server\xsf-official-gamemode\pawno\include\YSI\..\YSI_Coding\..\YSI_Core\..\YSI_Storage\y_amx.inc(623) : îøèáêà 036: ïóñòîå äåéñòâèå
+C:\Users\TECHCOM\Desktop\Server\xsf-official-gamemode\pawno\include\YSI\..\YSI_Coding\..\YSI_Core\..\YSI_Storage\y_amx.inc(1058) : îøèáêà 036: ïóñòîå äåéñòâèå
+C:\Users\TECHCOM\Desktop\Server\xsf-official-gamemode\pawno\include\YSI\..\YSI_Coding\..\YSI_Core\..\YSI_Storage\y_amx.inc(1058) : îøèáêà 036: ïóñòîå äåéñòâèå
+C:\Users\TECHCOM\Desktop\Server\xsf-official-gamemode\pawno\include\YSI\..\YSI_Coding\..\YSI_Core\..\YSI_Storage\y_amx.inc(1129) : îøèáêà 036: ïóñòîå äåéñòâèå
+C:\Users\TECHCOM\Desktop\Server\xsf-official-gamemode\pawno\include\YSI\..\YSI_Coding\..\YSI_Core\..\YSI_Storage\y_amx.inc(1129) : îøèáêà 036: ïóñòîå äåéñòâèå
+C:\Users\TECHCOM\Desktop\Server\xsf-official-gamemode\pawno\include\YSI\..\YSI_Coding\..\YSI_Core\..\YSI_Storage\y_amx.inc(1136) : îøèáêà 036: ïóñòîå äåéñòâèå
+C:\Users\TECHCOM\Desktop\Server\xsf-official-gamemode\pawno\include\YSI\..\YSI_Coding\..\YSI_Core\..\YSI_Storage\y_amx.inc(1136) : îøèáêà 036: ïóñòîå äåéñòâèå
+C:\Users\TECHCOM\Desktop\Server\xsf-official-gamemode\pawno\include\YSI\..\YSI_Coding\..\YSI_Core\..\YSI_Storage\y_amx.inc(1154) : îøèáêà 036: ïóñòîå äåéñòâèå
+C:\Users\TECHCOM\Desktop\Server\xsf-official-gamemode\pawno\include\YSI\..\YSI_Coding\..\YSI_Core\..\YSI_Storage\y_amx.inc(1154) : îøèáêà 036: ïóñòîå äåéñòâèå
+C:\Users\TECHCOM\Desktop\Server\xsf-official-gamemode\pawno\include\YSI\..\YSI_Coding\..\YSI_Core\..\YSI_Storage\y_amx.inc(1161) : îøèáêà 036: ïóñòîå äåéñòâèå
+C:\Users\TECHCOM\Desktop\Server\xsf-official-gamemode\pawno\include\YSI\..\YSI_Coding\..\YSI_Core\..\YSI_Storage\y_amx.inc(1161) : îøèáêà 036: ïóñòîå äåéñòâèå
+C:\Users\TECHCOM\Desktop\Server\xsf-official-gamemode\pawno\include\YSI\..\YSI_Coding\..\YSI_Core\y_utils.inc(537) : îøèáêà 036: ïóñòîå äåéñòâèå
+
+Êîìïèëÿöèÿ îñòàíîâëåíà.
+
+Pawn compiler 3.2.3664	 	 	Copyright (c) 1997-2016, ITB CompuPhase
+
+
+Îøèáîê:26.

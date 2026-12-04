@@ -66,14 +66,14 @@ Changelog:
 #endif
 #define _INC_y_xml
 
-#include "..\YSI_Internal\y_version"
+#include "../YSI_Internal/y_version"
 
 #include <a_samp>
 
-#include "..\YSI_Core\y_debug"
-#include "..\YSI_Core\y_utils"
+#include "../YSI_Core/y_debug"
+#include "../YSI_Core/y_utils"
 
-#include "..\YSI_Internal\y_natives"
+#include "../YSI_Internal/y_natives"
 
 #if !defined MAX_XML_FILES
 	#define MAX_XML_FILES               (5)

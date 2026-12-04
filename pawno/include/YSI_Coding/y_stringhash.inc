@@ -72,8 +72,8 @@ Definitions:
 #endif
 #define _INC_y_stringhash
 
-#include "..\YSI_Internal\y_version"
-#include "..\YSI_Core\y_debug"
+#include "../YSI_Internal/y_version"
+#include "../YSI_Core/y_debug"
 
 // Note: H_a, H_b, H_c, H_d, H_f and H_g are defined here, H_e in y_amx, H_z in
 // y_masteronce, H_u in y_users, H_y in y_timers.
@@ -455,7 +455,7 @@ stock YHash(const str[], bool:sensitive = true, e_HASH_TYPE:type = hash_bernstei
 #include "y_stringhash/fnv1"
 
 #if defined YSI_TESTS
-	#include "..\YSI_Core\y_testing"
+	#include "../YSI_Core/y_testing"
 	#include "y_stringhash/tests"
 #endif
 

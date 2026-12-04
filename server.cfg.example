@@ -1,0 +1,25 @@
+echo Executing Server Config...
+lanmode 0
+rcon_password CHANGE_ME
+maxplayers 500
+rcon 1
+port 7777
+hostname Last Ride Freeroam
+gamemode0 01gamemode-lrf
+filterscripts Objects cornerbank sfbank bank2 gunden drugden mafia triad
+plugins crashdetect.so mysql_static.so Encrypt.so streamer.so sscanf.so irc.so CTime.so SAMPSON.so MapAndreas.so pawnraknet.so samp_bcrypt.so
+announce 0
+query 1
+conncookies 0
+chatlogging 1
+weburl www.xsfserver.com
+onfoot_rate 35
+incar_rate 35
+weapon_rate 20
+stream_distance 300.0
+stream_rate 1000
+maxnpc 100
+logtimeformat [%H:%M:%S]
+logqueries 0
+crashdetect_log crashdetect_info.txt
+ackslimit 25000

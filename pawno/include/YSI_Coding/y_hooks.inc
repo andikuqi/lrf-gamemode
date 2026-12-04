@@ -60,7 +60,7 @@ Changelog:
 </remarks>
 \**--------------------------------------------------------------------------**/
 
-#include "..\YSI_Internal\y_compilerpass"
+#include "../YSI_Internal/y_compilerpass"
 #if AUTO_INCLUDE_GUARD
 	#if !defined _inc_y_hooks
 		#error Did you do <YSI/y_hooks> instead of the required <YSI\y_hooks>?
@@ -69,7 +69,7 @@ Changelog:
 #endif
 
 // Multiple includes!
-#include "..\YSI_Internal\y_unique"
+#include "../YSI_Internal/y_unique"
 
 #if defined _INC_y_hooks
 	#endinput
@@ -82,21 +82,21 @@ Changelog:
 	#define _Y_HOOKS_STATIC static
 #endif
 
-#include "..\YSI_Internal\y_unique"
-#include "..\YSI_Core\y_cell"
-#include "..\YSI_Core\y_utils"
-#include "..\YSI_Storage\y_amx"
-#include "..\YSI_Core\y_als"
+#include "../YSI_Internal/y_unique"
+#include "../YSI_Core/y_cell"
+#include "../YSI_Core/y_utils"
+#include "../YSI_Storage/y_amx"
+#include "../YSI_Core/y_als"
 
-#include "..\YSI_Internal\y_cgen"
+#include "../YSI_Internal/y_cgen"
 
-#include "..\YSI_Internal\amx_assembly"
+#include "../YSI_Internal/amx_assembly"
 //asm"
 
 #include "y_hooks/impl"
 
 #if defined YSI_TESTS
-	#include "..\YSI_Core\y_testing"
+	#include "../YSI_Core/y_testing"
 	#include "y_hooks/tests"
 	// Get some new IDs.
 	//#include "..\YSI_Internal\y_unique"

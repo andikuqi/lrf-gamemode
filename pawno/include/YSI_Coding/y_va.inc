@@ -102,14 +102,14 @@ Operators:
 #define va_args<%0> GLOBAL_TAG_TYPES:...
 #define va_start<%0> (va_:(%0))
 
-#include "..\YSI_Internal\y_version"
-#include "..\YSI_Internal\y_funcinc"
-#include "..\YSI_Core\y_utils"
+#include "../YSI_Internal/y_version"
+#include "../YSI_Internal/y_funcinc"
+#include "../YSI_Core/y_utils"
 
 #include "y_va/impl"
 
 #if defined YSI_TESTS
-	#include "..\YSI_Core\y_testing"
+	#include "../YSI_Core/y_testing"
 	#include "y_va/tests"
 #endif
 

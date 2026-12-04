@@ -1,20 +1,26 @@
+# Per-machine and secret. server.cfg carries the RCON password, so the file
+# itself is not tracked -- server.cfg.example is, with the secrets taken out.
+server.cfg
+
+# Build output. Everything here is produced from the .pwn files beside it.
 *.amx
-*.sublime*
-gamemodes/rus.txt
-pawno/settings.ini
-pawno/settings.ini
-pawno/settings.ini
-*.xml
-*.dat
-*.exe
-pawno/settings.ini
-*.ini
-pawno/include/audio.inc
-pawno/include/fader.inc
-pawno/pawn.cfg
-pawno/settings.ini
-*.ini
-.vscode/tasks.json
-.vscode/launch.json
-gamemodes/Server_1 (2).pwn
-filterscripts/rus.txt
+
+# Runtime logs and crash dumps
+server_log.txt
+mysql_log.txt
+crashdetect_info.txt
+*.log
+
+# Copies left behind by patch scripts. They are not history, they are litter.
+*.bak
+*.bak_*
+*.pre_*
+*.beforecnr
+
+__pycache__/
+
+# What the bot last saved about himself: position, angle, score.
+scriptfiles/lastlee.txt
+
+# The database credentials. The example beside it says what it holds.
+gamemodes/base/server/server_secrets.pwn

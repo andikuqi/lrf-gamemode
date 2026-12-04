@@ -54,9 +54,9 @@ Changelog:
 		First version
 \**--------------------------------------------------------------------------**/
 
-#include "..\YSI_Internal\y_version"
+#include "../YSI_Internal/y_version"
 
-#include "..\YSI_Internal\y_compilerpass"
+#include "../YSI_Internal/y_compilerpass"
 #if AUTO_INCLUDE_GUARD
 	#if !defined _inc_y_groups
 		#error Did you do <YSI/y_groups> instead of the required <YSI\y_groups>?
@@ -68,38 +68,38 @@ Changelog:
 	#include <a_samp>
 	
 	// Get basic defines.
-	#include "..\YSI_Internal\y_plugins"
+	#include "../YSI_Internal/y_plugins"
 	
-	#include "..\YSI_Internal\y_compilerpass"
-	#include "..\YSI_Data\y_bit"
+	#include "../YSI_Internal/y_compilerpass"
+	#include "../YSI_Data/y_bit"
 	
 	#if !defined _INC_y_groups__funcs
 		#define _INC_y_groups__funcs
 		#include "y_groups/setup"
-		#include "..\YSI_Internal\y_shortfunc"
-		#include "..\YSI_Data\y_iterate"
+		#include "../YSI_Internal/y_shortfunc"
+		#include "../YSI_Data/y_iterate"
 	#endif
 	
-	#include "..\YSI_Server\y_scriptinit"
-	#include "..\YSI_Data\y_playerarray"
+	#include "../YSI_Server/y_scriptinit"
+	#include "../YSI_Data/y_playerarray"
 	
-	#include "..\YSI_Coding\y_stringhash"
-	#include "..\YSI_Core\y_debug"
-	#include "..\YSI_Coding\y_remote"
+	#include "../YSI_Coding/y_stringhash"
+	#include "../YSI_Core/y_debug"
+	#include "../YSI_Coding/y_remote"
 	
-	#include "..\YSI_Storage\y_amx"
+	#include "../YSI_Storage/y_amx"
 	
 	
 	#define YSIM_U_DISABLE
 	#define MASTER 59
-	#include "..\YSI_Core\y_master"
-	#include "..\YSI_Internal\y_distribute"
+	#include "../YSI_Core/y_master"
+	#include "../YSI_Internal/y_distribute"
 	
-	#include "..\YSI_Coding\y_hooks"
+	#include "../YSI_Coding/y_hooks"
 	
 	#include "y_groups/impl"
 	
-	#include "..\YSI_Core\y_master"
+	#include "../YSI_Core/y_master"
 #endif
 
 #if defined GROUP_LIBRARY_NAME
@@ -113,7 +113,7 @@ Changelog:
 		#else
 			#define _GROUP_MAKE_TAG _
 		#endif
-		#include "y_groups\_funcs"
+		#include "y_groups/_funcs"
 		// Now remove the defines.
 		#if defined GROUP_LIBRARY_TAGS
 			#undef GROUP_LIBRARY_TAGS
@@ -145,7 +145,7 @@ stock _YSI_HAS_y_groups(_do_not_call_me_ever_, _like_never_)
 }
 
 #if defined YSI_TESTS
-	#include "..\YSI_Core\y_testing"
+	#include "../YSI_Core/y_testing"
 	#include "y_groups/tests"
 #endif
 

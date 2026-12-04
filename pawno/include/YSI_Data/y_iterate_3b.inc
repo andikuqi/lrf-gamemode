@@ -248,8 +248,8 @@ Iterators:
 	#define PS_IS_PLAYER_CONNECTED IsPlayerConnected
 #endif
 
-#include "..\YSI_Internal\y_natives"
-#include "..\YSI_Core\y_debug"
+#include "../YSI_Internal/y_natives"
+#include "../YSI_Core/y_debug"
 
 #if defined SendChat || defined FOREACH_NO_PLAYERS
 	#define BOTSYNC_IS_BOT     (true)

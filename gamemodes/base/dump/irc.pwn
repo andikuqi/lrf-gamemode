@@ -723,10 +723,10 @@ IRCCMD:h(botid, channel[], user[], host[], params[])
 		IRC_GroupSay(ircGroup, channel, "7Usage: 2!a <message>");
 		return false;
 	}
-	format(str, sizeof(str), "2[Helper Chat]3 %s(IRC):2 %s", user, params);
+	format(str, sizeof(str), "2[Staff Chat]3 %s(IRC):2 %s", user, params);
 	IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
-	format(str, sizeof(str), ""SBLUE_E"[Helper Chat] "WHITEP_E"%s(IRC): "LB_E"%s", user, params);
-	foreach(new ii : Player) if(pAdmin[ii] > 0 || Helper[ii] == 1) SendClientMessage(ii, COLOR_LB, str);
+	format(str, sizeof(str), ""SBLUE_E"[Staff Chat] "WHITEP_E"%s(IRC): "LB_E"%s", user, params);
+	foreach(new ii : Player) if(pAdmin[ii] > 0) SendClientMessage(ii, COLOR_LB, str);
 
 	return true;
 }

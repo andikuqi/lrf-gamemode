@@ -129,14 +129,14 @@ Operators:
 	#error YSI_MALLOC_SECURE has been removed.
 #endif
 
-#include "..\YSI_Internal\y_version"
-#include "..\YSI_Internal\y_funcinc"
-#include "..\YSI_Core\y_debug"
-#include "..\YSI_Storage\y_amx"
-#include "..\YSI_Core\y_als"
-#include "..\YSI_Core\y_utils"
+#include "../YSI_Internal/y_version"
+#include "../YSI_Internal/y_funcinc"
+#include "../YSI_Core/y_debug"
+#include "../YSI_Storage/y_amx"
+#include "../YSI_Core/y_als"
+#include "../YSI_Core/y_utils"
 
-#include "..\YSI_Internal\amx_assembly"
+#include "../YSI_Internal/amx_assembly"
 
 #define GB_TO_MB(%0) ((%0) * 1024)
 
@@ -258,7 +258,7 @@ forward Alloc:calloc(size);
 // Functions to access the data on the heap.
 #include "y_malloc/funcs"
 #if defined YSI_TESTS
-	#include "..\YSI_Core\y_testing"
+	#include "../YSI_Core/y_testing"
 	#include "y_malloc/tests"
 #endif
 

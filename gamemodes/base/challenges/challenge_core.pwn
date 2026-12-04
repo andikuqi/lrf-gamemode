@@ -1,4 +1,4 @@
-#include <YSI\y_hooks>
+#include <YSI/y_hooks>
 
 #define CHALLENGE_EASY		1
 #define CHALLENGE_MED		2

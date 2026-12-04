@@ -59,16 +59,16 @@ Changelog:
 
 #if !defined _INC_y_als
 	
-	#include "..\YSI_Internal\y_version"
+	#include "../YSI_Internal/y_version"
 	#include "y_utils"
-	#include "..\YSI_Server\y_scriptinit"
-	#include "..\YSI_Data\y_bit"
-	#include "..\YSI_Internal\y_shortfunc"
+	#include "../YSI_Server/y_scriptinit"
+	#include "../YSI_Data/y_bit"
+	#include "../YSI_Internal/y_shortfunc"
 	
 	#include "y_als/impl"
 	
 	#if defined YSI_TESTS
-		#include "..\YSI_Coding\y_va"
+		#include "../YSI_Coding/y_va"
 		
 		#include "y_testing"
 		#include "y_als/tests"
@@ -77,7 +77,7 @@ Changelog:
 #endif
 
 // Allow multiple inclusions.
-#include "..\YSI_Internal\y_compilerpass"
+#include "../YSI_Internal/y_compilerpass"
 #if AUTO_INCLUDE_GUARD
 	#if !defined _inc_y_als
 		#error Did you do <YSI/y_als> instead of the required <YSI\y_als>?

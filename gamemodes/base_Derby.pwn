@@ -441,6 +441,9 @@ new bool:DerbyWinner[MAX_PLAYERS];
 new DerbyMapVotes[11],
 	CurrentDerbyMap;
 
+// The map the first man to vote chose, which decides a tie.
+new gDrbFirstVote = -1;
+
 // Derby Globals
 new	tDerbyTimer = -1,
 	tDerbyVoting = -1,
@@ -465,7 +468,7 @@ CMD:derby(playerid)
 		return true;
 	}
 
-	if(doingStunt[playerid] == 19) return cmd_leave(playerid);
+	if(doingStunt[playerid] == 19) return LeaveWhatever(playerid);
 	if(CurrentDerbyPlayers >= MAX_DERBY_PLAYERS) return SendClientMessage(playerid, COLOR_WHITEP, ""RED_E"Server: "WHITEP_E"Sorry, the derby has reached its max players!");
 
 	SavePlayerPosition(playerid);
@@ -478,18 +481,37 @@ CMD:derby(playerid)
 	else
 	{
 		// Load the Derby
-		ShowDerbyVotingDialog(playerid);
-		SendClientMessage(playerid, COLOR_WHITEP, ""DERBY" You have joined the derby! Vote for a map below.");
-		SendClientMessage(playerid, COLOR_WHITEP, ""DERBY" Type /leave to leave this minigame.");
-		InfoTD_MSG(playerid, 8000, "~w~Vote for a map and wait till the derby starts!");
+		// Five seconds from the moment the second man walks in, then the
+		// map. Derby_Soon refuses on its own if one is already coming.
+		Derby_Soon(5000);   // DERBY_SCENE_TIME, which this file is included
+		                    // too early to have seen
+		InfoTD_MSG(playerid, 8000, "~w~Vote for a map~n~~s~/leave to go back to freeroam");
 	}
 	if(IsPlayerInAnyVehicle(playerid))
 	{
+		new leftveh = GetPlayerVehicleID(playerid);
+
 		RemovePlayerFromVehicle(playerid);
-		OnPlayerExitVehicle(playerid, GetPlayerVehicleID(playerid));
+
+		// Through CallLocalFunction rather than by name. Every ALS include --
+		// weapon-config among them -- turns a callback's name into a macro for
+		// DECLARING it, so calling it by name expands into the chain machinery
+		// in the middle of an expression and does not compile.
+		//
+		// The id is read before the player is taken out, not after: afterwards
+		// it is zero and the cleanup was being told about vehicle 0.
+		CallLocalFunction("OnPlayerExitVehicle", "dd", playerid, leftveh);
 	}
 
+	// And the car from the garage goes away with him. Everybody in here drives
+	// what the map hands out.
+	Car_DespawnOwn(playerid);
+
 	ShowPlayerDerbyTextdraws(playerid);
+
+	// Rank and clan come off. In here everybody is a car.
+	Drb_TagsHide(playerid);
+
 	CurrentDerbyPlayers++;
 	UpdateDMText();
 	SetPlayerInterior(playerid, 0);
@@ -497,16 +519,27 @@ CMD:derby(playerid)
 	GodModeLabel(playerid, false);
 	HidePlayerMSGBox(playerid);
 	doingStunt[playerid] = 19;
+
+	// The same join line the deathmatches print. A derby is doingStunt
+	// and not InDM, so it cannot use AnnounceDMJoin -- that counts the
+	// wrong thing -- and godmode has to be taken off here by hand.
+	GodStash(playerid);
+
+	{
+		new dmsg[144], dcount = 0;
+
+		foreach(new ii : Player) if(doingStunt[ii] == 19) dcount++;
+
+		format(dmsg, sizeof(dmsg), "{FFFF82}* %s(%d) has joined Derby (Players: %d)",
+			pName[playerid], playerid, dcount);
+
+		foreach(new ii : Player) if(doingStunt[ii] == 19) SendClientMessage(ii, COLOR_IVORY, dmsg);
+
+		SendClientMessage(playerid, COLOR_MARINE, ""MARINE_E"* You can see the Derby chat only.");
+	}
 	DerbyWinner[playerid] = false;
 	UpdateMinigameBox(playerid, 2, "/Derby");
-	if(CurrentDerbyPlayers == 1) {
-		new tmp_str[128];
-		format(tmp_str, sizeof(tmp_str), ""DERBY" {FFFFFF}%s has joined the derby and is feeling lonely, join them using /derby!", pName[playerid]);
-		foreach(new i : Player) {
-			if(MessagesNotices[playerid]) 
-				SendClientMessage(i, COLOR_GREY, tmp_str);
-		}
-	}
+
 	if(GetPVarInt(playerid, "HideObjects") == 1)
 	{
 		DeletePVar(playerid, "HideObjects");
@@ -661,6 +694,9 @@ function StartDerbyMap11()
 
 RemoveFromDerby(playerid)
 {
+	Derby_StopWatching(playerid);
+	Drb_TagsShow(playerid);
+
 	doingStunt[playerid] = 0;
 	canUseKey[playerid] = true;
 	CurrentDerbyPlayers--;
@@ -706,7 +742,7 @@ function CheckDerby()
 	KillTimer(tDerbyFallOver);
 	ClearDerbySpawns();
 	ClearDerbyVotes();
-	ExecDerbyVotingTimer();
+	// No vote. Derby_StartNext picks the next map in the rotation.
 
 	if(bDerbyPlayers > 1 || bDerbyPlayers <= 0)
 	{
@@ -714,6 +750,8 @@ function CheckDerby()
 		{
 			if(doingStunt[ii] == 19)
 			{
+				Derby_StopWatching(ii);
+
 				RemovePlayerFromVehicle(ii);
 				if(pSpawnVehicle[ii] != -1)
 				{
@@ -723,11 +761,11 @@ function CheckDerby()
 				SetPlayerVirtualWorld(ii, DERBY_WORLD);
 				SetPlayerDerbyStaticMeshes(ii);
 				TogglePlayerControllable(ii, false);
-				ShowDerbyVotingDialog(ii);
+				// The vote is opened by the results board, four seconds from now.
 				InfoTD_MSG(ii, 8000, "~w~Vote for a map and wait till the derby starts!");
 			}
 		}
-		if(bDerbyPlayers != 0) SendClientMessageToAll(COLOR_WHITEP, ""DERBY" No winners this round! New round starting.. join using /derby!");
+		if(bDerbyPlayers != 0) Derby_ShowBoard(INVALID_PLAYER_ID);
 	}
 	else if(bDerbyPlayers == 1)
 	{
@@ -738,11 +776,14 @@ function CheckDerby()
 				if(DerbyWinner[ii])
 				{
 					DerbyWinner[ii] = false;
-					format(str,sizeof(str),""DERBY" %s(%i) has won the derby! {E8D04C}Prize: $8,000, 2 score and 1 cookie!", pName[ii], ii);
-					SendClientMessageToAll(COLOR_WHITEP, str);
 					UpdateGroupScore(pGroupID[ii], 2);
+
+					// The name alone for three seconds, then the board, then the
+					// next map. Nothing is moved or destroyed until the last of
+					// those, so the map they fought on stays behind it all.
+					Derby_RoundOver(ii);
+
 					GameTextForPlayer(ii, "~g~~h~~h~You won!", 3000, 3);
-					SendClientMessage(ii, COLOR_WHITEP, ""DERBY" You have won the derby!");
 					InfoTD_MSG(ii, 4500, "~g~~h~~h~You have won the derby minigame!~n~~w~+~g~$~w~8000~w~ +2 score and +1 cookie!");
 					GivePlayerCash(ii, 8000);
 					GivePlayerScore(ii, 2);
@@ -766,17 +807,15 @@ function CheckDerby()
 						}
 					}
 				}
-				if(pSpawnVehicle[ii] != -1)
-				{
-					DestroyVehicle(pSpawnVehicle[ii]);
-					pSpawnVehicle[ii] = -1;
-				}
+				// The car stays where it stopped and so does he. Derby_VoteNow
+				// clears both when the board has been read.
 				TogglePlayerControllable(ii, false);
-				SetPlayerDerbyStaticMeshes(ii);
-				ShowDerbyVotingDialog(ii);
 			}
 		}
 	}
+	// An empty round shows no board, so nothing would have opened the vote.
+	if(!Derby_VoteWasQueued()) Derby_VoteNow();
+
 	bDerbyPlayers = 0;
 	CurrentDerbyPlayers = 0;
 	foreach(new ii : Player)
@@ -812,12 +851,16 @@ function DerbyFallOver()
 	{
 		if(doingStunt[ii] == 19 && DerbyWinner[ii])
 		{
+			Derby_KeepWhole(ii);
+
 			if(GetPlayerPos(ii, POS[0], POS[1], POS[2]))
 			{
 				if(POS[2] <= CURRENT_FALLOVER)
 				{
-					format(str, sizeof(str), ""DERBY" %s(%d) has fell off the map!", pName[ii], ii);
-					SendDerbyMessage(COLOR_WHITEP, str);
+					// The line, the screen, and the camera that follows
+					// the fight instead of watching an empty map.
+					Derby_Dropped(ii);
+
 					bDerbyPlayers--;
 					if(pSpawnVehicle[ii] != -1)
 					{
@@ -839,6 +882,9 @@ function DerbyFallOver()
 
 function ClearDerbyVotes()
 {
+	// -1 until somebody votes. It is what breaks a tie.
+	gDrbFirstVote = -1;
+
 	for(new i = 0; i < 11; i++)
 	{
 		DerbyMapVotes[i] = 0;
@@ -992,146 +1038,10 @@ function SetPlayerDerbyStaticMeshes(playerid)
 	TogglePlayerControllable(playerid, false);
 }
 
+// Kept as a name because things still call it. There is no vote any more --
+// the maps run in order and come round again -- so it starts the next one.
 function DerbyVoting()
 {
-	if(CurrentDerbyPlayers < 2)
-	{
-		SendDerbyMessage(COLOR_WHITEP, ""DERBY" There needs to be at least 2 players to start the derby!");
-		SendDerbyMessage(COLOR_WHITEP, ""DERBY" Tell players to join /derby, or type /leave to exit.");
-		ClearDerbyVotes();
-		ExecDerbyVotingTimer();
-		foreach(new ii : Player)
-		{
-			if(doingStunt[ii] == 19) ShowDerbyVotingDialog(ii);
-		}
-		return 1;
-	}
-
-	new iTotalVotes;
-	iTotalVotes = DerbyMapVotes[0] + DerbyMapVotes[1] + DerbyMapVotes[2] + DerbyMapVotes[3] + DerbyMapVotes[4] + DerbyMapVotes[5] + DerbyMapVotes[6] + DerbyMapVotes[7] + DerbyMapVotes[8] + DerbyMapVotes[9] + DerbyMapVotes[10];
-	if(iTotalVotes == 0)
-	{
-		ExecDerbyVotingTimer();
-		ClearDerbyVotes();
-		SendDerbyMessage(COLOR_WHITEP, ""DERBY" There were no votes!");
-		foreach(new ii : Player)
-		{
-			if(doingStunt[ii] == 19) ShowDerbyVotingDialog(ii);
-		}
-		return 1;
-	}
-
-	new highestmapvotes = -1, draw = 0;
-	for(new i = 0; i < sizeof(DerbyMapVotes); i++)
-	{
-		if(DerbyMapVotes[i] > highestmapvotes && draw == 0)
-		{
-			highestmapvotes = DerbyMapVotes[i];
-		}
-		else if(DerbyMapVotes[i] > highestmapvotes && draw != 0)
-		{
-			highestmapvotes = DerbyMapVotes[i];
-			draw = 0;
-		}
-		else if(DerbyMapVotes[i] == highestmapvotes)
-		{
-			draw++;
-		}
-	}
-
-	if(draw >= 1)
-	{
-		SendDerbyMessage(COLOR_WHITEP, ""DERBY" Voting wasn't clear.. please vote again!");
-		ExecDerbyVotingTimer();
-		ClearDerbyVotes();
-		foreach(new ii : Player)
-		{
-			if(doingStunt[ii] == 19) ShowDerbyVotingDialog(ii);
-		}
-		return 1;
-	}
-
-	if(derbyCountdown != -1)
-	{
-		KillTimer(derbyCountdown);
-		derbyCountdown = -1;
-	}
-	if(highestmapvotes == DerbyMapVotes[0])
-	{
-		format(str, sizeof(str), ""RED_E"[VOTE] "WHITEP_E"Sport Car Madness won with %d votes. Derby starting in 5 seconds!", highestmapvotes);
-		SendDerbyMessage(COLOR_WHITEP, str);
-		derbycd = 5;
-		derbyCountdown = SetTimer("derbyCD", 1000, true);
-	}
-	else if(highestmapvotes == DerbyMapVotes[1])
-	{
-		format(str, sizeof(str), ""RED_E"[VOTE] "WHITEP_E"Skyscraper won with %d votes. Derby starting in 5 seconds!", highestmapvotes);
-		SendDerbyMessage(COLOR_WHITEP, str);
-		derbycd = 5;
-		derbyCountdown = SetTimer("derbyCD2", 1000, true);
-	}
-	else if(highestmapvotes == DerbyMapVotes[2])
-	{
-		format(str, sizeof(str), ""RED_E"[VOTE] "WHITEP_E"Rocky Roads won with %d votes. Derby starting in 5 seconds!", highestmapvotes);
-		SendDerbyMessage(COLOR_WHITEP, str);
-		derbycd = 5;
-		derbyCountdown = SetTimer("derbyCD3", 1000, true);
-	}
-	else if(highestmapvotes == DerbyMapVotes[3])
-	{
-		format(str, sizeof(str), ""RED_E"[VOTE] "WHITEP_E"Tropical Roads won with %d votes. Derby starting in 5 seconds!", highestmapvotes);
-		SendDerbyMessage(COLOR_WHITEP, str);
-		derbycd = 5;
-		derbyCountdown = SetTimer("derbyCD4", 1000, true);
-	}
-	else if(highestmapvotes == DerbyMapVotes[4])
-	{
-		format(str, sizeof(str), ""RED_E"[VOTE] "WHITEP_E"Mine Madness won with %d votes. Derby starting in 5 seconds!", highestmapvotes);
-		SendDerbyMessage(COLOR_WHITEP, str);
-		derbycd = 5;
-		derbyCountdown = SetTimer("derbyCD5", 1000, true);
-	}
-	else if(highestmapvotes == DerbyMapVotes[5])
-	{
-		format(str, sizeof(str), ""RED_E"[VOTE] "WHITEP_E"Egypt won with %d votes. Derby starting in 5 seconds!", highestmapvotes);
-		SendDerbyMessage(COLOR_WHITEP, str);
-		derbycd = 5;
-		derbyCountdown = SetTimer("derbyCD6", 1000, true);
-	}
-	else if(highestmapvotes == DerbyMapVotes[6])
-	{
-		format(str, sizeof(str), ""RED_E"[VOTE] "WHITEP_E"Ramp Tower won with %d votes. Derby starting in 5 seconds!", highestmapvotes);
-		SendDerbyMessage(COLOR_WHITEP, str);
-		derbycd = 5;
-		derbyCountdown = SetTimer("derbyCD7", 1000, true);
-	}
-	else if(highestmapvotes == DerbyMapVotes[7])
-	{
-		format(str, sizeof(str), ""RED_E"[VOTE] "WHITEP_E"Waterfall won with %d votes. Derby starting in 5 seconds!", highestmapvotes);
-		SendDerbyMessage(COLOR_WHITEP, str);
-		derbycd = 5;
-		derbyCountdown = SetTimer("derbyCD8", 1000, true);
-	}
-    else if(highestmapvotes == DerbyMapVotes[8])
-	{
-		format(str, sizeof(str), ""RED_E"[VOTE] "WHITEP_E"Sports Car Madness 2 won with %d votes. Derby starting in 5 seconds!", highestmapvotes);
-		SendDerbyMessage(COLOR_WHITEP, str);
-		derbycd = 5;
-		derbyCountdown = SetTimer("derbyCD9", 1000, true);
-	}
-	else if(highestmapvotes == DerbyMapVotes[9])
-	{
-		format(str, sizeof(str), ""RED_E"[VOTE] "WHITEP_E"Flatline Park won with %d votes. Derby starting in 5 seconds!", highestmapvotes);
-		SendDerbyMessage(COLOR_WHITEP, str);
-		derbycd = 5;
-		derbyCountdown = SetTimer("derbyCD10", 1000, true);
-	}
-	else if(highestmapvotes == DerbyMapVotes[10])
-	{
-		format(str, sizeof(str), ""RED_E"[VOTE] "WHITEP_E"WaterFall 2 won with %d votes. Derby starting in 5 seconds!", highestmapvotes);
-		SendDerbyMessage(COLOR_WHITEP, str);
-		derbycd = 5;
-		derbyCountdown = SetTimer("derbyCD11", 1000, true);
-	}
-	return 1;
+    Derby_StartNext();
+    return 1;
 }

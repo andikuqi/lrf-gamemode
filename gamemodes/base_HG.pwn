@@ -523,7 +523,9 @@ ResetModeSettings()
 	else current_Map++;
 	*/
 
-	if(mode_Players == 0) SetTimer("StartRound", 60*1000, false);
+	// With nobody playing it announced a new round every minute and cancelled
+	// it a minute later, which was two lines of chat for nothing.
+	if(mode_Players == 0) SetTimer("StartRound", 600*1000, false);
 	else StartRound();
 	return 1;
 }
@@ -791,7 +793,10 @@ public HGLoop()
 		}
 		else if(mode_Time <= 0) {
 		    if(mode_Players <= 2) {
-		        SendClientMessageToAll(-1, "{FF0000}[HUNGER GAMES] Mode cancelled due to lack of players.");
+		        // Worth saying only if somebody had joined. Otherwise a player who
+		        // just logged in reads that a round he never saw is off.
+		        if(mode_Players > 0)
+		            SendClientMessageToAll(-1, "{FF0000}[HUNGER GAMES] Mode cancelled due to lack of players.");
 		        ResetModeSettings();
 			}
 		    else {
@@ -941,7 +946,7 @@ CMD:takeitem(playerid)
 		}
 		if(res==0) SendClientMessage(playerid, -1, "{FF0000} There is no item nearby.");
 		else {
-		    ApplyAnimation(playerid, "BOMBER", "BOM_Plant_Loop", 4.1, 1, 0, 0, 1, 0, 1);
+		    PlayAnimFor(playerid, "BOMBER", "BOM_Plant_Loop", 4.1, 1, 0, 0, 1, 0, 1);
   			SetTimerEx("StopPlayerAnimation", 1500, false, "i", playerid);
 		}
 	}

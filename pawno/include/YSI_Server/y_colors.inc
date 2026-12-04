@@ -63,4 +63,4 @@ Changelog:
 #endif
 #define _INC_y_colors
 
-#include "..\YSI_Server\y_colours"
+#include "../YSI_Server/y_colours"

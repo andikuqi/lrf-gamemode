@@ -74,12 +74,12 @@ Changelog:
 	#define _Y_RACES_STATIC static
 #endif
 
-#include "..\YSI_Players\y_text"
-#include "..\YSI_Data\y_bit"
-#include "..\YSI_Data\y_iterate"
-#include "..\YSI_Data\y_playerarray"
+#include "../YSI_Players/y_text"
+#include "../YSI_Data/y_bit"
+#include "../YSI_Data/y_iterate"
+#include "../YSI_Data/y_playerarray"
 #if defined RACE_POSITION
-	#include "..\YSI_Coding\y_timers"
+	#include "../YSI_Coding/y_timers"
 #endif
 
 #if !defined MAX_RACES
@@ -88,13 +88,13 @@ Changelog:
 
 #define YSIM_U_DISABLE
 #define MASTER 53
-#include "..\YSI_Core\y_master"
+#include "../YSI_Core/y_master"
 
 #define _GROUP_MAKE_NAME<%0...%1> %0Race%1
 #define _GROUP_MAKE_LIMIT         MAX_RACES
-#include "..\YSI_Players\y_groups\_funcs"
+#include "../YSI_Players/y_groups/_funcs"
 
-#include "..\YSI_Coding\y_hooks"
+#include "../YSI_Coding/y_hooks"
 
 stock _YSI_HAS_y_races(_do_not_call_me_ever_, _like_never_)
 {
@@ -129,7 +129,7 @@ foreign Race_SetPlayer(race, playerid, bool:set);
 
 #include "y_races/impl"
 #if defined YSI_TESTS
-	#include "..\YSI_Core\y_testing"
+	#include "../YSI_Core/y_testing"
 	#include "y_races/tests"
 	// Get some new IDs.
 #endif
@@ -137,5 +137,5 @@ foreign Race_SetPlayer(race, playerid, bool:set);
 #undef _GROUP_MAKE_LIMIT
 #undef _GROUP_MAKE_NAME
 
-#include "..\YSI_Core\y_master"
+#include "../YSI_Core/y_master"
 

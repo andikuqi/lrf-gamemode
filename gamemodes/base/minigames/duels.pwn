@@ -1,5 +1,5 @@
 /*
-				Server - xTreme Stunt Freeroam (c) 2017
+				Server - Last Ride Freeroam (c) 2017
 				Duel System
 				Author: J0shES
 				
@@ -8,13 +8,99 @@
 					- Being able to host _MULTIPLE_ duels, now nobody has to wait, yay!
 
 */
-#include <YSI\y_hooks>
+#include <YSI/y_hooks>
 
 #define DUEL_TYPE_NONE (0)
 #define DUEL_TYPE_NORMAL (1)
 #define DUEL_TYPE_TEAM (2)
 
 #define DUEL_MAP_CAGE (1)
+
+// -----------------------------------------------------------------------------
+//                              the cage
+// -----------------------------------------------------------------------------
+
+#define CAGE_FILE           "duel_cage.txt"
+#define CAGE_X              2181.1800
+#define CAGE_Y              -2245.3100
+
+// Half the gap between the two men: ten metres apart, five each side of the
+// middle, facing one another.
+#define CAGE_APART          5.0
+
+new gCageObj = 0;
+new Float:gCageZ = 923.0;
+
+stock Duel_CageSave()
+{
+    new File:f = fopen(CAGE_FILE, io_write), line[32];
+
+    if(!f) return 0;
+
+    format(line, sizeof(line), "%f\r\n", gCageZ);
+
+    fwrite(f, line);
+    fclose(f);
+    return 1;
+}
+
+stock Duel_CageLoad()
+{
+    new File:f = fopen(CAGE_FILE, io_read), line[32];
+
+    if(!f) return 0;
+
+    if(fread(f, line)) gCageZ = floatstr(line);
+
+    fclose(f);
+    return 1;
+}
+
+// Raised in every virtual world, because a duel invents a world of its own for
+// each pair and there is no list of them to hand the streamer. Nine hundred
+// metres over open water is far enough from anything that this costs nobody
+// anything.
+stock Duel_CageBuild()
+{
+    Duel_CageLoad();
+
+    if(gCageObj) { DestroyDynamicObject(gCageObj); gCageObj = 0; }
+
+    gCageObj = CreateDynamicObject(18759, CAGE_X, CAGE_Y, gCageZ, 0.0, 0.0, 0.0, -1, -1);
+
+    printf("[DUEL] the cage is up at %.1f %.1f %.1f.", CAGE_X, CAGE_Y, gCageZ);
+    return 1;
+}
+
+CMD:setcagez(playerid, params[])
+{
+    if(pAdmin[playerid] < 8) return Error(playerid, "You are not authorized to use this command!");
+
+    new Float:z;
+
+    if(sscanf(params, "f", z))
+        return Usage(playerid, "/setcagez <height>  -  moves the duel cage and both spawns together");
+
+    if(z < 10.0 || z > 1500.0) return Error(playerid, "Between ten and fifteen hundred.");
+
+    gCageZ = z;
+
+    Duel_CageSave();
+    Duel_CageBuild();
+
+    // Standing in it is the only way to judge the last metre.
+    SetPlayerVirtualWorld(playerid, 0);
+    SetPlayerInterior(playerid, 0);
+    SetPlayerPos(playerid, CAGE_X, CAGE_Y, gCageZ + 1.0);
+
+    new t[150];
+
+    format(t, sizeof(t), ""RED_E"Server: "WHITE_E"The cage is at "YELLOW_E"%.2f"WHITE_E". "GREY_E"You are standing in it.", gCageZ);
+
+    SendClientMessage(playerid, COLOR_GREY, t);
+    return 1;
+}
+
 #define DUEL_MAP_RCTRACK (2)
 #define DUEL_MAP_WAREHOUSE (3)
 #define DUEL_MAP_LVPD (4)
@@ -28,6 +114,8 @@ new
 	DuelTimer[MAX_PLAYERS] = {-1, ...},
 	DuelCountDown[MAX_PLAYERS] = {0, ...},
 	DuelType[MAX_PLAYERS],
+	DuelRounds[MAX_PLAYERS],        // how many were agreed, kept on the host
+	DuelWins[MAX_PLAYERS],          // rounds won so far, per man
 	DuelMap[MAX_PLAYERS],
 	DuelMapName[MAX_PLAYERS][30] = {"NONE", ...},
 	BetTimer[MAX_PLAYERS],
@@ -76,7 +164,7 @@ public DuelCountDownTimer(hostid) {
 	foreach(new i : Player) {
 		if(InDuel[i] != InDuel[hostid]) continue;
 		
-		if(DuelCountDown[InDuel[hostid]] == 5)
+		if(DuelCountDown[InDuel[hostid]] == 3)
 		{
 			GameTextForPlayer(i, " ", 500, 6);
 			SetCameraBehindPlayer(i);
@@ -109,7 +197,7 @@ public DuelCountDownTimer(hostid) {
 				{
 					PlayerTextDrawHide(ii, duelCT[ii]);
 					TogglePlayerControllable(ii, true);
-					GameTextForPlayer(ii, "~r~~h~fight!", 4000, 3);
+					GameTextForPlayer(ii, "~r~~h~fight!", 2000, 3);
 					PlayerPlaySound(ii, 3200, 0, 0, 0);
 				}
 			}
@@ -132,69 +220,69 @@ GiveDuelWeapons(playerid)
 	{
 		case 1:
 		{
-			GivePlayerWeapon(playerid, 31, 500); // M4
-			GivePlayerWeapon(playerid, 24, 400); // Deagle
-			GivePlayerWeapon(playerid, 29, 800); // MP5
-			GivePlayerWeapon(playerid, 27, 20); // Combat
+			GivePlayerWeapon(playerid, 31, 60000); // M4
+			GivePlayerWeapon(playerid, 24, 60000); // Deagle
+			GivePlayerWeapon(playerid, 29, 60000); // MP5
+			GivePlayerWeapon(playerid, 27, 60000); // Combat
 		}
 		case 2:
 		{
-			GivePlayerWeapon(playerid, 30, 500); // AK
-			GivePlayerWeapon(playerid, 24, 400); // Deagle
-			GivePlayerWeapon(playerid, 32, 800); // TEC-9
-			GivePlayerWeapon(playerid, 26, 20); // SawnOff
+			GivePlayerWeapon(playerid, 30, 60000); // AK
+			GivePlayerWeapon(playerid, 24, 60000); // Deagle
+			GivePlayerWeapon(playerid, 32, 60000); // TEC-9
+			GivePlayerWeapon(playerid, 26, 60000); // SawnOff
 		}
 		case 3:
 		{
-			GivePlayerWeapon(playerid, 24, 400); // Deagle
+			GivePlayerWeapon(playerid, 24, 60000); // Deagle
 		}
 		case 4:
 		{
-			GivePlayerWeapon(playerid, 31, 1000); // M4
+			GivePlayerWeapon(playerid, 31, 60000); // M4
 		}
 		case 5:
 		{
-			GivePlayerWeapon(playerid, 30, 1000); // AK
+			GivePlayerWeapon(playerid, 30, 60000); // AK
 		}
 		case 6:
 		{
-			GivePlayerWeapon(playerid, 26, 500); // SawnOff
+			GivePlayerWeapon(playerid, 26, 60000); // SawnOff
 		}
 		case 7:
 		{
-			GivePlayerWeapon(playerid, 27, 500); // Combat
+			GivePlayerWeapon(playerid, 27, 60000); // Combat
 		}
 		case 8:
 		{
-			GivePlayerWeapon(playerid, 25, 500); // Shotgun
+			GivePlayerWeapon(playerid, 25, 60000); // Shotgun
 		}
 		case 9:
 		{
-			GivePlayerWeapon(playerid, 29, 1800); // MP5
+			GivePlayerWeapon(playerid, 29, 60000); // MP5
 		}
 		case 10:
 		{
-			GivePlayerWeapon(playerid, 32, 1800); // TEC-9
+			GivePlayerWeapon(playerid, 32, 60000); // TEC-9
 		}
 		case 11:
 		{
-			GivePlayerWeapon(playerid, 23, 1000); // Silenced 9mm
+			GivePlayerWeapon(playerid, 23, 60000); // Silenced 9mm
 		}
 		case 12:
 		{
-			GivePlayerWeapon(playerid, 34, 800); // Sniper
+			GivePlayerWeapon(playerid, 34, 60000); // Sniper
 		}
 		case 13:
 		{
-			GivePlayerWeapon(playerid, 9, 1); // Chainsaw
+			GivePlayerWeapon(playerid, 9, 60000); // Chainsaw
 		}
 		case 14:
 		{
-			GivePlayerWeapon(playerid, 5, 1); // Bats
+			GivePlayerWeapon(playerid, 5, 60000); // Bats
 		}
 		case 15:
 		{
-			GivePlayerWeapon(playerid, 16, 200); // Nades
+			GivePlayerWeapon(playerid, 16, 60000); // Nades
 		}
 		case 16:
 		{
@@ -214,12 +302,14 @@ GiveDuelWeapons(playerid)
 		}
 		case 19:
 		{
-			GivePlayerWeapon(playerid, 28, 1500);
+			GivePlayerWeapon(playerid, 28, 60000);
 		}
 	}
 }
 
 EndDuel(playerid) {
+	if(InDuel[playerid] != -1) printf("[DUEL] EndDuel on %s(%d)", pName[playerid], playerid);
+
 	if(InDuel[playerid] != -1) {
 		new duelid = InDuel[playerid];
 		foreach(new i : Player) {
@@ -230,7 +320,7 @@ EndDuel(playerid) {
 				InDuel[i] = -1;
 				ResetPlayerWeapons(i);
 				InDM[i] = 0;
-				GameTextForPlayer(i, "~r~Duel Cancelled!", 3500, 5);
+				Notice_MSG(i, 3500, "~r~Duel Cancelled!");
 				LoadPlayerPosition(i);
 				canUseKey[i] = true;
 				CloseDuelGate(i);
@@ -265,11 +355,345 @@ EndDuel(playerid) {
 }
 
 // Inits a normal (1v1) duel.
+// How many rounds were agreed. All of them are played -- "3 rounds" is three
+// rounds on both their screens -- and the man with more wins takes the duel.
+// A level score after the last one is settled with another round.
+stock DuelNeeded(host)
+{
+    new n = DuelRounds[host];
+
+    if(n < 1) n = 1;
+
+    return n;
+}
+
+// Where each man stands, per map. One list, used by the start of a round and
+// by a man coming back from a death, so the two can never drift apart.
+stock DuelMark(map, bool:isHost, &Float:x, &Float:y, &Float:z, &interior)
+{
+    interior = 0;
+
+    switch(map)
+    {
+        case DUEL_MAP_CAGE:
+        {
+            x = CAGE_X;
+            y = (isHost) ? (CAGE_Y - CAGE_APART) : (CAGE_Y + CAGE_APART);
+            z = gCageZ + 1.0;
+        }
+        case DUEL_MAP_RCTRACK:
+        {
+            interior = 10;
+
+            if(isHost) x = -1130.8488, y = 1057.7079, z = 1346.4141;
+            else x = -974.9122, y = 1061.2727, z = 1345.6769;
+        }
+        case DUEL_MAP_WAREHOUSE:
+        {
+            interior = 1;
+
+            if(isHost) x = 1391.5095, y = -1.4223, z = 1000.9108;
+            else x = 1391.4711, y = -46.2894, z = 1000.9236;
+        }
+        case DUEL_MAP_LVPD:
+        {
+            interior = 3;
+
+            if(isHost) x = 301.0262, y = 173.1855, z = 1007.1719;
+            else x = 236.2594, y = 175.8766, z = 1003.0234;
+        }
+        default: return 0;
+    }
+
+    return 1;
+}
+
+// The way to look from one mark to the other. 0 is north, so the angle of the
+// line between them is turned a quarter to match.
+stock Float:DuelFacing(Float:x, Float:y, Float:tx, Float:ty)
+{
+    new Float:a = atan2(ty - y, tx - x) - 90.0;
+
+    while(a < 0.0) a += 360.0;
+    while(a >= 360.0) a -= 360.0;
+
+    return a;
+}
+
+// Where the game itself will put him when he dies. Without this he comes back
+// at an ordinary spawn point, in the middle of the map, and has to be dragged
+// into the duel afterwards -- which is the drifting camera and the late arrival.
+stock DuelSetSpawn(playerid)
+{
+    new host = InDuel[playerid];
+
+    if(host == -1) return 0;
+
+    new other = DuelOther(playerid);
+
+    if(other == INVALID_PLAYER_ID) return 0;
+
+    new bool:isHost = (playerid == host);
+    new Float:x, Float:y, Float:z, interior;
+    new Float:ox, Float:oy, Float:oz, ointerior;
+
+    if(!DuelMark(DuelMap[host], isHost, x, y, z, interior)) return 0;
+
+    DuelMark(DuelMap[host], !isHost, ox, oy, oz, ointerior);
+
+    SetSpawnInfo(playerid, NO_TEAM, GetPlayerSkin(playerid), x, y, z,
+        DuelFacing(x, y, ox, oy), 0, 0, 0, 0, 0, 0);
+
+    return 1;
+}
+
+// Puts one man on his mark, looking at the other one.
+stock DuelStand(playerid, map, bool:isHost)
+{
+    new Float:x, Float:y, Float:z, interior;
+    new Float:ox, Float:oy, Float:oz, ointerior;
+
+    if(!DuelMark(map, isHost, x, y, z, interior)) return 0;
+
+    DuelMark(map, !isHost, ox, oy, oz, ointerior);
+
+    return SetPlayerPosition(playerid, x, y, z, DuelFacing(x, y, ox, oy), interior);
+}
+
+// The next round, on the same ground, with the same weapons. Everything
+// InitDuel does except the parts that are only true the first time -- saving
+// where the men came from, and taking their bets.
+stock DuelRoundStart(host, enemy)
+{
+    printf("[DUEL] round start host %d enemy %d, connected %d/%d, InDuel %d/%d, wins %d/%d of %d",
+        host, enemy, IsPlayerConnected(host), IsPlayerConnected(enemy),
+        InDuel[host], InDuel[enemy], DuelWins[host], DuelWins[enemy], DuelNeeded(host));
+
+    if(!IsPlayerConnected(host) || !IsPlayerConnected(enemy)) return 0;
+    if(InDuel[host] == -1 || InDuel[enemy] == -1) return 0;
+
+    SetPlayerArmour(host, 0.0);
+    SetPlayerArmour(enemy, 0.0);
+
+    if(DuelWeap[host] != 14)
+    {
+        SetPlayerHealth(host, 100.0);
+        SetPlayerHealth(enemy, 100.0);
+    }
+    else
+    {
+        SetPlayerHealth(host, 10.0);
+        SetPlayerHealth(enemy, 10.0);
+    }
+
+    DuelStand(host, DuelMap[host], true);
+    DuelStand(enemy, DuelMap[host], false);
+
+    new w = -(WORLD_DUEL + host + enemy) * 2;
+
+    SetPlayerVirtualWorld(host, w);
+    SetPlayerVirtualWorld(enemy, w);
+
+    TogglePlayerControllable(host, false);
+    TogglePlayerControllable(enemy, false);
+
+    GodModeLabel(host, false);
+    GodModeLabel(enemy, false);
+
+    GiveDuelWeapons(host);
+    GiveDuelWeapons(enemy);
+
+    InDM[host] = InDM[enemy] = 20;
+    canUseKey[host] = canUseKey[enemy] = false;
+
+    if(DuelTimer[host] != -1) KillTimer(DuelTimer[host]);
+
+    DuelTimer[host] = -1;
+
+    SetTimerEx("DuelCountdownBegin", 2000, false, "i", host);
+
+    if(DuelMap[host] == DUEL_MAP_CAGE)
+        SetTimerEx("OpenDuelGate", 1500, false, "ii", host, enemy);
+
+    DuelAnnounce(host, enemy);
+
+    return 1;
+}
+
+// Who he is fighting and where in the match, on both their screens. The round
+// being started is the one after the rounds already played, which is what a man
+// counts on his fingers.
+stock DuelAnnounce(host, enemy)
+{
+    new need = DuelNeeded(host), at = DuelWins[host] + DuelWins[enemy] + 1;
+    new dt[144], count[24];
+
+    // Past the agreed number means they finished level and are playing it off.
+    if(at > need) format(count, sizeof(count), "EXTRA ROUND");
+    else format(count, sizeof(count), "Round %d/%d", at, need);
+
+    format(dt, sizeof(dt), "~y~DUEL AGAINST~n~~w~%s~n~~b~~h~%s", pName[enemy], count);
+    Notice_MSG(host, 2000, dt);
+
+    format(dt, sizeof(dt), "~y~DUEL AGAINST~n~~w~%s~n~~b~~h~%s", pName[host], count);
+    Notice_MSG(enemy, 2000, dt);
+
+    return 1;
+}
+
+// Two seconds after the men are on their marks, so the card above is read
+// before the numbers start.
+forward DuelCountdownBegin(host);
+public DuelCountdownBegin(host)
+{
+    if(!IsPlayerConnected(host) || InDuel[host] == -1) return 0;
+
+    if(DuelTimer[host] != -1) KillTimer(DuelTimer[host]);
+
+    DuelCountDown[host] = 3;
+    DuelTimer[host] = SetTimerEx("DuelCountDownTimer", 1000, 1, "i", host);
+    return 1;
+}
+
+// The other man in the same duel.
+stock DuelOther(playerid)
+{
+    new duelid = InDuel[playerid];
+
+    if(duelid == -1) return INVALID_PLAYER_ID;
+
+    foreach(new i : Player)
+        if(i != playerid && InDuel[i] == duelid) return i;
+
+    return INVALID_PLAYER_ID;
+}
+
+// One man back where the round put him: same ground, same world, same weapons.
+stock DuelSpot(playerid)
+{
+    new host = InDuel[playerid];
+
+    if(host == -1) return 0;
+
+    new other = DuelOther(playerid);
+
+    if(other == INVALID_PLAYER_ID) return 0;
+
+    new bool:isHost = (playerid == host);
+    new enemy = (isHost) ? (other) : (playerid);
+
+    DuelStand(playerid, DuelMap[host], isHost);
+
+    SetPlayerVirtualWorld(playerid, -(WORLD_DUEL + host + enemy) * 2);
+
+    SetPlayerArmour(playerid, 0.0);
+    SetPlayerHealth(playerid, (DuelWeap[host] != 14) ? (100.0) : (10.0));
+
+    GiveDuelWeapons(playerid);
+
+    InDM[playerid] = 20;
+    canUseKey[playerid] = false;
+
+    SetCameraBehindPlayer(playerid);
+
+    // Still counting down: he waits like the other one.
+    if(DuelCountDown[host] > 0) TogglePlayerControllable(playerid, false);
+
+    printf("[DUEL] placed %s(%d) back on the mark", pName[playerid], playerid);
+    return 1;
+}
+
+// A spawn lands when the client says it does, which is why this is a hook and
+// not part of the timer that starts the round.
+forward DuelSpotLater(playerid);
+public DuelSpotLater(playerid)
+{
+    DuelSpot(playerid);
+}
+
+hook OnPlayerSpawn(playerid)
+{
+    // A moment after, so whatever the ordinary spawn does is already done.
+    if(InDuel[playerid] != -1) SetTimerEx("DuelSpotLater", 300, false, "i", playerid);
+    return 1;
+}
+
+// The duel is wound up here rather than at the moment of the last kill, so the
+// winner gets to stand in the map with YOU WON on his screen first.
+forward DuelFinish(winner, loser);
+public DuelFinish(winner, loser)
+{
+    if(IsPlayerConnected(winner))
+    {
+        InDuel[winner] = -1;
+        InDM[winner] = 0;
+        canUseKey[winner] = true;
+
+        TogglePlayerControllable(winner, true);
+        SetPlayerTeam(winner, 255);
+        LoadPlayerPosition(winner);
+        CloseDuelGate(winner);
+    }
+
+    if(IsPlayerConnected(loser))
+    {
+        InDuel[loser] = -1;
+        InDM[loser] = 0;
+        canUseKey[loser] = true;
+
+        // He is still in spectate from the moment he died. Coming out of it
+        // is a spawn, and a spawn lands after this function has returned --
+        // so where he came from is restored behind it, not in front of it.
+        TogglePlayerSpectating(loser, false);
+
+        SetTimerEx("DuelLoserHome", 400, false, "i", loser);
+    }
+
+    return 1;
+}
+
+// Where the loser came from, put back once the spawn that took him out of
+// spectate has landed.
+forward DuelLoserHome(loser);
+public DuelLoserHome(loser)
+{
+    if(!IsPlayerConnected(loser)) return;
+
+    TogglePlayerControllable(loser, true);
+    SetPlayerTeam(loser, 255);
+    LoadPlayerPosition(loser);
+    CloseDuelGate(loser);
+}
+
+// The loser is put back on his feet first, and the round is set up after the
+// spawn has landed -- otherwise OnPlayerSpawn arrives afterwards and undoes
+// the positioning.
+forward DuelRoundRespawn(dead);
+public DuelRoundRespawn(dead)
+{
+    if(!IsPlayerConnected(dead) || InDuel[dead] == -1) return;
+
+    // Out of spectate is a spawn in itself -- the client is told to put him
+    // back in his body, which is what SpawnPlayer used to do here and what
+    // ends the camera for good.
+    TogglePlayerSpectating(dead, false);
+
+    SetCameraBehindPlayer(dead);
+}
+
+forward DuelRoundGo(host, enemy);
+public DuelRoundGo(host, enemy)
+{
+    DuelRoundStart(host, enemy);
+}
+
 InitDuel(playerid, enemy) {
 	SavePlayerPosition(playerid);
 	SavePlayerPosition(enemy);
 	InDuel[playerid] = InDuel[enemy] = playerid; // 'playerid' will be the host anyway.
 	DuelType[playerid] = DuelType[enemy] = DUEL_TYPE_NORMAL;
+
+	DuelWins[playerid] = DuelWins[enemy] = 0;
 	ClosePlayerDialog(playerid);
 	ClosePlayerDialog(enemy);
 	ToggleDuelMapsForPlayer(playerid, DuelMap[playerid], true);
@@ -284,17 +708,15 @@ InitDuel(playerid, enemy) {
 		DuelTimer[playerid] = DuelTimer[enemy] = -1;
 	}
 	
-	format(str, sizeof(str), ""DUEL" "LB2_E"Duel between %s(%d) and %s(%d) is starting in 5 seconds! "GREY2_E"(Weapon: %s)", pName[enemy], enemy, pName[playerid], playerid, DuelWeapon[playerid]);
-	SendClientMessageToAll(COLOR_LB, str);
+	// The server is not told it started. It was told it was challenged,
+	// and it will be told who won; the five seconds in between are the two
+	// players' business and are on their screens.
 	
 	format(str, sizeof(str), "4DUEL: 2Duel between %s(%d) and %s(%d) is starting in 5 seconds! 1Weapon: %s.", pName[enemy], enemy, pName[playerid], playerid, DuelWeapon[playerid]);
 	IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
 
-	format(str, sizeof(str), ""DUEL" "WHITEP_E"You accepted the duel with %s(%d), duel will start in 5 seconds..", pName[enemy], enemy);
-	SendClientMessage(playerid, COLOR_WHITEP, str);
-
-	format(str, sizeof(str), ""DUEL" "WHITEP_E"%s(%d) accepted the duel with you, duel will start in 5 seconds..",pName[playerid], playerid);
-	SendClientMessage(enemy, COLOR_WHITEP, str);
+	// Both of them are about to be frozen, given weapons and shown a
+	// countdown. Neither needs telling in words that it is starting.
 	
 	SetPlayerArmour(playerid, 0.0);
 	SetPlayerArmour(enemy, 0.0);
@@ -312,28 +734,10 @@ InitDuel(playerid, enemy) {
 		SetPlayerHealth(playerid, 10.0);
 		SetPlayerHealth(enemy, 10.0);
 	}
-	switch(DuelMap[playerid]) {
-		case DUEL_MAP_CAGE: {
-			SetPlayerPosition(playerid, 2181.0696,-2269.7246,923.0041,359.2627);
-			SetPlayerPosition(enemy, 2181.2922,-2220.9055,923.0041,179.6897);
-		}
-		case DUEL_MAP_RCTRACK: { // Yes won!
-			SetPlayerPosition(playerid, -1130.8488, 1057.7079, 1346.4141, 270.2878, 10);
-			SetPlayerPosition(enemy, -974.9122, 1061.2727, 1345.6769, 88.5069, 10);
-		}
-		case DUEL_MAP_WAREHOUSE: {
-			SetPlayerPosition(playerid, 1391.5095, -1.4223, 1000.9108, 179.7137, 1);
-			SetPlayerPosition(enemy, 1391.4711, -46.2894, 1000.9236, 0.1721, 1);
-		}
-		case DUEL_MAP_LVPD: {
-			SetPlayerPosition(playerid, 301.0262,173.1855,1007.1719,82.9401, 3);
-			SetPlayerPosition(enemy, 236.2594,175.8766,1003.0234,268.9561, 3);
-		}
-		/*case DUEL_MAP_FAST: {
-			SetPlayerPosition(playerid, -6479.1128,1544.7804,47.4229,268.5569);
-			SetPlayerPosition(enemy, -6449.2383,1544.8979,47.4151,91.1852);
-		}*/
-	}
+	// One list of marks, in DuelMark -- the first round and every round after
+	// it stand in the same places, looking at each other.
+	DuelStand(playerid, DuelMap[playerid], true);
+	DuelStand(enemy, DuelMap[playerid], false);
 	
 	TogglePlayerControllable(playerid, false);
 	TogglePlayerControllable(enemy, false);
@@ -361,8 +765,10 @@ InitDuel(playerid, enemy) {
 	GodModeLabel(playerid, false);
 	GodModeLabel(enemy, false);
 	
-	DuelCountDown[playerid] = 5;
-	DuelTimer[playerid] = SetTimerEx("DuelCountDownTimer", 1000, 1, "i", playerid);
+	// Who he is fighting and which round it is, for two seconds, and the
+	// countdown after it.
+	DuelAnnounce(playerid, enemy);
+	SetTimerEx("DuelCountdownBegin", 2000, false, "i", playerid);
 	
 	GiveDuelWeapons(playerid);
 	GiveDuelWeapons(enemy);
@@ -568,6 +974,24 @@ hook OnPlayerDeath(playerid, killerid, reason) {
 	if(killerid == INVALID_PLAYER_ID && GetPVarInt(playerid, "killerID") != -1)
 		killerid = GetPVarInt(playerid, "killerID"),  reason = GetPVarInt(playerid, "killerWeapon");
 	
+	if(InDuel[playerid] != -1)
+		printf("[DUEL] death: %s(%d) killed by %d, InDuel %d/%d, type %d, rounds agreed %d, wins %d/%d",
+			pName[playerid], playerid, killerid, InDuel[playerid],
+			(killerid == INVALID_PLAYER_ID) ? (-1) : (InDuel[killerid]),
+			DuelType[InDuel[playerid]], DuelRounds[InDuel[playerid]],
+			DuelWins[playerid], (killerid == INVALID_PLAYER_ID) ? (-1) : (DuelWins[killerid]));
+
+	// Fell, drowned, stood on his own grenade. In a match of rounds the round
+	// simply goes to the other man -- ending the whole duel because nobody
+	// pulled the trigger is how a best-of-three finished after one round.
+	if(killerid == INVALID_PLAYER_ID && InDuel[playerid] != -1
+		&& DuelType[InDuel[playerid]] == DUEL_TYPE_NORMAL)
+	{
+		new them = DuelOther(playerid);
+
+		if(them != INVALID_PLAYER_ID) killerid = them;
+	}
+
 	if(killerid == INVALID_PLAYER_ID && InDuel[playerid] != -1) {
 		format(str, sizeof(str), ""DUEL" "LB2_E"%s(%i) has died. Duel ended.", pName[playerid], playerid);
 		SendClientMessageToAll(COLOR_GREY, str);
@@ -736,83 +1160,73 @@ hook OnPlayerDeath(playerid, killerid, reason) {
 		new Float:Health;
 		GetPlayerHealth(killerid, Health);
 
+		// The round goes to the killer. If that is not yet a majority the
+		// duel carries on where it stands -- same ground, same weapons, both
+		// men back on full health.
+		new host = InDuel[playerid], need = DuelNeeded(host);
+
+		DuelWins[killerid]++;
+
+		new played = DuelWins[killerid] + DuelWins[playerid];
+
+		// Another round while there are rounds left, and one more after the
+		// last if they are level.
+		if(played < need || DuelWins[killerid] == DuelWins[playerid])
+		{
+			// The pair, not "the other one of these two": when the host is the
+			// man who died, this used to hand the host in twice and the
+			// winner was left standing where he killed him.
+			new them = (host == playerid) ? (killerid) : (playerid);
+
+			// The score is on both their screens as Rounds x/y at the start of
+			// the next one. Saying it in chat as well is the same fact twice.
+
+			// Frozen where they stand, so neither of them sees the spawn
+			// that is about to happen to the loser.
+			TogglePlayerControllable(killerid, false);
+			TogglePlayerControllable(playerid, false);
+
+			// His mark is his spawn point, so the respawn puts him opposite
+			// the other man rather than in the middle of the map. The
+			// respawn itself waits for the death to finish: spawning a
+			// client from inside OnPlayerDeath crashes his game.
+			DuelSetSpawn(playerid);
+
+			// The death camera, gone. A spectating player does not have one, and
+			// the respawn below takes him straight back out of it.
+			TogglePlayerSpectating(playerid, true);
+
+			SetTimerEx("DuelRoundRespawn", 100, false, "i", playerid);
+			SetTimerEx("DuelRoundGo", 350, false, "ii", host, them);
+
+			return 1;
+		}
+
 		pDuelsWon[killerid]++;
 		ResetPlayerWeapons(killerid);
 		ResetPlayerWeapons(playerid);
 		format(query, sizeof(query), "UPDATE players SET duels_won=duels_won+1 WHERE reg_id=%d", pRegID[killerid]);
 		MySQL_updateQuery(query);
-		if(Health > 90.0)
-		{
-			format(str, sizeof(str), ""DUEL" "LB2_E"%s(%i) has destroyed %s(%i) in the duel %.2f health left!", pName[killerid], killerid, pName[playerid], playerid, Health);
-			SendClientMessageToAll(COLOR_LB, str);
-			switch(random(8))
-			{
-				case 0:
-				{
-					format(str, sizeof(str), "Damn %s you got ripped..", pName[playerid]);
-					SendBotMsg(str);
-				}
-				case 1:
-				{
-					format(str, sizeof(str), "I'll call the ambulance for you, %s", pName[playerid]);
-					SendBotMsg(str);
-				}
-				case 2:
-				{
-					format(str, sizeof(str), "Ow that must've hurt %s", pName[playerid]);
-					SendBotMsg(str);
-				}
-				case 3:
-				{
-					format(str, sizeof(str), "Damn %s, %s just shitted on you lol", pName[playerid], pName[killerid]);
-					SendBotMsg(str);
-				}
-				case 4: { }
-				case 5: { }
-				case 6: { }
-				case 7: { }
-			}
-		}
-		else
-		{
-			format(str, sizeof(str),""DUEL" "LB2_E"%s(%i) has won the duel against %s(%i) and has %.2f health left!", pName[killerid], killerid, pName[playerid], playerid, Health);
-			SendClientMessageToAll(COLOR_LB, str);
-			switch(random(8))
-			{
-				case 0:
-				{
-					format(str, sizeof(str), "Better luck next time %s", pName[playerid]);
-					SendBotMsg(str);
-				}
-				case 1:
-				{
-					SendBotMsg("Rematch! Rematch! Rematch!");
-				}
-				case 2:
-				{
-					format(str, sizeof(str), "Good job %s, they know better now!", pName[killerid]);
-					SendBotMsg(str);
-				}
-				case 3:
-				{
-					format(str, sizeof(str), "R.I.P %s...", pName[playerid]);
-					SendBotMsg(str);
-				}
-				case 4: { }
-				case 5: { }
-				case 6: { }
-				case 7: { }
-			}
-		}
+		// Between the two of them. Staff still get it over IRC.
 		format(str, sizeof(str), "4DUEL: 2%s(%i) has won the duel against %s(%i) with %.2f health left.", pName[killerid], killerid, pName[playerid], playerid, Health);
 		IRC_GroupSay(ircGroup, IRC_CHANNEL, str), IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
-		InDuel[playerid] = -1;
-		InDuel[killerid] = -1;
-		InDM[playerid] = 0;
-		InDM[killerid] = 0;		
+		// On the screen, the way the fight itself starts: big, and with the
+		// sound that goes with it. The duel is not wound up yet -- he stands
+		// where he won it for a moment first, which is the whole point.
+		GameTextForPlayer(killerid, "~g~~h~YOU WON!", 1500, 3);
+		PlayerPlaySound(killerid, 3200, 0.0, 0.0, 0.0);
+
+		GameTextForPlayer(playerid, "~r~~h~YOU LOST", 1500, 3);
+
+		TogglePlayerControllable(killerid, false);
+
+		// The loser reads YOU LOST rather than watching his own body.
+		TogglePlayerSpectating(playerid, true);
+
+		SetTimerEx("DuelFinish", 1500, false, "ii", killerid, playerid);
+
 		format(str, sizeof(str), "~w~You won the duel against ~r~~h~%s(%d)~n~~w~+~g~$~w~7000~w~ and +2 score", pName[playerid], playerid);
 		InfoTD_MSG(killerid, 4000, str);
-		LoadPlayerPosition(killerid);
 		GodModeLabel(killerid, true);
 		GivePlayerCash(killerid, 7000);
 		GivePlayerScore(killerid, 2);
@@ -978,7 +1392,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[]) {
 						DuelWeap[duelplayer] = 16;
 					}
 					case 16: {
-						DuelWeapon[playerid] = "Deagle/Shotgun/Sniper";
+						DuelWeapon[playerid] = "DSS";
 						DuelWeap[playerid] = 17;
 						DuelWeap[duelplayer] = 17;
 					}
@@ -993,7 +1407,10 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[]) {
 						DuelWeap[duelplayer] = 19;
 					}
 				}
-				ShowPlayerDialog(playerid, DIALOG_DUEL+1, DIALOG_STYLE_LIST, "Duel - Map Selection", "Cage (normal)\nBattlefield\nWarehouse\nLVPD\nFast", "Select", "Cancel");
+				// And last, how long it runs for.
+				format(tmp, sizeof(tmp), ""WHITEP_E"Duel %s(%d) -> How many rounds?", pName[duelplayer], duelplayer);
+				ShowPlayerDialog(playerid, DIALOG_DUEL+20, DIALOG_STYLE_LIST, tmp,
+				""LB2_E"1 round\n"LB2_E"3 rounds\n"LB2_E"6 rounds\n"LB2_E"9 rounds\n"LB2_E"12 rounds", "OK", "Cancel");
 			}
 			else {
 				DeletePVar(playerid, "duelPlayer");
@@ -1001,6 +1418,71 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[]) {
 				DeletePVar(playerid, "duelInvited");
 				DeletePVar(duelplayer, "duelInvited");
 			}
+			return 1;
+		}
+
+		// -------------------------------------------------------------------
+		//              rounds answered -> the challenge goes out
+		// -------------------------------------------------------------------
+		case DIALOG_DUEL + 20: {
+			new duelplayer = GetPVarInt(playerid, "duelPlayer");
+
+			if(!response) {
+				DeletePVar(playerid, "duelPlayer");
+				DeletePVar(duelplayer, "duelPlayer");
+				DeletePVar(playerid, "duelInvited");
+				DeletePVar(duelplayer, "duelInvited");
+				return 1;
+			}
+
+			if(!IsPlayerConnected(duelplayer)) {
+				DeletePVar(playerid, "duelInvited");
+				DeletePVar(playerid, "duelPlayer");
+				return Error(playerid, "Player is not connected.");
+			}
+
+			if(InDuel[duelplayer] != -1) {
+				DeletePVar(playerid, "duelInvited");
+				DeletePVar(playerid, "duelPlayer");
+				DeletePVar(duelplayer, "duelInvited");
+				return Error(playerid, "That player is already in a duel.");
+			}
+
+			switch(listitem) {
+				case 0: DuelRounds[playerid] = 1;
+				case 1: DuelRounds[playerid] = 3;
+				case 2: DuelRounds[playerid] = 6;
+				case 3: DuelRounds[playerid] = 9;
+				case 4: DuelRounds[playerid] = 12;
+				default: DuelRounds[playerid] = 1;
+			}
+
+			// One line of chat, which reaches him wherever he is standing --
+			// in a deathmatch, in a cell, halfway up a mountain. Red, except
+			// the two things he has to read: what he would be shot with, and
+			// the word that answers it.
+			format(str, sizeof(str), ""RED_E"* %s(%d) is challenging you to a duel with Weapon: "WHITE_E"%s"RED_E" on %s. Type "WHITE_E"/aduel"RED_E" to accept duel",
+				pName[playerid], playerid, DuelWeapon[playerid], DuelMapName[playerid]);
+
+			SendClientMessage(duelplayer, COLOR_RED, str);
+
+			// How many rounds is on both their screens when the first one starts.
+
+			format(str, sizeof(str), ""DUEL" "WHITEP_E"You challenged %s(%d) -- %s on %s, best of %d. He has 30 seconds to answer.",
+				pName[duelplayer], duelplayer, DuelWeapon[playerid], DuelMapName[playerid], DuelRounds[playerid]);
+
+			SendClientMessage(playerid, COLOR_WHITEP, str);
+
+			SetPVarInt(duelplayer, "duelPlayer", playerid);
+			SetPVarInt(duelplayer, "duelFrom", playerid + 1);
+
+			if(GetPVarInt(duelplayer, "FirstDuel") == 0)
+			{
+				SendClientMessage(duelplayer, COLOR_LB, ""ORANGE_E"* "LB2_E"Use "ORANGE_E"/togduel "LB2_E"to turn off duel requests.");
+				SetPVarInt(duelplayer, "FirstDuel", 1);
+			}
+
+			SetTimerEx("DuelCancel", 30*1000, false, "i", playerid);
 			return 1;
 		}
 		case DIALOG_DUEL + 1: { // DUEL MAP 
@@ -1060,21 +1542,14 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[]) {
 				}*/
 			}
 			if(pSpectating[duelplayer] != -1) return Error(playerid, "Player is currently spectating.");
-			if(InDM[duelplayer] != 0) return Error(playerid, "Player just joined a DM, you can't duel them now!");
 
-			format(line, sizeof(line), ""RED_E"%s(%d) "WHITE_E"has challenged you to a duel!\n\n"dot""WHITE_E"Weapon: "LB2_E"%s\n"dot""WHITE_E"Area: "LB2_E"%s\n\n"WHITE_E"Click on accept to confirm to duel, or cancel to deny it.", pName[playerid], playerid, DuelWeapon[playerid], DuelMapName[playerid]);
-			ShowPlayerDialog(duelplayer, DIALOG_DUEL+2, DIALOG_STYLE_MSGBOX, ""RED_E"DUEL", line, "Accept", "Cancel");
-			format(str, sizeof(str), ""DUEL" You have invited %s(%d) to duel, wait till the player accepts your invitation.", pName[duelplayer], duelplayer);
-			SendClientMessage(playerid, COLOR_YELLOW, str);
-			format(str, sizeof(str), ""DUEL" %s(%d) has challenged you to a duel! Weapon: "GREY_E"%s", pName[playerid], playerid, DuelWeapon[playerid]);
-			SendClientMessage(duelplayer, COLOR_YELLOW, str);
-			SendClientMessage(duelplayer, COLOR_YELLOW, ""DUEL" Click on 'duel' to accept the challenge.");
-			SetPVarInt(duelplayer, "duelPlayer", playerid);
-			if(GetPVarInt(duelplayer, "FirstDuel") == 0)
-			{
-				SendClientMessage(duelplayer, COLOR_LB, ""ORANGE_E"* "LB2_E"Use "ORANGE_E"/togduel "LB2_E"to turn off duel requests.");
-				SetPVarInt(duelplayer, "FirstDuel", 1);
-			}
+			// The ground is settled. Now the weapons.
+			format(tmp, sizeof(tmp), ""WHITEP_E"Duel %s(%d) -> Choose the weapons:", pName[duelplayer], duelplayer);
+			ShowPlayerDialog(playerid, DIALOG_DUEL, DIALOG_STYLE_LIST, tmp,
+			""LB2_E"M4, Deagle, MP5, Combat\n"LB2_E"AK, Deagle, TEC-9, Sawn-Off\n"LB2_E"Deagle\n"LB2_E"M4\n"LB2_E"AK-47\n\
+			"LB2_E"Sawn Off Shotgun\n"LB2_E"Combat Shotgun\n"LB2_E"Regular Shotgun\n"LB2_E"MP5\n"LB2_E"TEC-9\n"LB2_E"Silenced 9mm\n"LB2_E"Sniper Rifle\n\
+			"LB2_E"Chainsaw\n"LB2_E"Bats\n"LB2_E"Grenades\n"LB2_E"RPG\n"LB2_E"DSS - Deagle, Shotgun, Sniper\n"LB2_E"Spray can\n"LB2_E"Micro SMG", "OK", "Cancel");
+
 			return 1;
 		}
 		case DIALOG_DUEL + 2: { // ACCEPT/DENY DUEL
@@ -1215,7 +1690,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[]) {
 						DuelWeap[playerid] = DuelWeap[otherplayer] = DuelWeap[nextplayer] = DuelWeap[lastplayer] = 16;
 					}
 					case 16: {
-						DuelWeapon[playerid] = "Deagle/Shotgun/Sniper";
+						DuelWeapon[playerid] = "DSS";
 						DuelWeap[playerid] = DuelWeap[otherplayer] = DuelWeap[nextplayer] = DuelWeap[lastplayer] = 17;
 					}
 					
@@ -1537,9 +2012,9 @@ CMD:duel(playerid, params[])
 		Error(playerid, "You can't duel players while in a DM/Race/Event/War!");
 		return true;
 	}
-	if(InDM[tempDuelID] != 0 || InEvent[tempDuelID] != 0 || RaceParticipant[tempDuelID] != 0)
+	if(InEvent[tempDuelID] != 0 || RaceParticipant[tempDuelID] != 0)
 	{
-		format(str, sizeof(str), ""Server" "GREY_E"%s(%i) is currently in a Race/DM or Event and can't be requested to duel!", pName[tempDuelID], tempDuelID);
+		format(str, sizeof(str), ""Server" "GREY_E"%s(%i) is currently in a Race or Event and can't be requested to duel!", pName[tempDuelID], tempDuelID);
 		SendClientMessage(playerid, COLOR_GREY, str);
 		return true;
 	}
@@ -1561,17 +2036,50 @@ CMD:duel(playerid, params[])
 		SendClientMessage(playerid, COLOR_GREY, str);
 	}
 
-	format(tmp, sizeof(tmp), ""WHITEP_E"Duel %s(%d) -> Select Weapon:", pName[tempDuelID], tempDuelID);
-	ShowPlayerDialog(playerid, DIALOG_DUEL, DIALOG_STYLE_LIST, tmp,
-	""LB2_E"M4, Deagle, MP5, Combat\n"LB2_E"AK, Deagle, TEC-9, Sawn-Off\n"LB2_E"Deagle\n"LB2_E"M4\n"LB2_E"AK-47\n\
-	"LB2_E"Sawn Off Shotgun\n"LB2_E"Combat Shotgun\n\n"LB2_E"Regular Shotgun\n"LB2_E"MP5\n"LB2_E"TEC-9\n"LB2_E"Silenced 9mm\n"LB2_E"Sniper Rifle\n\
-	"LB2_E"Chainsaw\n"LB2_E"Bats\n"LB2_E"Grenades\n"LB2_E"RPG\n"LB2_E"Deagle/Shotgun/Sniper\n"LB2_E"Spray can\n"LB2_E"Micro SMG", "Duel", "Cancel");
+	format(tmp, sizeof(tmp), ""WHITEP_E"Duel %s(%d) -> Choose the ground:", pName[tempDuelID], tempDuelID);
+	ShowPlayerDialog(playerid, DIALOG_DUEL+1, DIALOG_STYLE_LIST, tmp,
+	""LB2_E"Cage\n"LB2_E"Battlefield\n"LB2_E"Warehouse\n"LB2_E"LVPD", "OK", "Cancel");
 
  	SetPVarInt(playerid, "duelInvited", 1);
 	SetPVarInt(playerid, "duelPlayer", tempDuelID);
 	SetPVarInt(tempDuelID, "duelPlayer", playerid);
 	SetPVarInt(tempDuelID, "duelInvited", 1);
-	SetTimerEx("DuelCancel", 15*1000, false, "i", playerid);
+	return 1;
+}
+
+// The answer to the line of chat. It works wherever he is standing, which is
+// the whole reason the challenge stopped being a dialog.
+CMD:aduel(playerid, params[])
+{
+	#pragma unused params
+
+	new host = GetPVarInt(playerid, "duelFrom") - 1;
+
+	if(host < 0 || !IsPlayerConnected(host))
+		return Error(playerid, "Nobody has challenged you to a duel.");
+
+	if(GetPVarInt(host, "duelPlayer") != playerid)
+	{
+		DeletePVar(playerid, "duelFrom");
+		return Error(playerid, "That challenge is no longer standing.");
+	}
+
+	if(InDuel[host] != -1) return Error(playerid, "That player is already in a duel.");
+	if(!pSpawned[playerid]) return Error(playerid, "You cannot accept a duel while you are dead!");
+
+	// Whatever he is in the middle of, the same rules that govern walking out
+	// of it govern accepting a duel out of it.
+	if(!CanPlayerTeleport(playerid)) return true;
+
+	if(InDM[playerid] != 0 || doingStunt[playerid] != 0) LeaveWhatever(playerid);
+
+	DeletePVar(playerid, "duelFrom");
+
+	InitDuel(host, playerid);
+
+	DeletePVar(playerid, "duelPlayer");
+	DeletePVar(playerid, "duelInvited");
+	DeletePVar(host, "duelInvited");
 	return 1;
 }
 
@@ -2146,9 +2654,9 @@ ToggleDuelMapsForPlayer(playerid, duel_map, bool:enabled)
 					}
 				}
 				if(pHidden[playerid] == 0)
-					format(str, sizeof(str), ""RED_E"- AS - "YELLOW_E"%s(%d) has forced a duel between %s(%d) and %s(%d)", pName[playerid], playerid, pName[player1], player1, pName[player2], player2);
+					format(str, sizeof(str), ""RED_E"- LRF - "YELLOW_E"%s(%d) has forced a duel between %s(%d) and %s(%d)", pName[playerid], playerid, pName[player1], player1, pName[player2], player2);
 				else
-					format(str, sizeof(str), ""RED_E"- AS - "YELLOW_E"%s(%d) and %s(%d) has been forced to duel by an Administrator.", pName[player1], player1, pName[player2], player2);
+					format(str, sizeof(str), ""RED_E"- LRF - "YELLOW_E"%s(%d) and %s(%d) has been forced to duel by an Administrator.", pName[player1], player1, pName[player2], player2);
 				SendClientMessageToAll(COLOR_RED, str);
 
 				InitializeDuel(player1, player2);
@@ -2167,11 +2675,25 @@ public DuelCancel(playerid)
 {
 	new id = GetPVarInt(playerid, "duelPlayer");
 
+	// It was answered. The timer is only there for a challenge nobody picked
+	// up, and firing it on a duel already under way told the winner his duel
+	// had been cancelled.
+	if(InDuel[playerid] != -1) return true;
+
 	format(str, sizeof(str), ""Server" "GREY_E"Your duel has been cancelled as %s(%i) did not respond to it.", pName[id], id);
 	SendClientMessage(playerid, COLOR_GREY, str);
 
 	SetPVarInt(playerid, "duelInvited", 0);
 	SetPVarInt(playerid, "duelPlayer", INVALID_PLAYER_ID);
+
+	if(IsPlayerConnected(id) && GetPVarInt(id, "duelFrom") == playerid + 1)
+	{
+		DeletePVar(id, "duelFrom");
+		DeletePVar(id, "duelPlayer");
+		DeletePVar(id, "duelInvited");
+
+		SendClientMessage(id, COLOR_GREY, ""Server" "GREY_E"The duel challenge expired.");
+	}
 	return true;
 }
 

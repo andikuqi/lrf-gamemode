@@ -2,7 +2,7 @@
  * @file      sawndm.inc/p
  * @author    blewert <http://github.com/blewert/>
  *
- * @copyright xTreme Stunt Freeroam (c) 2016
+ * @copyright Last Ride Freeroam (c) 2016
  *
 */
 
@@ -52,8 +52,8 @@ CMD:sawndm(playerid)
 {
 	//Check if they can teleport 
 	if(!CanPlayerTeleport(playerid)) return true;
-	if(InDM[playerid] == 13) return Error(playerid, "Leave the CnR minigame before joining a DM! "RED_E"/leave.");
-	if(doingStunt[playerid] != 0) return Error(playerid, "Teleport out of this stunt area before joining a DM!");
+	if(InDM[playerid] != 0) LeaveWhatever(playerid);
+	if(doingStunt[playerid] != 0) LeaveWhatever(playerid);
 	if(InDM[playerid] == SawnDM::ID) return Error(playerid, "You already are in this DM!");
 
 	//Decrement player count if coming from another dm
@@ -91,23 +91,14 @@ CMD:sawndm(playerid)
 	//Make sure we know that they're here!
 	InDM[playerid] = SawnDM::ID;
 	SawnDM::playerCount++;
+
+	// The join line every other deathmatch prints -- and, with it, the call
+	// that takes godmode off and remembers he had it.
+	AnnounceDMJoin(playerid, "Sawnoff DM", SawnDM::ID);
 	
 	//And update the footer and minigame box
 	UpdateDMText();
 	UpdateMinigameBox(playerid, 1, "/sawndm");
-	if(GetDMMembers(24) == 1)
-	{
-	    new stri[128];
-	    GetPlayerName(playerid, PlayerName, sizeof(PlayerName));
-	    format(stri, sizeof stri, "{FF0000}[DM Advertisement] {FFFFFF}%s has joined Sawn DM and feels lonely! Join him, /sdm", PlayerName);
-	    foreach(new i : Player)
-	    {
-	        if(dmMessages[i] == 1)
-	        {
-	            SendClientMessage(i, -1, stri);
-			}
-		}
-	}
 	
 	return true;
 }

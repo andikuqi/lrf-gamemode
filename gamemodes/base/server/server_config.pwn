@@ -6,22 +6,10 @@
 
 //=== PLEASE CHANGE THIS ===============
 #define BIND_MAIN "CHANGE ME TO YOUR PUBLIC IP"
-#if TEST_SERVER == 0 //production, main server (where players join)
-	#define MYSQL_HOST "" //if on same server, "localhost" is used here.
-	#define MYSQL_USER "" //mysql user - DO NOT USE ROOT!!!! (Make a user that does not have access to f.ex "DROP")
-	#define MYSQL_PASS "" //mysql password
-	#define MYSQL_DB   "" //mysql database name
-#elseif TEST_SERVER == 1 //test server on host
-	#define MYSQL_HOST "" 
-	#define MYSQL_USER ""  
-	#define MYSQL_PASS "" 
-	#define MYSQL_DB   "" 
-#elseif TEST_SERVER == 2 //test server locally..
-	#define MYSQL_HOST "" 
-	#define MYSQL_USER ""  
-	#define MYSQL_PASS "" 
-	#define MYSQL_DB   "" 
-#endif
+// The four MySQL defines live in server_secrets.pwn, which git ignores --
+// a password in a repository does not come out again with a commit. Copy
+// server_secrets.example.pwn over it on a new machine.
+#include "server_secrets.pwn"
 
 //feel free to change IRC stuff on bottom as well.
 ////////////////////////////////////
@@ -30,10 +18,10 @@
 #define RESPAWN_TIME 60 // Vehicle respawn time
 
 #undef MAX_PLAYERS
-	#define MAX_PLAYERS 421
+	#define MAX_PLAYERS 100
 
 #undef MAX_VEHICLES
-	#define MAX_VEHICLES 1600
+	#define MAX_VEHICLES 2000
 #define BIND_LOCAL 	"127.0.0.1"
 
 // === Anti Map Stealer ===

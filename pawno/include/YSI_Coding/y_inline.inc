@@ -75,22 +75,22 @@ Changelog:
 #endif
 
 
-#include "..\YSI_Internal\amx_assembly"
-#include "..\YSI_Storage\y_amx"
-#include "..\YSI_Internal\y_shortfunc"
-#include "..\YSI_Core\y_debug"
-#include "..\YSI_Core\y_utils"
-#include "..\YSI_Data\y_bit"
+#include "../YSI_Internal/amx_assembly"
+#include "../YSI_Storage/y_amx"
+#include "../YSI_Internal/y_shortfunc"
+#include "../YSI_Core/y_debug"
+#include "../YSI_Core/y_utils"
+#include "../YSI_Data/y_bit"
 #include "y_malloc"
 
 
 #include "y_inline/macros"
-#include "..\YSI_Internal\y_cgen"
+#include "../YSI_Internal/y_cgen"
 
 #include "y_inline/impl"
 
 #if defined YSI_TESTS
-	#include "..\YSI_Core\y_testing"
+	#include "../YSI_Core/y_testing"
 	#include "y_hooks"
 	#include "y_inline/tests"
 #endif

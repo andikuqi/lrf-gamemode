@@ -102,11 +102,11 @@ Natives:
 #endif
 #define _INC_y_remote
 
-#include "..\YSI_Internal\y_version"
+#include "../YSI_Internal/y_version"
 
-#include "..\YSI_Internal\y_shortfunc"
+#include "../YSI_Internal/y_shortfunc"
 
-#include "..\YSI_Core\y_utils"
+#include "../YSI_Core/y_utils"
 
 // This VERY LOOSELY uses the master system to figure out if it should even
 // bother with complex remote calls.  However, it isn't fully bound by the

@@ -1,0 +1,18 @@
+LOCAL EDITS TO weapon-config.inc
+================================
+Taken from oscar-broman/samp-weapon-config, master, 14 Oct 2026. Apache 2.0.
+
+An update to the include wipes these. Put them back.
+
+1. The two `#if defined _INC_y_va` guards -- around CreatePlayerTextDraw and
+   PlayerTextDrawSetString -- now read
+
+       #if defined _INC_y_va && defined _INC_open_mp
+
+   Reason: _INC_y_va is only YSI's include guard. YSI 4, which this server
+   runs, defines it and has no ___() macro, so the branch compiled to an
+   undefined symbol. The include itself only pulls y_va in when _INC_open_mp
+   is defined, and says in a comment that y_va is for open.mp natives, so the
+   guards are made to agree with that.
+
+   Upstream would not hit this because they are on YSI 5.

@@ -1,4 +1,4 @@
-#include <YSI\y_hooks>
+#include <YSI/y_hooks>
 #include <a_http>
 
 
@@ -88,8 +88,122 @@ public HTTP_OnLookupResponse(index, response, data[])
 	return 0;
 }
 
+// The column, and the load. One small query at login rather than widening the
+// big account SELECT, which is a long comma-separated string that has broken
+// before when something was added to the middle of it.
+stock Ctry_Install()
+{
+    mysql_query(g_SQL_handle, "ALTER TABLE players ADD COLUMN country_shown VARCHAR(43) NOT NULL DEFAULT ''", false);
+    mysql_query(g_SQL_handle, "ALTER TABLE players ADD COLUMN isp_shown VARCHAR(64) NOT NULL DEFAULT ''", false);
+    return 1;
+}
+
+stock Ctry_OnLogin(playerid)
+{
+    new q[160];
+
+    DeletePVar(playerid, "CountryShown");
+    DeletePVar(playerid, "IspShown");
+
+    if(pRegID[playerid] < 1) return 0;
+
+    format(q, sizeof(q), "SELECT country_shown, isp_shown FROM players WHERE reg_id=%d LIMIT 1", pRegID[playerid]);
+    mysql_query(g_SQL_handle, q, true);
+
+    if(cache_num_rows() < 1) return 0;
+
+    new shown[44];
+
+    shown[0] = EOS;
+    cache_get_field_content(0, "country_shown", shown, g_SQL_handle, sizeof(shown));
+
+    if(shown[0] != EOS) SetPVarString(playerid, "CountryShown", shown);
+
+    new isp[65];
+
+    isp[0] = EOS;
+    cache_get_field_content(0, "isp_shown", isp, g_SQL_handle, sizeof(isp));
+
+    if(isp[0] != EOS) SetPVarString(playerid, "IspShown", isp);
+
+    return 1;
+}
+
+// Founder only. The shown country and nothing else -- the address and every
+// record built on it stay exactly as they are.
+CMD:setcountry(playerid, params[])
+{
+    if(pAdmin[playerid] != 10) return Error(playerid, "You are not authorized to use this command!");
+
+    new target, name[44], isp[65];
+
+    if(sscanf(params, "us[44]S()[65]", target, name, isp))
+        return Usage(playerid, "/setcountry <ID/Name> <country or off> [isp]");
+
+    if(target == INVALID_PLAYER_ID) return Error(playerid, "Player not connected!");
+    if(pRegID[target] < 1) return Error(playerid, "That player is not registered.");
+
+    new q[200], t[160];
+
+    if(!strcmp(name, "off", true))
+    {
+        DeletePVar(target, "CountryShown");
+        DeletePVar(target, "IspShown");
+
+        mysql_format(g_SQL_handle, q, sizeof(q),
+            "UPDATE players SET country_shown='', isp_shown='' WHERE reg_id=%d", pRegID[target]);
+        MySQL_updateQuery(q);
+
+        format(t, sizeof(t), ""RED_E"Server: "GREY_E"%s is shown by their real location again.", pName[target]);
+        return SendClientMessage(playerid, COLOR_GREY, t);
+    }
+
+    SetPVarString(target, "CountryShown", name);
+
+    // A chosen country beside a real provider is worse than neither: the two
+    // together say where he actually is.
+    if(isp[0] != EOS)
+    {
+        SetPVarString(target, "IspShown", isp);
+
+        mysql_format(g_SQL_handle, q, sizeof(q),
+            "UPDATE players SET country_shown='%e', isp_shown='%e' WHERE reg_id=%d", name, isp, pRegID[target]);
+    }
+    else
+    {
+        mysql_format(g_SQL_handle, q, sizeof(q),
+            "UPDATE players SET country_shown='%e' WHERE reg_id=%d", name, pRegID[target]);
+    }
+
+    MySQL_updateQuery(q);
+
+    format(t, sizeof(t), ""RED_E"Server: "GREY_E"%s is now shown as "WHITE_E"%s"GREY_E"%s.",
+        pName[target], name, (isp[0] != EOS) ? (" with a chosen ISP") : (""));
+    SendClientMessage(playerid, COLOR_GREY, t);
+
+    printf("[COUNTRY] %s(%d) set %s shown as %s", pName[playerid], playerid, pName[target], name);
+    return 1;
+}
+
 stock GetPlayerCountry(playerid, country[], size = sizeof(country))
 {
+	// A country chosen for him comes first. Asked here rather than at each of
+	// the screens that show one, so every screen honours it -- including the
+	// ones written next year.
+	if(IsPlayerConnected(playerid) && GetPVarType(playerid, "CountryShown") == PLAYER_VARTYPE_STRING)
+	{
+		new shown[44];
+
+		GetPVarString(playerid, "CountryShown", shown, sizeof(shown));
+
+		if(shown[0] != EOS)
+		{
+			strunpack(country, shown, size);
+			format(country, size, "%s", shown);
+			return 1;
+		}
+	}
+
 	if (IsPlayerConnected(playerid))
 		return strunpack(country, g_asLookupData[playerid][e_LookupCountry], size);
 
@@ -110,6 +224,8 @@ stock GetPlayerRegion(playerid, region[], size = sizeof(region))
 	return 0;
 }
 
+// The ISP line in /ipinfo is drawn from this one, so the override is asked
+// about here for the same reason it is asked about in GetPlayerCountry.
 stock GetPlayerCity(playerid, city[], size = sizeof(city))
 {
 	if (IsPlayerConnected(playerid))

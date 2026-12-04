@@ -1,3 +1,8 @@
+#if defined _INC_A_HTTP
+	#endinput
+#endif
+#define _INC_A_HTTP
+
  /*  SA-MP threaded HTTP/1.0 client for pawn
  *
  *  (c) Copyright 2010, SA-MP Team

@@ -1,45 +1,66 @@
 // Server Group System
 
+// Defined in base_gpanel.pwn, which is included further down the chain.
+forward GetGroupSlot(groupid);
+
 SendGroupMessage(playerid, message[])
 {
+	// One shade for the whole channel. Callers put their own colours in the
+	// text; those are taken back out here so a group line always reads the
+	// same, name and id included.
+	new body[220], out[240];
+
+	format(body, sizeof(body), "%s", message);
+	StripColorTags(body, sizeof(body));
+	format(out, sizeof(out), "{F2AA4B}%s", body);
+
 	foreach(new ii : Player)
 	{
-		if(pGroupID[ii] == pGroupID[playerid])
-		{
-			format(query, sizeof(query), "%s", message);
-			SendClientMessage(ii, -1, query);
-		}
+		if(pGroupID[ii] == pGroupID[playerid]) SendClientMessage(ii, -1, out);
 	}
 }
 
 CMD:gcmds(playerid) return cmd_groupcmds(playerid);
 CMD:groupcmds(playerid)
 {
-	new gStr[1500];
-	strcat(gStr, ""GREY_E"Group Commands:\n\n");
-	strcat(gStr, ""YELLOW_E"/gcreate\t\t"RED_E"» "WHITE_E"Create your group.\n");
-	strcat(gStr, ""YELLOW_E"/ginvite\t\t"RED_E"» "WHITE_E"Invite a player to your group.\n");
-	strcat(gStr, ""YELLOW_E"/gdisband\t\t"RED_E"» "WHITE_E"Close/Disband your group.\n");
-	strcat(gStr, ""YELLOW_E"/gmembers\t\t"RED_E"» "WHITE_E"View the group member list.\n");
-	strcat(gStr, ""YELLOW_E"/gname\t\t"RED_E"» "WHITE_E"Change your group name.\n");
-	strcat(gStr, ""YELLOW_E"/g or !<text>\t\t"RED_E"» "WHITE_E"Talk in group chat.\n");
-	strcat(gStr, ""YELLOW_E"/gleave\t\t\t"RED_E"» "WHITE_E"Leave the group you're in.\n");
-	strcat(gStr, ""YELLOW_E"/gset\t\t\t"RED_E"» "WHITE_E"Set the rank of a group member. (Co-Leaders+)\n");
-	strcat(gStr, ""YELLOW_E"/ogset\t\t\t"RED_E"» "WHITE_E"Set the rank of a group offline member . (Co-Leaders+)\n");
-	strcat(gStr, ""YELLOW_E"/gkick\t\t\t"RED_E"» "WHITE_E"Kick a player from your group (Leaders+)\n");
-	strcat(gStr, ""YELLOW_E"/ogkick\t\t"RED_E"» "WHITE_E"Kick an offline player from your group (Leaders+)\n");
-	strcat(gStr, ""YELLOW_E"/gaccept\t\t"RED_E"» "WHITE_E"Accept a group invitation.\n");
-	strcat(gStr, ""YELLOW_E"/gdeny\t\t\t"RED_E"» "WHITE_E"Deny a group invitation.\n");
-	strcat(gStr, ""YELLOW_E"/ginfo\t\t\t"RED_E"» "WHITE_E"View the group information.\n");
-	strcat(gStr, ""YELLOW_E"/groups\t\t"RED_E"» "WHITE_E"View a list of groups online.\n");
-	strcat(gStr, ""YELLOW_E"/groupwar\t\t"RED_E"» "WHITE_E"Invite a specific group to war.\n");
-	strcat(gStr, ""YELLOW_E"/acceptwar\t\t"RED_E"» "WHITE_E"Accept a war invitation.\n");
-	strcat(gStr, ""YELLOW_E"/gspawn\t\t"RED_E"» "WHITE_E"Change the spawn of your group to your current position.\n");
-	strcat(gStr, ""YELLOW_E"/topgroups\t\t"RED_E"» "WHITE_E"List of groups with the highest scores.\n");
-	strcat(gStr, ""YELLOW_E"/gtag\t\t"RED_E"» "WHITE_E"Change your group tag.\n");
-	strcat(gStr, ""YELLOW_E"/grankname\t\t"RED_E"» "WHITE_E"Change your name of the Group Ranks\n");
-	strcat(gStr, ""YELLOW_E"/gdeltag\t\t"RED_E"» "WHITE_E"Removes your current group tag\n");
-	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"Server: "WHITE_E"Group Commands", gStr, "OK", "");
+	new s[3100];
+
+	strcat(s, ""YELLOW_E"/gcreate  "GREY_E"- "WHITE_E"Create your group.\n");
+	strcat(s, ""YELLOW_E"/ginvite  "GREY_E"- "WHITE_E"Invite a player to your group.\n");
+	strcat(s, ""YELLOW_E"/gaccept  "GREY_E"- "WHITE_E"Accept a group invitation.\n");
+	strcat(s, ""YELLOW_E"/gdeny  "GREY_E"- "WHITE_E"Deny a group invitation.\n");
+	strcat(s, ""YELLOW_E"/gleave  "GREY_E"- "WHITE_E"Leave the group you are in.\n");
+	strcat(s, ""YELLOW_E"/gdisband  "GREY_E"- "WHITE_E"Close your group for good.\n");
+	strcat(s, ""YELLOW_E"/g or !text  "GREY_E"- "WHITE_E"Talk in group chat.\n");
+	strcat(s, ""YELLOW_E"/gmembers  "GREY_E"- "WHITE_E"View the member list.\n");
+	strcat(s, ""YELLOW_E"/ginfo  "GREY_E"- "WHITE_E"View the group information.\n");
+	strcat(s, ""YELLOW_E"/groups  "GREY_E"- "WHITE_E"Every group online.\n");
+	strcat(s, ""YELLOW_E"/topgroups  "GREY_E"- "WHITE_E"The groups with the highest scores.\n");
+	strcat(s, ""YELLOW_E"/gname  "GREY_E"- "WHITE_E"Change your group name.\n");
+	strcat(s, ""YELLOW_E"/gtag  "GREY_E"- "WHITE_E"Change your group tag.\n");
+	strcat(s, ""YELLOW_E"/gcolor  "GREY_E"- "WHITE_E"Change your group colour.\n");
+	strcat(s, ""YELLOW_E"/grole  "GREY_E"- "WHITE_E"Set a member's rank. (Co-Leader+)\n");
+	strcat(s, ""YELLOW_E"/groles  "GREY_E"- "WHITE_E"Name the ranks of your group.\n");
+	strcat(s, ""YELLOW_E"/gkick  "GREY_E"- "WHITE_E"Kick a player from your group. (Leader+)\n");
+	strcat(s, ""YELLOW_E"/ogkick  "GREY_E"- "WHITE_E"Kick an offline player. (Leader+)\n");
+	strcat(s, ""YELLOW_E"/gpanel  "GREY_E"- "WHITE_E"Manage your group from one panel.\n");
+	strcat(s, ""YELLOW_E"/gcrank  "GREY_E"- "WHITE_E"Create a new rank.\n");
+	strcat(s, ""YELLOW_E"/gcrole  "GREY_E"- "WHITE_E"Rename a rank.\n");
+	strcat(s, ""YELLOW_E"/gspawn  "GREY_E"- "WHITE_E"Move your group spawn to where you stand.\n");
+	strcat(s, ""YELLOW_E"/gchest  "GREY_E"- "WHITE_E"The group chest, where zone income is paid.\n");
+	strcat(s, ""YELLOW_E"/gzinfo  "GREY_E"- "WHITE_E"Details of the zone you are standing in.\n");
+	strcat(s, ""YELLOW_E"/gz  "GREY_E"- "WHITE_E"Claim a zone or declare war on one. (Co-Leader+)\n");
+	strcat(s, ""YELLOW_E"/gz2  "GREY_E"- "WHITE_E"Join the zone war your group is fighting.\n");
+	strcat(s, ""YELLOW_E"/gzones  "GREY_E"- "WHITE_E"Every zone your group holds and what it earns.\n");
+
+	strcat(s, "\n"GREY_E"Staff only:\n");
+	strcat(s, ""YELLOW_E"/gsubscore  "GREY_E"- "WHITE_E"Take score off a group online. (Senior Admin+)\n");
+	strcat(s, ""YELLOW_E"/gaddscore  "GREY_E"- "WHITE_E"Give score to a group online. (Lead Admin+)\n");
+	strcat(s, ""YELLOW_E"/ogroups  "GREY_E"- "WHITE_E"Every group there has ever been, with its ID. (Lead Admin+)\n");
+	strcat(s, ""YELLOW_E"/ogsubscore /ogaddscore  "GREY_E"- "WHITE_E"The same, by group ID. (Lead Admin+)\n");
+
+	ShowPlayerDialog(playerid, NO_DIALOG, DIALOG_STYLE_MSGBOX,
+		""ORANGE_E"server: "WHITE_E"Group Commands", s, "OK", "");
 	return true;
 }
 
@@ -55,14 +76,10 @@ CMD:groupcreate(playerid)
 	ShowPlayerDialog(playerid, GROUP_DIALOG, DIALOG_STYLE_INPUT, ""ORANGE_E"Server: "WHITE_E"Create Group", gStr, "Enter", "Exit");
 	return true;
 }
-CMD:gmembers(playerid, params[])
-{
-	if(pGroupID[playerid] == -1) return Error(playerid, "You are not in a group!");
-	
-	format(query, sizeof(query), "SELECT name,group_rank FROM players WHERE group_id=%d ORDER BY group_rank DESC LIMIT 100;", pGroupID[playerid]);
-	MySQL_query(query, true, "ShowGroupMembers", "i", playerid);
-	return true;
-}
+// The panel is /gpanel. This name stays as a way in to it so nobody who
+// learned it is left without one.
+// The member list lives in /gpanel now.
+
 CMD:ginfo(playerid)
 {
 	if(pGroupID[playerid] == -1) return Error(playerid, "You are not in a group!");
@@ -86,7 +103,7 @@ function ShowGroupInfo(playerid)
 {
 	if(MySQL_rowCount())
 	{
-		new gangname[24],
+		new gangname[512],
 			founder[24],
 			score,
 			udate,
@@ -219,7 +236,10 @@ function ShowGroupMembers(playerid)
 CMD:gspawn(playerid, params[])
 {
 	if(pGroupID[playerid] == -1) return Error(playerid, "You must be in a group to use this command!");
-	if(pGroupRank[playerid] < 5) return Error(playerid, "You must be at least a co-leader to use this command.");
+	// Where a whole group lands every time it dies is the Leader and the
+	// Owner's decision. A Co-Leader could set it before, which is one
+	// argument in a group too many.
+	if(pGroupRank[playerid] < 6) return Error(playerid, "Only the Leader or the Owner can set the group spawn.");
 	
 	new Float:TripPos[3];
 	GetPlayerPos(playerid, TripPos[0], TripPos[1], TripPos[2]);
@@ -260,8 +280,6 @@ function CreateGroup(playerid, gname[])
 	format(query, sizeof(query), "UPDATE players SET group_id=%d,group_rank=%d WHERE reg_id=%d", pGroupID[playerid], pGroupRank[playerid], pRegID[playerid]);
 	MySQL_updateQuery(query);
 
-	format(str, sizeof(str), ""GROUP" "LB_E"%s(%d) has created the group '%s'", pName[playerid], playerid, pGroupName[playerid]);
-	SendClientMessageToAll(COLOR_WHITEP, str);
 	Info(playerid, "You have created your group, -$5,000,000 has been deducted from your cash.");
 	
 	format(str, sizeof(str), "4Server:3 %s(%i) has created the group '%s'!", pName[playerid], playerid, pGroupName[playerid]);
@@ -341,6 +359,8 @@ UpdateGroupScore(gGroupID, value)
 
 CMD:g(playerid, params[])
 {
+	if(MuteBlocked(playerid)) return 1;
+
   	if(pGroupID[playerid] == -1) return Error(playerid, "You are not in a group!");
 
 	if(isnull(params))
@@ -364,20 +384,9 @@ CMD:g(playerid, params[])
 		params[i] = EOS;
 	}
 
-	if(pGroupColor[playerid] == -1)
-	{
-		format(str, sizeof(str), ""LIME_E"[Group Chat] "LB_E"%s(%i) (%s): "WHITE_E"%s", pName[playerid], playerid,GetGroupRank(pGroupID[playerid],pGroupRank[playerid]), params);
-		SendGroupMessage(playerid, str);
-		if(i != -1) SendGroupMessage(playerid, line);
-	}
-	else
-	{
-		new cStr[20];
-		format(cStr, sizeof(cStr), "{%06x}", pGroupColor[playerid]);
-		format(str, sizeof(str), ""LIME_E"[Group Chat] %s%s(%i) (%s): "WHITE_E"%s", cStr, pName[playerid], playerid, GetGroupRank(pGroupID[playerid],pGroupRank[playerid]), params);
-		SendGroupMessage(playerid, str);
-		if(i != -1) SendGroupMessage(playerid, line);
-	}
+	format(str, sizeof(str), "(GROUP) [%d] %s(%i): %s", GetGroupSlot(pGroupID[playerid]), pName[playerid], playerid, params);
+	SendGroupMessage(playerid, str);
+	if(i != -1) SendGroupMessage(playerid, line);
 
 	format(str, sizeof(str), "2[Group Chat] (%s)3 %s(%i):1 %s", pGroupName[playerid], pName[playerid], playerid, params);
 	IRC_GroupSay(ircGroup, IRC_aCHANNEL, str);
@@ -457,7 +466,7 @@ CMD:groupkick(playerid, params[])
  			return Error(playerid, "You can't kick the founder out of your gang!");
 		}
 	}
-	format(query, sizeof(query), "UPDATE players SET group_id=-1,group_rank=0 WHERE reg_id=%d", pRegID[otherid]);
+	format(query, sizeof(query), "UPDATE players SET group_id=-1,group_rank=0,group_role='' WHERE reg_id=%d", pRegID[otherid]);
 	MySQL_updateQuery(query);
 	
 	format(str, sizeof(str), "You have kicked out the group by %s(%d)!", pName[playerid], playerid);
@@ -494,24 +503,29 @@ CMD:grouptag(playerid, params[]) return cmd_gtag(playerid, params);
 CMD:gtag(playerid, params[])
 {
 	if(pGroupID[playerid] == -1) return Error(playerid, "You are not in a group!");
-	new tag[24];
+	new tag[128], tagin[128];
 	if(pGroupRank[playerid] < 6) return Error(playerid, "You must be the leader of the group to set a group tag");
 
-	if(sscanf(params, "s[24]", tmp))
+	if(sscanf(params, "s[128]", tagin))
 	{
 		Usage(playerid, "/gtag <tag>");
 		return true;
 	}
-	if(strlen(tmp) > 3) return Error(playerid,"Gang tag may not be longer than 3 characters");
-	format(tag,sizeof(tag),"[%s]" , tmp);
+
+	// Same as the group name: <#RRGGBB> and the named tags turn into real
+	// colour codes, and the six character limit counts letters, not codes.
+	ParseColorTags(tagin, sizeof(tagin));
+	if(VisibleLen(tagin) > 6) return Error(playerid,"Gang tag may not be longer than 6 characters");
+
+	// The tag is what was typed. Brackets are a decoration, and one that
+	// followed the tag into every line that ever printed it.
+	format(tag, sizeof(tag), "%s", tagin);
 	mysql_format(g_SQL_handle, query, sizeof(query), "SELECT * FROM `groups` WHERE gTag = '%e'",tag);
 	mysql_query(g_SQL_handle, query);
 	if(!cache_num_rows())
 	{
-		format(line, sizeof(line), ""GROUP" %s(%i) has changed the group tag to %s", pName[playerid], playerid, tmp);
+		format(line, sizeof(line), ""GROUP" %s(%i) has changed the group tag to %s", pName[playerid], playerid, tagin);
 		SendGroupMessage(playerid, line);
-		new escaped_tmp[24];
-		mysql_real_escape_string(tag, escaped_tmp);
 
 		mysql_format(g_SQL_handle, query, sizeof(query), "UPDATE groups SET gTag='%e' WHERE gID=%d",tag, pGroupID[playerid]);
 		MySQL_updateQuery(query);
@@ -542,7 +556,7 @@ function KickPlayerFromGroup(playerid, kickedPlayer[])
 		}
 
 		// Kick the player from the group
-		format(query, sizeof(query), "UPDATE players SET group_id=-1,group_rank=0 WHERE name = '%s'", kickedPlayer);
+		format(query, sizeof(query), "UPDATE players SET group_id=-1,group_rank=0,group_role='' WHERE name = '%s'", kickedPlayer);
 		MySQL_updateQuery(query);
 
 		format(line, sizeof(line), ""GROUP" %s(%i) has kicked out %s from the group.", pName[playerid], playerid, kickedPlayer);
@@ -594,123 +608,8 @@ CMD:groupleave(playerid,params[])
 	pGroupRank[playerid] = 0;
 	SpawnPos[playerid][SpawnSavedPos] = false;
 
-	format(query, sizeof(query), "UPDATE players SET group_id=-1,group_rank=0 WHERE reg_id=%d", pRegID[playerid]);
+	format(query, sizeof(query), "UPDATE players SET group_id=-1,group_rank=0,group_role='' WHERE reg_id=%d", pRegID[playerid]);
 	MySQL_updateQuery(query);
-	return true;
-}
-CMD:gset(playerid, params[]) return cmd_groupset(playerid, params);
-CMD:groupset(playerid, params[])
-{
-	if(pGroupID[playerid] == -1) return Error(playerid, "You are not in a group!");
-	if(pGroupRank[playerid] < 5)
-		return Error(playerid, "You must be at least the co-leader of the group to set ranks!");
-	
-
-	new level;
-	new count;
-	if(sscanf(params, "ui", otherid, level))
-	{
-		Usage(playerid, "/groupset <ID> <Level>");
-		return true;
-	}
-	if(otherid == INVALID_PLAYER_ID)
-		return Error(playerid, "Player not connected!");
-	if(pGroupID[otherid] != pGroupID[playerid]) return Error(playerid, "This player is not in your group!");
-	if(level > 6)
-		return Error(playerid, "Level can't be higher than 6!");
-	if(level < 1)
-		return Error(playerid, "Level can't be lower than 1!");
-		
-	if(pGroupRank[otherid] > pGroupRank[playerid]) return Error(playerid, "You can't set level on a group member higher than you!");
-	if(pGroupRank[otherid] == level) return Error(playerid, "Player is already this level!");
-	
-	if(pGroupRank[playerid] < 6)
-	{
-		if(level == 6) return Error(playerid, "Only group leaders can promote others to leaders..");
-		if(pGroupRank[otherid] > 6)
-		{
-			Error(playerid, "You can't set levels on the group leader!");
-			format(line, sizeof(line), ""RED_E"*** "LB_E"%s(%d) has just tried to set your group level!", pName[playerid], playerid);
-			SendClientMessage(otherid, COLOR_LB, line);
-			return 1;
-		}
-	}
-
-	if(pGroupRank[otherid] == 6)
-	{
-		foreach(new ii : Player)
-		{
-			if(pGroupID[ii] == pGroupID[playerid] && (pGroupRank[ii] == 6 && ii != playerid))
-			{
-				count++;
-			}
-		}
-		if(count == 0)
-		{
-			return Error(playerid, "There must be at least one leader for the group! You can demote yourself when another leader is online.");
-		}
-	}
-	count = 0;
-	if(level == 6) 
-	{
-		foreach(new ii : Player)
-		{
-			if(pGroupID[ii] == pGroupID[playerid] && pGroupRank[ii] == 6)
-			{
-				count++;
-			}
-		}
-		if(count >= 3)
-		{
-			return Error(playerid, "There can only be a maxium of 3 group leaders!");
-		}
-	}
-	
-	new levelstr[12];
-	levelstr = (level > pGroupRank[otherid]) ? ("promoted") : ("demoted");
-
-	pGroupRank[otherid] = level;
-	format(query, sizeof(query), "UPDATE players SET group_rank=%d WHERE reg_id=%d", level, pRegID[otherid]);
-	MySQL_updateQuery(query);
-
-	if(pGroupRank[playerid] == 6)
-	{
-		format(str, sizeof(str), ""WHITEP_E"You have been %s to %s(%d) by group leader %s(%d)!", levelstr, GetGroupRank(pGroupID[playerid],level), level, pName[playerid], playerid);
-		format(line, sizeof(line), ""GROUP" %s(%i) has been %s to %s(%d) by group leader %s(%i)", pName[otherid], otherid, levelstr, GetGroupRank(pGroupID[playerid],level), level, pName[playerid], playerid);
-	}
-	else
-	{
-		format(str, sizeof(str), ""WHITEP_E"You have been %s to %s(%d) by group co-leader %s(%d)!", levelstr, GetGroupRank(pGroupID[playerid],level), level, pName[playerid], playerid);
-		format(line, sizeof(line), ""GROUP" %s(%i) has been %s to %s(%d) by group co-leader %s(%i)", pName[otherid], otherid, levelstr, GetGroupRank(pGroupID[playerid],level), level, pName[playerid], playerid);
-	}
-	ShowPlayerDialog(otherid, NO_DIALOG, DIALOG_STYLE_MSGBOX, ""ORANGE_E"Group", str, "Close", "");
-	SendGroupMessage(playerid, line);
-
-	return true;
-}
-CMD:ogset(playerid, params[]) return cmd_ogroupset(playerid, params);
-CMD:ogroupset(playerid, params[])
-{
-	if(pGroupID[playerid] == -1) return Error(playerid, "You are not in a group!");
-	if(pGroupRank[playerid] < 5)
-		return Error(playerid, "You must be at least the co-leader of the group to set ranks!");
-
-	new level;
-	if(sscanf(params, "s[24]i", tmp, level))
-	{
-		Usage(playerid, "/ogset <name> <level>");
-		return true;
-	}
-	if(level > 5)
-		return Error(playerid, "Level can't be higher than 5!");
-	if(level < 1)
-		return Error(playerid, "Level can't be lower than 1!");
-	if(pGroupRank[playerid] != 6 && level == 6) return Error(playerid, "You can't make yourself leader as the co-leader!");
-	new escaped_tmp[24];
-	mysql_real_escape_string(tmp, escaped_tmp);
-
-	format(query, sizeof(query), "SELECT group_id,group_rank FROM players WHERE name = '%s'", escaped_tmp);
-	MySQL_query(query, true, "SetPlayerGroupLevel", "isi", playerid, escaped_tmp, level);
 	return true;
 }
 function SetPlayerGroupLevel(playerid, Player[], level)
@@ -758,7 +657,7 @@ CMD:groupdelete(playerid, params[])
 			SendGroupMessage(playerid, line);
 			format(str, sizeof(str), "4Server:3 %s(%i) has disbanded his group.", pName[playerid], playerid);
 			IRC_GroupSay(ircGroup, IRC_CHANNEL, str);
-			format(query, sizeof(query), "UPDATE players SET group_id=-1,group_rank=0 WHERE group_id=%d", pGroupID[playerid]);
+			format(query, sizeof(query), "UPDATE players SET group_id=-1,group_rank=0,group_role='' WHERE group_id=%d", pGroupID[playerid]);
 			MySQL_updateQuery(query);
 			format(query, sizeof(query), "DELETE FROM groups WHERE gID=%d", pGroupID[playerid]);
 			MySQL_updateQuery(query);
@@ -958,28 +857,6 @@ CMD:delgtag(playerid, params[])
 	return 1;
 }
 
-CMD:grankname(playerid, params[])
-{
-	if(pGroupID[playerid] == -1) return Error(playerid, "You are not in a group!");
-
-	if(pGroupRank[playerid] < 6) return Error(playerid, "You must be the leader of the group to set rank names!");
-
-	new rank;
-	if(sscanf(params, "ds[24]",rank,tmp))
-	{
-		Usage(playerid, "/grankname <rank number> <name>");
-		return true;
-	}
-	if(strlen(tmp) > 20 || strlen(tmp) < 0) return Error(playerid,"Rank name limit is 2-20 characters");
-	if(rank > 6 || rank < 0) return Error(playerid,"Valid ranks are from 1-6");
-
-	mysql_format(g_SQL_handle, query, sizeof(query), "UPDATE `groups` SET `rank_%d` ='%e' WHERE gID = %d", rank , tmp , pGroupID[playerid]);
-	mysql_query(g_SQL_handle, query);
-	print(query);
-	format(str, sizeof(str), ""GROUP" %s(%i) has changed group Rank %d name to %s", pName[playerid] , playerid,  rank , tmp);
-	SendGroupMessage(playerid, str);
-	return true;
-}
 GetGroupRank(groupid,rank)
 {
 	new rname[24] = "INVALID RANK";
@@ -992,6 +869,17 @@ GetGroupRank(groupid,rank)
 	}
 	return rname;
 }
+// A tag that is only the word NULL is not a tag.
+//
+// cache_get_field_content hands back the four letters N U L L for a column
+// that is NULL in the database, and isnull() cannot tell that from a real tag
+// -- it is a non-empty string. Every player whose group never set one wore it
+// over his head.
+stock GTag_Clean(tag[])
+{
+	if(!strcmp(tag, "NULL", true)) tag[0] = EOS;
+}
+
 LoadTag(playerid)
 {
    	format(query, sizeof(query), "SELECT * FROM `groups` WHERE gID=%d", pGroupID[playerid]);
@@ -999,11 +887,17 @@ LoadTag(playerid)
 	if(cache_num_rows())
 	{
 	    cache_get_field_content(0, "gTag", pGTag[playerid]);
+	    GTag_Clean(pGTag[playerid]);
 	    cache_delete(Result);
 	    return 1;
 	}
 	else
 	{
+		// Cleared, not left alone. The array belongs to the slot rather than
+		// to the player: without this the next man to take slot 7 inherits the
+		// tag of whoever was in it before him.
+		pGTag[playerid][0] = EOS;
+
 		cache_delete(Result);
 		return 0;
 	}
