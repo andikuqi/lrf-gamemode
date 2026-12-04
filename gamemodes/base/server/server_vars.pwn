@@ -1,3 +1,4 @@
+#include <YSI/y_iterate>
 /*
 
 Configuration Settings.		Vehicles, moneybag, some configuration and variables..																																							*/
@@ -541,23 +542,23 @@ LoadVehicles()
 	AddStaticVehicle(522,977.3327,-2134.7285,12.7701,239.3091,0,3); // revs nrg
 
 	// CNR
-	// Cop Vehicles
-	veh_cnr[0] = AddStaticVehicleEx(598, 2285.7664, 2430.2393, 2.9800, 0.0000, -1, -1, RESPAWN_TIME, 1);
-	veh_cnr[1] = AddStaticVehicleEx(598, 2282.8796, 2444.7170, 3.0999, 90.0000, -1, -1, RESPAWN_TIME, 1);
-	veh_cnr[2] = AddStaticVehicleEx(528, 2296.8323, 2451.4624, 3.2577, 270.0000, -1, -1, RESPAWN_TIME, 1);
-	veh_cnr[3] = AddStaticVehicleEx(490, 2307.7488, 2431.1436, 3.3698, 180.0000, -1, -1, RESPAWN_TIME, 1);
-	veh_cnr[4] = AddStaticVehicleEx(427, 2298.2749, 2460.4929, 3.2459, 270.0000, -1, -1, RESPAWN_TIME, 1);
-	veh_cnr[5] = AddStaticVehicleEx(427, 2298.1682, 2456.1875, 3.2459, 270.0000, -1, -1, RESPAWN_TIME, 1);
-	veh_cnr[6] = AddStaticVehicleEx(598, 2321.2974, 2417.7664, 10.4536, 90.0000, -1, -1, RESPAWN_TIME, 1);
-	veh_cnr[7] = AddStaticVehicleEx(598, 2314.1763, 2417.7959, 10.4536, 90.0000, -1, -1, RESPAWN_TIME, 1);
-	veh_cnr[8] = AddStaticVehicleEx(598, 2307.0156, 2417.6638, 10.4536, 90.0000, -1, -1, RESPAWN_TIME, 1);
-	veh_cnr[9] = AddStaticVehicleEx(598, 2328.1362, 2417.8223, 10.4536, 90.0000, -1, -1, RESPAWN_TIME, 1);
-	veh_cnr[10] = AddStaticVehicleEx(598, 2273.5405, 2463.0112, 10.5051, 0.0000, -1, -1, RESPAWN_TIME, 1);
-	veh_cnr[11] = AddStaticVehicleEx(598, 2273.5466, 2456.9402, 10.5051, 180.0000, -1, -1, RESPAWN_TIME, 1);
-	veh_cnr[12] = AddStaticVehicleEx(598, 2277.9021, 2462.9363, 10.5051, 0.0000, -1, -1, RESPAWN_TIME, 1);
-	veh_cnr[13] = AddStaticVehicleEx(415, 2282.2024, 2478.4297, 10.5049, 180.0000, 0, 0, RESPAWN_TIME, 1);
-	veh_cnr[14] = AddStaticVehicleEx(415, 2277.7954, 2478.4199, 10.5049, 180.0000, 0, 0, RESPAWN_TIME, 1);
-	veh_cnr[15] = AddStaticVehicleEx(415, 2256.1121, 2442.0830, 10.5049, 180.0000, 0, 0, RESPAWN_TIME, 1);
+	// Cop Vehicles -- the old Las Venturas yard, replaced by /addpdrow
+	//veh_cnr[0] = AddStaticVehicleEx(598, 2285.7664, 2430.2393, 2.9800, 0.0000, -1, -1, RESPAWN_TIME, 1);
+	//veh_cnr[1] = AddStaticVehicleEx(598, 2282.8796, 2444.7170, 3.0999, 90.0000, -1, -1, RESPAWN_TIME, 1);
+	//veh_cnr[2] = AddStaticVehicleEx(528, 2296.8323, 2451.4624, 3.2577, 270.0000, -1, -1, RESPAWN_TIME, 1);
+	//veh_cnr[3] = AddStaticVehicleEx(490, 2307.7488, 2431.1436, 3.3698, 180.0000, -1, -1, RESPAWN_TIME, 1);
+	//veh_cnr[4] = AddStaticVehicleEx(427, 2298.2749, 2460.4929, 3.2459, 270.0000, -1, -1, RESPAWN_TIME, 1);
+	//veh_cnr[5] = AddStaticVehicleEx(427, 2298.1682, 2456.1875, 3.2459, 270.0000, -1, -1, RESPAWN_TIME, 1);
+	//veh_cnr[6] = AddStaticVehicleEx(598, 2321.2974, 2417.7664, 10.4536, 90.0000, -1, -1, RESPAWN_TIME, 1);
+	//veh_cnr[7] = AddStaticVehicleEx(598, 2314.1763, 2417.7959, 10.4536, 90.0000, -1, -1, RESPAWN_TIME, 1);
+	//veh_cnr[8] = AddStaticVehicleEx(598, 2307.0156, 2417.6638, 10.4536, 90.0000, -1, -1, RESPAWN_TIME, 1);
+	//veh_cnr[9] = AddStaticVehicleEx(598, 2328.1362, 2417.8223, 10.4536, 90.0000, -1, -1, RESPAWN_TIME, 1);
+	//veh_cnr[10] = AddStaticVehicleEx(598, 2273.5405, 2463.0112, 10.5051, 0.0000, -1, -1, RESPAWN_TIME, 1);
+	//veh_cnr[11] = AddStaticVehicleEx(598, 2273.5466, 2456.9402, 10.5051, 180.0000, -1, -1, RESPAWN_TIME, 1);
+	//veh_cnr[12] = AddStaticVehicleEx(598, 2277.9021, 2462.9363, 10.5051, 0.0000, -1, -1, RESPAWN_TIME, 1);
+	//veh_cnr[13] = AddStaticVehicleEx(415, 2282.2024, 2478.4297, 10.5049, 180.0000, 0, 0, RESPAWN_TIME, 1);
+	//veh_cnr[14] = AddStaticVehicleEx(415, 2277.7954, 2478.4199, 10.5049, 180.0000, 0, 0, RESPAWN_TIME, 1);
+	//veh_cnr[15] = AddStaticVehicleEx(415, 2256.1121, 2442.0830, 10.5049, 180.0000, 0, 0, RESPAWN_TIME, 1);
 
 	// Robber Vehicles
 	veh_cnr[16] = AddStaticVehicleEx(411, 1280.0061, 2695.6333, 10.4000, 180.5275, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
@@ -598,42 +599,42 @@ LoadVehicles()
 	veh_cnr[51] = AddStaticVehicleEx(470, 1391.6101, 2677.2314, 10.5461, 90.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME);
 
 	// Extra CNR Vehicles
-	veh_cnr[52] = AddStaticVehicleEx(429, 2315.6377, 2490.2546, 2.9531,90.5976,0,1, RESPAWN_TIME, 1); // banshee
-	veh_cnr[53] = AddStaticVehicleEx(429, 2315.6377, 2485.0505, 2.9531,90.1596,0,1, RESPAWN_TIME, 1); // banshee
-	veh_cnr[54] = AddStaticVehicleEx(429, 2315.6377, 2480.0505, 2.9531,90.1596,0,1, RESPAWN_TIME, 1); // banshee
-	veh_cnr[55] = AddStaticVehicleEx(411, 2315.6377, 2475.0505, 2.9531,90.1596,0,1, RESPAWN_TIME, 1); // banshee
-	veh_cnr[56] = AddStaticVehicleEx(411, 2315.6377, 2470.0505, 2.9531,90.1596,0,1, RESPAWN_TIME, 1); // banshee
-	veh_cnr[57] = AddStaticVehicleEx(411, 2315.6377, 2465.0505, 2.9531,90.1596,0,1, RESPAWN_TIME, 1); // banshee
+	//veh_cnr[52] = AddStaticVehicleEx(429, 2315.6377, 2490.2546, 2.9531,90.5976,0,1, RESPAWN_TIME, 1); // banshee
+	//veh_cnr[53] = AddStaticVehicleEx(429, 2315.6377, 2485.0505, 2.9531,90.1596,0,1, RESPAWN_TIME, 1); // banshee
+	//veh_cnr[54] = AddStaticVehicleEx(429, 2315.6377, 2480.0505, 2.9531,90.1596,0,1, RESPAWN_TIME, 1); // banshee
+	//veh_cnr[55] = AddStaticVehicleEx(411, 2315.6377, 2475.0505, 2.9531,90.1596,0,1, RESPAWN_TIME, 1); // banshee
+	//veh_cnr[56] = AddStaticVehicleEx(411, 2315.6377, 2470.0505, 2.9531,90.1596,0,1, RESPAWN_TIME, 1); // banshee
+	//veh_cnr[57] = AddStaticVehicleEx(411, 2315.6377, 2465.0505, 2.9531,90.1596,0,1, RESPAWN_TIME, 1); // banshee
 
-	veh_cnr[58] = AddStaticVehicleEx(415,2273.0752,2408.1292,10.5143,89.6031,0,0, RESPAWN_TIME, 1); // cheetah
-	veh_cnr[59] = AddStaticVehicleEx(415,2266.0752,2408.2861,10.5151,89.3953,0,0, RESPAWN_TIME, 1); // cheetah
-	veh_cnr[60] = AddStaticVehicleEx(541,2259.0752,2408.2861,10.5151,89.3953,0,1, RESPAWN_TIME, 1); // Bullet
-	veh_cnr[61] = AddStaticVehicleEx(541,2252.0752,2408.2861,10.5151,89.3953,0,1, RESPAWN_TIME, 1); // Bullet
-	veh_cnr[62] = AddStaticVehicleEx(541,2245.0752,2408.2861,10.5151,89.3953,0,1, RESPAWN_TIME, 1); // Bullet
+	//veh_cnr[58] = AddStaticVehicleEx(415,2273.0752,2408.1292,10.5143,89.6031,0,0, RESPAWN_TIME, 1); // cheetah
+	//veh_cnr[59] = AddStaticVehicleEx(415,2266.0752,2408.2861,10.5151,89.3953,0,0, RESPAWN_TIME, 1); // cheetah
+	//veh_cnr[60] = AddStaticVehicleEx(541,2259.0752,2408.2861,10.5151,89.3953,0,1, RESPAWN_TIME, 1); // Bullet
+	//veh_cnr[61] = AddStaticVehicleEx(541,2252.0752,2408.2861,10.5151,89.3953,0,1, RESPAWN_TIME, 1); // Bullet
+	//veh_cnr[62] = AddStaticVehicleEx(541,2245.0752,2408.2861,10.5151,89.3953,0,1, RESPAWN_TIME, 1); // Bullet
 
-	veh_cnr[63] = AddStaticVehicleEx(597,2269.0212,2442.7817,10.5881,0.1288,1,1, RESPAWN_TIME); // police car
-	veh_cnr[64] = AddStaticVehicleEx(597,2273.5813,2442.8718,10.5879,358.9766,0,0, RESPAWN_TIME); // police car
-	veh_cnr[65] = AddStaticVehicleEx(597,2277.0212,2442.7817,10.5881,0.1288,1,1, RESPAWN_TIME); // police car
-	veh_cnr[66] = AddStaticVehicleEx(597,2281.5813,2442.8718,10.5879,358.9766,0,0, RESPAWN_TIME); // police car
-	veh_cnr[67] = AddStaticVehicleEx(579,2251.9163,2442.2461,10.7527,359.4724,0,0, RESPAWN_TIME, 1); // huntley
-	veh_cnr[68] = AddStaticVehicleEx(579,2260.3193,2442.0244,10.7540,359.9288,0,0, RESPAWN_TIME, 1); // huntley
-	veh_cnr[69] = AddStaticVehicleEx(580,2260.4109,2477.2659,10.6165,179.2883,0,0, RESPAWN_TIME, 1); // stafford
-	veh_cnr[70] = AddStaticVehicleEx(523,2256.5503,2477.2349,10.3924,178.7605,130,151, RESPAWN_TIME); // Police Bike
-	veh_cnr[71] = AddStaticVehicleEx(523,2254.0439,2476.5071,10.3912,179.8921,130,151, RESPAWN_TIME); // Police Bike
-	veh_cnr[72] = AddStaticVehicleEx(523,2251.2036,2476.9832,10.3941,178.4231,130,151, RESPAWN_TIME); // Police Bike
-	veh_cnr[73] = AddStaticVehicleEx(522,2311.9348,2404.8508,10.3843,90.1988,0,154, RESPAWN_TIME, 1); // Police NRG
-	veh_cnr[74] = AddStaticVehicleEx(522,2307.3904,2404.8455,10.3948,90.1990,0,154, RESPAWN_TIME, 1); // Police NRG
-	veh_cnr[75] = AddStaticVehicleEx(522,2301.8076,2404.8271,10.3920,90.1989,0,154, RESPAWN_TIME, 1); // Police NRG
-	veh_cnr[76] = AddStaticVehicleEx(522,2308.5410,2424.6011,10.3888,179.2661,0,1, RESPAWN_TIME, 1); // Police NRG
-	veh_cnr[78] = AddStaticVehicleEx(490,2303.2266,2430.8889,3.4019,1.0985,0,0, RESPAWN_TIME); // fbi rancher
-	veh_cnr[79] = AddStaticVehicleEx(490,2298.8901,2430.9990,3.4020,0.3266,0,0, RESPAWN_TIME); // fbi rancher
-	veh_cnr[80] = AddStaticVehicleEx(497,2305.5271,2384.1899,10.9974,1.0422,1,0, RESPAWN_TIME); // Police Heli
-	veh_cnr[81] = AddStaticVehicleEx(497,2332.3037,2389.5691,10.9974,357.4843,1,0, RESPAWN_TIME, 1); // Police Heli
-	veh_cnr[82] = AddStaticVehicleEx(500,2273.3101,2425.0483,10.9230,180.0461,0,0, RESPAWN_TIME, 1); // Police Mesa
+	//veh_cnr[63] = AddStaticVehicleEx(597,2269.0212,2442.7817,10.5881,0.1288,1,1, RESPAWN_TIME); // police car
+	//veh_cnr[64] = AddStaticVehicleEx(597,2273.5813,2442.8718,10.5879,358.9766,0,0, RESPAWN_TIME); // police car
+	//veh_cnr[65] = AddStaticVehicleEx(597,2277.0212,2442.7817,10.5881,0.1288,1,1, RESPAWN_TIME); // police car
+	//veh_cnr[66] = AddStaticVehicleEx(597,2281.5813,2442.8718,10.5879,358.9766,0,0, RESPAWN_TIME); // police car
+	//veh_cnr[67] = AddStaticVehicleEx(579,2251.9163,2442.2461,10.7527,359.4724,0,0, RESPAWN_TIME, 1); // huntley
+	//veh_cnr[68] = AddStaticVehicleEx(579,2260.3193,2442.0244,10.7540,359.9288,0,0, RESPAWN_TIME, 1); // huntley
+	//veh_cnr[69] = AddStaticVehicleEx(580,2260.4109,2477.2659,10.6165,179.2883,0,0, RESPAWN_TIME, 1); // stafford
+	//veh_cnr[70] = AddStaticVehicleEx(523,2256.5503,2477.2349,10.3924,178.7605,130,151, RESPAWN_TIME); // Police Bike
+	//veh_cnr[71] = AddStaticVehicleEx(523,2254.0439,2476.5071,10.3912,179.8921,130,151, RESPAWN_TIME); // Police Bike
+	//veh_cnr[72] = AddStaticVehicleEx(523,2251.2036,2476.9832,10.3941,178.4231,130,151, RESPAWN_TIME); // Police Bike
+	//veh_cnr[73] = AddStaticVehicleEx(522,2311.9348,2404.8508,10.3843,90.1988,0,154, RESPAWN_TIME, 1); // Police NRG
+	//veh_cnr[74] = AddStaticVehicleEx(522,2307.3904,2404.8455,10.3948,90.1990,0,154, RESPAWN_TIME, 1); // Police NRG
+	//veh_cnr[75] = AddStaticVehicleEx(522,2301.8076,2404.8271,10.3920,90.1989,0,154, RESPAWN_TIME, 1); // Police NRG
+	//veh_cnr[76] = AddStaticVehicleEx(522,2308.5410,2424.6011,10.3888,179.2661,0,1, RESPAWN_TIME, 1); // Police NRG
+	//veh_cnr[78] = AddStaticVehicleEx(490,2303.2266,2430.8889,3.4019,1.0985,0,0, RESPAWN_TIME); // fbi rancher
+	//veh_cnr[79] = AddStaticVehicleEx(490,2298.8901,2430.9990,3.4020,0.3266,0,0, RESPAWN_TIME); // fbi rancher
+	//veh_cnr[80] = AddStaticVehicleEx(497,2305.5271,2384.1899,10.9974,1.0422,1,0, RESPAWN_TIME); // Police Heli
+	//veh_cnr[81] = AddStaticVehicleEx(497,2332.3037,2389.5691,10.9974,357.4843,1,0, RESPAWN_TIME, 1); // Police Heli
+	//veh_cnr[82] = AddStaticVehicleEx(500,2273.3101,2425.0483,10.9230,180.0461,0,0, RESPAWN_TIME, 1); // Police Mesa
 	veh_cnr[83] = AddStaticVehicleEx(429, 2100.7373, 1408.8678, 10.4270, 0.0000, -1, -1, RESPAWN_TIME, 1);
-	veh_cnr[84] = AddStaticVehicleEx(522,2315.1082,2461.6951,2.8463,90.7273,0,154, RESPAWN_TIME, 1); // Police NRG
-	veh_cnr[85] = AddStaticVehicleEx(522,2315.1082,2459.3013,2.8463,90.7273,0,154, RESPAWN_TIME, 1); // Police NRG
-	veh_cnr[86] = AddStaticVehicleEx(522,2315.1082,2466.6951,2.8463,90.7273,0,154, RESPAWN_TIME, 1); // Police NRG
+	//veh_cnr[84] = AddStaticVehicleEx(522,2315.1082,2461.6951,2.8463,90.7273,0,154, RESPAWN_TIME, 1); // Police NRG
+	//veh_cnr[85] = AddStaticVehicleEx(522,2315.1082,2459.3013,2.8463,90.7273,0,154, RESPAWN_TIME, 1); // Police NRG
+	//veh_cnr[86] = AddStaticVehicleEx(522,2315.1082,2466.6951,2.8463,90.7273,0,154, RESPAWN_TIME, 1); // Police NRG
 
 	// CNR LVAir Vehicles.
 	veh_cnr[87] = AddStaticVehicleEx(411, 1309.5747, 1278.8414, 10.5105, 0.0000, ServerColors[random(8)], ServerColors[random(8)], RESPAWN_TIME, 1);
@@ -909,41 +910,41 @@ LoadVehicles()
 	AddStaticVehicleEx(411,2970.4902,-1442.7092,1243.8635,189.5898,randomColors[random(23)], randomColors[random(23)],RESPAWN_TIME); // Infernus
 	AddStaticVehicleEx(411,2967.2305,-1443.3925,1243.8635,190.0178,randomColors[random(23)], randomColors[random(23)],RESPAWN_TIME); // Infernus
 	AddStaticVehicleEx(411,2964.2310,-1443.7775,1243.8635,189.4281,randomColors[random(23)], randomColors[random(23)],RESPAWN_TIME); // Infernus
-	AddStaticVehicleEx(411,2961.0303,-1444.4191,1243.8635,189.7177,randomColors[random(23)], randomColors[random(23)],RESPAWN_TIME); // Infernus
-	AddStaticVehicleEx(411,2994.3779,-1430.1746,1243.8635,10.1458,randomColors[random(23)], randomColors[random(23)],RESPAWN_TIME); // Infernus
-	AddStaticVehicleEx(411,2991.1680,-1430.7502,1243.8635,11.1135,randomColors[random(23)], randomColors[random(23)],RESPAWN_TIME); // Infernus
-	AddStaticVehicleEx(411,2987.9287,-1431.1223,1243.8635,9.2166,randomColors[random(23)], randomColors[random(23)],RESPAWN_TIME); // Infernus
-	AddStaticVehicleEx(411,2984.8699,-1431.5933,1243.8635,9.8497,randomColors[random(23)], randomColors[random(23)],RESPAWN_TIME); // Infernus
-	AddStaticVehicleEx(411,2981.7366,-1432.1873,1243.8635,10.0225,randomColors[random(23)], randomColors[random(23)],RESPAWN_TIME); // Infernus
-	AddStaticVehicleEx(411,2978.4426,-1432.8026,1243.8635,10.6514,randomColors[random(23)], randomColors[random(23)],RESPAWN_TIME); // Infernus
-	AddStaticVehicleEx(411,2975.2898,-1433.2393,1243.8635,9.5927,randomColors[random(23)], randomColors[random(23)],RESPAWN_TIME); // Infernus
-	AddStaticVehicleEx(411,2972.2881,-1433.5935,1243.8635,8.0244,randomColors[random(23)], randomColors[random(23)],RESPAWN_TIME); // Infernus
-	AddStaticVehicleEx(411,2969.0051,-1434.2621,1243.8635,10.8093,randomColors[random(23)], randomColors[random(23)],RESPAWN_TIME); // Infernus
-	AddStaticVehicleEx(411,2965.7427,-1434.8345,1243.8635,9.8446,randomColors[random(23)], randomColors[random(23)],RESPAWN_TIME); // Infernus
-	AddStaticVehicleEx(411,2962.6904,-1435.3536,1243.8635,9.4565,randomColors[random(23)], randomColors[random(23)],RESPAWN_TIME); // Infernus
-	AddStaticVehicleEx(411,2959.4126,-1435.9664,1243.8635,9.5607,randomColors[random(23)], randomColors[random(23)],RESPAWN_TIME); // Infernus´
+	// AddStaticVehicleEx(411,2961.0303,-1444.4191,1243.8635,189.7177,randomColors[random(23)], randomColors[random(23)],RESPAWN_TIME); // Infernus
+	// AddStaticVehicleEx(411,2994.3779,-1430.1746,1243.8635,10.1458,randomColors[random(23)], randomColors[random(23)],RESPAWN_TIME); // Infernus
+	// AddStaticVehicleEx(411,2991.1680,-1430.7502,1243.8635,11.1135,randomColors[random(23)], randomColors[random(23)],RESPAWN_TIME); // Infernus
+	// AddStaticVehicleEx(411,2987.9287,-1431.1223,1243.8635,9.2166,randomColors[random(23)], randomColors[random(23)],RESPAWN_TIME); // Infernus
+	// AddStaticVehicleEx(411,2984.8699,-1431.5933,1243.8635,9.8497,randomColors[random(23)], randomColors[random(23)],RESPAWN_TIME); // Infernus
+	// AddStaticVehicleEx(411,2981.7366,-1432.1873,1243.8635,10.0225,randomColors[random(23)], randomColors[random(23)],RESPAWN_TIME); // Infernus
+	// AddStaticVehicleEx(411,2978.4426,-1432.8026,1243.8635,10.6514,randomColors[random(23)], randomColors[random(23)],RESPAWN_TIME); // Infernus
+	// AddStaticVehicleEx(411,2975.2898,-1433.2393,1243.8635,9.5927,randomColors[random(23)], randomColors[random(23)],RESPAWN_TIME); // Infernus
+	// AddStaticVehicleEx(411,2972.2881,-1433.5935,1243.8635,8.0244,randomColors[random(23)], randomColors[random(23)],RESPAWN_TIME); // Infernus
+	// AddStaticVehicleEx(411,2969.0051,-1434.2621,1243.8635,10.8093,randomColors[random(23)], randomColors[random(23)],RESPAWN_TIME); // Infernus
+	// AddStaticVehicleEx(411,2965.7427,-1434.8345,1243.8635,9.8446,randomColors[random(23)], randomColors[random(23)],RESPAWN_TIME); // Infernus
+	// AddStaticVehicleEx(411,2962.6904,-1435.3536,1243.8635,9.4565,randomColors[random(23)], randomColors[random(23)],RESPAWN_TIME); // Infernus
+	// AddStaticVehicleEx(411,2959.4126,-1435.9664,1243.8635,9.5607,randomColors[random(23)], randomColors[random(23)],RESPAWN_TIME); // Infernus´
 
 	// Trackmania 2
-	AddStaticVehicleEx(411,-1914.40002441,6623.29980469,11.60000038,90.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
-	AddStaticVehicleEx(411,-1914.30004883,6629.79980469,11.60000038,90.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
-	AddStaticVehicleEx(411,-1914.40002441,6636.20019531,11.60000038,90.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
-	AddStaticVehicleEx(411,-1914.30004883,6642.39990234,11.60000038,90.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
-	AddStaticVehicleEx(411,-1914.30004883,6649.00000000,11.60000038,90.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
-	AddStaticVehicleEx(411,-1914.19995117,6655.39990234,11.60000038,90.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
-	AddStaticVehicleEx(411,-1914.30004883,6661.60009766,11.60000038,90.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
-	AddStaticVehicleEx(411,-1914.30004883,6668.20019531,11.60000038,90.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
-	AddStaticVehicleEx(411,-1914.30004883,6674.50000000,11.60000038,90.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
-	AddStaticVehicleEx(411,-1914.40002441,6617.00000000,11.60000038,90.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
-	AddStaticVehicleEx(411,-1943.69995117,6613.89990234,11.60000038,270.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
-	AddStaticVehicleEx(411,-1943.59997559,6620.29980469,11.60000038,270.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
-	AddStaticVehicleEx(411,-1943.80004883,6626.50000000,11.60000038,270.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
-	AddStaticVehicleEx(411,-1943.59997559,6633.20019531,11.60000038,270.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
-	AddStaticVehicleEx(411,-1943.59997559,6639.20019531,11.60000038,270.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
-	AddStaticVehicleEx(411,-1943.40002441,6645.70019531,11.60000038,270.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
-	AddStaticVehicleEx(411,-1943.30004883,6652.10009766,11.60000038,270.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
-	AddStaticVehicleEx(411,-1943.00000000,6658.50000000,11.60000038,270.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
-	AddStaticVehicleEx(411,-1943.00000000,6665.10009766,11.60000038,270.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
-	AddStaticVehicleEx(411,-1943.00000000,6671.29980469,11.60000038,270.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
+	// AddStaticVehicleEx(411,-1914.40002441,6623.29980469,11.60000038,90.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
+	// AddStaticVehicleEx(411,-1914.30004883,6629.79980469,11.60000038,90.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
+	// AddStaticVehicleEx(411,-1914.40002441,6636.20019531,11.60000038,90.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
+	// AddStaticVehicleEx(411,-1914.30004883,6642.39990234,11.60000038,90.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
+	// AddStaticVehicleEx(411,-1914.30004883,6649.00000000,11.60000038,90.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
+	// AddStaticVehicleEx(411,-1914.19995117,6655.39990234,11.60000038,90.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
+	// AddStaticVehicleEx(411,-1914.30004883,6661.60009766,11.60000038,90.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
+	// AddStaticVehicleEx(411,-1914.30004883,6668.20019531,11.60000038,90.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
+	// AddStaticVehicleEx(411,-1914.30004883,6674.50000000,11.60000038,90.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
+	// AddStaticVehicleEx(411,-1914.40002441,6617.00000000,11.60000038,90.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
+	// AddStaticVehicleEx(411,-1943.69995117,6613.89990234,11.60000038,270.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
+	// AddStaticVehicleEx(411,-1943.59997559,6620.29980469,11.60000038,270.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
+	// AddStaticVehicleEx(411,-1943.80004883,6626.50000000,11.60000038,270.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
+	// AddStaticVehicleEx(411,-1943.59997559,6633.20019531,11.60000038,270.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
+	// AddStaticVehicleEx(411,-1943.59997559,6639.20019531,11.60000038,270.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
+	// AddStaticVehicleEx(411,-1943.40002441,6645.70019531,11.60000038,270.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
+	// AddStaticVehicleEx(411,-1943.30004883,6652.10009766,11.60000038,270.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
+	// AddStaticVehicleEx(411,-1943.00000000,6658.50000000,11.60000038,270.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
+	// AddStaticVehicleEx(411,-1943.00000000,6665.10009766,11.60000038,270.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
+	// AddStaticVehicleEx(411,-1943.00000000,6671.29980469,11.60000038,270.0,randomColors[random(23)],-1,RESPAWN_TIME); // Infernus
 
 
 	//Planes Lot
@@ -989,14 +990,14 @@ LoadVehicles()
 	AddStaticVehicle(411, 2493.3135, -1655.6705, 13.0961, 89.3216, 16, 16); //Infernus
 
 	//disney
-	AddStaticVehicleEx(411,362.3610,619.6272,19.0,226.5751,randomColors[random(23)],-1,RESPAWN_TIME); // Inf
-	AddStaticVehicleEx(411,365.1174,622.5909,19.0,226.3374,randomColors[random(23)],-1,RESPAWN_TIME); // Inf
-	AddStaticVehicleEx(411,367.9186,625.4645,19.0,225.5066,randomColors[random(23)],-1,RESPAWN_TIME); // Inf
-	AddStaticVehicleEx(411,370.6541,628.2816,19.0,225.7116,randomColors[random(23)],-1,RESPAWN_TIME); // Inf
-	AddStaticVehicleEx(411,373.6037,631.2492,19.0,226.8734,randomColors[random(23)],-1,RESPAWN_TIME); // Inf
-	AddStaticVehicleEx(411,376.6400,634.1841,19.0,225.9090,randomColors[random(23)],-1,RESPAWN_TIME); // Inf
-	AddStaticVehicleEx(411,379.6424,637.2258,19.0,224.2085,randomColors[random(23)],-1,RESPAWN_TIME); // Inf
-	AddStaticVehicleEx(411,382.5711,640.0408,19.0,225.1949,randomColors[random(23)],-1,RESPAWN_TIME); // Inf
+	// AddStaticVehicleEx(411,362.3610,619.6272,19.0,226.5751,randomColors[random(23)],-1,RESPAWN_TIME); // Inf
+	// AddStaticVehicleEx(411,365.1174,622.5909,19.0,226.3374,randomColors[random(23)],-1,RESPAWN_TIME); // Inf
+	// AddStaticVehicleEx(411,367.9186,625.4645,19.0,225.5066,randomColors[random(23)],-1,RESPAWN_TIME); // Inf
+	// AddStaticVehicleEx(411,370.6541,628.2816,19.0,225.7116,randomColors[random(23)],-1,RESPAWN_TIME); // Inf
+	// AddStaticVehicleEx(411,373.6037,631.2492,19.0,226.8734,randomColors[random(23)],-1,RESPAWN_TIME); // Inf
+	// AddStaticVehicleEx(411,376.6400,634.1841,19.0,225.9090,randomColors[random(23)],-1,RESPAWN_TIME); // Inf
+	// AddStaticVehicleEx(411,379.6424,637.2258,19.0,224.2085,randomColors[random(23)],-1,RESPAWN_TIME); // Inf
+	// AddStaticVehicleEx(411,382.5711,640.0408,19.0,225.1949,randomColors[random(23)],-1,RESPAWN_TIME); // Inf
 	AddStaticVehicleEx(451,396.6397,609.8585,19.0,14.5789,randomColors[random(23)],-1,RESPAWN_TIME); // Turismo
 	AddStaticVehicleEx(451,393.7251,606.8213,19.0,16.1906,randomColors[random(23)],-1,RESPAWN_TIME); // Turismo
 	AddStaticVehicleEx(451,390.9021,603.9765,19.0,14.7155,randomColors[random(23)],-1,RESPAWN_TIME); // Turismo
@@ -1092,22 +1093,22 @@ LoadVehicles()
 	AddStaticVehicleEx(560,2656.50000000,-1030.59997559,883.00000000,179.73498535,185,14,RESPAWN_TIME); //Sultan
 
 	//Huge Loop
-	AddStaticVehicleEx(411, 482.3195, -20.0222, 680.7685, 126.6686, 64, 1, RESPAWN_TIME); // LOOP-INFERNUS-1
-	AddStaticVehicleEx(411, 487.8175, -20.2552, 680.7569, 127.5139, 123, 1, RESPAWN_TIME); // LOOP-INFERNUS-2
-	AddStaticVehicleEx(411, 493.4407, -20.0513, 680.7545, 130.3129, 116, 1, RESPAWN_TIME); // LOOP-INFERNUS-3
-	AddStaticVehicleEx(411, 498.6631, -19.9411, 680.7545, 130.6971, 112, 1, RESPAWN_TIME); // LOOP-INFERNUS-4
-	AddStaticVehicleEx(411, 503.4510, -19.9187, 680.7546, 131.4548, 106, 1, RESPAWN_TIME); // LOOP-INFERNUS-5
-	AddStaticVehicleEx(411, 497.9041, -31.0518, 680.6855, 359.6010, 31, 31, RESPAWN_TIME); // LOOP-INFERNUS-6
-	AddStaticVehicleEx(411, 502.6539, -31.2181, 680.6518, 358.7756, 42, 42, RESPAWN_TIME); // LOOP-INFERNUS-7
-	AddStaticVehicleEx(411, 478.7649, -39.3824, 680.7531, 359.6185, 0, 0, RESPAWN_TIME);// LOOP-INFERNUS-8
-	AddStaticVehicleEx(411, 481.8880, -39.3919, 680.7530, 358.6935, 0, 0, RESPAWN_TIME); // LOOP-INFERNUS-9
-	AddStaticVehicleEx(411, 460.8441, -20.8642, 680.6526, 236.0938, 0, 6, RESPAWN_TIME); // LOOP-INFERNUS-10
-	AddStaticVehicleEx(411, 470.9919, -49.6101, 680.6838, 36.9633, 2, 1, RESPAWN_TIME); // LOOP-INFERNUS-11
-	AddStaticVehicleEx(411, 502.6077, -39.2831, 680.7545, 179.5781, 123, 1, RESPAWN_TIME); // LOOP-INFERNUS-12
-	AddStaticVehicleEx(411, 497.9334, -39.4644, 680.7545, 179.7408, 116, 1, RESPAWN_TIME); // LOOP-INFERNUS-13
-	AddStaticVehicleEx(411, 475.7599, -50.1053, 680.7768, 36.2140, 112, 1, RESPAWN_TIME); // LOOP-INFERNUS-14
-	AddStaticVehicleEx(411, 479.8474, -50.0542, 680.7545, 36.1146, 106, 1, RESPAWN_TIME); // LOOP-INFERNUS-15
-	AddStaticVehicleEx(411, 475.3574, -39.4188, 680.7591, 0.5098, 0, 0, RESPAWN_TIME); // LOOP-INFERNUS-16
+	// AddStaticVehicleEx(411, 482.3195, -20.0222, 680.7685, 126.6686, 64, 1, RESPAWN_TIME); // LOOP-INFERNUS-1
+	// AddStaticVehicleEx(411, 487.8175, -20.2552, 680.7569, 127.5139, 123, 1, RESPAWN_TIME); // LOOP-INFERNUS-2
+	// AddStaticVehicleEx(411, 493.4407, -20.0513, 680.7545, 130.3129, 116, 1, RESPAWN_TIME); // LOOP-INFERNUS-3
+	// AddStaticVehicleEx(411, 498.6631, -19.9411, 680.7545, 130.6971, 112, 1, RESPAWN_TIME); // LOOP-INFERNUS-4
+	// AddStaticVehicleEx(411, 503.4510, -19.9187, 680.7546, 131.4548, 106, 1, RESPAWN_TIME); // LOOP-INFERNUS-5
+	// AddStaticVehicleEx(411, 497.9041, -31.0518, 680.6855, 359.6010, 31, 31, RESPAWN_TIME); // LOOP-INFERNUS-6
+	// AddStaticVehicleEx(411, 502.6539, -31.2181, 680.6518, 358.7756, 42, 42, RESPAWN_TIME); // LOOP-INFERNUS-7
+	// AddStaticVehicleEx(411, 478.7649, -39.3824, 680.7531, 359.6185, 0, 0, RESPAWN_TIME); // LOOP-INFERNUS-8
+	// AddStaticVehicleEx(411, 481.8880, -39.3919, 680.7530, 358.6935, 0, 0, RESPAWN_TIME); // LOOP-INFERNUS-9
+	// AddStaticVehicleEx(411, 460.8441, -20.8642, 680.6526, 236.0938, 0, 6, RESPAWN_TIME); // LOOP-INFERNUS-10
+	// AddStaticVehicleEx(411, 470.9919, -49.6101, 680.6838, 36.9633, 2, 1, RESPAWN_TIME); // LOOP-INFERNUS-11
+	// AddStaticVehicleEx(411, 502.6077, -39.2831, 680.7545, 179.5781, 123, 1, RESPAWN_TIME); // LOOP-INFERNUS-12
+	// AddStaticVehicleEx(411, 497.9334, -39.4644, 680.7545, 179.7408, 116, 1, RESPAWN_TIME); // LOOP-INFERNUS-13
+	// AddStaticVehicleEx(411, 475.7599, -50.1053, 680.7768, 36.2140, 112, 1, RESPAWN_TIME); // LOOP-INFERNUS-14
+	// AddStaticVehicleEx(411, 479.8474, -50.0542, 680.7545, 36.1146, 106, 1, RESPAWN_TIME); // LOOP-INFERNUS-15
+	// AddStaticVehicleEx(411, 475.3574, -39.4188, 680.7591, 0.5098, 0, 0, RESPAWN_TIME); // LOOP-INFERNUS-16
 
 	//aa
 	AddStaticVehicleEx(429,329.7509,2538.4402,17.7131,182.0048,126,255, 50); // aa1
@@ -1115,18 +1116,18 @@ LoadVehicles()
 	AddStaticVehicleEx(541,326.1461,2538.3003,17.6399,182.7016,192,255, 50); // aa1
 	AddStaticVehicleEx(415,318.6516,2544.5176,17.7770,180.4922,158,255, 50); // aa1
 	AddStaticVehicleEx(562,322.5125,2538.2764,17.6365,177.9029,126,255, 50); // aa1
-	AddStaticVehicleEx(411,318.6168,2538.4460,17.7281,180.0403,228,255, 50); // aa1
-	AddStaticVehicleEx(411,298.0734,2536.9460,17.7290,181.5094,6,255, 50); // aa1
+	// AddStaticVehicleEx(411,318.6168,2538.4460,17.7281,180.0403,228,255, 50); // aa1
+	// AddStaticVehicleEx(411,298.0734,2536.9460,17.7290,181.5094,6,255, 50); // aa1
 	AddStaticVehicleEx(429,294.4437,2536.4854,17.6913,183.6130,152,255, 50); // aa1
 	AddStaticVehicleEx(562,291.1471,2536.4939,17.6434,177.8404,175,255, 50); // aa1
 	AddStaticVehicleEx(415,287.7766,2536.2612,17.7732,181.9663,228,255, 50); // aa1
-	AddStaticVehicleEx(411,284.0482,2536.0613,17.7290,180.2609,7,255, 50); // aa1
+	// AddStaticVehicleEx(411,284.0482,2536.0613,17.7290,180.2609,7,255, 50); // aa1
 
 
 	veh_admin = AddStaticVehicleEx(520, 360.5009, 2645.0251, 32.4636, 208.3392, randomColors[random(23)],randomColors[random(23)], 50);
 	AddStaticVehicleEx(415, 416.0383, 2600.5662, 32.1382, 137.6907, randomColors[random(23)],randomColors[random(23)], 50);
 	AddStaticVehicleEx(541, 418.0970, 2598.2249, 32.9473, 137.7254, randomColors[random(23)],randomColors[random(23)], 50);
-	AddStaticVehicleEx(411, 420.4160, 2596.1868, 32.0044, 137.4536, randomColors[random(23)],randomColors[random(23)], 50);
+	// AddStaticVehicleEx(411, 420.4160, 2596.1868, 32.0044, 137.4536, randomColors[random(23)],randomColors[random(23)], 50); 
 	AddStaticVehicleEx(522, 427.3368, 2590.1614, 32.0077, 89.1904, randomColors[random(23)],randomColors[random(23)], 50);
 	AddStaticVehicleEx(522, 424.2410, 2590.2019, 32.0077, 89.1904, randomColors[random(23)],randomColors[random(23)], 50);
 	AddStaticVehicleEx(471, 427.1866, 2592.6411, 32.9397, 92.5343, randomColors[random(23)],randomColors[random(23)], 50);
@@ -1142,7 +1143,7 @@ LoadVehicles()
 	AddStaticVehicleEx(487, 355.1820, 2547.4761, 17.1169, 180.0000, randomColors[random(23)],randomColors[random(23)], 50);
 	AddStaticVehicleEx(487, 343.0677, 2546.9480, 17.1169, 180.0000, randomColors[random(23)],randomColors[random(23)], 50);
 	AddStaticVehicleEx(415, 424.7986, 2531.1333, 22.7298, 90.0615, randomColors[random(23)],randomColors[random(23)], 50);
-	AddStaticVehicleEx(411, 425.0240, 2527.4182, 22.7298, 90.0615, randomColors[random(23)],randomColors[random(23)], 50);
+	// AddStaticVehicleEx(411, 425.0240, 2527.4182, 22.7298, 90.0615, randomColors[random(23)],randomColors[random(23)], 50); 
 	AddStaticVehicleEx(429, 425.0653, 2524.1826, 22.7298, 90.0615, randomColors[random(23)],randomColors[random(23)], 50);
 	AddStaticVehicleEx(541, 425.1122, 2521.0332, 22.7298, 90.0615, randomColors[random(23)],randomColors[random(23)], 50);
 	AddStaticVehicleEx(556, 374.9861, 2472.0547, 16.9263, 0.0000, randomColors[random(23)],randomColors[random(23)], 50);
@@ -1163,7 +1164,7 @@ LoadVehicles()
 	AddStaticVehicleEx(429, 424.9274, 2517.8560, 24.7298, 90.0615, randomColors[random(23)],randomColors[random(23)], 50);
 	AddStaticVehicleEx(437, 308.0573, 2541.0161, 16.8071, 180.0000, -1, -1, 50);
 
-	AddStaticVehicleEx(411, 423.1012, 2459.8230, 16.7614, 90.0000, randomColors[random(23)],randomColors[random(23)], 50);
+	// AddStaticVehicleEx(411, 423.1012, 2459.8230, 16.7614, 90.0000, randomColors[random(23)],randomColors[random(23)], 50); 
 	AddStaticVehicleEx(541, 423.2176, 2462.7646, 16.7614, 90.0000, randomColors[random(23)],randomColors[random(23)], 50);
 	AddStaticVehicleEx(415, 423.1039, 2465.8044, 16.7614, 90.0000, randomColors[random(23)],randomColors[random(23)], 50);
 	AddStaticVehicleEx(429, 422.9948, 2468.8979, 16.7614, 90.0000, randomColors[random(23)],randomColors[random(23)], 50);
@@ -1178,11 +1179,11 @@ LoadVehicles()
 	AddStaticVehicleEx(415,-1304.4297,-1669.0270,538.2222,174.0614,114,106, RESPAWN_TIME); // SKIRAMP-CHEETAH-4
 	AddStaticVehicleEx(437,-1327.7188,-1677.6526,538.5835,262.8995,99,52, RESPAWN_TIME); // SKIRAMP-COACH-1
 	AddStaticVehicleEx(437,-1324.7375,-1647.9915,538.5934,263.0820,99,52, RESPAWN_TIME); // SKIRAMP-COACH-2
-	AddStaticVehicleEx(411,-1273.7748,-1683.2458,538.1775,354.1786,106,1, RESPAWN_TIME); // SKIRAMP-INFERNUS-1
-	AddStaticVehicleEx(411,-1276.9615,-1682.9397,538.1775,354.1908,80,1, RESPAWN_TIME); // SKIRAMP-INFERNUS-2
-	AddStaticVehicleEx(411,-1280.1732,-1682.5282,538.1775,353.7160,12,1, RESPAWN_TIME); // SKIRAMP-INFERNUS-3
-	AddStaticVehicleEx(411,-1283.2382,-1682.1975,538.1774,353.8906,64,1, RESPAWN_TIME); // SKIRAMP-INFERNUS-4
-	AddStaticVehicleEx(411,-1286.5723,-1681.7646,538.1774,353.5283,123,1, RESPAWN_TIME); // SKIRAMP-INFERNUS-5
+	// AddStaticVehicleEx(411,-1273.7748,-1683.2458,538.1775,354.1786,106,1, RESPAWN_TIME); // SKIRAMP-INFERNUS-1
+	// AddStaticVehicleEx(411,-1276.9615,-1682.9397,538.1775,354.1908,80,1, RESPAWN_TIME); // SKIRAMP-INFERNUS-2
+	// AddStaticVehicleEx(411,-1280.1732,-1682.5282,538.1775,353.7160,12,1, RESPAWN_TIME); // SKIRAMP-INFERNUS-3
+	// AddStaticVehicleEx(411,-1283.2382,-1682.1975,538.1774,353.8906,64,1, RESPAWN_TIME); // SKIRAMP-INFERNUS-4
+	// AddStaticVehicleEx(411,-1286.5723,-1681.7646,538.1774,353.5283,123,1, RESPAWN_TIME); // SKIRAMP-INFERNUS-5
 	AddStaticVehicleEx(451,-1273.7832,-1653.3217,538.1571,173.3969,36,36, RESPAWN_TIME); // SKIRAMP-TURISMO-2
 	AddStaticVehicleEx(451,-1270.6949,-1653.5406,538.1300,173.2510,125,125, RESPAWN_TIME); // SKIRAMP-TURISMO-1
 	AddStaticVehicleEx(451,-1277.0070,-1653.1075,538.1571,173.7635,16,16, RESPAWN_TIME); // SKIRAMP-TURISMO-3
@@ -1217,13 +1218,13 @@ LoadVehicles()
 
 
 	// Chilliad (18 vehicles)
-	AddStaticVehicleEx(522, -2348.2009, -1597.3967, 485.1652, 240.2311, 7, 1, RESPAWN_TIME); //
-	AddStaticVehicleEx(522, -2348.5098, -1599.2775, 485.1704, 235.2625, 126, 1, RESPAWN_TIME); //
-	AddStaticVehicleEx(522, -2349.2795, -1600.8761, 485.1651, 233.3064, 6, 1, RESPAWN_TIME); //
+	// AddStaticVehicleEx(522, -2348.2009, -1597.3967, 485.1652, 240.2311, 7, 1, RESPAWN_TIME); //
+	// AddStaticVehicleEx(522, -2348.5098, -1599.2775, 485.1704, 235.2625, 126, 1, RESPAWN_TIME); //
+	// AddStaticVehicleEx(522, -2349.2795, -1600.8761, 485.1651, 233.3064, 6, 1, RESPAWN_TIME); //
 	AddStaticVehicleEx(603,-2352.9900,-1632.8055,484.5833,273.5390,7,1, RESPAWN_TIME); // Chilliad_Phoenix
 	AddStaticVehicleEx(559,-2353.0784,-1628.6650,484.3387,259.6158,130,130, RESPAWN_TIME); // Chilliad_Jester_TUNE
 	AddStaticVehicleEx(429,-2351.8501,-1624.1846,483.3578,261.0215,154,146, RESPAWN_TIME); // Chilliad_Banshee
-	AddStaticVehicleEx(411,-2351.7410,-1620.0779,484.3854,266.1861,1,1, RESPAWN_TIME); // Chilliad_Infernus
+	// AddStaticVehicleEx(411,-2351.7410,-1620.0779,484.3854,266.1861,1,1, RESPAWN_TIME); // Chilliad_Infernus
 	AddStaticVehicleEx(443,-2344.6169,-1616.5525,484.3071,255.8479,14,8, RESPAWN_TIME); // Chilliad_Packer
 	AddStaticVehicleEx(443,-2345.3711,-1610.7327,484.3154,254.4024,14,8, RESPAWN_TIME); // Chilliad_Packer
 	AddStaticVehicle(409,-2351.2144,-1643.0742,484.3541,5.9771,175,0); // Chilliad Limo
@@ -1235,27 +1236,27 @@ LoadVehicles()
 	AddStaticVehicleEx(406,-2340.6580,-1593.5358,485.1473,216.3380,0,0, RESPAWN_TIME); // Chilliad_Dumper
 
 	// SkatePark (15 vehicles)
-	AddStaticVehicleEx(522, 1926.920, -1414.544, 13.179, 0.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); // NRG
+	// AddStaticVehicleEx(522, 1926.920, -1414.544, 13.179, 0.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); // NRG
 	AddStaticVehicleEx(481, 1917.619, -1414.995, 13.179, 0.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); // BMX
-	AddStaticVehicleEx(522, 1923.370, -1414.544, 13.179, 0.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); // NRG
+	// AddStaticVehicleEx(522, 1923.370, -1414.544, 13.179, 0.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); // NRG
 	AddStaticVehicleEx(481, 1914.469, -1415.070, 13.179, 0.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); // BMX
-	AddStaticVehicleEx(522, 1920.245, -1414.544, 13.179, 0.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); // NRG
+	// AddStaticVehicleEx(522, 1920.245, -1414.544, 13.179, 0.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); // NRG
 	AddStaticVehicleEx(481, 1910.444, -1414.970, 13.179, 0.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); // BMX
 	AddStaticVehicleEx(481, 1899.651, -1359.537, 13.117, 179.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); // BMX
 	AddStaticVehicleEx(481, 1903.052, -1359.287, 13.117, 179.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); // BMX
 	AddStaticVehicleEx(481, 1906.377, -1359.087, 13.117, 179.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); // BMX
-	AddStaticVehicleEx(522, 1909.653, -1358.837, 13.117, 179.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); // NRG
-	AddStaticVehicleEx(522, 1912.953, -1359.012, 13.117, 179.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); // NRG
+	// AddStaticVehicleEx(522, 1909.653, -1358.837, 13.117, 179.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); // NRG
+	// AddStaticVehicleEx(522, 1912.953, -1359.012, 13.117, 179.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); // NRG
 	AddStaticVehicleEx(471, 1912.514, -1371.037, 13.216, 358.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); // QUAD
 	AddStaticVehicleEx(471, 1915.990, -1371.786, 13.216, 358.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); // QUAD
 	AddStaticVehicleEx(468, 1918.008, -1361.683, 13.288, 107.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); // SANCHEZ
 	AddStaticVehicleEx(468, 1919.283, -1363.508, 13.288, 107.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); // SANCHEZ
 
 	// PipeJump (12 vehicles)
-	AddStaticVehicleEx(411, 956.2487, -1391.8467, 654.1215, 179.5437, 0, 1, RESPAWN_TIME); // pp_infernus
-	AddStaticVehicleEx(411, 949.9069, -1391.5989, 654.1215, 180.8280, 6, 6, RESPAWN_TIME); // pp_Infernus
-	AddStaticVehicleEx(411, 956.3107, -1382.5273, 654.1231, 359.3093, 6, 6, RESPAWN_TIME); // pp_Infernus
-	AddStaticVehicleEx(411, 949.7828, -1382.6814, 654.1215, 0.6219, 0, 1, RESPAWN_TIME); // pp_Infernus
+	// AddStaticVehicleEx(411, 956.2487, -1391.8467, 654.1215, 179.5437, 0, 1, RESPAWN_TIME); // pp_infernus
+	// AddStaticVehicleEx(411, 949.9069, -1391.5989, 654.1215, 180.8280, 6, 6, RESPAWN_TIME); // pp_Infernus
+	// AddStaticVehicleEx(411, 956.3107, -1382.5273, 654.1231, 359.3093, 6, 6, RESPAWN_TIME); // pp_Infernus
+	// AddStaticVehicleEx(411, 949.7828, -1382.6814, 654.1215, 0.6219, 0, 1, RESPAWN_TIME); // pp_Infernus
 	AddStaticVehicleEx(541, 940.2498, -1372.3344, 654.0193, 180.5178, 1, 7, RESPAWN_TIME); // pp_Bullet
 	AddStaticVehicleEx(541, 933.9158, -1372.1423, 654.0194, 181.0151, 0, 6, RESPAWN_TIME); // pp_Bullet
 	AddStaticVehicleEx(409, 904.0321, -1375.1405, 654.1932, 181.0304, 0, 0, RESPAWN_TIME); // pp_Stretch
@@ -1264,15 +1265,15 @@ LoadVehicles()
 	AddStaticVehicleEx(457, 930.7847, -1391.7670, 654.0211, 359.5049, 32, 1, RESPAWN_TIME); // pp_Caddy
 	AddStaticVehicleEx(457, 927.5911, -1391.7394, 654.0211, 359.5049, 32, 1, RESPAWN_TIME); // pp_Caddy
 	AddStaticVehicleEx(457, 924.1359, -1391.7096, 654.0211, 359.5049, 32, 1, RESPAWN_TIME); // pp_Caddy
-	AddStaticVehicleEx(411, 914.6725, -1401.7533, 654.1290, 359.7388, 1, 1, RESPAWN_TIME); // pp_Infernus
-	AddStaticVehicleEx(411, 911.5115, -1401.8556, 654.1290, 359.7388, 1, 1, RESPAWN_TIME); // pp_Infernus
-	AddStaticVehicleEx(411, 908.3181, -1401.8412, 654.1290, 359.7388, 1, 1, RESPAWN_TIME); // pp_Infernus
+	// AddStaticVehicleEx(411, 914.6725, -1401.7533, 654.1290, 359.7388, 1, 1, RESPAWN_TIME); // pp_Infernus
+	// AddStaticVehicleEx(411, 911.5115, -1401.8556, 654.1290, 359.7388, 1, 1, RESPAWN_TIME); // pp_Infernus
+	// AddStaticVehicleEx(411, 908.3181, -1401.8412, 654.1290, 359.7388, 1, 1, RESPAWN_TIME); // pp_Infernus
 
 	// HalfPipe (/hp)
 	AddStaticVehicleEx(495, 2851.8349, -1928.5164, 11.6, 270.0, randomColors[random(23)], -1, RESPAWN_TIME); // Sandking
 	AddStaticVehicleEx(495, 2851.8349, -1925.0156, 11.6, 270.0, randomColors[random(23)], -1, RESPAWN_TIME); // Sandking
-	AddStaticVehicleEx(411, 2851.8349, -1921.2656, 11.0, 270.0, randomColors[random(23)], -1, RESPAWN_TIME); // Infernus
-	AddStaticVehicleEx(411, 2851.8349, -1917.4726, 11.0, 270.0, randomColors[random(23)], -1, RESPAWN_TIME); // Infernus
+	// AddStaticVehicleEx(411, 2851.8349, -1921.2656, 11.0, 270.0, randomColors[random(23)], -1, RESPAWN_TIME); // Infernus
+	// AddStaticVehicleEx(411, 2851.8349, -1917.4726, 11.0, 270.0, randomColors[random(23)], -1, RESPAWN_TIME); // Infernus
 	AddStaticVehicleEx(541, 2851.8317, -1931.9450, 10.8, 271.5, randomColors[random(23)], -1, RESPAWN_TIME); // Bullet
 	AddStaticVehicleEx(541, 2851.8310, -1935.3281, 10.8, 271.5, randomColors[random(23)], -1, RESPAWN_TIME); // Bullet
 
@@ -1283,26 +1284,26 @@ LoadVehicles()
 	AddStaticVehicleEx(415,-1954.7340,256.0838,40.8179,51.0019,154,146, RESPAWN_TIME); // Trans
 	AddStaticVehicleEx(402,-1955.0210,266.5862,40.8786,308.9841,1,1, RESPAWN_TIME); // Trans
 	AddStaticVehicleEx(451,-1956.7411,278.2663,40.7494,179.0007,166,166, RESPAWN_TIME); // Trans
-	AddStaticVehicleEx(411,-1954.8373,292.0865,40.7638,129.0001,171,171, RESPAWN_TIME); // Trans
+	// AddStaticVehicleEx(411,-1954.8373,292.0865,40.7638,129.0001,171,171, RESPAWN_TIME); // Trans
 	AddStaticVehicleEx(560,-1956.6866,301.4495,35.1928,124.0001,176,176, RESPAWN_TIME); // Trans
 	AddStaticVehicleEx(451,-1955.2860,294.4709,35.1662,114.0040,175,175, RESPAWN_TIME); // Trans
 	AddStaticVehicleEx(506,-1961.7582,282.4230,35.1971,22.9997,6,6, RESPAWN_TIME); // Trans
 	AddStaticVehicleEx(559,-1962.5583,272.6157,35.1244,359.9999,7,7, RESPAWN_TIME); // Trans
-	AddStaticVehicleEx(411,-1955.1526,267.8657,35.2062,25.0000,1,1, RESPAWN_TIME); // Trans
+	// AddStaticVehicleEx(411,-1955.1526,267.8657,35.2062,25.0000,1,1, RESPAWN_TIME); // Trans
 	AddStaticVehicleEx(402,-1957.2855,257.4947,35.3284,332.0001,0,0, RESPAWN_TIME); // Trans
 	AddStaticVehicleEx(475,-1948.7190,258.7628,35.1108,43.0022,6,6, RESPAWN_TIME); // Trans
 	AddStaticVehicleEx(402,-1991.7024,249.0482,35.0328,41.0004,130,130, RESPAWN_TIME); // Trans
-	AddStaticVehicleEx(411,-1990.1554,257.3638,34.8965,41.0002,166,166, RESPAWN_TIME); // Trans
+	// AddStaticVehicleEx(411,-1990.1554,257.3638,34.8965,41.0002,166,166, RESPAWN_TIME); // Trans
 	AddStaticVehicleEx(475,-1988.9041,266.5693,34.9964,41.0107,7,7, RESPAWN_TIME); // Trans
 	AddStaticVehicleEx(545,-1988.1497,274.6410,34.8929,40.9829,1,1, RESPAWN_TIME); // Trans
 	AddStaticVehicleEx(451,-1986.8811,303.9938,34.8732,90.4921,166,166, RESPAWN_TIME); // Trans
 
 	//otto
 	AddStaticVehicleEx(541,-1669.2303,1206.5509,20.7889,331.9989,0,6, RESPAWN_TIME); // otto
-	AddStaticVehicleEx(522,-1676.5463,1205.6644,20.7237,294.0097,132,132, RESPAWN_TIME); // otto
+	// AddStaticVehicleEx(522,-1676.5463,1205.6644,20.7237,294.0097,132,132, RESPAWN_TIME); // otto
 	AddStaticVehicleEx(415,-1655.0062,1210.4509,20.9287,309.5777,130,130, RESPAWN_TIME); // otto
 	AddStaticVehicleEx(429,-1662.5756,1219.3075,20.8359,247.1281,154,146, RESPAWN_TIME); // otto
-	AddStaticVehicleEx(411,-1654.5081,1212.2430,13.3939,315.3089,166,166, RESPAWN_TIME); // otto
+	// AddStaticVehicleEx(411,-1654.5081,1212.2430,13.3939,315.3089,166,166, RESPAWN_TIME); // otto
 	AddStaticVehicleEx(506,-1667.4081,1206.6486,13.3820,308.0001,171,171, RESPAWN_TIME); // otto
 	AddStaticVehicleEx(559,-1662.3716,1220.5264,13.3300,258.3371,158,158, RESPAWN_TIME); // otto
 	AddStaticVehicleEx(495,-1660.6531,1215.6719,7.5764,221.0172,176,176, RESPAWN_TIME); // otto
@@ -1344,17 +1345,17 @@ LoadVehicles()
 	// Drift SF (cars at the SF drift spot) (7 vehicles)
 	AddStaticVehicleEx(451, -2416.3979, -589.3999, 132.3552, 213.9968, 125, 125, RESPAWN_TIME);
 	AddStaticVehicleEx(429, -2408.9910, -583.7446, 132.3281, 215.6238, 1, 2, RESPAWN_TIME);
-	AddStaticVehicleEx(411, -2401.2761, -587.0637, 132.3755, 125.1008, 123, 1, RESPAWN_TIME);
+	// AddStaticVehicleEx(411, -2401.2761, -587.0637, 132.3755, 125.1008, 123, 1, RESPAWN_TIME); 
 	AddStaticVehicleEx(451, -2397.9214, -592.1757, 132.3556, 124.3323, 16, 16, RESPAWN_TIME);
-	AddStaticVehicleEx(411, -2394.6228, -597.0934, 132.3755, 123.7977, 116, 1, RESPAWN_TIME);
+	// AddStaticVehicleEx(411, -2394.6228, -597.0934, 132.3755, 123.7977, 116, 1, RESPAWN_TIME); 
 	AddStaticVehicleEx(451, -2390.9241, -601.6351, 132.3559, 123.4139, 36, 36, RESPAWN_TIME);
-	AddStaticVehicleEx(411, -2399.7327, -613.1644, 132.3755, 34.8610, 64, 1, RESPAWN_TIME);
+	// AddStaticVehicleEx(411, -2399.7327, -613.1644, 132.3755, 34.8610, 64, 1, RESPAWN_TIME); 
 	AddStaticVehicleEx(429, -2392.2251, -608.1451, 132.3281, 35.5882, 14, 14, RESPAWN_TIME);
 
 	// LsDive (cars on top of the giant building in LS) (3 vehicles)
 	AddStaticVehicleEx(556, 1545.6943, -1353.6945, 329.8347, 89.9601, 1, 1, RESPAWN_TIME);
 	AddStaticVehicleEx(471, 1533.9585, -1365.0375, 328.9550, 4.9892, 120, 113, RESPAWN_TIME);
-	AddStaticVehicleEx(522, 1544.4587, -1371.8754, 329.0921, 6.7623, 8, 82, RESPAWN_TIME);
+	// AddStaticVehicleEx(522, 1544.4587, -1371.8754, 329.0921, 6.7623, 8, 82, RESPAWN_TIME); 
 
 	// parkours
 	AddStaticVehicleEx(481, 2088.6504, -1001.2874, 58.0701, 23.8708, 12, 9, RESPAWN_TIME); // /parkour1
@@ -1418,33 +1419,33 @@ LoadVehicles()
 	AddStaticVehicleEx(481, 2586.589, -2037.760, 10.770, 0.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
 
 	// wallride
-	AddStaticVehicleEx(522, -807.8168, 1808.5197, 6.5852, 0.0000, 36, 105, RESPAWN_TIME); // /wallride
-	AddStaticVehicleEx(522, -806.0795, 1810.1029, 6.5852, 0.0002, 8, 82, RESPAWN_TIME); // /wallride
-	AddStaticVehicleEx(522, -804.4874, 1811.9873, 6.5843, 358.7650, 7, 79, RESPAWN_TIME); // /wallride
-	AddStaticVehicleEx(522, -805.6754, 1816.6229, 6.5852, 359.9998, 3, 8, RESPAWN_TIME); // /wallride
-	AddStaticVehicleEx(522, -803.7788, 1818.0988, 6.5893, 0.0001, 3, 3, RESPAWN_TIME); // /wallride
-	AddStaticVehicleEx(522, -807.5481, 1814.6140, 6.5852, 0.0000, 6, 25, RESPAWN_TIME); // /wallride
+	// AddStaticVehicleEx(522, -807.8168, 1808.5197, 6.5852, 0.0000, 36, 105, RESPAWN_TIME); // /wallride
+	// AddStaticVehicleEx(522, -806.0795, 1810.1029, 6.5852, 0.0002, 8, 82, RESPAWN_TIME); // /wallride
+	// AddStaticVehicleEx(522, -804.4874, 1811.9873, 6.5843, 358.7650, 7, 79, RESPAWN_TIME); // /wallride
+	// AddStaticVehicleEx(522, -805.6754, 1816.6229, 6.5852, 359.9998, 3, 8, RESPAWN_TIME); // /wallride
+	// AddStaticVehicleEx(522, -803.7788, 1818.0988, 6.5893, 0.0001, 3, 3, RESPAWN_TIME); // /wallride
+	// AddStaticVehicleEx(522, -807.5481, 1814.6140, 6.5852, 0.0000, 6, 25, RESPAWN_TIME); // /wallride
 
 	// Bowl
-	AddStaticVehicleEx(411, -458.071, -2669.179, 156.987, 318.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(411, -461.095, -2665.537, 156.987, 318.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(522, -462.845, -2660.979, 156.987, 273.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(522, -459.820, -2656.453, 156.987, 220.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(522, -456.946, -2653.610, 156.987, 230.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
+	// AddStaticVehicleEx(411, -458.071, -2669.179, 156.987, 318.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
+	// AddStaticVehicleEx(411, -461.095, -2665.537, 156.987, 318.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
+	// AddStaticVehicleEx(522, -462.845, -2660.979, 156.987, 273.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
+	// AddStaticVehicleEx(522, -459.820, -2656.453, 156.987, 220.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
+	// AddStaticVehicleEx(522, -456.946, -2653.610, 156.987, 230.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
 	AddStaticVehicleEx(541, -454.621, -2650.616, 156.987, 240.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
 	AddStaticVehicleEx(541, -452.521, -2646.444, 156.987, 240.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(411, -450.621, -2643.121, 156.987, 240.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(411, -448.496, -2638.896, 156.912, 240.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
+	// AddStaticVehicleEx(411, -450.621, -2643.121, 156.987, 240.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
+	// AddStaticVehicleEx(411, -448.496, -2638.896, 156.912, 240.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
 
 	// NRGBowl
-	AddStaticVehicleEx(522, 1086.312, 1073.850, 67.528, 0.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(522, 1083.412, 1070.674, 67.528, 85.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(522, 1086.288, 1067.473, 67.528, 175.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(522, 1089.537, 1070.724, 67.528, 270.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(522, 1088.686, 1072.925, 67.528, 315.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(522, 1083.836, 1072.924, 67.528, 41.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(522, 1084.111, 1068.499, 67.528, 127.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(522, 1088.810, 1068.401, 67.528, 218.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
+	// AddStaticVehicleEx(522, 1086.312, 1073.850, 67.528, 0.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
+	// AddStaticVehicleEx(522, 1083.412, 1070.674, 67.528, 85.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
+	// AddStaticVehicleEx(522, 1086.288, 1067.473, 67.528, 175.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
+	// AddStaticVehicleEx(522, 1089.537, 1070.724, 67.528, 270.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
+	// AddStaticVehicleEx(522, 1088.686, 1072.925, 67.528, 315.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
+	// AddStaticVehicleEx(522, 1083.836, 1072.924, 67.528, 41.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
+	// AddStaticVehicleEx(522, 1084.111, 1068.499, 67.528, 127.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
+	// AddStaticVehicleEx(522, 1088.810, 1068.401, 67.528, 218.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
 
 	// Monster
 	AddStaticVehicleEx(556, -1213.205, -1038.190, 129.108, 270.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
@@ -1456,28 +1457,28 @@ LoadVehicles()
 	AddStaticVehicleEx(556, -1212.846, -1056.667, 129.232, 270.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
 
 	// Racemap
-	AddStaticVehicleEx(411, -2907.344, -410.232, 4.185, 0.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(411, -2901.547, -410.232, 4.185, 0.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
+	// AddStaticVehicleEx(411, -2907.344, -410.232, 4.185, 0.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
+	// AddStaticVehicleEx(411, -2901.547, -410.232, 4.185, 0.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
 	AddStaticVehicleEx(541, -2901.547, -403.482, 4.185, 0.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
 	AddStaticVehicleEx(541, -2901.547, -396.407, 4.185, 0.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
 	AddStaticVehicleEx(451, -2907.366, -396.407, 4.185, 0.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
 	AddStaticVehicleEx(451, -2907.366, -403.307, 4.185, 0.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(411, -2907.366, -388.557, 4.185, 0.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(411, -2901.516, -388.557, 4.185, 0.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
+	// AddStaticVehicleEx(411, -2907.366, -388.557, 4.185, 0.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
+	// AddStaticVehicleEx(411, -2901.516, -388.557, 4.185, 0.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
 	AddStaticVehicleEx(541, -2901.516, -380.307, 4.185, 0.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
 	AddStaticVehicleEx(541, -2907.489, -380.307, 4.185, 0.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
 	AddStaticVehicleEx(451, -2907.489, -371.807, 4.185, 0.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(451, -2901.462, -371.807, 4.185, 0.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
+	// AddStaticVehicleEx(451, -2901.462, -371.807, 4.185, 0.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
 
 	//qjump
-	AddStaticVehicleEx(411,864.935,227.735,587.350,20.0,randomColors[random(23)],-1, RESPAWN_TIME);
+	// AddStaticVehicleEx(411,864.935,227.735,587.350,20.0,randomColors[random(23)],-1, RESPAWN_TIME); 
 	AddStaticVehicleEx(541,881.237,234.234,587.350,20.0,randomColors[random(23)],-1, RESPAWN_TIME);
 	AddStaticVehicleEx(603,873.811,230.885,587.350,20.0,randomColors[random(23)],-1, RESPAWN_TIME);
 	AddStaticVehicleEx(402,847.777,258.789,587.350,20.0,randomColors[random(23)],-1, RESPAWN_TIME);
 	AddStaticVehicleEx(560,855.394,239.636,587.350,0.0,randomColors[random(23)],-1, RESPAWN_TIME);
 	AddStaticVehicleEx(487,882.132,249.639,587.350,43.0,randomColors[random(23)],-1, RESPAWN_TIME);
 	AddStaticVehicleEx(568,876.509,269.178,587.350,21.0,randomColors[random(23)],-1, RESPAWN_TIME);
-	AddStaticVehicleEx(522,861.652,255.695,587.350,21.0,randomColors[random(23)],-1, RESPAWN_TIME);
+	// AddStaticVehicleEx(522,861.652,255.695,587.350,21.0,randomColors[random(23)],-1, RESPAWN_TIME); 
 	AddStaticVehicleEx(468,867.955,258.092,587.350,21.0,randomColors[random(23)],-1, RESPAWN_TIME);
 
 	//slide
@@ -1494,37 +1495,37 @@ LoadVehicles()
 
 	//--------------------aajump
 	AddStaticVehicleEx(429, 414.1776, 3237.1892, 739.2118, 252.8793, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(411, 413.2602, 3233.9607, 739.2118, 252.8793, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
+	// AddStaticVehicleEx(411, 413.2602, 3233.9607, 739.2118, 252.8793, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
 	AddStaticVehicleEx(402, 412.4041, 3230.9741, 739.2118, 252.8793, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
 	AddStaticVehicleEx(541, 411.1256, 3228.0005, 739.2118, 252.8793, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
 	AddStaticVehicleEx(541, 408.3091, 3218.9446, 739.2118, 252.8793, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
 	AddStaticVehicleEx(402, 406.9417, 3212.7148, 739.2118, 252.8793, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
 	AddStaticVehicleEx(415, 410.2381, 3224.8438, 739.2118, 252.8793, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(451, 409.3442, 3221.8950, 739.2118, 252.8793, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
+	// AddStaticVehicleEx(451, 409.3442, 3221.8950, 739.2118, 252.8793, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
 	AddStaticVehicleEx(506, 407.6285, 3215.8223, 739.2118, 252.8793, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(411, 431.1347, 3251.3528, 739.2118, 163.1363, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
+	// AddStaticVehicleEx(411, 431.1347, 3251.3528, 739.2118, 163.1363, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
 	AddStaticVehicleEx(415, 434.0026, 3250.5239, 739.2118, 163.1363, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(522, 428.9727, 3252.0959, 739.2118, 163.1363, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(522, 427.7275, 3252.4692, 739.2118, 163.1363, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(522, 432.5000, 3232.9087, 739.2118, 75.0000, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(522, 432.0802, 3231.3237, 739.2118, 75.0000, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(522, 431.5610, 3229.7109, 739.2118, 75.0000, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(522, 431.2322, 3228.2229, 739.2118, 75.0000, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(522, 445.1833, 3238.7871, 739.2118, 75.0000, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(522, 444.7585, 3237.2402, 739.2118, 75.0000, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(522, 444.2632, 3235.7686, 739.2118, 75.0000, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(522, 443.8994, 3234.4548, 739.2118, 75.0000, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
+	// AddStaticVehicleEx(522, 428.9727, 3252.0959, 739.2118, 163.1363, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
+	// AddStaticVehicleEx(522, 427.7275, 3252.4692, 739.2118, 163.1363, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
+	// AddStaticVehicleEx(522, 432.5000, 3232.9087, 739.2118, 75.0000, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
+	// AddStaticVehicleEx(522, 432.0802, 3231.3237, 739.2118, 75.0000, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
+	// AddStaticVehicleEx(522, 431.5610, 3229.7109, 739.2118, 75.0000, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
+	// AddStaticVehicleEx(522, 431.2322, 3228.2229, 739.2118, 75.0000, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
+	// AddStaticVehicleEx(522, 445.1833, 3238.7871, 739.2118, 75.0000, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
+	// AddStaticVehicleEx(522, 444.7585, 3237.2402, 739.2118, 75.0000, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
+	// AddStaticVehicleEx(522, 444.2632, 3235.7686, 739.2118, 75.0000, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
+	// AddStaticVehicleEx(522, 443.8994, 3234.4548, 739.2118, 75.0000, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
 	AddStaticVehicleEx(429, 430.8490, 3225.6807, 739.2118, 73.3269, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
 	AddStaticVehicleEx(415, 430.0875, 3222.3655, 739.2118, 73.3269, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(451, 428.8524, 3219.3267, 739.2118, 73.3269, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(411, 428.0699, 3216.2324, 739.2118, 73.3269, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
+	// AddStaticVehicleEx(451, 428.8524, 3219.3267, 739.2118, 73.3269, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
+	// AddStaticVehicleEx(411, 428.0699, 3216.2324, 739.2118, 73.3269, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
 	AddStaticVehicleEx(429, 443.4529, 3231.7217, 739.2118, 73.3269, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(411, 442.7407, 3228.4988, 739.2118, 73.3269, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
+	// AddStaticVehicleEx(411, 442.7407, 3228.4988, 739.2118, 73.3269, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
 
 	//--------------------bigjump
-	AddStaticVehicleEx(411, -671.916, 2316.940, 134.959, 179.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(411, -675.141, 2316.940, 134.184, 179.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(411, -678.666, 2316.940, 133.434, 179.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
+	// AddStaticVehicleEx(411, -671.916, 2316.940, 134.959, 179.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
+	// AddStaticVehicleEx(411, -675.141, 2316.940, 134.184, 179.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
+	// AddStaticVehicleEx(411, -678.666, 2316.940, 133.434, 179.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
 
 	//-------------------------------TRAMPOLINE CARS--------------------------------
 	AddStaticVehicleEx(573,-19.744,1636.493,300.325,273.0,randomColors[random(23)],-1, RESPAWN_TIME);
@@ -1534,15 +1535,15 @@ LoadVehicles()
 	AddStaticVehicleEx(573,-4.769,1636.968,300.325,93.0,randomColors[random(23)],-1, RESPAWN_TIME);
 
 	//SFAIR
-	AddStaticVehicleEx(522,-1194.42016602,6.17448044,15.85881424,20.0,randomColors[random(23)],-1,RESPAWN_TIME); //NRG-500
-	AddStaticVehicleEx(522,-1196.92163086,4.04054022,15.85881424,20.0,randomColors[random(23)],-1,RESPAWN_TIME); //NRG-500
-	AddStaticVehicleEx(522,-1199.23339844,1.74337626,15.85881424,20.0,randomColors[random(23)],-1,RESPAWN_TIME); //NRG-500
-	AddStaticVehicleEx(522,-1201.70922852,-0.74273151,15.85881424,20.0,randomColors[random(23)],-1,RESPAWN_TIME); //NRG-500
-	AddStaticVehicleEx(522,-1203.83227539,-3.20222282,15.85881424,20.0,randomColors[random(23)],-1,RESPAWN_TIME); //NRG-500
-	AddStaticVehicleEx(522,-1206.33374023,-5.33543634,15.85881424,20.0,randomColors[random(23)],-1,RESPAWN_TIME); //NRG-500
-	AddStaticVehicleEx(522,-1208.48217773,-7.44238758,15.85881424,20.0,randomColors[random(23)],-1,RESPAWN_TIME); //NRG-500
-	AddStaticVehicleEx(522,-1210.76098633,-9.70119667,15.85881424,20.0,randomColors[random(23)],-1,RESPAWN_TIME); //NRG-500
-	AddStaticVehicleEx(522,-1213.10620117,-12.03516674,15.85881424,20.0,randomColors[random(23)],-1,RESPAWN_TIME); //NRG-500
+	// AddStaticVehicleEx(522,-1194.42016602,6.17448044,15.85881424,20.0,randomColors[random(23)],-1,RESPAWN_TIME); //NRG-500
+	// AddStaticVehicleEx(522,-1196.92163086,4.04054022,15.85881424,20.0,randomColors[random(23)],-1,RESPAWN_TIME); //NRG-500
+	// AddStaticVehicleEx(522,-1199.23339844,1.74337626,15.85881424,20.0,randomColors[random(23)],-1,RESPAWN_TIME); //NRG-500
+	// AddStaticVehicleEx(522,-1201.70922852,-0.74273151,15.85881424,20.0,randomColors[random(23)],-1,RESPAWN_TIME); //NRG-500
+	// AddStaticVehicleEx(522,-1203.83227539,-3.20222282,15.85881424,20.0,randomColors[random(23)],-1,RESPAWN_TIME); //NRG-500
+	// AddStaticVehicleEx(522,-1206.33374023,-5.33543634,15.85881424,20.0,randomColors[random(23)],-1,RESPAWN_TIME); //NRG-500
+	// AddStaticVehicleEx(522,-1208.48217773,-7.44238758,15.85881424,20.0,randomColors[random(23)],-1,RESPAWN_TIME); //NRG-500
+	// AddStaticVehicleEx(522,-1210.76098633,-9.70119667,15.85881424,20.0,randomColors[random(23)],-1,RESPAWN_TIME); //NRG-500
+	// AddStaticVehicleEx(522,-1213.10620117,-12.03516674,15.85881424,20.0,randomColors[random(23)],-1,RESPAWN_TIME); //NRG-500
 	AddStaticVehicleEx(487,-1187.14526367,16.59611130,14.41343784,44,randomColors[random(23)],-1,RESPAWN_TIME); //Maverick
 	AddStaticVehicleEx(488,-1177.07336426,26.56813240,14.41343784,44,randomColors[random(23)],-1,RESPAWN_TIME); //News Chopper
 	AddStaticVehicleEx(558,-1177.52954102,48.47111893,13.64843750,167.0,randomColors[random(23)],-1,RESPAWN_TIME); //Uranus
@@ -1553,21 +1554,21 @@ LoadVehicles()
 	AddStaticVehicleEx(587,-1194.99804688,64.61177826,13.91038895,170.0,randomColors[random(23)],-1,RESPAWN_TIME); //Euros
 	AddStaticVehicleEx(549,-1173.92529297,44.68580627,14.00991440,170.0,randomColors[random(23)],-1,RESPAWN_TIME); //Tampa
 	/*AddStaticVehicleEx(411,-1235.04345703,11.92868996,13.94885159,274.0,151,151,RESPAWN_TIME); //Infernus
-	AddStaticVehicleEx(411,-1235.47424316,16.03010941,13.94885159,274.0,131,131,RESPAWN_TIME); //Infernus
-	AddStaticVehicleEx(411,-1235.79846191,19.84115791,13.94885159,274.0,252,252,RESPAWN_TIME); //Infernus
-	AddStaticVehicleEx(411,-1236.09521484,23.63043404,13.94885159,274.0,158,158,RESPAWN_TIME); //Infernus*/
-	AddStaticVehicleEx(522,-1241.5724,36.4611,13.7389,225.1708,randomColors[random(23)],-1,RESPAWN_TIME); // NRG
-	AddStaticVehicleEx(522,-1240.6383,37.4958,13.7317,226.9641,randomColors[random(23)],-1,RESPAWN_TIME); // NRG
-	AddStaticVehicleEx(522,-1239.7985,38.4723,13.7275,225.6315,randomColors[random(23)],-1,RESPAWN_TIME); // NRG
-	AddStaticVehicleEx(522,-1238.7677,39.5710,13.7141,225.5491,randomColors[random(23)],-1,RESPAWN_TIME); // NRG
-	AddStaticVehicleEx(522,-1237.8767,40.4672,13.7197,225.5702,randomColors[random(23)],-1,RESPAWN_TIME); // NRG
-	AddStaticVehicleEx(522,-1236.8624,41.4519,13.7017,224.4331,randomColors[random(23)],-1,RESPAWN_TIME); // NRG
-	AddStaticVehicleEx(522,-1235.9850,42.3973,13.7184,226.7915,randomColors[random(23)],-1,RESPAWN_TIME); // NRG
-	AddStaticVehicleEx(522,-1235.1077,43.3828,13.7056,226.0818,randomColors[random(23)],-1,RESPAWN_TIME); // NRG
-	AddStaticVehicleEx(522,-1234.2981,44.4518,13.7071,225.6223,randomColors[random(23)],-1,RESPAWN_TIME); // NRG
-	AddStaticVehicleEx(522,-1233.3295,45.4101,13.7053,225.0871,randomColors[random(23)],-1,RESPAWN_TIME); // NRG
-	AddStaticVehicleEx(522,-1232.3506,46.3538,13.7035,224.9116,randomColors[random(23)],-1,RESPAWN_TIME); // NRG
-	AddStaticVehicleEx(522,-1231.4551,47.3472,13.6969,225.5449,randomColors[random(23)],-1,RESPAWN_TIME); // NRG
+	// AddStaticVehicleEx(411,-1235.47424316,16.03010941,13.94885159,274.0,131,131,RESPAWN_TIME); //Infernus
+	// AddStaticVehicleEx(411,-1235.79846191,19.84115791,13.94885159,274.0,252,252,RESPAWN_TIME); //Infernus
+	// AddStaticVehicleEx(411,-1236.09521484,23.63043404,13.94885159,274.0,158,158,RESPAWN_TIME); //Infernus*/
+	// AddStaticVehicleEx(522,-1241.5724,36.4611,13.7389,225.1708,randomColors[random(23)],-1,RESPAWN_TIME); // NRG
+	// AddStaticVehicleEx(522,-1240.6383,37.4958,13.7317,226.9641,randomColors[random(23)],-1,RESPAWN_TIME); // NRG
+	// AddStaticVehicleEx(522,-1239.7985,38.4723,13.7275,225.6315,randomColors[random(23)],-1,RESPAWN_TIME); // NRG
+	// AddStaticVehicleEx(522,-1238.7677,39.5710,13.7141,225.5491,randomColors[random(23)],-1,RESPAWN_TIME); // NRG
+	// AddStaticVehicleEx(522,-1237.8767,40.4672,13.7197,225.5702,randomColors[random(23)],-1,RESPAWN_TIME); // NRG
+	// AddStaticVehicleEx(522,-1236.8624,41.4519,13.7017,224.4331,randomColors[random(23)],-1,RESPAWN_TIME); // NRG
+	// AddStaticVehicleEx(522,-1235.9850,42.3973,13.7184,226.7915,randomColors[random(23)],-1,RESPAWN_TIME); // NRG
+	// AddStaticVehicleEx(522,-1235.1077,43.3828,13.7056,226.0818,randomColors[random(23)],-1,RESPAWN_TIME); // NRG
+	// AddStaticVehicleEx(522,-1234.2981,44.4518,13.7071,225.6223,randomColors[random(23)],-1,RESPAWN_TIME); // NRG
+	// AddStaticVehicleEx(522,-1233.3295,45.4101,13.7053,225.0871,randomColors[random(23)],-1,RESPAWN_TIME); // NRG
+	// AddStaticVehicleEx(522,-1232.3506,46.3538,13.7035,224.9116,randomColors[random(23)],-1,RESPAWN_TIME); // NRG
+	// AddStaticVehicleEx(522,-1231.4551,47.3472,13.6969,225.5449,randomColors[random(23)],-1,RESPAWN_TIME); // NRG
 	// Boats
 	AddStaticVehicleEx(493,-1223.41015625,136.18359375,0.0,313.99475098,randomColors[random(23)],-1,RESPAWN_TIME); //Jetmax
 	AddStaticVehicleEx(493,-1213.31054688,146.08300781,0.0,313.99475098,randomColors[random(23)],-1,RESPAWN_TIME); //Jetmax
@@ -1607,22 +1608,22 @@ LoadVehicles()
 	AddStaticVehicleEx(457, 1484.511, 2745.072, 10.401, 0.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
 
 	// LV
-	AddStaticVehicleEx(411, 2160.455, 1667.812, 10.620, 88.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
+	// AddStaticVehicleEx(411, 2160.455, 1667.812, 10.620, 88.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
 	AddStaticVehicleEx(541, 2157.878, 1663.465, 10.620, 88.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(411, 2163.576, 1687.291, 10.620, 88.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(451, 2162.618, 1691.845, 10.620, 88.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(411, 2160.103, 1695.772, 10.620, 88.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
+	// AddStaticVehicleEx(411, 2163.576, 1687.291, 10.620, 88.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
+	// AddStaticVehicleEx(451, 2162.618, 1691.845, 10.620, 88.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
+	// AddStaticVehicleEx(411, 2160.103, 1695.772, 10.620, 88.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
 	AddStaticVehicleEx(541, 2157.202, 1699.573, 10.620, 88.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
 	AddStaticVehicleEx(468, 2147.794, 1682.891, 10.481, 268.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(522, 2147.352, 1680.775, 10.481, 268.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(522, 2146.585, 1685.525, 10.481, 268.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
+	// AddStaticVehicleEx(522, 2147.352, 1680.775, 10.481, 268.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
+	// AddStaticVehicleEx(522, 2146.585, 1685.525, 10.481, 268.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
 	AddStaticVehicleEx(468, 2146.748, 1678.402, 10.481, 268.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(522, 2145.860, 1688.152, 10.481, 268.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(522, 2144.838, 1674.192, 10.481, 268.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
+	// AddStaticVehicleEx(522, 2145.860, 1688.152, 10.481, 268.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
+	// AddStaticVehicleEx(522, 2144.838, 1674.192, 10.481, 268.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
 	AddStaticVehicleEx(468, 2145.864, 1676.182, 10.481, 268.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
 
 	// LSair
-	AddStaticVehicleEx(411, 2076.7444, -2615.6228, 13.1381, 6.1280, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
+	// AddStaticVehicleEx(411, 2076.7444, -2615.6228, 13.1381, 6.1280, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
 	AddStaticVehicleEx(541, 2072.9827, -2616.0200, 13.1381, 6.1280, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
 	AddStaticVehicleEx(415, 2081.0225, -2615.1287, 13.1381, 6.1280, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
 	AddStaticVehicleEx(429, 2085.6426, -2614.5732, 13.1381, 6.1280, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
@@ -1630,19 +1631,19 @@ LoadVehicles()
 	AddStaticVehicleEx(556, 2113.0962, -2595.6118, 13.6102, 44.2834, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
 	AddStaticVehicleEx(487, 2074.2920, -2628.6638, 13.6806, 0.7214, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
 	AddStaticVehicleEx(487, 2087.8315, -2628.0190, 13.6806, 1.9612, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(522, 2091.4028, -2609.9272, 12.9702, 22.6083, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(522, 2092.7344, -2609.3184, 12.9702, 22.6083, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
+	// AddStaticVehicleEx(522, 2091.4028, -2609.9272, 12.9702, 22.6083, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
+	// AddStaticVehicleEx(522, 2092.7344, -2609.3184, 12.9702, 22.6083, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
 	AddStaticVehicleEx(521, 2094.4114, -2608.6082, 12.9702, 22.6083, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
 	AddStaticVehicleEx(521, 2096.1890, -2607.8818, 12.9702, 22.6083, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
 	AddStaticVehicleEx(471, 2093.7173, -2613.5928, 13.2544, 19.2543, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
 	AddStaticVehicleEx(471, 2096.6799, -2612.6060, 13.2544, 22.1197, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(522, 1998.7465, -2613.0520, 13.0226, 0.0000, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(522, 1996.2921, -2613.0090, 13.0226, 0.0000, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
+	// AddStaticVehicleEx(522, 1998.7465, -2613.0520, 13.0226, 0.0000, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
+	// AddStaticVehicleEx(522, 1996.2921, -2613.0090, 13.0226, 0.0000, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
 	AddStaticVehicleEx(513, 1934.5646, -2632.1770, 14.3575, 0.7795, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
 	AddStaticVehicleEx(513, 1949.5939, -2632.2036, 14.3575, 0.7795, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
 	AddStaticVehicleEx(513, 1963.1796, -2632.4641, 14.3575, 0.7795, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
 	AddStaticVehicleEx(513, 1975.7382, -2632.9780, 14.3575, 0.7795, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(411, 2121.5798, -2587.3481, 13.1381, 71.6435, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
+	// AddStaticVehicleEx(411, 2121.5798, -2587.3481, 13.1381, 71.6435, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
 	AddStaticVehicleEx(506, 2123.2644, -2583.5505, 13.1381, 71.6435, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
 	AddStaticVehicleEx(487,2001.7561,-2458.3337,16.0061,88.7553,3,0, RESPAWN_TIME); // Heli LSAIR
 
@@ -1672,10 +1673,10 @@ LoadVehicles()
 	AddStaticVehicleEx(574, 2777.480, -1269.551, 4316.250, 0.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
 
 	// pipe
-	AddStaticVehicleEx(411, -126.214, -1678.146, 1576.556, 270.0, 6, 6, RESPAWN_TIME); //colors : 6 6
-	AddStaticVehicleEx(411, -126.089, -1684.874, 1576.556, 271.0, 126, 126, RESPAWN_TIME); //colors : 126 126
-	AddStaticVehicleEx(411, -114.689, -1684.573, 1576.556, 270.0, 93, 93, RESPAWN_TIME); //colors : 93 93
-	AddStaticVehicleEx(411, -114.689, -1678.797, 1576.556, 270.0, 1, 1, RESPAWN_TIME); //colors : 1 1
+	// AddStaticVehicleEx(411, -126.214, -1678.146, 1576.556, 270.0, 6, 6, RESPAWN_TIME); //colors : 6 6
+	// AddStaticVehicleEx(411, -126.089, -1684.874, 1576.556, 271.0, 126, 126, RESPAWN_TIME); //colors : 126 126
+	// AddStaticVehicleEx(411, -114.689, -1684.573, 1576.556, 270.0, 93, 93, RESPAWN_TIME); //colors : 93 93
+	// AddStaticVehicleEx(411, -114.689, -1678.797, 1576.556, 270.0, 1, 1, RESPAWN_TIME); //colors : 1 1
 
 	// karttrack
 	AddStaticVehicleEx(571, -2792.502, 2931.710, 9.567, 276.0, randomColors[random(23)], -1, 10);
@@ -1685,20 +1686,20 @@ LoadVehicles()
 	AddStaticVehicleEx(571, -2792.452, 2933.684, 9.617, 276.0, randomColors[random(23)], -1, 10);
 
 	// Beach
-	AddStaticVehicleEx(411, 507.9995, -1849.2954, 3.9072, 138.1678, 106, 1, RESPAWN_TIME); // BEACHCAR
-	AddStaticVehicleEx(541, 505.3696, -1846.5250, 4.0375, 130.0203, 68, 8, RESPAWN_TIME); // BEACHCAR
-	AddStaticVehicleEx(451, 502.9214, -1843.6100, 4.2680, 120.6748, 18, 18, RESPAWN_TIME); // BEACHCAR
-	AddStaticVehicleEx(522, 488.3159, -1839.7455, 4.2539, 176.6135, 8, 82, RESPAWN_TIME); // BEACHCAR
-	AddStaticVehicleEx(522, 489.6462, -1839.7292, 4.2733, 177.4093, 36, 105, RESPAWN_TIME); // BEACHCAR
-	AddStaticVehicleEx(522, 490.9558, -1839.7206, 4.2867, 175.7444, 39, 106, RESPAWN_TIME); // BEACHCAR
-	AddStaticVehicleEx(522, 492.1526, -1839.7592, 4.2984, 178.1928, 51, 118, RESPAWN_TIME); // BEACHCAR
-	AddStaticVehicleEx(522, 493.3857, -1839.7959, 4.3106, 177.2349, 3, 3, RESPAWN_TIME); // BEACHCAR
-	AddStaticVehicleEx(451, 511.3077, -1851.5992, 3.8169, 153.6825, 46, 46, RESPAWN_TIME); // BEACHCAR
-	AddStaticVehicleEx(541, 514.7314, -1852.9608, 3.7995, 154.9973, 2, 1, RESPAWN_TIME); // BEACHCAR
-	AddStaticVehicleEx(411, 517.8326, -1854.5127, 3.8617, 155.7549, 80, 1, RESPAWN_TIME); // BEACHCAR
-	AddStaticVehicleEx(451, 520.6971, -1856.1467, 3.8467, 156.4290, 61, 61, RESPAWN_TIME); // BEACHCAR
-	AddStaticVehicleEx(541, 523.8621, -1857.2828, 3.8417, 155.3006, 13, 8, RESPAWN_TIME); // BEACHCAR
-	AddStaticVehicleEx(411, 526.8762, -1858.9620, 3.9010, 151.6116, 75, 1, RESPAWN_TIME); // BEACHCAR
+	// AddStaticVehicleEx(411, 507.9995, -1849.2954, 3.9072, 138.1678, 106, 1, RESPAWN_TIME); // BEACHCAR
+	// AddStaticVehicleEx(541, 505.3696, -1846.5250, 4.0375, 130.0203, 68, 8, RESPAWN_TIME); // BEACHCAR
+	// AddStaticVehicleEx(451, 502.9214, -1843.6100, 4.2680, 120.6748, 18, 18, RESPAWN_TIME); // BEACHCAR
+	// AddStaticVehicleEx(522, 488.3159, -1839.7455, 4.2539, 176.6135, 8, 82, RESPAWN_TIME); // BEACHCAR
+	// AddStaticVehicleEx(522, 489.6462, -1839.7292, 4.2733, 177.4093, 36, 105, RESPAWN_TIME); // BEACHCAR
+	// AddStaticVehicleEx(522, 490.9558, -1839.7206, 4.2867, 175.7444, 39, 106, RESPAWN_TIME); // BEACHCAR
+	// AddStaticVehicleEx(522, 492.1526, -1839.7592, 4.2984, 178.1928, 51, 118, RESPAWN_TIME); // BEACHCAR
+	// AddStaticVehicleEx(522, 493.3857, -1839.7959, 4.3106, 177.2349, 3, 3, RESPAWN_TIME); // BEACHCAR
+	// AddStaticVehicleEx(451, 511.3077, -1851.5992, 3.8169, 153.6825, 46, 46, RESPAWN_TIME); // BEACHCAR
+	// AddStaticVehicleEx(541, 514.7314, -1852.9608, 3.7995, 154.9973, 2, 1, RESPAWN_TIME); // BEACHCAR
+	// AddStaticVehicleEx(411, 517.8326, -1854.5127, 3.8617, 155.7549, 80, 1, RESPAWN_TIME); // BEACHCAR
+	// AddStaticVehicleEx(451, 520.6971, -1856.1467, 3.8467, 156.4290, 61, 61, RESPAWN_TIME); // BEACHCAR
+	// AddStaticVehicleEx(541, 523.8621, -1857.2828, 3.8417, 155.3006, 13, 8, RESPAWN_TIME); // BEACHCAR
+	// AddStaticVehicleEx(411, 526.8762, -1858.9620, 3.9010, 151.6116, 75, 1, RESPAWN_TIME); // BEACHCAR
 	AddStaticVehicleEx(556, 532.8651, -1854.6544, 4.9473, 200.4104, 1, 1, RESPAWN_TIME); // BEACHCAR
 	AddStaticVehicleEx(556, 538.3834, -1851.7352, 5.1579, 221.6103, 1, 1, RESPAWN_TIME); // BEACHCAR
 	AddStaticVehicleEx(556, 542.2431, -1847.4724, 5.4742, 235.5860, 1, 1, RESPAWN_TIME); // BEACHCAR
@@ -1721,10 +1722,10 @@ LoadVehicles()
 	AddStaticVehicleEx(403, 4206.9297, 1888.9043, 2836.7334, 179.8585, 25, 1, RESPAWN_TIME); //
 	AddStaticVehicleEx(462, 4197.0542, 1897.6669, 2835.6985, 175.9262, 1, 3, RESPAWN_TIME); //
 	AddStaticVehicleEx(571, 4199.2739, 1897.9971, 2835.3828, 178.6466, 11, 22, RESPAWN_TIME); //
-	AddStaticVehicleEx(522, 4201.2617, 1897.8549, 2835.6677, 177.3986, 3, 8, RESPAWN_TIME); //
+	// AddStaticVehicleEx(522, 4201.2617, 1897.8549, 2835.6677, 177.3986, 3, 8, RESPAWN_TIME); //
 	AddStaticVehicleEx(468, 4202.7471, 1898.2010, 2835.7673, 182.0678, 6, 6, RESPAWN_TIME); //
-	AddStaticVehicleEx(451, 4207.3989, 1873.7778, 2835.8071, 179.5480, 36, 36, RESPAWN_TIME); //
-	AddStaticVehicleEx(411, 4192.3262, 1876.3116, 2835.8281, 179.2995, 112, 1, RESPAWN_TIME); //
+	// AddStaticVehicleEx(451, 4207.3989, 1873.7778, 2835.8071, 179.5480, 36, 36, RESPAWN_TIME); //
+	// AddStaticVehicleEx(411, 4192.3262, 1876.3116, 2835.8281, 179.2995, 112, 1, RESPAWN_TIME); //
 	AddStaticVehicleEx(515, 4207.2271, 1831.2400, 2836.9893, 179.8684, 54, 77, RESPAWN_TIME); //
 	AddStaticVehicleEx(515, 4193.0854, 1829.3533, 2837.0408, 180.7632, 39, 78, RESPAWN_TIME); //
 	AddStaticVehicleEx(495, 4192.3843, 1859.3597, 2836.4539, 180.2284, 88, 99, RESPAWN_TIME); //
@@ -1736,11 +1737,11 @@ LoadVehicles()
 	AddStaticVehicleEx(437, 306.0609, 5518.2681, 3426.8396, 182.4004, 123, 20, RESPAWN_TIME); //
 	AddStaticVehicleEx(403, 314.0976, 5515.1069, 3427.3162, 181.1478, 40, 1, RESPAWN_TIME); //
 	AddStaticVehicleEx(515, 321.8836, 5515.2520, 3427.7051, 182.4097, 39, 78, RESPAWN_TIME); //
-	AddStaticVehicleEx(411, 296.2367, 5469.1797, 3426.4128, 214.0033, 116, 1, RESPAWN_TIME); //
-	AddStaticVehicleEx(411, 295.5437, 5474.8315, 3426.4172, 214.9778, 112, 1, RESPAWN_TIME); //
-	AddStaticVehicleEx(411, 296.0901, 5481.6401, 3426.4116, 212.6263, 106, 1, RESPAWN_TIME); //
-	AddStaticVehicleEx(451, 323.3621, 5451.6719, 3426.3926, 88.3324, 36, 36, RESPAWN_TIME); //
-	AddStaticVehicleEx(451, 323.8262, 5456.5967, 3426.3931, 87.6806, 16, 16, RESPAWN_TIME); //
+	// AddStaticVehicleEx(411, 296.2367, 5469.1797, 3426.4128, 214.0033, 116, 1, RESPAWN_TIME); //
+	// AddStaticVehicleEx(411, 295.5437, 5474.8315, 3426.4172, 214.9778, 112, 1, RESPAWN_TIME); //
+	// AddStaticVehicleEx(411, 296.0901, 5481.6401, 3426.4116, 212.6263, 106, 1, RESPAWN_TIME); //
+	// AddStaticVehicleEx(451, 323.3621, 5451.6719, 3426.3926, 88.3324, 36, 36, RESPAWN_TIME); //
+	// AddStaticVehicleEx(451, 323.8262, 5456.5967, 3426.3931, 87.6806, 16, 16, RESPAWN_TIME); //
 	AddStaticVehicleEx(429, 325.5258, 5470.3965, 3426.7083, 119.4173, 1, 53, RESPAWN_TIME); //
 	AddStaticVehicleEx(515, 325.3492, 5483.7148, 3427.7334, 158.5261, 11, 76, RESPAWN_TIME); //
 	AddStaticVehicleEx(437, 298.5371, 5459.1216, 3426.8149, 201.3065, 125, 21, RESPAWN_TIME); //
@@ -1753,10 +1754,10 @@ LoadVehicles()
 	AddStaticVehicleEx(539, 1693.547, 2881.117, 135.237, 114.0, random(124), random(124), RESPAWN_TIME);
 
 	// SKC
-	AddStaticVehicleEx(411, 2499.052, -1712.752, 714.053, 49.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(411, 2500.020, -1707.464, 714.093, 65.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(411, 2500.474, -1702.088, 714.053, 89.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
-	AddStaticVehicleEx(411, 2500.639, -1698.139, 714.225, 89.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
+	// AddStaticVehicleEx(411, 2499.052, -1712.752, 714.053, 49.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
+	// AddStaticVehicleEx(411, 2500.020, -1707.464, 714.093, 65.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
+	// AddStaticVehicleEx(411, 2500.474, -1702.088, 714.053, 89.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
+	// AddStaticVehicleEx(411, 2500.639, -1698.139, 714.225, 89.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME); 
 	AddStaticVehicleEx(495, 2500.695, -1693.667, 714.053, 89.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
 	AddStaticVehicleEx(495, 2500.743, -1688.841, 714.053, 104.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
 	AddStaticVehicleEx(495, 2500.727, -1683.444, 714.053, 114.0, randomColors[random(23)], randomColors[random(23)], RESPAWN_TIME);
@@ -1764,48 +1765,48 @@ LoadVehicles()
 	AddStaticVehicleEx(495, 2492.3821, -1682.1968, 714.4744, 143.5598, 118, 117, RESPAWN_TIME); // SKC-SANDKING-2
 	AddStaticVehicleEx(495, 2487.4084, -1682.4930, 714.4854, 140.7898, 88, 99, RESPAWN_TIME); // SKC-SANDKING-3
 	AddStaticVehicleEx(495, 2483.0732, -1681.9093, 714.4766, 138.8117, 123, 124, RESPAWN_TIME); // SKC-SANDKING-4
-	AddStaticVehicleEx(411, 2492.8040, -1702.8378, 713.8555, 358.7053, 112, 1, RESPAWN_TIME); // SKC-INFERNUS-1
-	AddStaticVehicleEx(411, 2489.7368, -1702.1782, 713.8554, 358.9635, 106, 1, RESPAWN_TIME); // SKC-INFERNUS-2
-	AddStaticVehicleEx(411, 2489.8560, -1692.7321, 713.8554, 178.3621, 75, 1, RESPAWN_TIME); // SKC-INFERNUS-3
-	AddStaticVehicleEx(411, 2493.1553, -1692.8263, 713.8554, 178.3621, 75, 1, RESPAWN_TIME); // SKC-INFERNUS-4
-	AddStaticVehicleEx(411, 2486.6213, -1692.8176, 713.8488, 178.4592, 75, 1, RESPAWN_TIME); // SKC-INFERNUS-5
-	AddStaticVehicleEx(411, 2486.4668, -1702.1232, 713.8555, 358.6184, 75, 1, RESPAWN_TIME); // SKC-INFERNUS-6
+	// AddStaticVehicleEx(411, 2492.8040, -1702.8378, 713.8555, 358.7053, 112, 1, RESPAWN_TIME); // SKC-INFERNUS-1
+	// AddStaticVehicleEx(411, 2489.7368, -1702.1782, 713.8554, 358.9635, 106, 1, RESPAWN_TIME); // SKC-INFERNUS-2
+	// AddStaticVehicleEx(411, 2489.8560, -1692.7321, 713.8554, 178.3621, 75, 1, RESPAWN_TIME); // SKC-INFERNUS-3
+	// AddStaticVehicleEx(411, 2493.1553, -1692.8263, 713.8554, 178.3621, 75, 1, RESPAWN_TIME); // SKC-INFERNUS-4
+	// AddStaticVehicleEx(411, 2486.6213, -1692.8176, 713.8488, 178.4592, 75, 1, RESPAWN_TIME); // SKC-INFERNUS-5
+	// AddStaticVehicleEx(411, 2486.4668, -1702.1232, 713.8555, 358.6184, 75, 1, RESPAWN_TIME); // SKC-INFERNUS-6
 
 	// Waterjump
-	AddStaticVehicleEx(411, 2360.875, -61.132, 366.698, 32.0, 182, 182, RESPAWN_TIME);
-	AddStaticVehicleEx(411, 2362.313, -50.216, 366.698, 32.0, random(124), random(124), RESPAWN_TIME);
-	AddStaticVehicleEx(411, 2362.079, -38.661, 366.698, 32.0, random(124), random(124), RESPAWN_TIME);
-	AddStaticVehicleEx(411, 2336.730, -45.251, 366.698, 330.0, random(124), random(124), RESPAWN_TIME);
-	AddStaticVehicleEx(411, 2337.840, -52.867, 366.698, 330.0, random(124), random(124), RESPAWN_TIME);
-	AddStaticVehicleEx(411, 2337.458, -64.217, 366.698, 329.0, random(124), random(124), RESPAWN_TIME);
+	// AddStaticVehicleEx(411, 2360.875, -61.132, 366.698, 32.0, 182, 182, RESPAWN_TIME); 
+	// AddStaticVehicleEx(411, 2362.313, -50.216, 366.698, 32.0, random(124), random(124), RESPAWN_TIME); 
+	// AddStaticVehicleEx(411, 2362.079, -38.661, 366.698, 32.0, random(124), random(124), RESPAWN_TIME); 
+	// AddStaticVehicleEx(411, 2336.730, -45.251, 366.698, 330.0, random(124), random(124), RESPAWN_TIME); 
+	// AddStaticVehicleEx(411, 2337.840, -52.867, 366.698, 330.0, random(124), random(124), RESPAWN_TIME); 
+	// AddStaticVehicleEx(411, 2337.458, -64.217, 366.698, 329.0, random(124), random(124), RESPAWN_TIME); 
 
 	// Glassjump
-	AddStaticVehicleEx(411, 2106.4790, 2531.5889, 514.2835, 272.4342, 116, 1, RESPAWN_TIME); //
-	AddStaticVehicleEx(411, 2137.0063, 2531.8806, 514.2835, 89.8856, 112, 1, RESPAWN_TIME); //
-	AddStaticVehicleEx(451, 2136.3911, 2538.1021, 514.2625, 90.7610, 46, 46, RESPAWN_TIME); //
+	// AddStaticVehicleEx(411, 2106.4790, 2531.5889, 514.2835, 272.4342, 116, 1, RESPAWN_TIME); //
+	// AddStaticVehicleEx(411, 2137.0063, 2531.8806, 514.2835, 89.8856, 112, 1, RESPAWN_TIME); //
+	// AddStaticVehicleEx(451, 2136.3911, 2538.1021, 514.2625, 90.7610, 46, 46, RESPAWN_TIME); //
 	AddStaticVehicleEx(409, 2107.4998, 2524.6316, 514.3549, 181.2722, 1, 1, RESPAWN_TIME); //
-	AddStaticVehicleEx(522, 2106.4905, 2546.8992, 514.1199, 275.0043, 6, 25, RESPAWN_TIME); //
-	AddStaticVehicleEx(522, 2106.4883, 2550.2693, 514.1267, 272.4620, 7, 79, RESPAWN_TIME); //
-	AddStaticVehicleEx(411, 2106.8972, 2537.8145, 514.2835, 269.4319, 80, 1, RESPAWN_TIME); //
+	// AddStaticVehicleEx(522, 2106.4905, 2546.8992, 514.1199, 275.0043, 6, 25, RESPAWN_TIME); //
+	// AddStaticVehicleEx(522, 2106.4883, 2550.2693, 514.1267, 272.4620, 7, 79, RESPAWN_TIME); //
+	// AddStaticVehicleEx(411, 2106.8972, 2537.8145, 514.2835, 269.4319, 80, 1, RESPAWN_TIME); //
 	AddStaticVehicleEx(588, 2136.0476, 2524.8823, 514.7932, 183.9044, 3, 1, RESPAWN_TIME); //
 	AddStaticVehicleEx(502, 2135.8655, 2550.9941, 514.4494, 89.1656, 58, 67, RESPAWN_TIME); //
-	AddStaticVehicleEx(541, 2135.8096, 2563.6575, 514.1815, 87.9459, 68, 8, RESPAWN_TIME); //
+	// AddStaticVehicleEx(541, 2135.8096, 2563.6575, 514.1815, 87.9459, 68, 8, RESPAWN_TIME); //
 	AddStaticVehicleEx(480, 2135.5938, 2576.4851, 514.3284, 91.7081, 2, 2, RESPAWN_TIME); //
 	AddStaticVehicleEx(568, 2106.2695, 2556.8926, 514.4244, 275.7083, 21, 1, RESPAWN_TIME); //
 	AddStaticVehicleEx(495, 2106.5718, 2563.4021, 514.9056, 270.2839, 101, 106, RESPAWN_TIME); //
 	AddStaticVehicleEx(588, 2106.8540, 2569.8445, 514.5861, 270.9199, 1, 16, RESPAWN_TIME); //
 
 	// Bikeskills
-	AddStaticVehicleEx(522,-2872.9666,428.5565,4.5550,86.3252,36,105, RESPAWN_TIME); // BIKESKILLS
-	AddStaticVehicleEx(522,-2872.9724,429.9486,4.5552,89.0121,39,106, RESPAWN_TIME); // BIKESKILLS
-	AddStaticVehicleEx(522,-2872.9973,427.2245,4.5519,90.9003,51,118, RESPAWN_TIME); // BIKESKILLS
-	AddStaticVehicleEx(522,-2873.0444,426.0315,4.5489,88.0342,3,3, RESPAWN_TIME); // BIKESKILLS
-	AddStaticVehicleEx(522,-2873.1213,424.8421,4.5385,88.9996,3,8, RESPAWN_TIME); // BIKESKILLS
-	AddStaticVehicleEx(522,-2873.0901,423.5652,4.5302,90.6830,7,79, RESPAWN_TIME); // BIKESKILLS
-	AddStaticVehicleEx(522,-2873.1821,422.1867,4.5178,90.6522,8,82, RESPAWN_TIME); // BIKESKILLS
-	AddStaticVehicleEx(522,-2872.9573,431.2225,4.5541,88.3816,36,105, RESPAWN_TIME); // BIKESKILLS
-	AddStaticVehicleEx(522,-2872.8564,432.4106,4.5538,89.3254,39,106, RESPAWN_TIME); // BIKESKILLS
-	AddStaticVehicleEx(522,-2872.9397,433.4531,4.5548,86.4845,51,118, RESPAWN_TIME); // BIKESKILLS
+	// AddStaticVehicleEx(522,-2872.9666,428.5565,4.5550,86.3252,36,105, RESPAWN_TIME); // BIKESKILLS
+	// AddStaticVehicleEx(522,-2872.9724,429.9486,4.5552,89.0121,39,106, RESPAWN_TIME); // BIKESKILLS
+	// AddStaticVehicleEx(522,-2872.9973,427.2245,4.5519,90.9003,51,118, RESPAWN_TIME); // BIKESKILLS
+	// AddStaticVehicleEx(522,-2873.0444,426.0315,4.5489,88.0342,3,3, RESPAWN_TIME); // BIKESKILLS
+	// AddStaticVehicleEx(522,-2873.1213,424.8421,4.5385,88.9996,3,8, RESPAWN_TIME); // BIKESKILLS
+	// AddStaticVehicleEx(522,-2873.0901,423.5652,4.5302,90.6830,7,79, RESPAWN_TIME); // BIKESKILLS
+	// AddStaticVehicleEx(522,-2873.1821,422.1867,4.5178,90.6522,8,82, RESPAWN_TIME); // BIKESKILLS
+	// AddStaticVehicleEx(522,-2872.9573,431.2225,4.5541,88.3816,36,105, RESPAWN_TIME); // BIKESKILLS
+	// AddStaticVehicleEx(522,-2872.8564,432.4106,4.5538,89.3254,39,106, RESPAWN_TIME); // BIKESKILLS
+	// AddStaticVehicleEx(522,-2872.9397,433.4531,4.5548,86.4845,51,118, RESPAWN_TIME); // BIKESKILLS
 
 	// MonsterChallenge
 	AddStaticVehicle(556,1279.9567,-2576.2837,6.9096,89.3966,155,255); // mc
@@ -1817,13 +1818,13 @@ LoadVehicles()
 	AddStaticVehicleEx(559,-314.440,1515.122,75.157,0.0,randomColors[random(23)],-1, RESPAWN_TIME);
 	AddStaticVehicleEx(560,-317.665,1515.122,75.157,0.0,randomColors[random(23)],-1, RESPAWN_TIME);
 	AddStaticVehicleEx(587,-320.739,1515.122,75.157,0.0,randomColors[random(23)],-1, RESPAWN_TIME);
-	AddStaticVehicleEx(411,-323.839,1515.122,75.157,0.0,randomColors[random(23)],-1, RESPAWN_TIME);
-	AddStaticVehicleEx(451,-326.864,1515.122,75.157,0.0,randomColors[random(23)],-1, RESPAWN_TIME);
-	AddStaticVehicleEx(411,-329.964,1515.122,75.157,0.0,randomColors[random(23)],-1, RESPAWN_TIME);
-	AddStaticVehicleEx(451,-333.064,1515.122,75.157,0.0,randomColors[random(23)],-1, RESPAWN_TIME);
-	AddStaticVehicleEx(411,-336.039,1515.122,75.157,0.0,randomColors[random(23)],-1, RESPAWN_TIME);
-	AddStaticVehicleEx(451,-339.264,1515.122,75.157,0.0,randomColors[random(23)],-1, RESPAWN_TIME);
-	AddStaticVehicleEx(541,-342.739,1515.122,75.157,0.0,randomColors[random(23)],-1, RESPAWN_TIME);
+	// AddStaticVehicleEx(411,-323.839,1515.122,75.157,0.0,randomColors[random(23)],-1, RESPAWN_TIME); 
+	// AddStaticVehicleEx(451,-326.864,1515.122,75.157,0.0,randomColors[random(23)],-1, RESPAWN_TIME); 
+	// AddStaticVehicleEx(411,-329.964,1515.122,75.157,0.0,randomColors[random(23)],-1, RESPAWN_TIME); 
+	// AddStaticVehicleEx(451,-333.064,1515.122,75.157,0.0,randomColors[random(23)],-1, RESPAWN_TIME); 
+	// AddStaticVehicleEx(411,-336.039,1515.122,75.157,0.0,randomColors[random(23)],-1, RESPAWN_TIME); 
+	// AddStaticVehicleEx(451,-339.264,1515.122,75.157,0.0,randomColors[random(23)],-1, RESPAWN_TIME); 
+	// AddStaticVehicleEx(541,-342.739,1515.122,75.157,0.0,randomColors[random(23)],-1, RESPAWN_TIME); 
 
 	// Quadparkour
 	AddStaticVehicleEx(471,-2910.798,882.353,5.778,90.0,randomColors[random(23)],-1, RESPAWN_TIME);
@@ -1836,27 +1837,27 @@ LoadVehicles()
 	AddStaticVehicleEx(471,-2914.342,888.490,5.778,90.0,randomColors[random(23)],-1, RESPAWN_TIME);
 
 	// racetrack
-	AddStaticVehicleEx(411,9471.609,-840.704,7.970,269.0,randomColors[random(23)],-1, RESPAWN_TIME);
-	AddStaticVehicleEx(411,9471.482,-845.227,7.970,269.0,randomColors[random(23)],-1, RESPAWN_TIME);
-	AddStaticVehicleEx(411,9471.410,-851.019,7.970,269.0,randomColors[random(23)],-1, RESPAWN_TIME);
-	AddStaticVehicleEx(411,9471.516,-856.507,7.970,269.0,randomColors[random(23)],-1, RESPAWN_TIME);
-	AddStaticVehicleEx(411,9471.354,-862.892,7.970,269.0,randomColors[random(23)],-1, RESPAWN_TIME);
-	AddStaticVehicleEx(411,9471.744,-834.148,7.970,269.0,randomColors[random(23)],-1, RESPAWN_TIME);
-	AddStaticVehicleEx(411,9471.535,-826.170,7.970,269.0,randomColors[random(23)],-1, RESPAWN_TIME);
+	// AddStaticVehicleEx(411,9471.609,-840.704,7.970,269.0,randomColors[random(23)],-1, RESPAWN_TIME); 
+	// AddStaticVehicleEx(411,9471.482,-845.227,7.970,269.0,randomColors[random(23)],-1, RESPAWN_TIME); 
+	// AddStaticVehicleEx(411,9471.410,-851.019,7.970,269.0,randomColors[random(23)],-1, RESPAWN_TIME); 
+	// AddStaticVehicleEx(411,9471.516,-856.507,7.970,269.0,randomColors[random(23)],-1, RESPAWN_TIME); 
+	// AddStaticVehicleEx(411,9471.354,-862.892,7.970,269.0,randomColors[random(23)],-1, RESPAWN_TIME); 
+	// AddStaticVehicleEx(411,9471.744,-834.148,7.970,269.0,randomColors[random(23)],-1, RESPAWN_TIME); 
+	// AddStaticVehicleEx(411,9471.535,-826.170,7.970,269.0,randomColors[random(23)],-1, RESPAWN_TIME); 
 
 	//lvair
-	AddStaticVehicleEx(411,1306.25061035,1278.93981934,10.62031269,0.24719238,randomColors[random(23)],-1,RESPAWN_TIME); //Infernus
-	AddStaticVehicleEx(411,1309.57360840,1279.07617188,10.56885719,0.24719238,randomColors[random(23)],-1,RESPAWN_TIME); //Infernus
-	AddStaticVehicleEx(411,1312.77416992,1279.08898926,10.56885719,0.24719238,randomColors[random(23)],-1,RESPAWN_TIME); //Infernus
-	AddStaticVehicleEx(522,1329.80957031,1279.55419922,10.48069000,0.0,randomColors[random(23)],-1,RESPAWN_TIME); //NRG-500
-	AddStaticVehicleEx(522,1328.10888672,1279.55383301,10.48069000,0.0,randomColors[random(23)],-1,RESPAWN_TIME); //NRG-500
-	AddStaticVehicleEx(522,1326.20581055,1279.62536621,10.48069000,0.0,randomColors[random(23)],-1,RESPAWN_TIME); //NRG-500
-	AddStaticVehicleEx(522,1324.45275879,1279.59948730,10.48069000,0.0,randomColors[random(23)],-1,RESPAWN_TIME); //NRG-500
+	// AddStaticVehicleEx(411,1306.25061035,1278.93981934,10.62031269,0.24719238,randomColors[random(23)],-1,RESPAWN_TIME); //Infernus
+	// AddStaticVehicleEx(411,1309.57360840,1279.07617188,10.56885719,0.24719238,randomColors[random(23)],-1,RESPAWN_TIME); //Infernus
+	// AddStaticVehicleEx(411,1312.77416992,1279.08898926,10.56885719,0.24719238,randomColors[random(23)],-1,RESPAWN_TIME); //Infernus
+	// AddStaticVehicleEx(522,1329.80957031,1279.55419922,10.48069000,0.0,randomColors[random(23)],-1,RESPAWN_TIME); //NRG-500
+	// AddStaticVehicleEx(522,1328.10888672,1279.55383301,10.48069000,0.0,randomColors[random(23)],-1,RESPAWN_TIME); //NRG-500
+	// AddStaticVehicleEx(522,1326.20581055,1279.62536621,10.48069000,0.0,randomColors[random(23)],-1,RESPAWN_TIME); //NRG-500
+	// AddStaticVehicleEx(522,1324.45275879,1279.59948730,10.48069000,0.0,randomColors[random(23)],-1,RESPAWN_TIME); //NRG-500
 	AddStaticVehicleEx(429,1282.96484375,1290.23681641,10.57031250,270.99975586,randomColors[random(23)],-1,RESPAWN_TIME); //Banshee
-	AddStaticVehicleEx(451,1283.08300781,1293.23046875,10.68155670,271.99951172,randomColors[random(23)],-1,RESPAWN_TIME); //Turismo
+	// AddStaticVehicleEx(451,1283.08300781,1293.23046875,10.68155670,271.99951172,randomColors[random(23)],-1,RESPAWN_TIME); //Turismo
 	AddStaticVehicleEx(477,1271.44482422,1290.71228027,10.67031288,270.0,randomColors[random(23)],-1,RESPAWN_TIME); //ZR-350
 	AddStaticVehicleEx(506,1283.20556641,1300.58459473,10.65430450,270.0,randomColors[random(23)],-1,RESPAWN_TIME); //Super GT
-	AddStaticVehicleEx(541,1283.12548828,1303.69567871,10.54988289,271.74682617,randomColors[random(23)],-1,RESPAWN_TIME); //Bullet
+	// AddStaticVehicleEx(541,1283.12548828,1303.69567871,10.54988289,271.74682617,randomColors[random(23)],-1,RESPAWN_TIME); //Bullet
 	AddStaticVehicleEx(402,1271.57556152,1294.70288086,10.75295925,272.0,randomColors[random(23)],-1,RESPAWN_TIME); //Buffalo
 	AddStaticVehicleEx(559,1271.28588867,1300.21789551,10.56702328,270.0,randomColors[random(23)],-1,RESPAWN_TIME); //Jester
 	AddStaticVehicleEx(560,1271.01367188,1304.30175781,10.62528801,271.25000000,randomColors[random(23)],-1,RESPAWN_TIME); //Sultan
@@ -1871,29 +1872,29 @@ LoadVehicles()
 	AddStaticVehicleEx(480,1282.87402344,1306.90576172,10.67031288,270.49987793,randomColors[random(23)],-1,RESPAWN_TIME); //Comet
 
 	//Drag Vehicles
-	AddStaticVehicleEx(411, 2958.2954, -648.5739, 1.5463, 312.3161, randomColors[random(23)], -1, RESPAWN_TIME);
-	AddStaticVehicleEx(411, 2970.0745, -649.4385, 1.5463, 312.3161, randomColors[random(23)], -1, RESPAWN_TIME);
-	AddStaticVehicleEx(411, 2959.1660, -630.1429, 1.5463, 219.9043, randomColors[random(23)], -1, RESPAWN_TIME);
-	AddStaticVehicleEx(411, 2962.2002, -649.1841, 1.5463, 312.3161, randomColors[random(23)], -1, RESPAWN_TIME);
-	AddStaticVehicleEx(411, 2966.0835, -649.3376, 1.5463, 312.3161, randomColors[random(23)], -1, RESPAWN_TIME);
-	AddStaticVehicleEx(411, 2971.0068, -630.1397, 1.5463, 219.7033, randomColors[random(23)], -1, RESPAWN_TIME);
-	AddStaticVehicleEx(411, 2967.2498, -629.9748, 1.5463, 219.7033, randomColors[random(23)], -1, RESPAWN_TIME);
-	AddStaticVehicleEx(411, 2963.4458, -630.1227, 1.5463, 219.9043, randomColors[random(23)], -1, RESPAWN_TIME);
+	// AddStaticVehicleEx(411, 2958.2954, -648.5739, 1.5463, 312.3161, randomColors[random(23)], -1, RESPAWN_TIME); 
+	// AddStaticVehicleEx(411, 2970.0745, -649.4385, 1.5463, 312.3161, randomColors[random(23)], -1, RESPAWN_TIME); 
+	// AddStaticVehicleEx(411, 2959.1660, -630.1429, 1.5463, 219.9043, randomColors[random(23)], -1, RESPAWN_TIME); 
+	// AddStaticVehicleEx(411, 2962.2002, -649.1841, 1.5463, 312.3161, randomColors[random(23)], -1, RESPAWN_TIME); 
+	// AddStaticVehicleEx(411, 2966.0835, -649.3376, 1.5463, 312.3161, randomColors[random(23)], -1, RESPAWN_TIME); 
+	// AddStaticVehicleEx(411, 2971.0068, -630.1397, 1.5463, 219.7033, randomColors[random(23)], -1, RESPAWN_TIME); 
+	// AddStaticVehicleEx(411, 2967.2498, -629.9748, 1.5463, 219.7033, randomColors[random(23)], -1, RESPAWN_TIME); 
+	// AddStaticVehicleEx(411, 2963.4458, -630.1227, 1.5463, 219.9043, randomColors[random(23)], -1, RESPAWN_TIME); 
 
 	//LoopJump Vehicles
-	AddStaticVehicleEx(411, -2684.6594, 412.1765, 922.2933, 301.7621, randomColors[random(23)], -1, RESPAWN_TIME);
-	AddStaticVehicleEx(411, -2687.5938, 404.2379, 922.2933, 301.7621, randomColors[random(23)], -1, RESPAWN_TIME);
-	AddStaticVehicleEx(411, -2690.8694, 397.3112, 922.2933, 301.7621, randomColors[random(23)], -1, RESPAWN_TIME);
-	AddStaticVehicleEx(411, -2693.9944, 390.2110, 922.2933, 301.7621, randomColors[random(23)], -1, RESPAWN_TIME);
-	AddStaticVehicleEx(411, -2697.2212, 384.2079, 922.2933, 301.7621, randomColors[random(23)], -1, RESPAWN_TIME);
-	AddStaticVehicleEx(411, -2699.5215, 378.9331, 922.2933, 301.7621, randomColors[random(23)], -1, RESPAWN_TIME);
-	AddStaticVehicleEx(451, -2659.7839, 401.8220, 922.1671, 0.0000, randomColors[random(23)], -1, RESPAWN_TIME);
-	AddStaticVehicleEx(451, -2663.2458, 394.2377, 922.1671, 0.0000, randomColors[random(23)], -1, RESPAWN_TIME);
-	AddStaticVehicleEx(451, -2667.0225, 387.5565, 922.1671, 0.0000, randomColors[random(23)], -1, RESPAWN_TIME);
-	AddStaticVehicleEx(451, -2670.3765, 381.2830, 922.1671, 0.0000, randomColors[random(23)], -1, RESPAWN_TIME);
-	AddStaticVehicleEx(451, -2672.6609, 375.0621, 922.1671, 0.0000, randomColors[random(23)], -1, RESPAWN_TIME);
-	AddStaticVehicleEx(451, -2675.7244, 369.4580, 922.1671, 0.0000, randomColors[random(23)], -1, RESPAWN_TIME);
-	AddStaticVehicleEx(451, -2678.0754, 364.1996, 922.1671, 0.0000, randomColors[random(23)], -1, RESPAWN_TIME);
+	// AddStaticVehicleEx(411, -2684.6594, 412.1765, 922.2933, 301.7621, randomColors[random(23)], -1, RESPAWN_TIME); 
+	// AddStaticVehicleEx(411, -2687.5938, 404.2379, 922.2933, 301.7621, randomColors[random(23)], -1, RESPAWN_TIME); 
+	// AddStaticVehicleEx(411, -2690.8694, 397.3112, 922.2933, 301.7621, randomColors[random(23)], -1, RESPAWN_TIME); 
+	// AddStaticVehicleEx(411, -2693.9944, 390.2110, 922.2933, 301.7621, randomColors[random(23)], -1, RESPAWN_TIME); 
+	// AddStaticVehicleEx(411, -2697.2212, 384.2079, 922.2933, 301.7621, randomColors[random(23)], -1, RESPAWN_TIME); 
+	// AddStaticVehicleEx(411, -2699.5215, 378.9331, 922.2933, 301.7621, randomColors[random(23)], -1, RESPAWN_TIME); 
+	// AddStaticVehicleEx(451, -2659.7839, 401.8220, 922.1671, 0.0000, randomColors[random(23)], -1, RESPAWN_TIME); 
+	// AddStaticVehicleEx(451, -2663.2458, 394.2377, 922.1671, 0.0000, randomColors[random(23)], -1, RESPAWN_TIME); 
+	// AddStaticVehicleEx(451, -2667.0225, 387.5565, 922.1671, 0.0000, randomColors[random(23)], -1, RESPAWN_TIME); 
+	// AddStaticVehicleEx(451, -2670.3765, 381.2830, 922.1671, 0.0000, randomColors[random(23)], -1, RESPAWN_TIME); 
+	// AddStaticVehicleEx(451, -2672.6609, 375.0621, 922.1671, 0.0000, randomColors[random(23)], -1, RESPAWN_TIME); 
+	// AddStaticVehicleEx(451, -2675.7244, 369.4580, 922.1671, 0.0000, randomColors[random(23)], -1, RESPAWN_TIME); 
+	// AddStaticVehicleEx(451, -2678.0754, 364.1996, 922.1671, 0.0000, randomColors[random(23)], -1, RESPAWN_TIME); 
 
 	//WaterPark
 	AddStaticVehicle(495, -2095.1272, -2790.2932, 8.4255, 168.4499, 116, 115); //Sandking
@@ -2762,14 +2763,11 @@ new
 
 new bool:pLogged[MAX_PLAYERS],
 	bool:togTag[MAX_PLAYERS],
-	pGTag[MAX_PLAYERS][40],
+	pGTag[MAX_PLAYERS][128],
 	HideTD[MAX_PLAYERS],
 	bool:LastTag[MAX_PLAYERS],
 	pAdmin[MAX_PLAYERS],
-	Helper[MAX_PLAYERS],
 	pPremium[MAX_PLAYERS],
-	pMapper[MAX_PLAYERS],
-	pDeveloper[MAX_PLAYERS],
 	pSpawned[MAX_PLAYERS],
 	pAutoTune[MAX_PLAYERS],
 	pMute[MAX_PLAYERS],
@@ -2815,6 +2813,12 @@ new mathsWon[MAX_PLAYERS];
 new RobberyCount[MAX_PLAYERS];
 new pRegID[MAX_PLAYERS];
 new pAutoFix[MAX_PLAYERS];
+// The vehicle nitro was last fitted to, so it is fitted once and not every second.
+new pNosVeh[MAX_PLAYERS];
+// The weapons /disarm took, kept until /arm returns them.
+new pDisarmGun[MAX_PLAYERS][13];
+new pDisarmAmmo[MAX_PLAYERS][13];
+new pDisarmHas[MAX_PLAYERS];
 new pSpawnVehicle[MAX_PLAYERS];
 new pPlate[MAX_PLAYERS][20];
 new pGoTo[MAX_PLAYERS];
@@ -2835,6 +2839,21 @@ new bool:PlayerHit[MAX_PLAYERS];
 new bool:PurchasedToy[MAX_PLAYERS];
 new bool:canUseKey[MAX_PLAYERS];
 new bool:Freezed[MAX_PLAYERS];
+
+new pDisarm[MAX_PLAYERS];
+
+// Kills since the last death, in anything that counts towards stars.
+new pWantedRun[MAX_PLAYERS];
+
+#define PUN_MUTE    0
+#define PUN_JAIL    1
+#define PUN_FREEZE  2
+#define PUN_CUFF    3
+#define PUN_CMDS    4
+#define PUN_DISARM  5
+#define PUN_TYPES   6
+
+new pPunishRank[MAX_PLAYERS][PUN_TYPES];
 //new bool:justSpawnedVehicle[MAX_PLAYERS];
 new LastStatSave[MAX_PLAYERS];
 new housestring[8196];
@@ -2842,7 +2861,7 @@ new afkstring[4096];
 // Group System
 new pGroupID[MAX_PLAYERS],
 	pGroupRank[MAX_PLAYERS],
-	pGroupName[MAX_PLAYERS][24],
+	pGroupName[MAX_PLAYERS][512],
 	pGroupColor[MAX_PLAYERS];
 
 // CnR Stats
@@ -2906,7 +2925,8 @@ new TW_Update;
 //new sObjects[25][MAX_PLAYERS];
 
 // Neon
-new NeonObject[2][MAX_PLAYERS];
+// Left, right, front and rear.
+new NeonObject[4][MAX_PLAYERS];
 
 // Bounty System
 new bounty[MAX_PLAYERS];
@@ -2929,7 +2949,9 @@ new StatsObject;
 // [3D Texts]
 new Text3D:god3D[MAX_PLAYERS];
 new Text3D:admin3D[MAX_PLAYERS];
-new Text3D:clan3D[MAX_PLAYERS];
+
+new Text3D:vip3D[MAX_PLAYERS];
+new Text3D:group3D[MAX_PLAYERS];
 new Text3D:PV_3DLabel[MAX_PLAYERS][2];
 
 // Message Box
@@ -2941,6 +2963,8 @@ new Text:TD_line[4],
 
 // mSelection
 new skinlist = mS_INVALID_LISTID,
+	copskinlist = mS_INVALID_LISTID,
+	swatskinlist = mS_INVALID_LISTID,
 	toyslist = mS_INVALID_LISTID;
 
 new rampTimer[MAX_PLAYERS] = -1;
@@ -2989,13 +3013,18 @@ new pAch1[MAX_PLAYERS], // 150 kills. - Grim Reaper
 new Count = -1;
 new countTimer;
 new showCD[MAX_PLAYERS];
-new CountText[5][5] =
+new CountText[10][8] =
 {
 	"~r~1",
 	"~g~2",
 	"~y~3",
 	"~g~4",
-	"~b~5"
+	"~b~5",
+	"~w~6",
+	"~w~7",
+	"~w~8",
+	"~w~9",
+	"~w~10"
 };
 
 // Connection flood
@@ -3208,3 +3237,18 @@ new BankMoney[MAX_PLAYERS];
 
 new lsbank;
 new bool:CJrunning;
+
+// Every way of putting words in front of another player runs through this, so
+// a mute closes all of them at once rather than whichever ones somebody
+// remembered to guard.
+stock bool:MuteBlocked(playerid)
+{
+	new mm[128];
+
+	if(pMute[playerid] < 1) return false;
+
+	format(mm, sizeof(mm), "* You can't speak while muted, mute will be lifted in %d minutes.", (pMute[playerid] / 60) + 1);
+	SendClientMessage(playerid, COLOR_ORANGE, mm);
+	GameTextForPlayer(playerid, "~r~You are muted~y~!", 3000, 3);
+	return true;
+}

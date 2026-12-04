@@ -1,4 +1,4 @@
-#include <YSI\y_hooks>
+#include <YSI/y_hooks>
 #if !defined BUSTAIM_MAX_PL_PERCENTAGE
 	#define BUSTAIM_MAX_PL_PERCENTAGE 3
 #endif

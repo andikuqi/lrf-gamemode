@@ -590,13 +590,13 @@ Test:y_groups_SetBalancedInvalid()
 }
 
 #define MASTER 60
-#tryinclude "..\YSI_Core\y_master"
-#tryinclude "..\..\YSI_Core\y_master"
+#tryinclude "../YSI_Core/y_master"
+#tryinclude "../../YSI_Core/y_master"
 
 #define _GROUP_MAKE_NAME<%0...%1> %0Test%1
 #define _GROUP_MAKE_LIMIT 123
 
-#tryinclude "y_groups\_funcs"
+#tryinclude "y_groups/_funcs"
 #tryinclude "_funcs"
 
 static
@@ -930,6 +930,6 @@ Test:y_groups_Iterator0()
 #undef _GROUP_MAKE_LIMIT
 #undef _GROUP_MAKE_NAME
 
-#tryinclude "..\YSI_Core\y_master"
-#tryinclude "..\..\YSI_Core\y_master"
+#tryinclude "../YSI_Core/y_master"
+#tryinclude "../../YSI_Core/y_master"
 

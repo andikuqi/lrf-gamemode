@@ -154,14 +154,14 @@ CMD:createmat(playerid,params[])
 		Error(playerid, "You can't use this command while in this area!");
 		return true;
 	}
-	if(pAdmin[playerid] == 6 || pPremium[playerid] == 3 || pDeveloper[playerid] == 1)
+	if(pAdmin[playerid] == 6 || pPremium[playerid] == 3)
 	{
 		if(!MaterialBanned(playerid)) return true;
 		new string[128];
 		new Float:x, Float:y, Float:z, Float:a;
 		GetPlayerPos(playerid, x, y, z); GetPlayerFacingAngle(playerid, a);
 		if(Iter_Count(MatsItr) > MAX_MATERIALS) return Error(playerid, "You've reached the total amount of Materials, Max Materials: "#MAX_MATERIALS"");
-		if(pAdmin[playerid] != 6 && pDeveloper[playerid] != 1)
+		if(pAdmin[playerid] != 6)
 		{
 			if(CountMaterials(playerid) >= TOTAL_MAT) return Error(playerid,"You've reached the total amount of  Materials, Max Materials per player: "#TOTAL_MAT"");
 		}
@@ -193,7 +193,7 @@ CMD:nearmat(playerid, params[])
 		Error(playerid, "You can't use this command while in this area!");
 		return true;
 	}
-	if(pAdmin[playerid] == 6 || pPremium[playerid] == 3  || pDeveloper[playerid] == 1)
+	if(pAdmin[playerid] == 6 || pPremium[playerid] == 3)
 	{
 	    if(!MaterialBanned(playerid)) return true;
 	    new string[555],count = 0;
@@ -232,9 +232,9 @@ CMD:materialban(playerid, params[])
 	   		mysql_format(g_SQL_handle, query, sizeof(query), "UPDATE players SET MaterialBanned=1 WHERE name = '%s'" , name);
 			mysql_query(g_SQL_handle, query);
 		  	if(pHidden[playerid] == 0)
-				format(str, sizeof(str), ""YELLOW_E"- AS - "RED_E"%s(%i) has Material-Banned %s", pName[playerid], playerid, name);
+				format(str, sizeof(str), ""YELLOW_E"- LRF - "RED_E"%s(%i) has Material-Banned %s", pName[playerid], playerid, name);
 			else
-				format(str, sizeof(str), ""YELLOW_E"- AS - "RED_E"%s has been Material-Banned by an Administrator", name);
+				format(str, sizeof(str), ""YELLOW_E"- LRF - "RED_E"%s has been Material-Banned by an Administrator", name);
 			SendClientMessageToAll(COLOR_RED, str);
   			foreach(new ii : Player)
 			{
@@ -272,12 +272,12 @@ CMD:materialunban(playerid, params[])
 			mysql_query(g_SQL_handle, query);
 		  	if(pHidden[playerid] == 0)
 		  	{
-				format(str, sizeof(str), ""YELLOW_E"- AS - "GREEN_E"%s(%i) has Material-Unbanned %s", pName[playerid], playerid, name);
+				format(str, sizeof(str), ""YELLOW_E"- LRF - "GREEN_E"%s(%i) has Material-Unbanned %s", pName[playerid], playerid, name);
 				SendClientMessageToAll(COLOR_RED, str);
 			}
 			else
 			{
-				format(str, sizeof(str), ""YELLOW_E"- AS - "GREEN_E"%s has been Material-Unbanned by an Administrator", name);
+				format(str, sizeof(str), ""YELLOW_E"- LRF - "GREEN_E"%s has been Material-Unbanned by an Administrator", name);
 				SendClientMessageToAll(COLOR_RED, str);
 			}
  			foreach(new ii : Player)
@@ -310,7 +310,7 @@ CMD:mymats(playerid, params[])
 		return true;
 	}
     new string[256],string2[2000],count = 0,bool:page = false;
-	if(pAdmin[playerid] == 6 || pPremium[playerid] == 3 || pDeveloper[playerid] == 1)
+	if(pAdmin[playerid] == 6 || pPremium[playerid] == 3)
 	{
     	if(!MaterialBanned(playerid)) return Error(playerid,"You are material banned!");
 	    if(CountMaterials(playerid) == 0) return Error(playerid,"You don't have any materials created");
@@ -356,13 +356,13 @@ CMD:editmat(playerid, params[])
 		Error(playerid, "You can't use this command while in this area!");
 		return true;
 	}
-	if(pAdmin[playerid] >= 5  || pDeveloper[playerid] == 1)
+	if(pAdmin[playerid] >= 5)
 	{
     	if(!MaterialBanned(playerid)) return true;
 		new ID;
 	    if(sscanf(params, "i", ID)) return SendClientMessage(playerid, COLOR_WHITEP, ""RED_E"» "ORANGE_E"USAGE: "WHITEP_E" /editmat <ID>");
 	    if(!Iter_Contains(MatsItr,ID)) return Error(playerid,"Material ID doesn't exists");
-	    if(strcmp(GetName(playerid),matInfo[ID][MatOwner] , true) == 0 || pAdmin[playerid] == 6  || pDeveloper[playerid] == 1)
+	    if(strcmp(GetName(playerid),matInfo[ID][MatOwner] , true) == 0 || pAdmin[playerid] == 6)
 		{
 	    	if(!Iter_Contains(MatsItr,ID)) return Error(playerid,"Material ID doesn't exists");
    			ShowMatDialog(playerid);
@@ -378,7 +378,7 @@ CMD:editmat(playerid, params[])
 }
 ShowMatDialog(playerid)
 {
-	if(pAdmin[playerid] == 6 || pDeveloper[playerid] == 1)
+	if(pAdmin[playerid] == 6)
 	{
     	ShowPlayerDialog(playerid, DIALOG_MATS , DIALOG_STYLE_LIST, ""ORANGE_E"Server: "WHITE_E"Material Text", "Change Text\nChange Font\nChange Color\nChange Font Size\nChange Background Color\nChange Allignment\nBold Text\nChange Resolution\nEdit Material Pos\nDuplicate Material\nDelete Material\nGoto Material\nChange Object ID\nChange Material Index", "Select", "Close");
 	}
@@ -526,7 +526,7 @@ public MATERIAL_OnDialogResponse(playerid, dialogid, response, listitem, inputte
 			if(!response) return ShowMatDialog(playerid);
 			if(response)
 			{
-				if(pAdmin[playerid] != 6 && pDeveloper[playerid] != 1)
+				if(pAdmin[playerid] != 6)
 				{
 					ShowMatDialog(playerid);
 					Error(playerid,"You are not authorized to use this option !");
@@ -620,7 +620,7 @@ public MATERIAL_OnDialogResponse(playerid, dialogid, response, listitem, inputte
 					}
 					case 9:
 					{
-						if(pAdmin[playerid] !=6 && pDeveloper[playerid] != 1)
+						if(pAdmin[playerid] !=6)
 						{
 							if(CountMaterials(playerid) >= TOTAL_MAT) return Error(playerid, "You've reached the total amount of  Materials, Max Materials per player: "#TOTAL_MAT"");
 						}
@@ -690,8 +690,8 @@ public MATERIAL_OnDialogResponse(playerid, dialogid, response, listitem, inputte
 						format(string,sizeof(string),""RED_E":: "WHITEP_E"Server "RED_E":: "LB2_E"You've succesfully teleported to Material ID %d",ID);
 						SendClientMessage(playerid,-1,string);
 					}
-					case 12: if(pAdmin[playerid] == 6 || pDeveloper[playerid] == 1) ShowPlayerDialog(playerid, DIALOG_CHANGEOBJECT , DIALOG_STYLE_INPUT, ""ORANGE_E"Server: "WHITE_E"Material Text","Please enter an object ID to change!", "Enter", "Back");
-					case 13: if(pAdmin[playerid] == 6|| pDeveloper[playerid] == 1) ShowPlayerDialog(playerid, DIALOG_CHANGEINDEX , DIALOG_STYLE_INPUT, ""ORANGE_E"Server: "WHITE_E"Material Text","Please enter an material index to set the Text on, (0 to 15)!.", "Enter", "Back");
+					case 12: if(pAdmin[playerid] == 6) ShowPlayerDialog(playerid, DIALOG_CHANGEOBJECT , DIALOG_STYLE_INPUT, ""ORANGE_E"Server: "WHITE_E"Material Text","Please enter an object ID to change!", "Enter", "Back");
+					case 13: if(pAdmin[playerid] == 6) ShowPlayerDialog(playerid, DIALOG_CHANGEINDEX , DIALOG_STYLE_INPUT, ""ORANGE_E"Server: "WHITE_E"Material Text","Please enter an material index to set the Text on, (0 to 15)!.", "Enter", "Back");
 				}
 			}
 		}

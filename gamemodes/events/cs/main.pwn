@@ -16,6 +16,9 @@
 #define WEAPONS_MENU 0
 #define CS_WORLD 102
 
+#define CS_ROUNDS       10          // how many are played before it is decided
+#define CS_DEAD_WORLD   (CS_WORLD + 1)  // where you sit out the rest of a round
+
 new 
     Float:TerroristsPosX,
     Float:TerroristsPosY,
@@ -40,7 +43,12 @@ new
     bool:CSEvent,
     SecTimer,
 
-    bool:Signingup
+    bool:Signingup,
+
+    gCSRound,                       // 1..gCSRounds while one is being played
+    gCSRounds = CS_ROUNDS,          // how many this match is, as asked for
+    gCSWinsT,
+    gCSWinsCT
 ;
 
 enum ENUM_BOMB_SITES
@@ -49,6 +57,16 @@ enum ENUM_BOMB_SITES
     B
 };
 new BombSite[ENUM_BOMB_SITES];
+
+// Set by whoever starts the match, before anybody is told it exists.
+stock Cs_SetRounds(n)
+{
+    if(n < 1) n = 1;
+    if(n > 30) n = 30;
+
+    gCSRounds = n;
+    return gCSRounds;
+}
 
 forward public OnCSEventStart();
 public OnCSEventStart()
@@ -83,7 +101,13 @@ public OnCSEventStart()
     Signingup = false;
     SecTimer = SetTimer("OneSecondTimer", 1000, true);
     EventStarted = true;
-    SendClientMessageToAll(-1, ""RED_E"[COUNTER-STRIKE] "WHITE_E"CounterStrike event was started!");
+    gCSRound = 1;
+    gCSWinsT = 0;
+    gCSWinsCT = 0;
+
+    new st[110];
+    format(st, sizeof(st), ""RED_E"[COUNTER-STRIKE] "WHITE_E"CounterStrike started - best of %d round%s!", gCSRounds, (gCSRounds == 1) ? ("") : ("s"));
+    SendClientMessageToAll(-1, st);
 	return 1;
 }
 
@@ -128,60 +152,161 @@ public Finished()
     return 1;
 }
 
-FinishRound(int = 0)
+// Which side a player is on for the whole event, kept apart from the team the
+// game knows about -- that one is set to 255 the moment they die, so the round
+// can notice the side is empty.
+stock CSSideOf(playerid) return GetPVarInt(playerid, "csSide");
+
+// Puts one player on their side's ground, whole and empty-handed. The weapons
+// arrive with the countdown, the same as they do on the first round.
+stock CSPlaceAtSpawn(playerid)
 {
-    new 
-        CT = GetTeamCount(PLAYER_TEAM_COUNTER_TERRORIST),
-        T = GetTeamCount(PLAYER_TEAM_TERRORIST)
-    ;
-    
-    if(CT > T || int == 1)
+    new side = CSSideOf(playerid);
+    if(side != PLAYER_TEAM_TERRORIST && side != PLAYER_TEAM_COUNTER_TERRORIST) return 0;
+
+    SetPlayerVirtualWorld(playerid, CS_WORLD);
+    SetPlayerTeam(playerid, side);
+
+    ResetPlayerWeapons(playerid);
+    SetPlayerHealth(playerid, 97);
+    SetPlayerArmour(playerid, 0);
+
+    if(side == PLAYER_TEAM_TERRORIST)
     {
-        foreach(new i : Player) 
-        {
-            if(InEvent[i] == 1) 
-            {
-                PlayAudioStreamForPlayer(i, "https://ia800808.us.archive.org/11/items/csgosounds/C_TERRORISTS_WIN.mp3");
-                if(GetPlayerTeam(i) == PLAYER_TEAM_COUNTER_TERRORIST)
-                {
-                    SendClientMessage(i, -1, ""RED_E"[COUNTER-STRIKE] "WHITE_E"$5,000 & 10 score for winning the round.");
-                    GivePlayerMoney(i, 5000);
-                    pScore[i] += 10;
-                    
-                    InEvent[i] = 0;
-                    SpawnPlayer(i);                    
-                    SetPlayerVirtualWorld(i, 0);
-                    SetPlayerColor(i, GetPVarInt(i, "oldColor"));
-                }
-            }
-        }
-        SendClientMessageToAll(-1, ""RED_E"[COUNTER-STRIKE] "WHITE_E"CounterTerrorist wins the round.");
-        foreach(new i : Player) InfoTD_MSG(i, 3000, "~b~COUNTER TERRORISTS ~y~WINS THE CS EVENT!");
+        SetPlayerColor(playerid, 0xAA3333AA);
+        if(GetPlayerPing(playerid) > 300) Streamer_UpdateEx(playerid, TerroristsPosX, TerroristsPosY, TerroristsPosZ + 1.0);
+        SetPlayerPos(playerid, TerroristsPosX + float(random(2)), TerroristsPosY + float(random(2)), TerroristsPosZ + 1.0);
     }
-    else if(CT < T || int == 2)
+    else
     {
-        foreach(new i : Player)
-        {
-            if(InEvent[i] == 1) 
-            {
-                PlayAudioStreamForPlayer(i, "https://ia800808.us.archive.org/11/items/csgosounds/TERRORIST_WIN.mp3");
-                if(GetPlayerTeam(i) == PLAYER_TEAM_TERRORIST)
-                {
-                    SendClientMessage(i, -1, ""RED_E"[COUNTER-STRIKE] "WHITE_E"$5,000 & 10 score for winning the round.");
-                    GivePlayerMoney(i, 2000);
-                    pScore[i] += 10;
-                    InEvent[i] = 0;
-                    SpawnPlayer(i);                    
-                    SetPlayerVirtualWorld(i, 0);
-                    SetPlayerColor(i, GetPVarInt(i, "oldColor"));
-                }
-            }
-        }
-        SendClientMessageToAll(-1, ""RED_E"[COUNTER-STRIKE] "WHITE_E"Terrorist wins the round.");
-        foreach(new i : Player) InfoTD_MSG(i, 3000, "~r~TERRORISTS ~y~WINS THE CS EVENT!");
+        SetPlayerColor(playerid, 0x0000BBAA);
+        if(GetPlayerPing(playerid) > 300) Streamer_UpdateEx(playerid, CTerroristsPosX, CTerroristsPosY, CTerroristsPosZ + 1.0);
+        SetPlayerPos(playerid, CTerroristsPosX + float(random(2)), CTerroristsPosY, CTerroristsPosZ + 1.0);
     }
-    else if((CT == T && int == 0) || CT == 0 || T == 0) return TimeleftVal = 60;
-	
+
+    TogglePlayerControllable(playerid, false);
+    return 1;
+}
+
+// Dying takes you out of the round, not out of the event. You watch the rest
+// of it from a world of your own and come back with everybody else.
+forward CSBench(playerid);
+public CSBench(playerid)
+{
+    if(!CSEvent || !InEvent[playerid]) return 0;
+
+    new side = CSSideOf(playerid);
+
+    SetPlayerVirtualWorld(playerid, CS_DEAD_WORLD);
+    ResetPlayerWeapons(playerid);
+    TogglePlayerControllable(playerid, false);
+
+    if(side == PLAYER_TEAM_TERRORIST)
+        SetPlayerPos(playerid, TerroristsPosX, TerroristsPosY, TerroristsPosZ + 1.0);
+    else
+        SetPlayerPos(playerid, CTerroristsPosX, CTerroristsPosY, CTerroristsPosZ + 1.0);
+
+    SendClientMessage(playerid, -1, ""RED_E"[COUNTER-STRIKE] "WHITE_E"You are out for this round. You come back for the next one.");
+    return 1;
+}
+
+// Everything that has to be true before a round can be played.
+stock CSStartRound()
+{
+    IsBombPlanted = false;
+    IsInBombSite = false;
+    IsBombPlanter = INVALID_PLAYER_ID;
+    PlantedBombSite = 0;
+    DestroyObject(C4Object);
+
+    TimeleftVal = 315;
+
+    foreach(new i : Player)
+    {
+        if(!InEvent[i]) continue;
+        CSPlaceAtSpawn(i);
+    }
+
+    IsBombPlanter = BombPlanterSelect();
+    Auto_Start_Var = 0;
+
+    new t[110];
+    format(t, sizeof(t), ""RED_E"[COUNTER-STRIKE] "WHITE_E"Round %d of %d.  "LB_E"CT %d "WHITE_E"-  "RED_E"T %d",
+        gCSRound, gCSRounds, gCSWinsCT, gCSWinsT);
+    SendClientMessageToAll(-1, t);
+    return 1;
+}
+
+forward CSNextRound();
+public CSNextRound()
+{
+    if(!CSEvent) return 0;
+
+    // A side that has nobody left cannot play another round.
+    new side, ct = 0, t = 0;
+
+    foreach(new i : Player)
+    {
+        if(!InEvent[i]) continue;
+
+        side = CSSideOf(i);
+        if(side == PLAYER_TEAM_COUNTER_TERRORIST) ct++;
+        else if(side == PLAYER_TEAM_TERRORIST) t++;
+    }
+
+    if(ct == 0 || t == 0) return CSEndEvent();
+
+    gCSRound++;
+    CSStartRound();
+    return 1;
+}
+
+// The end of the whole thing: who won the ten, and everybody home.
+stock CSEndEvent()
+{
+    new t[140];
+
+    if(gCSWinsCT > gCSWinsT)
+        format(t, sizeof(t), ""RED_E"[COUNTER-STRIKE] "LB_E"COUNTER TERRORISTS "WHITE_E"win the event %d - %d.", gCSWinsCT, gCSWinsT);
+    else if(gCSWinsT > gCSWinsCT)
+        format(t, sizeof(t), ""RED_E"[COUNTER-STRIKE] "RED_E"TERRORISTS "WHITE_E"win the event %d - %d.", gCSWinsT, gCSWinsCT);
+    else
+        format(t, sizeof(t), ""RED_E"[COUNTER-STRIKE] "WHITE_E"The event ends level, %d - %d.", gCSWinsCT, gCSWinsT);
+
+    SendClientMessageToAll(-1, t);
+
+    new winner = 0;
+    if(gCSWinsCT > gCSWinsT) winner = PLAYER_TEAM_COUNTER_TERRORIST;
+    else if(gCSWinsT > gCSWinsCT) winner = PLAYER_TEAM_TERRORIST;
+
+    foreach(new i : Player)
+    {
+        if(!InEvent[i]) continue;
+
+        if(winner && CSSideOf(i) == winner)
+        {
+            SendClientMessage(i, -1, ""RED_E"[COUNTER-STRIKE] "WHITE_E"$25,000 & 50 score for winning the event.");
+            GivePlayerCash(i, 25000);
+            pScore[i] += 50;
+        }
+
+        if(winner == PLAYER_TEAM_COUNTER_TERRORIST)
+            InfoTD_MSG(i, 4000, "~b~COUNTER TERRORISTS ~y~WIN THE CS EVENT!");
+        else if(winner == PLAYER_TEAM_TERRORIST)
+            InfoTD_MSG(i, 4000, "~r~TERRORISTS ~y~WIN THE CS EVENT!");
+        else InfoTD_MSG(i, 4000, "~y~THE CS EVENT IS A DRAW!");
+
+        InEvent[i] = false;
+        SetPlayerTeam(i, 255);
+        SetPlayerVirtualWorld(i, 0);
+        SetPlayerColor(i, GetPVarInt(i, "oldColor"));
+        DeletePVar(i, "givenByAdmin");
+        DeletePVar(i, "csSide");
+        SpawnPlayer(i);
+    }
+
+    DestroyObject(C4Object);
+
     CSEvent = false;
     IsBombPlanter = INVALID_PLAYER_ID;
     IsBombPlanted = false;
@@ -190,19 +315,88 @@ FinishRound(int = 0)
     EventStarted = false;
     EventGoingOn = false;
     NumEventPlayers = 0;
-    
+    Auto_Start_Var = -1;
+    gCSRound = 0;
+    gCSWinsT = 0;
+    gCSWinsCT = 0;
+
+    KillTimer(SecTimer);
+    return 1;
+}
+
+// One round is over. Who took it, what the score is now, and whether there is
+// another one to play.
+FinishRound(int = 0)
+{
+    new
+        CT = GetTeamCount(PLAYER_TEAM_COUNTER_TERRORIST),
+        T = GetTeamCount(PLAYER_TEAM_TERRORIST),
+        winner = 0
+    ;
+
+    if(CT > T || int == 1) winner = PLAYER_TEAM_COUNTER_TERRORIST;
+    else if(CT < T || int == 2) winner = PLAYER_TEAM_TERRORIST;
+    else if((CT == T && int == 0) || CT == 0 || T == 0) return TimeleftVal = 60;
+
+    // The clock stops while the round is being settled, or it settles twice.
+    TimeleftVal = 315;
+    Auto_Start_Var = -1;
+
+    if(winner == PLAYER_TEAM_COUNTER_TERRORIST) gCSWinsCT++;
+    else gCSWinsT++;
+
+    new msg[110];
+
     foreach(new i : Player)
     {
         if(!InEvent[i]) continue;
-        if(GetPlayerTeam(i) == 0) continue;
-        SpawnPlayer(i);
-        SetPlayerVirtualWorld(i, 0);SetPlayerColor(i, GetPVarInt(i, "oldColor"));
-        DeletePVar(i, "givenByAdmin");
+
+        if(winner == PLAYER_TEAM_COUNTER_TERRORIST)
+            PlayAudioStreamForPlayer(i, "https://ia800808.us.archive.org/11/items/csgosounds/C_TERRORISTS_WIN.mp3");
+        else
+            PlayAudioStreamForPlayer(i, "https://ia800808.us.archive.org/11/items/csgosounds/TERRORIST_WIN.mp3");
+
+        if(CSSideOf(i) == winner)
+        {
+            SendClientMessage(i, -1, ""RED_E"[COUNTER-STRIKE] "WHITE_E"$5,000 & 10 score for winning the round.");
+            GivePlayerCash(i, 5000);
+            pScore[i] += 10;
+        }
+
+        TogglePlayerControllable(i, false);
     }
-    Auto_Start_Var = -1;
-    KillTimer(SecTimer);
-    CSEvent = false;
+
+    if(winner == PLAYER_TEAM_COUNTER_TERRORIST)
+        format(msg, sizeof(msg), ""RED_E"[COUNTER-STRIKE] "LB_E"CounterTerrorists "WHITE_E"take round %d.  "LB_E"CT %d "WHITE_E"-  "RED_E"T %d", gCSRound, gCSWinsCT, gCSWinsT);
+    else
+        format(msg, sizeof(msg), ""RED_E"[COUNTER-STRIKE] "RED_E"Terrorists "WHITE_E"take round %d.  "LB_E"CT %d "WHITE_E"-  "RED_E"T %d", gCSRound, gCSWinsCT, gCSWinsT);
+
+    SendClientMessageToAll(-1, msg);
+
+    foreach(new i : Player)
+    {
+        if(!InEvent[i]) continue;
+
+        if(winner == PLAYER_TEAM_COUNTER_TERRORIST) InfoTD_MSG(i, 3000, "~b~COUNTER TERRORISTS ~y~TAKE THE ROUND!");
+        else InfoTD_MSG(i, 3000, "~r~TERRORISTS ~y~TAKE THE ROUND!");
+    }
+
+    // Won outright, or the ten are up.
+    if(gCSWinsCT > gCSRounds / 2 || gCSWinsT > gCSRounds / 2 || gCSRound >= gCSRounds)
+    {
+        SetTimer("CSFinish", 5000, false);
+        return 1;
+    }
+
+    SetTimer("CSNextRound", 6000, false);
     return 1;
+}
+
+forward CSFinish();
+public CSFinish()
+{
+    if(!CSEvent) return 0;
+    return CSEndEvent();
 }
 
 GetTeamCount(teamid)

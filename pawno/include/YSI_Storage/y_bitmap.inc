@@ -68,12 +68,12 @@ Variables:
 #endif
 #define _INC_y_bitmap
 
-#include "..\YSI_Internal\y_version"
-#include "..\YSI_Data\y_bit"
-#include "..\YSI_Core\y_utils"
-#include "..\YSI_Coding\y_malloc"
+#include "../YSI_Internal/y_version"
+#include "../YSI_Data/y_bit"
+#include "../YSI_Core/y_utils"
+#include "../YSI_Coding/y_malloc"
 // Because having colours is always good...
-#include "..\YSI_Server\y_colours"
+#include "../YSI_Server/y_colours"
 
 #if defined YSI_MALLOC_SECURE
 	#error y_bitmap does not (well) work with YSI_MALLOC_SECURE.
@@ -89,6 +89,6 @@ Variables:
 #include "y_bitmap/write"
 
 #if defined YSI_TESTS
-	#include "..\YSI_Core\y_testing"
+	#include "../YSI_Core/y_testing"
 	#include "y_bitmap/tests"
 #endif

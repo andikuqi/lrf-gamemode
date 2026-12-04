@@ -149,7 +149,7 @@ Operators:
 \**--------------------------------------------------------------------------**/
 
 // Include "y_unique" multiple times.
-#include "..\YSI_Internal\y_unique"
+#include "../YSI_Internal/y_unique"
 #if AUTO_INCLUDE_GUARD
 	#if !defined _inc_y_text
 		#error Did you do <YSI-Players/y_text> instead of the required <YSI-Players\y_text>?
@@ -165,10 +165,10 @@ Operators:
 
 #include <a_samp>
 
-#include "..\YSI_Internal\y_version"
+#include "../YSI_Internal/y_version"
 
 // Make sure this is included early.
-#include "..\YSI_Data\y_playerset"
+#include "../YSI_Data/y_playerset"
 
 // Apparently I'd already written the internal code to support this and forgot!
 #define Y_TEXT_UNIQUE
@@ -185,15 +185,15 @@ Operators:
 	#define MAX_TEXT_ENTRIES (Y_TEXT_PER_SET * Y_TEXT_MAX_SETS)
 #endif
 
-#include "..\YSI_Internal\y_version"
+#include "../YSI_Internal/y_version"
 
-#include "..\YSI_Storage\y_xml"
-#include "..\YSI_Server\y_td"
-#include "..\YSI_Server\y_colours"
+#include "../YSI_Storage/y_xml"
+#include "../YSI_Server/y_td"
+#include "../YSI_Server/y_colours"
 
 //#include "..\y_hooks"
 
-#include "..\YSI_Internal\y_natives"
+#include "../YSI_Internal/y_natives"
 
 #include "y_text/styles"
 
@@ -203,26 +203,26 @@ Operators:
 
 
 #include <a_samp>
-#include "..\YSI_Core\y_debug"
-#include "..\YSI_Server\y_colours"
+#include "../YSI_Core/y_debug"
+#include "../YSI_Server/y_colours"
 
 #include "y_text/load"
 
-#include "..\YSI_Core\y_utils"
-#include "..\YSI_Internal\y_shortfunc"
-#include "..\YSI_Internal\y_natives"
-#include "..\YSI_Coding\y_va"
+#include "../YSI_Core/y_utils"
+#include "../YSI_Internal/y_shortfunc"
+#include "../YSI_Internal/y_natives"
+#include "../YSI_Coding/y_va"
 
 #include "y_text/render"
 
-#include "..\YSI_Storage\y_amx"
-#include "..\YSI_Storage\y_ini"
-#include "..\YSI_Data\y_iterate"
-#include "..\YSI_Server\y_scriptinit"
-#include "..\YSI_Players\y_languages"
-#include "..\YSI_Visual\y_dialog"
-#include "..\YSI_Coding\y_inline"
-#include "..\YSI_Coding\y_hooks"
+#include "../YSI_Storage/y_amx"
+#include "../YSI_Storage/y_ini"
+#include "../YSI_Data/y_iterate"
+#include "../YSI_Server/y_scriptinit"
+#include "../YSI_Players/y_languages"
+#include "../YSI_Visual/y_dialog"
+#include "../YSI_Coding/y_inline"
+#include "../YSI_Coding/y_hooks"
 
 #include "y_text/impl"
 

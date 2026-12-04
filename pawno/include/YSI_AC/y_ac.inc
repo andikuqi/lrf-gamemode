@@ -48,15 +48,15 @@ chars instead of "sNAMEMAX+1" as all other similar instances are.
 #endif
 #define _INC_y_ac
 
-#include "..\YSI_Internal\y_compilerpass"
-#include "..\YSI_Internal\y_version"
+#include "../YSI_Internal/y_compilerpass"
+#include "../YSI_Internal/y_version"
 
-#include "..\YSI_Core\y_debug"
-#include "..\YSI_Data\y_iterate"
+#include "../YSI_Core/y_debug"
+#include "../YSI_Data/y_iterate"
 
 #define YSIM_U_DISABLE
 #define MASTER 57
-#include "..\YSI_Core\y_master"
+#include "../YSI_Core/y_master"
 
 /**
  * Callback triggered when a cheat is detected.
@@ -121,7 +121,7 @@ forward AC_OnCheatDetected(playerid, cheatid, extraid, info[]);
 #endif
 
 // Include the utilities.
-#include "..\YSI_Core\y_utils"
+#include "../YSI_Core/y_utils"
 
 #include   "y_ac@do_compiler_long_fix/utils/CheatDetected.pwn"
 #if AUTO_INCLUDE_GUARD
@@ -158,7 +158,7 @@ forward AC_OnCheatDetected(playerid, cheatid, extraid, info[]);
 #endif
 
 // Include the callback hooks.
-#include "..\YSI_Coding\y_hooks"
+#include "../YSI_Coding/y_hooks"
 
 #include   "y_ac@do_compiler_long_fix/hooks/callbacks/OnPlayerCommandText.pwn"
 #if AUTO_INCLUDE_GUARD
@@ -194,7 +194,7 @@ forward AC_OnCheatDetected(playerid, cheatid, extraid, info[]);
 #endif
 
 // Include the watchguard timer.
-#include "..\YSI_Coding\y_timers"
+#include "../YSI_Coding/y_timers"
 
 #include   "y_ac@do_compiler_long_fix/watchguard/impl/Watchguard_Armour.pwn"
 #if AUTO_INCLUDE_GUARD

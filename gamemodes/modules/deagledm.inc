@@ -2,7 +2,7 @@
  * @file      deagledm.inc/p
  * @author    blewert <http://github.com/blewert/>
  *
- * @copyright xTreme Stunt Freeroam (c) 2016
+ * @copyright Last Ride Freeroam (c) 2016
  *
 */
 
@@ -88,23 +88,14 @@ CMD:deagledm(playerid)
 	//Make sure we know that they're here!
 	InDM[playerid] = DeagleDM::ID;
 	DeagleDM::playerCount++;
+
+	// The join line every other deathmatch prints -- and, with it, the call
+	// that takes godmode off and remembers he had it.
+	AnnounceDMJoin(playerid, "Deagle DM", DeagleDM::ID);
 	
 	//And update the footer and minigame box
 	UpdateDMText();
 	UpdateMinigameBox(playerid, 1, "/deagledm");
-	if(GetDMMembers(23) == 1)
-	{
-	    new stri[128];
-	    GetPlayerName(playerid, PlayerName, sizeof(PlayerName));
-	    format(stri, sizeof stri, "{FF0000}[DM Advertisement] {FFFFFF}%s has joined Deagle DM and feels lonely! Join him, /ddm", PlayerName);
-	    foreach(new i : Player)
-	    {
-	        if(dmMessages[i] == 1)
-	        {
-	            SendClientMessage(i, -1, stri);
-			}
-		}
-	}
 	
 	return true;
 }

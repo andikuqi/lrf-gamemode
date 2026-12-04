@@ -67,8 +67,8 @@ Changelog:
 
 #include <a_samp>
 #include "y_debug"
-#include "..\YSI_Storage\y_amx"
-#include "..\YSI_Internal\amx_assembly"
+#include "../YSI_Storage/y_amx"
+#include "../YSI_Internal/amx_assembly"
 
 #if defined YSI_TESTS
 	#if defined INCLUDE_TESTS
@@ -172,15 +172,15 @@ stock
 #endif
 
 // These all need to come AFTER the types are defined in case the have tests.
-#include "..\YSI_Internal\y_version"
+#include "../YSI_Internal/y_version"
 
-#include "..\YSI_Storage\y_amx"
-#include "..\YSI_Internal\y_shortfunc"
+#include "../YSI_Storage/y_amx"
+#include "../YSI_Internal/y_shortfunc"
 #include "y_debug"
 
-#include "..\YSI_Internal\y_natives"
+#include "../YSI_Internal/y_natives"
 
-#include "..\YSI_Coding\y_va"
+#include "../YSI_Coding/y_va"
 
 /**--------------------------------------------------------------------------**\
 <summary>Testing_Start</summary>
@@ -692,5 +692,5 @@ TestClose:y_testing_1()
 	++YSI_g_sTestResult;
 }
 
-#include "..\YSI_Internal\y_shortfunc"
+#include "../YSI_Internal/y_shortfunc"
 

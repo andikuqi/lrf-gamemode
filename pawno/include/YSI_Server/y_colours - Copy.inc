@@ -72,13 +72,13 @@ Changelog:
 #endif
 #define _INC_y_colours
 
-#include "..\YSI_Internal\y_version"
+#include "../YSI_Internal/y_version"
 
-#include "..\YSI_Coding\y_stringhash"
-#include "..\YSI_Core\y_debug"
-#include "..\YSI_Coding\y_remote"
+#include "../YSI_Coding/y_stringhash"
+#include "../YSI_Core/y_debug"
+#include "../YSI_Coding/y_remote"
 
-#include "..\YSI_Core\y_utils"
+#include "../YSI_Core/y_utils"
 
 #if !defined MAX_TEXT_COLOURS
 	#if defined MAX_TEXT_COLORS

@@ -1,5 +1,5 @@
 /*
-		Server - xTreme Stunt Freeroam (c) 2017
+		Server - Last Ride Freeroam (c) 2017
 		Live Map
 		Author: Xeon
 */

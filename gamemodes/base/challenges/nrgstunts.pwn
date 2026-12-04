@@ -1,4 +1,4 @@
-#include <YSI\y_hooks>
+#include <YSI/y_hooks>
 
 #define MAX_NRGCHALLENGES 65
 #define NRG_CHALLENGE_WORLD 120

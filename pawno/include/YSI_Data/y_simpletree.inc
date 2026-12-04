@@ -116,16 +116,16 @@ Operators:
 #endif
 #define _INC_y_simpletree
 
-#include "..\YSI_Internal\y_version"
+#include "../YSI_Internal/y_version"
 
-#include "..\YSI_Core\y_debug"
-#include "..\YSI_Core\y_utils"
+#include "../YSI_Core/y_debug"
+#include "../YSI_Core/y_utils"
 
 #include "y_binarytree"
 #include "y_simpletree/impl"
 
 #if defined YSI_TESTS
-	#include "..\YSI_Core\y_testing"
+	#include "../YSI_Core/y_testing"
 	#include "y_simpletree/tests"
 #endif
 

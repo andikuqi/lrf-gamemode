@@ -362,18 +362,18 @@ Iterators:
 	forward Iter_OPDCInternal(playerid);
 #endif
 
-#include "..\YSI_Internal\y_natives"
-#include "..\YSI_Internal\y_shortfunc"
-#include "..\YSI_Internal\y_compilerpass"
-#include "..\YSI_Core\y_debug"
+#include "../YSI_Internal/y_natives"
+#include "../YSI_Internal/y_shortfunc"
+#include "../YSI_Internal/y_compilerpass"
+#include "../YSI_Core/y_debug"
 
 #include "y_foreach/impl"
-#include "..\YSI_Coding\y_hooks"
-#include "..\YSI_Coding\y_remote"
+#include "../YSI_Coding/y_hooks"
+#include "../YSI_Coding/y_remote"
 #include "y_foreach/iterators"
 
 #if defined YSI_TESTS
-	#include "..\YSI_Core\y_testing"
+	#include "../YSI_Core/y_testing"
 	#include "y_foreach/tests"
 #endif
 

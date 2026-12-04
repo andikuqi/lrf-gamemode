@@ -4,6 +4,7 @@
 new Text:helpTD,
 	Text:InfoTD2,
 	Text:godTD,
+	Text:godOffTD,
 	Text:raceCT,
 	Text:parkourCT,
 	Text:derbyCT,
@@ -21,8 +22,10 @@ new Text:helpTD,
 	Text:wTD9,
 	Text:killCamTD,
 	Text:killCamTD1,
+	PlayerText:killCamTaunt[MAX_PLAYERS],
 	Text:msgTD,
 	Text:DMTextdraw,
+	Text:FooterLogo,
 	Text:TeleTD,
 	Text:CheckTD,
 	Text:ErrorTD,
@@ -32,6 +35,8 @@ new Text:helpTD,
 	Text:letterbox[4],
 	Text:AchTD[6],
 	Text:ConnectTD[12],
+	Text:ModeRobbersTD,
+	Text:ModeSuffixTD,
 	Text:JailTD,
 	Text:vSpeedBox,
 	Text:Task_TD,
@@ -41,6 +46,11 @@ new Text:helpTD,
 	PlayerText:vTD[MAX_PLAYERS],
 	PlayerText:vSpeed[MAX_PLAYERS],
 	PlayerText:InfoTD[MAX_PLAYERS],
+	// Big news -- the city changing, a duel starting or ending --
+	// drawn high rather than across the middle of the road.
+	PlayerText:NoticeTD[MAX_PLAYERS],
+	// A place name across the top, in the game's own heading face.
+	PlayerText:SpotTD[MAX_PLAYERS],
 	PlayerText:killCamTD8[MAX_PLAYERS],
 	PlayerText:NameX[MAX_PLAYERS],
 	PlayerText:killStreakTD[MAX_PLAYERS],
@@ -107,6 +117,35 @@ CreatePlayerTextDraws(playerid)
 	PlayerTextDrawBackgroundColor(playerid, InfoTD[playerid], 0x000000FF);
 	PlayerTextDrawFont(playerid, InfoTD[playerid], 1);
 	PlayerTextDrawSetProportional(playerid, InfoTD[playerid], 1);
+
+	// Big news -- the city changing, a duel starting or ending. Centred, and
+	// at 165 of 448: the same line VIEWING is drawn on, which is the height
+	// Void asked everything to sit at. Well clear of the road.
+	SpotTD[playerid] = CreatePlayerTextDraw(playerid, 320.0, 24.0, "_");
+	PlayerTextDrawLetterSize(playerid, SpotTD[playerid], 1.05, 3.60);
+	PlayerTextDrawAlignment(playerid, SpotTD[playerid], 2);
+	PlayerTextDrawColor(playerid, SpotTD[playerid], -1);
+	PlayerTextDrawSetShadow(playerid, SpotTD[playerid], 0);
+	PlayerTextDrawSetOutline(playerid, SpotTD[playerid], 2);
+	PlayerTextDrawBackgroundColor(playerid, SpotTD[playerid], 0x000000FF);
+	PlayerTextDrawUseBox(playerid, SpotTD[playerid], 0);
+	// Font 3 is Pricedown, the face the game writes its own headings in.
+	PlayerTextDrawFont(playerid, SpotTD[playerid], 3);
+	PlayerTextDrawSetProportional(playerid, SpotTD[playerid], 1);
+
+	NoticeTD[playerid] = CreatePlayerTextDraw(playerid, 320.0, 165.0, "_");
+	PlayerTextDrawLetterSize(playerid, NoticeTD[playerid], 0.75, 3.00);
+	PlayerTextDrawAlignment(playerid, NoticeTD[playerid], 2);
+	PlayerTextDrawColor(playerid, NoticeTD[playerid], -1);
+	PlayerTextDrawSetShadow(playerid, NoticeTD[playerid], 0);
+	// No panel behind it. The outline is what keeps it readable over a bright
+	// road, and it is what a gametext uses.
+	PlayerTextDrawSetOutline(playerid, NoticeTD[playerid], 2);
+	PlayerTextDrawBackgroundColor(playerid, NoticeTD[playerid], 0x000000FF);
+	PlayerTextDrawUseBox(playerid, NoticeTD[playerid], 0);
+	// Font 3 is Pricedown, the same face VIEWING and the place names use.
+	PlayerTextDrawFont(playerid, NoticeTD[playerid], 3);
+	PlayerTextDrawSetProportional(playerid, NoticeTD[playerid], 1);
 
 	RaceTD1[playerid] = CreatePlayerTextDraw(playerid, 119.111312, 317.084564, "~w~Position: ~b~~h~-/-  ~w~Checkpoint: ~b~~h~-/-  ~w~Race: ~g~~h~--  ~w~Time: ~g~~h~-:-");
 	PlayerTextDrawLetterSize(playerid, RaceTD1[playerid], 0.243330, 1.888710);
@@ -212,6 +251,15 @@ CreatePlayerTextDraws(playerid)
 	PlayerTextDrawFont(playerid, killStreakTD[playerid], 3);
 	PlayerTextDrawSetProportional(playerid, killStreakTD[playerid], 1);
 
+	killCamTaunt[playerid] = CreatePlayerTextDraw(playerid, 320.000000, 300.000000, "_");
+	PlayerTextDrawLetterSize(playerid, killCamTaunt[playerid], 0.700000, 2.900000);
+	PlayerTextDrawAlignment(playerid, killCamTaunt[playerid], 2);
+	PlayerTextDrawColor(playerid, killCamTaunt[playerid], -1);
+	PlayerTextDrawSetShadow(playerid, killCamTaunt[playerid], 0);
+	PlayerTextDrawSetOutline(playerid, killCamTaunt[playerid], 2);
+	PlayerTextDrawBackgroundColor(playerid, killCamTaunt[playerid], 0x000000FF);
+	PlayerTextDrawFont(playerid, killCamTaunt[playerid], 1);
+	PlayerTextDrawSetProportional(playerid, killCamTaunt[playerid], 1);
 	killCamTD8[playerid] = CreatePlayerTextDraw(playerid, 191.111083, 392.746551, "You will respawn in x seconds.~n~Press the fire key to respawn at anytime.");
 	PlayerTextDrawLetterSize(playerid, killCamTD8[playerid], 0.357111, 1.639821);
 	PlayerTextDrawAlignment(playerid, killCamTD8[playerid], 1);
@@ -246,7 +294,7 @@ Create_TextDraws()
 	TextDrawSetProportional(Task_TD, 1);
 	TextDrawSetShadow(Task_TD, 0);
 
-	Server_TD[0] = TextDrawCreate(540.666625, 2.503666, "X");
+	Server_TD[0] = TextDrawCreate(540.666625, 2.503666, "L");
 	TextDrawLetterSize(Server_TD[0], 0.426666, 1.794962);
 	TextDrawAlignment(Server_TD[0], 1);
 	TextDrawColor(Server_TD[0], -2147483393);
@@ -257,7 +305,7 @@ Create_TextDraws()
 	TextDrawSetProportional(Server_TD[0], 1);
 	TextDrawSetShadow(Server_TD[0], 0);
 
-	Server_TD[1] = TextDrawCreate(546.333435, 7.481453, "S");
+	Server_TD[1] = TextDrawCreate(546.333435, 7.481453, "R");
 	TextDrawLetterSize(Server_TD[1], 0.480666, 2.657776);
 	TextDrawAlignment(Server_TD[1], 1);
 	TextDrawColor(Server_TD[1], -65281);
@@ -268,7 +316,7 @@ Create_TextDraws()
 	TextDrawSetProportional(Server_TD[1], 1);
 	TextDrawSetShadow(Server_TD[1], 0);
 
-	Server_TD[2] = TextDrawCreate(550.333374, 3.333283, "treme");
+	Server_TD[2] = TextDrawCreate(550.333374, 3.333283, "ast");
 	TextDrawLetterSize(Server_TD[2], 0.214333, 1.060740);
 	TextDrawAlignment(Server_TD[2], 1);
 	TextDrawColor(Server_TD[2], -1);
@@ -290,7 +338,7 @@ Create_TextDraws()
 	TextDrawSetProportional(Server_TD[3], 1);
 	TextDrawSetShadow(Server_TD[3], 0);
 
-	Server_TD[4] = TextDrawCreate(559.333435, 12.874034, "TUNT");
+	Server_TD[4] = TextDrawCreate(559.333435, 12.874034, "ide");
 	TextDrawLetterSize(Server_TD[4], 0.214333, 1.060740);
 	TextDrawAlignment(Server_TD[4], 1);
 	TextDrawColor(Server_TD[4], -1);
@@ -321,7 +369,7 @@ Create_TextDraws()
 	TextDrawFont(Server_TD[6], 5);
 	TextDrawSetProportional(Server_TD[6], 0);
 	TextDrawSetShadow(Server_TD[6], 0);
-	TextDrawSetPreviewModel(Server_TD[6], 16442);
+	TextDrawSetPreviewModel(Server_TD[6], 411);
 	TextDrawSetPreviewRot(Server_TD[6], 0.000000, 0.000000, 50.000000, 1.000000);
 	TextDrawSetPreviewVehCol(Server_TD[6], 1, 1);
 
@@ -397,6 +445,11 @@ Create_TextDraws()
 	TextDrawFont(DMTextdraw, 2);
 	TextDrawSetProportional(DMTextdraw, 1);
 
+	// The SA-MP logo that used to sit on the right-hand end of the strip is
+	// gone -- it was decoration and it has been asked for off. The variable
+	// stays declared so the show and hide calls elsewhere cost nothing.
+
+
 	SEv2Box = TextDrawCreate(671.778015, 436.557861, "usebox");
 	TextDrawLetterSize(SEv2Box, 0.000000, 2.177777);
 	TextDrawTextSize(SEv2Box, -11.333312, 0.000000);
@@ -418,8 +471,10 @@ Create_TextDraws()
 	TextDrawFont(msgTD, 1);
 	TextDrawSetProportional(msgTD, 1);
 	
-	DerbyTD1 = TextDrawCreate(87.555740, 301.155822,  "~w~Players Left: ~b~~h~--  ~w~Time Left: ~b~~h~--  ~n~~w~Map: ~b~~h~--");
-	TextDrawLetterSize(DerbyTD1, 0.243330, 1.888710);
+	DerbyTD1 = TextDrawCreate(87.555740, 248.155822,  "~w~Players Left: ~b~~h~--  ~w~Time Left: ~b~~h~--  ~n~~w~Map: ~b~~h~--");
+	// Was 0.33 wide, which is the smallest a textdraw gets. This is the
+	// clock and the headcount, and it has to be readable at a glance.
+	TextDrawLetterSize(DerbyTD1, 0.430000, 2.900000);
 	TextDrawAlignment(DerbyTD1, 2);
 	TextDrawColor(DerbyTD1, -1);
 	TextDrawSetShadow(DerbyTD1, 0);
@@ -428,7 +483,7 @@ Create_TextDraws()
 	TextDrawFont(DerbyTD1, 1);
 	TextDrawSetProportional(DerbyTD1, 1);
 
-	DerbyTD2 = TextDrawCreate(58.666645, 279.253326, "Derby");
+	DerbyTD2 = TextDrawCreate(58.666645, 226.253326, "Derby");
 	TextDrawLetterSize(DerbyTD2, 0.661554, 2.043021);
 	TextDrawAlignment(DerbyTD2, 1);
 	TextDrawColor(DerbyTD2, COLOR_RED);
@@ -502,6 +557,19 @@ Create_TextDraws()
 	TextDrawFont(godTD, 2);
 	TextDrawSetProportional(godTD, 1);
 
+	godOffTD = TextDrawCreate(492.888214, 101.048820, "~r~~h~Godmode Disabled");
+	TextDrawLetterSize(godOffTD, 0.275333, 1.555199);
+	TextDrawTextSize(godOffTD, 608.444091, -111.004455);
+	TextDrawAlignment(godOffTD, 1);
+	TextDrawColor(godOffTD, -1);
+	TextDrawUseBox(godOffTD, true);
+	TextDrawBoxColor(godOffTD, 102);
+	TextDrawSetShadow(godOffTD, 0);
+	TextDrawSetOutline(godOffTD, 1);
+	TextDrawBackgroundColor(godOffTD, 51);
+	TextDrawFont(godOffTD, 2);
+	TextDrawSetProportional(godOffTD, 1);
+
 	wTD = TextDrawCreate(265.555572, 141.375549, "usebox");
 	TextDrawLetterSize(wTD, 0.000000, 26.784570);
 	TextDrawTextSize(wTD, 24.666667, 0.000000);
@@ -512,7 +580,7 @@ Create_TextDraws()
 	TextDrawBackgroundColor(wTD, 16777318);
 	TextDrawFont(wTD, 0);
 
-	wTD1 = TextDrawCreate(52.888870, 146.346679, "~y~xTreme Stunt Freeroam");
+	wTD1 = TextDrawCreate(52.888870, 146.346679, "~y~Last Ride Freeroam");
 	TextDrawLetterSize(wTD1, 0.621109, 3.018667);
 	TextDrawAlignment(wTD1, 1);
 	TextDrawColor(wTD1, -1);
@@ -572,7 +640,7 @@ Create_TextDraws()
 	TextDrawFont(wTD6, 2);
 	TextDrawSetProportional(wTD6, 1);
 
-	wTD7 = TextDrawCreate(51.555606, 345.457641, "~b~~h~~h~~h~www.Serverserver.com");
+	wTD7 = TextDrawCreate(51.555606, 345.457641, "~b~~h~~h~~h~www.lastridefreeroam.site");
 	TextDrawLetterSize(wTD7, 0.484666, 1.948444);
 	TextDrawAlignment(wTD7, 1);
 	TextDrawColor(wTD7, -1);
@@ -807,10 +875,10 @@ Create_TextDraws()
 	TextDrawSetProportional(ConnectTD[1], 1);
 	TextDrawSetShadow(ConnectTD[1], 1);
 	TextDrawTextSize(ConnectTD[1], 107.000000, 93.000000);
-	TextDrawSetPreviewModel(ConnectTD[1], 18749);
+	TextDrawSetPreviewModel(ConnectTD[1], 280);
 	TextDrawSetPreviewRot(ConnectTD[1], 0.000000, 0.000000, 180.000000, 0.800000);
 
-	ConnectTD[3] = TextDrawCreate(228.444183, 169.248886, "~w~Server ~r~~h~~h~~h~:: ~w~xTreme Stunt Freeroam");
+	ConnectTD[3] = TextDrawCreate(228.444183, 169.248886, "~w~Server ~g~~h~:: ~w~Last Ride Freeroam");
 	TextDrawLetterSize(ConnectTD[3], 0.386888, 1.545244);
 	TextDrawAlignment(ConnectTD[3], 1);
 	TextDrawColor(ConnectTD[3], -1);
@@ -840,7 +908,7 @@ Create_TextDraws()
 	TextDrawFont(ConnectTD[5], 1);
 	TextDrawSetProportional(ConnectTD[5], 1);
 
-	ConnectTD[6] = TextDrawCreate(236.444427, 185.173339, "~b~Stunt~w~/~g~~h~Drift~w~/~y~Race~w~/~r~DM~w~/~p~~h~Fun");
+	ConnectTD[6] = TextDrawCreate(236.444427, 185.173339, "~g~Freeroam~w~/~b~Cops ~w~and ~y~Robbers~w~-~p~RP~w~/~r~DM");
 	TextDrawLetterSize(ConnectTD[6], 0.449999, 1.600000);
 	TextDrawAlignment(ConnectTD[6], 1);
 	TextDrawColor(ConnectTD[6], -1);
@@ -860,17 +928,6 @@ Create_TextDraws()
 	TextDrawFont(ConnectTD[7], 2);
 	TextDrawSetProportional(ConnectTD[7], 1);
 
-	ConnectTD[8] = TextDrawCreate(464.000000, 318.000000, "SAMP03z");
-	TextDrawBackgroundColor(ConnectTD[8], 0x00000000);
-	TextDrawFont(ConnectTD[8], 5);
-	TextDrawLetterSize(ConnectTD[8], 1.620000, 2.300000);
-	TextDrawColor(ConnectTD[8], -1);
-	TextDrawSetOutline(ConnectTD[8], 0);
-	TextDrawSetProportional(ConnectTD[8], 1);
-	TextDrawSetShadow(ConnectTD[8], 1);
-	TextDrawTextSize(ConnectTD[8], 168.000000, 160.000000);
-	TextDrawSetPreviewModel(ConnectTD[8], 18750);
-	TextDrawSetPreviewRot(ConnectTD[8], 280.000000, 0.000000, 180.000000, 1.000000);
 
 	ConnectTD[9] = TextDrawCreate(388.000000, 198.000000, "Box");
 	TextDrawBackgroundColor(ConnectTD[9], 0x00000000);
@@ -1209,17 +1266,96 @@ public HideAch(playerid)
 hideKillCam(playerid)
 {
 	PlayerTextDrawHide(playerid, Armour[playerid]), PlayerTextDrawHide(playerid, HealthTD[playerid]), PlayerTextDrawHide(playerid, NameX[playerid]),
-	PlayerTextDrawHide(playerid, killStreakTD[playerid]), PlayerTextDrawHide(playerid, killCamTD8[playerid]), TextDrawHideForPlayer(playerid, killCamTD), TextDrawHideForPlayer(playerid, killCamTD1);
+	PlayerTextDrawHide(playerid, killStreakTD[playerid]), PlayerTextDrawHide(playerid, killCamTaunt[playerid]), PlayerTextDrawHide(playerid, killCamTD8[playerid]), TextDrawHideForPlayer(playerid, killCamTD), TextDrawHideForPlayer(playerid, killCamTD1);
 	if(hideMSG[playerid] == 0) ShowPlayerMSGBox(playerid);
 }
 showKillCam(playerid)
 {
 	PlayerTextDrawShow(playerid, Armour[playerid]), PlayerTextDrawShow(playerid, HealthTD[playerid]), PlayerTextDrawShow(playerid, NameX[playerid]),
-	PlayerTextDrawShow(playerid, killStreakTD[playerid]), PlayerTextDrawShow(playerid, killCamTD8[playerid]), TextDrawShowForPlayer(playerid, killCamTD), TextDrawShowForPlayer(playerid, killCamTD1);
+	PlayerTextDrawShow(playerid, killStreakTD[playerid]), PlayerTextDrawShow(playerid, killCamTaunt[playerid]), PlayerTextDrawShow(playerid, killCamTD8[playerid]), TextDrawShowForPlayer(playerid, killCamTD), TextDrawShowForPlayer(playerid, killCamTD1);
 	if(hideMSG[playerid] == 0) HidePlayerMSGBox(playerid);
 }
 
 // Info textdraw messaging
+// The same shape as InfoTD_MSG, and used the same way. A second call replaces
+// the first rather than queueing behind it: the newest thing on the screen is
+// the one worth reading.
+// A place name, across the top. No fade -- it is there and then it is not,
+// which is what a heading does.
+forward Spot_MSG(playerid, ms_time, text[]);
+public Spot_MSG(playerid, ms_time, text[])
+{
+	new old = GetPVarInt(playerid, "SpotTimer");
+
+	if(old) KillTimer(old);
+
+	PlayerTextDrawSetString(playerid, SpotTD[playerid], text);
+	PlayerTextDrawShow(playerid, SpotTD[playerid]);
+
+	SetPVarInt(playerid, "SpotTimer", SetTimerEx("Spot_Hide", ms_time, false, "i", playerid));
+}
+
+// Stepped down through the alpha and then hidden. A textdraw cannot fade on
+// its own, so the fade is six timers -- few enough to be free, enough of them
+// that the eye reads it as one movement.
+forward Spot_Fade(playerid, step);
+public Spot_Fade(playerid, step)
+{
+	static const Float:SPOT_STEPS = 6.0;
+
+	if(step > 6)
+	{
+		SetPVarInt(playerid, "SpotTimer", 0);
+
+		PlayerTextDrawHide(playerid, SpotTD[playerid]);
+		PlayerTextDrawColor(playerid, SpotTD[playerid], 0xFFFFFFFF);
+		PlayerTextDrawSetOutline(playerid, SpotTD[playerid], 2);
+		return;
+	}
+
+	new alpha = floatround(255.0 * (1.0 - (float(step) / SPOT_STEPS)));
+
+	PlayerTextDrawColor(playerid, SpotTD[playerid], (0xFFFFFF00 | alpha));
+	PlayerTextDrawShow(playerid, SpotTD[playerid]);
+
+	SetPVarInt(playerid, "SpotTimer", SetTimerEx("Spot_Fade", 110, false, "ii", playerid, step + 1));
+}
+
+forward Spot_Hide(playerid);
+public Spot_Hide(playerid)
+{
+	// Not hidden outright: the last second of it is spent going out.
+	Spot_Fade(playerid, 1);
+}
+
+forward Notice_MSG(playerid, ms_time, text[]);
+public Notice_MSG(playerid, ms_time, text[])
+{
+	new old = GetPVarInt(playerid, "NoticeTimer");
+
+	if(old) KillTimer(old);
+
+	PlayerTextDrawSetString(playerid, NoticeTD[playerid], text);
+	PlayerTextDrawShow(playerid, NoticeTD[playerid]);
+
+	SetPVarInt(playerid, "NoticeTimer", SetTimerEx("Notice_Hide", ms_time, false, "i", playerid));
+}
+
+forward Notice_Hide(playerid);
+public Notice_Hide(playerid)
+{
+	SetPVarInt(playerid, "NoticeTimer", 0);
+	PlayerTextDrawHide(playerid, NoticeTD[playerid]);
+}
+
+// Everybody in a round, which is what the city change and the warnings want.
+stock Notice_ToDM(dm, ms_time, text[])
+{
+	foreach(new i : Player) if(InDM[i] == dm) Notice_MSG(i, ms_time, text);
+
+	return 1;
+}
+
 forward InfoTD_MSG(playerid, ms_time, text[]);
 public InfoTD_MSG(playerid, ms_time, text[])
 {

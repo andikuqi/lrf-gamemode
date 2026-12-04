@@ -1,5 +1,5 @@
 // Spectating System
-#include <YSI\y_hooks>
+#include <YSI/y_hooks>
 new
 	PlayerText: _TD_see_player[MAX_PLAYERS][22],
 	PlayerText: _TD_see_vehicle[MAX_PLAYERS][27],

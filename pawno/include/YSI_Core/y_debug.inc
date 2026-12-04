@@ -114,11 +114,11 @@ Operators:
 #endif
 #define _INC_y_debug
 
-#include "..\YSI_Internal\y_version"
+#include "../YSI_Internal/y_version"
 
-#include "..\YSI_Internal\y_funcinc"
+#include "../YSI_Internal/y_funcinc"
 
-#include "..\YSI_Server\y_scriptinit"
+#include "../YSI_Server/y_scriptinit"
 
 #if !defined _DEBUG
 	#define _DEBUG 0

@@ -114,10 +114,10 @@ Operators:
 #endif
 #define _INC_y_bintree
 
-#include "..\YSI_Internal\y_version"
+#include "../YSI_Internal/y_version"
 
-#include "..\YSI_Core\y_debug"
-#include "..\YSI_Core\y_utils"
+#include "../YSI_Core/y_debug"
+#include "../YSI_Core/y_utils"
 
 #define BINTREE_NO_BRANCH -1
 #define BINTREE_NOT_FOUND -1
@@ -144,7 +144,7 @@ enum E_BINTREE_INPUT
 #define BinaryInput:%1<%2> %1[%2][E_BINTREE_INPUT]
 
 #if defined YSI_TESTS
-	#include "..\YSI_Core\y_testing"
+	#include "../YSI_Core/y_testing"
 	#include "y_bintree/tests"
 #endif
 
