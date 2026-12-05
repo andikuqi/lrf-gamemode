@@ -35,7 +35,7 @@ Void has also been part of the administration team on two FiveM servers. Outside
 ## Links
 
 - Official website: https://lastridefreeroam.netlify.app
-- Wiki: https://last-ride-freeroam.fandom.com
+
 
 ## Getting started
 
