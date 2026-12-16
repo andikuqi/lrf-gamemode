@@ -24,3 +24,7 @@ scriptfiles/lastlee.txt
 
 # The database credentials. The example beside it says what it holds.
 gamemodes/base/server/server_secrets.pwn
+
+# Compiler listings and the cache djson recreates on every start
+*.lst
+scriptfiles/djson-db-cache.*.db
